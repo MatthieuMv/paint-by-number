@@ -16,9 +16,9 @@
 
 **Signature idea:** visitors. At first there is only bare wood and bare paper. Each finished color brings a person to look at the painting, a piece of the view, or something of the tea house, in turn. Nobody looks at the player: they all look at the sheet and the sea. Nothing lights up.
 
-**The finished painting:** the visitors jump for joy, one after the other, and small flocks of plovers cross the bay far behind.
+**The finished painting:** the visitors jump for joy, one after the other.
 
-**What moves, and how:** like paper puppets. People walk in step by step, with a small hop, then stand still. The curtain, the sign and the bell move a little in the wind, the boats on the water. Everything at sea, and every bird, goes to the right, like on the print. The sheet hangs still, because the player aims at it. Fuji never moves either: it is the still point.
+**What moves, and how:** like paper puppets. People walk in step by step, with a small hop, then stand still. The curtain, the sign and the bell move a little in the wind, the boats on the water. Small flocks of plovers cross the bay, far behind the sheet. Everything at sea, and every bird, goes to the right, like on the print. The sheet hangs still, because the player aims at it. Fuji never moves either: it is the still point.
 
 **Music and ambience:** koto alone while painting, with long silences, in one five-note scale. Koto and shakuhachi at the end, on the traditional song "Sakura". All computed, dark and round, never sharp. Slow surf with long silences, no gulls.
 

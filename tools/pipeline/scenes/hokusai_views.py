@@ -28,7 +28,6 @@ PRINTS = {
     "sazai": f"冨嶽三十六景 五百らかん寺さざゐどう-Sazai Hall at the Temple of the Five Hundred Arhats (Gohyaku Rakanji Sazaidō), {SERIES}) MET DP141020.jpg",
     "yoshida": f"冨嶽三十六景 東海道吉田-Yoshida on the Tōkaidō (Tōkaidō Yoshida), {SERIES}) MET DP141007.jpg",
     "tago": f"冨嶽三十六景 東海道江尻田子の浦略図-Tago Bay near Ejiri on the Tōkaidō (Tōkaidō Ejiri Tago no ura ryaku zu), {SERIES}) MET DP141037.jpg",
-    "umezawa": f"「冨嶽三十六景 相州梅沢左」-“Umezawa Manor in Sagami Province,” {SERIES}, Sōshū Umezawa zai) MET DP140983.jpg",
     "kazusa": f"冨嶽三十六景 上総の海路-At Sea off Kazusa (Kazusa no kairo), {SERIES}) MET DP141056.jpg",
 }
 
@@ -341,16 +340,6 @@ PIECES = {
         ],
         reach=TIGHT,
         height=322,
-    ),
-    "cranes": Piece(
-        print="umezawa",
-        outline=[
-            (660, 322), (690, 315), (745, 325), (745, 345), (775, 345), (790, 325), (770, 300), (765, 290), (800, 288), (840, 295), (850, 305), (870, 280), (890, 268),
-            (912, 265), (912, 278), (890, 288), (875, 300), (870, 315), (905, 318), (950, 335), (950, 345), (905, 335), (870, 345), (845, 358), (850, 365), (872, 380),
-            (870, 388), (820, 380), (780, 385), (745, 395), (725, 410), (705, 445), (690, 465), (685, 460), (700, 430), (670, 438), (655, 435), (680, 405), (690, 380),
-            (710, 368), (702, 340), (690, 330), (662, 330),
-        ],
-        width=340,
     ),
     "fuji": Piece(
         print="tago",

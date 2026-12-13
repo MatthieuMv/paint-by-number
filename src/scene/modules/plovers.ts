@@ -59,13 +59,16 @@ export interface PloverSky {
   size: ByScreen;
 }
 
-/** Small flocks that cross the bay, far away, once the painting is finished. They fly to the right, like everything at sea. */
+/** Small flocks that cross the bay, far away. They fly to the right, like everything at sea. */
 export class Plovers implements SceneModule, SceneElement {
   readonly entrance = new Entrance(1);
   readonly objects: Mesh[];
   private readonly mesh: Mesh<InstancedBufferGeometry, ShaderMaterial>;
-  /** Scene time at which the first bird took off. */
-  private takeOff: number | null = null;
+  /** Scene time at which the first bird came into view. */
+  private arrival: number | null = null;
+  /** Share of the crossing that lies outside the view, on the left. */
+  private hiddenShare = 0;
+  private home: HomeView | null = null;
 
   constructor(
     picture: Texture,
@@ -77,7 +80,7 @@ export class Plovers implements SceneModule, SceneElement {
     geometry.index = quad.index;
     geometry.setAttribute("position", quad.getAttribute("position"));
     geometry.setAttribute("uv", quad.getAttribute("uv"));
-    const natures = Array.from({ length: COUNT }, (_, index) => [(index % FLOCKS) / FLOCKS + random() * FLOCK_LENGTH, random(), 0.75 + random() * 0.4, random()]).flat();
+    const natures = Array.from({ length: COUNT }, (_, index) => [(index % FLOCKS) / FLOCKS + (index < FLOCKS ? 0 : random() * FLOCK_LENGTH), random(), 0.75 + random() * 0.4, random()]).flat();
     geometry.setAttribute("birdNature", new InstancedBufferAttribute(new Float32Array(natures), 4));
     geometry.instanceCount = COUNT;
     const material = new ShaderMaterial({
@@ -98,25 +101,29 @@ export class Plovers implements SceneModule, SceneElement {
     const scale = scaleAtDepth(home, DEPTH);
     const { uStart, uReach, uSize } = this.mesh.material.uniforms;
     const halfWidth = home.width * 0.65 + MARGIN;
+    this.home = home;
+    this.hiddenShare = (halfWidth - home.width / 2) / (2 * halfWidth);
     uStart!.value.set(-halfWidth * scale, heightAtDepth(home, DEPTH, heightAround(home, this.sky.height)));
     uReach!.value.set(2 * halfWidth * scale, sizeAround(home, this.sky.spread, "above") * scale);
     uSize!.value = sizeAround(home, this.sky.size, "above") * scale;
   }
 
   destination(): Vector3 {
-    const { x, y } = this.mesh.material.uniforms.uStart!.value as Vector2;
-    return new Vector3(x, y, -DEPTH);
+    // The edge of the view, where the first bird comes in.
+    const { home } = this;
+    if (!home) return new Vector3(0, 0, -DEPTH);
+    return new Vector3(-home.width * 0.45 * scaleAtDepth(home, DEPTH), heightAtDepth(home, DEPTH, heightAround(home, this.sky.height)), -DEPTH);
   }
 
   update({ time }: SceneMoment): void {
     const { presence, isVisible } = this.entrance;
     this.mesh.visible = isVisible;
     if (!isVisible) {
-      this.takeOff = null;
+      this.arrival = null;
       return;
     }
-    // In a painting that was finished before, the birds are already on their way.
-    this.takeOff ??= presence === 1 ? time - CROSSING : time;
-    this.mesh.material.uniforms.uFlown!.value = (time - this.takeOff) / CROSSING;
+    // In a scene that is restored, the birds are already on their way.
+    this.arrival ??= presence === 1 ? time - CROSSING : time;
+    this.mesh.material.uniforms.uFlown!.value = this.hiddenShare + (time - this.arrival) / CROSSING;
   }
 }

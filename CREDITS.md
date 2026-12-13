@@ -24,7 +24,6 @@ Around The Great Wave, the sky, the water, the floor, the rail, the roof, the cl
 | Boy, mother and child, lady, master, apprentice, amazed man, pilgrims, bell | *Sazai Hall at the Temple of the Five Hundred Arhats* | DP141020 |
 | Waitress, resting ladies, curtain, sign | *Yoshida on the Tōkaidō* | DP141007 |
 | Mount Fuji, shore, rowing boat, waves at the balcony | *Tago Bay near Ejiri on the Tōkaidō* | DP141037 |
-| Cranes | *Umezawa Manor in Sagami Province* | DP140983 |
 | Cargo ship | *At Sea off Kazusa* | DP141056 |
 
 ## Music

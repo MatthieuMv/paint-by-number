@@ -23,7 +23,7 @@ const BALCONY: BalconyPlaces = {
   curtainHeight: { portrait: 1.25, landscape: 1.2 },
 };
 
-type PieceName = "fuji" | "shore" | "farShore" | "cranes" | "ship" | "boat" | "sign" | "bell" | "boy" | "mother" | "lady" | "master" | "apprentice" | "amazedMan" | "waitress" | "pilgrims" | "restingLadies";
+type PieceName = "fuji" | "shore" | "farShore" | "ship" | "boat" | "sign" | "bell" | "boy" | "mother" | "lady" | "master" | "apprentice" | "amazedMan" | "waitress" | "pilgrims" | "restingLadies";
 
 const visitor = { walks: true, hasShadow: true } as const;
 /** On a phone there is room above and below the sheet, on a wide screen on both sides. Everything at sea runs to the right, like on the print. */
@@ -31,7 +31,6 @@ const PIECES: Record<PieceName, SceneryPiece> = {
   fuji: { texture: "fuji.webp", depth: 76, portrait: { x: -0.3, y: 5.2, height: 3.5 }, landscape: { x: 5.3, y: -0.1, height: 3.4 }, comesFrom: "below", seconds: 3.2 },
   farShore: { texture: "shore.webp", depth: 62, portrait: { x: -3.8, y: 4.85, height: 1.9 }, landscape: { x: -8, y: -0.5, height: 2.1 }, comesFrom: "left", seconds: 4, arrivesWith: "shore", isMirrored: true },
   shore: { texture: "shore.webp", depth: 60, portrait: { x: 2.8, y: 4.6, height: 2.7 }, landscape: { x: 5.2, y: -0.6, height: 2.7 }, comesFrom: "right", seconds: 4 },
-  cranes: { texture: "cranes.webp", depth: 45, portrait: { x: -1.9, y: 5.95, height: 1.75 }, landscape: { x: -6.7, y: 0.9, height: 1.5 }, comesFrom: "left", seconds: 6, drift: { reach: 0.35, period: 31 } },
   ship: { texture: "cargo-ship.webp", depth: 30, portrait: { x: -3.1, y: 3.95, height: 2.3 }, landscape: { x: -7, y: -0.95, height: 2.5 }, comesFrom: "left", seconds: 5.5, floats: { reach: 0.06, period: 7 }, roll: 0.025 },
   boat: { texture: "boat.webp", depth: 14, portrait: { x: 2.6, y: 3.9, height: 1.35 }, landscape: { x: 7.3, y: -1.15, height: 1.3 }, comesFrom: "left", seconds: 5, isMirrored: true, floats: { reach: 0.08, period: 6 }, roll: 0.03 },
   sign: { texture: "sign.webp", depth: 0.46, portrait: { x: -3.2, y: 8.1, height: 2 }, landscape: { x: -7.4, y: 2.6, height: 2 }, comesFrom: "above", seconds: 2.6, swing: 0.012 },
@@ -53,7 +52,7 @@ const PIECES: Record<PieceName, SceneryPiece> = {
  * People, the view and the tea house take turns, so no two colors in a row feel the same.
  */
 export const WAVE_ORDER = [
-  "sky", "boy", "fuji", "mother", "curtain", "lady", "bay", "cranes", "waves", "waitress",
+  "sky", "boy", "fuji", "mother", "curtain", "lady", "bay", "plovers", "waves", "waitress",
   "shore", "master", "ship", "apprentice", "sign", "pilgrims", "boat", "amazedMan", "bell", "restingLadies",
 ] as const; // prettier-ignore
 
@@ -76,11 +75,11 @@ export async function loadWaveScene(tools: SceneTools): Promise<SceneBuilder> {
       spread: { portrait: 1.9, landscape: 1.7 },
       size: { portrait: 0.5, landscape: 0.45 },
     });
-    const elements: Record<(typeof WAVE_ORDER)[number], SceneElement> = { ...scenery.elements, sky, bay, waves: bay.waves, curtain: balcony.curtain };
+    const elements: Record<(typeof WAVE_ORDER)[number], SceneElement> = { ...scenery.elements, sky, bay, plovers, waves: bay.waves, curtain: balcony.curtain };
     return {
       modules: [sky, bay, balcony, scenery, new HangingSheet(paintingHeight, clip!, tools.noise, BALCONY.beam), plovers],
       elements: WAVE_ORDER.map((name) => elements[name]),
-      finale: [scenery.joy, plovers],
+      finale: [scenery.joy],
     };
   };
 }
