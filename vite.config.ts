@@ -9,6 +9,8 @@ export default defineConfig({
     strictPort: true,
     // Caddy serves the dev server over HTTPS on this host, for testing on a phone.
     allowedHosts: ["test.moinvaziri.fr"],
+    // An Android build writes thousands of files there.
+    watch: { ignored: ["**/android/**"] },
   },
   build: {
     target: "es2022",
