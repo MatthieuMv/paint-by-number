@@ -225,7 +225,7 @@ Done when: both paintings can be chosen in the gallery and share the same toolki
 
 ### Milestone 8 — Native builds
 
-- Add Capacitor Android and iOS projects, icons, splash screen, and a fixed orientation.
+- Add Capacitor Android and iOS projects, and a fixed orientation.
 - Android builds on the VPS; iOS builds through a cloud macOS CI.
 - Done when: an Android test build installs and runs on a real device.
 
@@ -234,11 +234,27 @@ Subtasks:
 - [x] Capacitor Android project
 - [x] Android builds on the VPS, installed on every paired phone with one command (`bun run deploy:android --all`)
 - [x] Android test build installed and running on real phones (OnePlus 15R, Galaxy A34)
-- [ ] App icon (still the default one of Capacitor)
-- [ ] Splash screen (still the default one of Capacitor)
 - [ ] Fixed orientation (the app still turns with the phone)
 - [ ] Capacitor iOS project
 - [ ] iOS builds through a cloud macOS CI
+
+### Milestone 9 — Polish
+
+Goal: the game has its own name and face, on the phone and in the stores.
+
+- The name comes first: the icon, the splash screen and the store images all depend on it. "Painted Atmospheres" is the working title.
+- Store images and videos show the real game, and follow `ART_DIRECTION.md` and the legal rules below.
+
+Subtasks:
+
+- [ ] Commercial name: a short list, checked against the stores, trademarks and domain names, then chosen by the user
+- [ ] Use the name everywhere: app, title screen, web page, store pages. Decide on the app id at the same time: it cannot change once published
+- [ ] App icon, readable at small sizes, with the Android adaptive and themed versions and the iOS version (replaces the default one of Capacitor)
+- [ ] Splash screen that leads into the title screen without a jump (replaces the default one of Capacitor)
+- [ ] Store images: screenshots of both paintings with short captions, in French and English, and the Google Play feature graphic
+- [ ] Motion design: a short trailer where a color is finished and the scene comes alive, with music from `CREDITS.md`, in the formats of Google Play and the App Store
+
+Done when: the app is recognizable on a home screen, and every image and video the two stores ask for is ready to upload.
 
 ## Legal rules (must follow)
 
