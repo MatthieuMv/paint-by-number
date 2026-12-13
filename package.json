@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@capacitor/android": "^8",
+    "@capacitor/app": "^8",
     "@capacitor/core": "^8",
     "@capacitor/haptics": "^8",
     "@fontsource-variable/figtree": "^5.3.1",

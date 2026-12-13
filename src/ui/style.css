@@ -1,12 +1,17 @@
 :root {
-  --backdrop: #0b1230;
+  --backdrop: #1f302a;
   --paper: #f7efdc;
-  --gold: #f4bf4f;
   --ink: #2c2a3c;
   --spring: cubic-bezier(0.3, 1.7, 0.5, 1);
   --glide: cubic-bezier(0.22, 1, 0.36, 1);
   --edge: max(16px, env(safe-area-inset-left));
-  /* Each painting can replace what follows in its own theme. */
+  --text: "Figtree Variable", system-ui, sans-serif;
+}
+
+/* Each painting can replace what follows in its own theme. Set again on each page, because two paintings share the screen during a swipe. */
+:root,
+[data-painting] {
+  --gold: #f4bf4f;
   --display: "Cormorant", Georgia, serif;
   --display-style: italic;
   --display-weight: 500;
@@ -20,7 +25,11 @@
   --button: var(--gold);
   --button-text: #33240b;
   --button-shadow: 0 10px 34px rgb(244 175 60 / 0.35), inset 0 2px 0 rgb(255 255 255 / 0.45), inset 0 -3px 0 rgb(160 95 10 / 0.35);
-  --text: "Figtree Variable", system-ui, sans-serif;
+}
+
+/* In front of the wall, the interface has its color. */
+:root:not([data-painting]) {
+  --shade: 13 22 18;
 }
 
 * {
@@ -41,7 +50,7 @@ body {
   -webkit-touch-callout: none;
 }
 
-#stage {
+.stage {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -73,6 +82,347 @@ button:focus-visible {
   outline-offset: 3px;
 }
 
+/* Wall: one painting for each art movement */
+
+.rooms,
+.page-turner {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.wall {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: calc(env(safe-area-inset-top) + 20px) 24px env(safe-area-inset-bottom);
+  /* Daylight from above, as in a museum. */
+  background: radial-gradient(120% 70% at 50% 0%, #3a5549, #2a4037 45%, var(--backdrop) 100%);
+  pointer-events: auto;
+}
+
+.wall-heading {
+  margin: 0;
+  padding: 0 56px;
+  font: italic 500 30px / 34px "Cormorant", Georgia, serif;
+  text-align: center;
+  color: rgb(247 239 220 / 0.9);
+}
+
+.wall-grid {
+  --columns: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: 30px;
+  width: 100%;
+  max-width: clamp(280px, 37.5vh, 400px);
+  margin: auto;
+  padding-top: 20px;
+}
+
+/* A long list needs the second column, a short one deserves large pictures. */
+.wall-grid:has(> :nth-child(4)) {
+  --columns: 2;
+  --name-size: clamp(19px, 5.4vw, 27px);
+  max-width: 560px;
+}
+
+/* Names, dates and counts of a row stay on the same lines, even when a name needs two. */
+.movement {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  align-content: start;
+  padding-bottom: clamp(30px, 5vh, 48px);
+  text-align: center;
+  transition: transform 0.45s var(--glide);
+}
+
+/* A box around the whole would spoil the frame. */
+.movement:focus-visible {
+  outline: none;
+}
+
+.movement:focus-visible .movement-name {
+  text-decoration: underline 2px var(--gold);
+  text-underline-offset: 7px;
+}
+
+.movement:active {
+  transform: scale(0.975);
+}
+
+/* Every painting keeps its own shape, and they all rest on the same line. */
+.movement-space {
+  container-type: size;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1.34;
+}
+
+.frame {
+  --moulding: clamp(9px, 5.4cqw, 20px);
+  position: relative;
+  width: min(100cqw - 2 * var(--moulding), (100cqh - 2 * var(--moulding)) * var(--aspect));
+  aspect-ratio: var(--aspect);
+  margin-bottom: var(--moulding);
+}
+
+.frame-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Each bevel of a moulding catches the light from above on its own side: borders meet at the corners like cut wood. */
+.moulding,
+.moulding::before,
+.moulding::after {
+  position: absolute;
+  border-style: solid;
+}
+
+.moulding::before,
+.moulding::after {
+  content: "";
+  inset: 0;
+}
+
+.moulding {
+  inset: calc(var(--moulding) * -1);
+  border-width: calc(var(--moulding) * 0.3);
+  box-shadow: 0 3px 5px rgb(4 9 7 / 0.45), 0 22px 34px -6px rgb(4 9 7 / 0.6);
+}
+
+.moulding::before {
+  border-width: calc(var(--moulding) * 0.5);
+}
+
+.moulding::after {
+  inset: calc(var(--moulding) * 0.5);
+  border-width: calc(var(--moulding) * 0.2);
+}
+
+.is-wood { border-color: #6a4a35 #4a3124 #2c1b13 #553a2a; }
+.is-wood::before { border-color: #3a261b #4c3426 #5d412f #422c20; }
+.is-wood::after { border-color: #1d120c #2b1b13 #7b5a41 #24160f; }
+
+/* Wider than the wooden one, carved with leaves and beads, and the wall around it is warm with its light. */
+.is-gilt {
+  --width: calc(var(--moulding) * 1.45);
+  inset: calc(var(--width) * -1);
+  border-width: calc(var(--width) * 0.17);
+  border-color: #fbe7ac #cb9c47 #855a1c #e6c171;
+  box-shadow: 0 3px 5px rgb(4 9 7 / 0.45), 0 22px 34px -6px rgb(4 9 7 / 0.6), 0 0 calc(var(--moulding) * 4) rgb(244 200 110 / 0.2);
+  opacity: 0;
+}
+
+.is-gilt::before {
+  border-width: calc(var(--width) * 0.66);
+  border-color: #94671f #b98835 #d9ad5a #a2722a;
+}
+
+.is-gilt::after {
+  inset: calc(var(--width) * 0.66);
+  border-width: calc(var(--width) * 0.17);
+  border-color: #fdeebb #e9c677 #a3752c #f6dd9c;
+}
+
+.ornaments {
+  position: absolute;
+  inset: calc(var(--width) * -0.17);
+  border: var(--width) solid transparent;
+  border-image: url("./gilt-ornaments.svg") 40 round;
+  z-index: 1;
+}
+
+.is-finished .is-gilt { opacity: 1; }
+.is-newly-finished .is-gilt { transition: opacity 1.8s 0.15s ease-in-out; }
+
+/* The light that runs over the gold when a movement has just been finished. */
+.frame-glint {
+  position: absolute;
+  inset: calc(var(--moulding) * -1.45);
+  overflow: hidden;
+  opacity: 0;
+}
+
+.frame-glint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgb(255 246 214 / 0.75) 50%, transparent 60%);
+  transform: translateX(-100%);
+}
+
+.is-newly-finished .frame-glint { opacity: 1; }
+.is-newly-finished .frame-glint::before { animation: glint 1.5s 1.1s ease-in-out both; }
+
+@keyframes glint {
+  to { transform: translateX(100%); }
+}
+
+/* Above the shadow of the frame. */
+.movement-name,
+.movement-dates,
+.movement-progress {
+  position: relative;
+}
+
+.movement-name {
+  margin-top: 20px;
+  font: italic 500 var(--name-size, 29px) / 1.05 "Cormorant", Georgia, serif;
+}
+
+.movement-dates {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(247 239 220 / 0.74);
+}
+
+.movement-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.movement-line {
+  position: relative;
+  width: 72px;
+  height: 2px;
+  border-radius: 1px;
+  background: rgb(247 239 220 / 0.2);
+}
+
+.movement-line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1px;
+  background: var(--gold);
+  transform: scaleX(var(--share));
+  transform-origin: left;
+}
+
+.movement-count {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: rgb(247 239 220 / 0.9);
+}
+
+.is-finished .movement-count {
+  color: var(--gold);
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .wall-grid {
+    --columns: 2;
+    column-gap: clamp(40px, 7vw, 96px);
+    max-width: min(84vw, 138vh);
+  }
+
+  .wall-grid:has(> :nth-child(3)) {
+    --columns: 3;
+    --name-size: 29px;
+    max-width: min(88vw, 190vh);
+  }
+}
+
+/* Pages: the paintings of a movement */
+
+.painting-page {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.painting-page[hidden] {
+  display: none;
+}
+
+/* The edge of a page that is being turned. */
+.painting-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: 36px;
+  background: linear-gradient(to left, rgb(0 0 0 / 0.34), transparent);
+}
+
+.page-cover,
+.page-backdrop,
+.page-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.page-backdrop {
+  background: var(--backdrop);
+  will-change: opacity;
+}
+
+.page-picture {
+  position: absolute;
+  will-change: transform;
+}
+
+.page-shade {
+  background: #000;
+  opacity: 0;
+}
+
+.page-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  align-items: center;
+  width: 52px;
+  height: 132px;
+  padding: 0 5px;
+  margin-top: -66px;
+  color: var(--heading);
+  opacity: 0.62;
+  pointer-events: auto;
+  transition: opacity 0.4s, visibility 0.4s, transform 0.35s var(--glide);
+}
+
+.page-arrow.is-previous { left: env(safe-area-inset-left); }
+.page-arrow.is-next { right: env(safe-area-inset-right); justify-items: end; }
+.page-arrow.is-previous:active { transform: translateX(-5px); }
+.page-arrow.is-next:active { transform: translateX(5px); }
+
+.page-arrow svg {
+  width: 22px;
+  height: 44px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.page-arrow.is-hidden { opacity: 0; }
+
+@media (hover: hover) {
+  .page-arrow:hover { opacity: 1; }
+}
+
 /* Title */
 
 .title-screen {
@@ -86,6 +436,8 @@ button:focus-visible {
   text-align: center;
   cursor: pointer;
   pointer-events: auto;
+  /* A finger that moves turns the page. */
+  touch-action: none;
   transition: opacity 0.7s var(--glide), visibility 0.7s;
   will-change: opacity;
 }
@@ -147,7 +499,7 @@ button:focus-visible {
 }
 
 .is-loading .main-button {
-  background: rgb(247 239 220 / 0.2);
+  background: rgb(var(--shade) / 0.55);
   color: var(--paper);
   box-shadow: none;
 }
@@ -249,29 +601,9 @@ button:focus-visible {
   }
 }
 
-.title-screen > .language-choice {
-  position: absolute;
-  top: calc(env(safe-area-inset-top) + 14px);
-  left: var(--edge);
-  padding: 3px;
-}
+/* About the painting */
 
-.language-choice::before {
-  top: 3px;
-  bottom: 3px;
-  left: 3px;
-  width: calc((100% - 6px) / var(--count));
-}
-
-.language-choice .choice-option {
-  min-height: 40px;
-  padding: 0 13px;
-  font-size: 14px;
-}
-
-/* Gallery */
-
-.gallery-button {
+.story-button {
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -286,11 +618,11 @@ button:focus-visible {
   transition: transform 0.35s var(--spring), opacity 0.35s, visibility 0.35s;
 }
 
-.gallery-button:active {
+.story-button:active {
   transform: scale(0.95);
 }
 
-.gallery-button svg {
+.story-button svg {
   width: 20px;
   height: 20px;
   fill: none;
@@ -299,137 +631,28 @@ button:focus-visible {
   stroke-linejoin: round;
 }
 
-.gallery {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: calc(env(safe-area-inset-top) + 18px) 0 calc(env(safe-area-inset-bottom) + 12px);
-  background: rgb(var(--shade));
-  pointer-events: auto;
-  /* Visible at once, so the keyboard can enter it. Hidden only after fading out. */
-  transition: opacity 0.4s;
+/* Small phones: the title keeps to one line, clear of the canvas. */
+@media (max-height: 700px) and (max-aspect-ratio: 1/1) {
+  .title-screen { padding-top: calc(env(safe-area-inset-top) + 64px); }
+  .title-heading { font-size: calc(min(42px, 11.6vw) * var(--display-scale)); }
+  .title-artist { margin-top: 8px; }
+  .story-button { margin-top: 8px; }
 }
 
-.gallery.is-hidden {
-  transition: opacity 0.4s, visibility 0s 0.4s;
-}
+/* Sheets: settings, and the story of a painting */
 
-.gallery-wall {
-  display: flex;
-  gap: 22px;
-  max-width: 100%;
-  min-height: 0;
-  padding: 0 max(8vw, calc(50vw - 480px));
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  touch-action: pan-x pan-y;
-}
-
-.gallery-wall::-webkit-scrollbar {
-  display: none;
-}
-
-.gallery-item {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  align-items: flex-start;
-  width: min(84vw, 460px);
-  overflow-y: auto;
-  scrollbar-width: none;
-  scroll-snap-align: center;
-  cursor: default;
-}
-
-.gallery-picture {
-  flex: none;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 6px;
-}
-
-.gallery-title {
-  margin: 18px 0 0;
-  font: var(--display-style) var(--display-weight) calc(38px * var(--display-scale)) / 1 var(--display);
-}
-
-.gallery-origin {
-  margin: 8px 0 0;
-  font-size: 14px;
-  font-weight: 550;
-  color: rgb(247 239 220 / 0.75);
-}
-
-.gallery-story {
-  margin: 12px 0 18px;
-  font-size: 15.5px;
-  line-height: 1.5;
-  color: rgb(247 239 220 / 0.92);
-}
-
-.gallery-choose {
-  flex: none;
-  min-width: 160px;
-  min-height: 52px;
-  margin: auto 0 12px;
-  font-size: 17px;
-  /* The scrolling story would cut a shadow into a square. */
-  box-shadow: none;
-}
-
-/* Covers the page while another painting is loaded. */
-.curtain {
-  position: absolute;
-  inset: 0;
-  pointer-events: auto;
-  transition: opacity 0.45s;
-}
-
-@media (min-aspect-ratio: 1/1) {
-  /* Lets the button leave the heading for the corner of the screen. */
-  .title-screen > .title-name { position: static; }
-
-  .gallery-button {
-    position: absolute;
-    top: calc(env(safe-area-inset-top) + 14px);
-    left: calc(var(--edge) + 206px);
-    margin: 0;
-  }
-
-  .gallery-picture { aspect-ratio: auto; height: min(34vh, 300px); }
-  .gallery-title { margin-top: 14px; }
-}
-
-@media (max-height: 480px) {
-  .gallery-item { display: grid; grid-template-columns: 38% 1fr; column-gap: 18px; width: min(80vw, 640px); align-content: start; }
-  .gallery-picture { grid-row: 1 / 4; height: 100%; max-height: 200px; }
-  .gallery-title { margin-top: 0; font-size: calc(30px * var(--display-scale)); }
-  .gallery-story { font-size: 14px; margin-bottom: 10px; }
-  .gallery-choose { grid-column: 2; justify-self: start; min-height: 46px; }
-  .gallery-button { top: calc(env(safe-area-inset-top) + 68px); left: var(--edge); }
-}
-
-/* Settings */
-
-.title-actions,
-.title-screen > .language-choice {
+.title-actions {
   transition: opacity 0.35s, visibility 0.35s;
 }
 
 .is-aside .title-actions,
-.is-aside .gallery-button,
-.is-aside .language-choice {
+.is-aside .story-button,
+.is-aside .page-arrow {
   opacity: 0;
   visibility: hidden;
 }
 
-.settings {
+.sheet {
   position: absolute;
   inset: 0;
   display: flex;
@@ -440,39 +663,56 @@ button:focus-visible {
   transition: opacity 0.35s;
 }
 
-.settings.is-hidden {
+.sheet.is-hidden {
   transition: opacity 0.35s, visibility 0s 0.35s;
 }
 
-.settings-panel {
+.sheet-panel {
   width: min(100%, 460px);
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
   padding: 14px 24px calc(env(safe-area-inset-bottom) + 14px);
   border-radius: 28px 28px 0 0;
-  background: rgb(var(--shade) / 0.94);
+  background: rgb(var(--shade) / 0.95);
   transition: transform 0.5s var(--glide);
 }
 
-.settings.is-hidden .settings-panel {
+.sheet.is-hidden .sheet-panel {
   transform: translateY(40px);
 }
 
-.settings-label {
-  margin: 0;
+.sheet-close {
+  display: block;
+  min-height: 48px;
+  margin: 8px auto 0;
+  padding: 0 28px;
   font-size: 17px;
-  font-weight: 500;
+  font-weight: 650;
+  color: var(--gold);
 }
 
-.settings-panel > .settings-label {
-  padding: 14px 0 10px;
+.story-text {
+  margin: 14px 0 6px;
+  font-size: 16.5px;
+  line-height: 1.58;
+  color: rgb(247 239 220 / 0.94);
+  text-wrap: pretty;
 }
 
-.settings-switch {
+.settings-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   width: 100%;
   min-height: 54px;
   text-align: left;
+}
+
+.settings-label {
+  font-size: 17px;
+  font-weight: 500;
 }
 
 .switch-track {
@@ -506,35 +746,40 @@ button:focus-visible {
   transform: translateX(22px);
 }
 
-.size-choice .choice-option {
-  padding: 0 8px;
+.settings-row .choice {
+  flex: none;
+  padding: 3px;
+  background: rgb(247 239 220 / 0.09);
 }
 
-.settings-close {
-  display: block;
-  min-height: 48px;
-  margin: 12px auto 0;
-  padding: 0 28px;
-  font-size: 17px;
-  font-weight: 650;
-  color: var(--gold);
+.settings-row .choice::before {
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / var(--count));
+}
+
+.settings-row .choice-option {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 15px;
 }
 
 /* Beside the canvas instead of over it. */
 @media (min-aspect-ratio: 1/1) {
-  .settings {
+  .sheet {
     align-items: center;
     justify-content: flex-end;
     padding-right: var(--edge);
   }
 
-  .settings-panel {
-    width: min(42vw, 360px);
+  .sheet-panel {
+    width: min(44vw, 380px);
     padding: 14px 22px 10px;
     border-radius: 28px;
   }
 
-  .settings.is-hidden .settings-panel {
+  .sheet.is-hidden .sheet-panel {
     transform: translateX(40px);
   }
 }
@@ -551,7 +796,7 @@ button:focus-visible {
   background: rgb(var(--shade) / 0.5);
   color: var(--paper);
   pointer-events: auto;
-  transition: transform 0.35s var(--spring), opacity 0.35s, visibility 0.35s;
+  transition: transform 0.35s var(--spring), opacity 0.35s, visibility 0.35s, background 0.5s;
 }
 
 .round-button:active {
@@ -572,24 +817,22 @@ button:focus-visible {
   transform: scale(0.6);
 }
 
-.sound-button {
+.settings-button {
   top: calc(env(safe-area-inset-top) + 14px);
   right: var(--edge);
 }
 
-/* They share a place: one shows on the title screen, the other while painting. */
-.settings-button,
 .whole-color-button {
   top: calc(env(safe-area-inset-top) + 14px);
   right: calc(var(--edge) + 54px);
 }
 
-.home-button {
+.back-button {
   top: calc(env(safe-area-inset-top) + 14px);
   left: var(--edge);
 }
 
-.home-button .progress-ring {
+.back-button .progress-ring {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -598,6 +841,11 @@ button:focus-visible {
   stroke-width: 2.5;
   /* Changes with every region: keeps the button under it from being painted again. */
   will-change: transform;
+  transition: opacity 0.4s;
+}
+
+.back-button.is-ringless .progress-ring {
+  opacity: 0;
 }
 
 .progress-ring .track {
@@ -821,17 +1069,21 @@ button:focus-visible {
 
 .error-message {
   max-width: 22em;
+  color: var(--heading);
   font-size: 16px;
   line-height: 1.45;
 }
 
 @media (max-height: 480px) {
-  .is-aside { opacity: 0; }
+  .title-screen.is-aside { opacity: 0; }
   .title-screen { padding-top: 20px; padding-bottom: 18px; }
+  /* No room between the title and the canvas: the story waits under the back button. */
+  .title-screen > .title-name { position: static; }
+  .story-button { position: absolute; top: calc(env(safe-area-inset-top) + 68px); left: var(--edge); margin: 0; }
   .title-heading { font-size: calc(44px * var(--display-scale)); }
   .palette-track { height: 80px; }
   .whole-button { bottom: 92px; }
-  /* The panel is as tall as the screen: it stays clear of the sound button. */
-  .settings { padding-right: calc(var(--edge) + 54px); }
-  .settings-switch { min-height: 46px; }
+  /* The panel is as tall as the screen: it stays clear of the settings button. */
+  .sheet { padding-right: calc(var(--edge) + 54px); }
+  .settings-row { min-height: 46px; }
 }

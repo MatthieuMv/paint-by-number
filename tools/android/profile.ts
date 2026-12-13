@@ -12,6 +12,7 @@
 import { parseArgs } from "node:util";
 import { CAMERA } from "../../src/config/cameraConfig";
 import { BOTTOM_INSET, TOP_INSET } from "../../src/config/interfaceConfig";
+import { movementOf } from "../../src/levels/catalog";
 import { openGame } from "./gamePage";
 import { connectedPhones } from "./phones";
 
@@ -31,6 +32,9 @@ const { values: options } = parseArgs({
 
 const serial = options.serial ?? connectedPhones()[0];
 if (!serial) throw new Error("No phone is connected to adb. Run `bun run deploy:android` first.");
+
+const movement = movementOf(options.painting);
+if (!movement) throw new Error(`There is no painting called ${options.painting}.`);
 
 interface Frame {
   milliseconds: number;
@@ -75,7 +79,7 @@ function instrument(): void {
   let previous = performance.now();
   const watch = (now: number): void => {
     requestFrame(watch);
-    const canvas = document.querySelector<HTMLCanvasElement>("#stage");
+    const canvas = document.querySelector<HTMLCanvasElement>(".stage");
     frames.push({ milliseconds: now - previous, ratio: canvas ? canvas.width / canvas.clientWidth : 0, calls: [...calls].filter(([, spent]) => spent > 1).sort((first, second) => second[1] - first[1]) });
     calls = new Map();
     previous = now;
@@ -124,10 +128,11 @@ async function paintByHand(): Promise<void> {
 
 try {
   await page.load();
+  await page.openMovement(movement.identifier);
   console.log(`${options.painting}, ${options.cut}, on ${page.phoneModel}`);
   await measure("title", () => wait(4000));
   await measure("start", async () => {
-    await press(".main-button");
+    await press(".is-current .main-button");
     await wait(3500);
   });
   await measure("idle", () => wait(4000));

@@ -13,22 +13,25 @@ function vary(amount = RATE_VARIATION): number {
   return 1 + (Math.random() - 0.5) * amount;
 }
 
-/** Short sounds. The melodic ones belong to the level. */
+/** Short sounds, the same in the whole game, except the melodic ones: each painting brings its own. */
 export class SoundEffects {
   private readonly brushes = Array.from({ length: BRUSH.variantCount }, (_, index) => createSound(`brush-${index + 1}.wav`, BRUSH.volume));
   private lastBrush = 0;
 
-  constructor(chimes: Level["chimes"]) {
-    this.colorFinishedSound = new Howl({ src: [chimes.colorFinished], volume: EFFECT_VOLUMES.colorFinished });
-    this.awakeningSound = new Howl({ src: [chimes.awakening], volume: EFFECT_VOLUMES.awakening });
-    this.paintingFinishedSound = new Howl({ src: [chimes.paintingFinished], volume: EFFECT_VOLUMES.paintingFinished });
-  }
   private readonly wrongSound = createSound("wrong.wav", EFFECT_VOLUMES.wrong);
   private readonly selectSound = createSound("select.wav", EFFECT_VOLUMES.select);
   private readonly whooshSound = createSound("whoosh.wav", EFFECT_VOLUMES.whoosh);
-  private readonly colorFinishedSound: Howl;
-  private readonly awakeningSound: Howl;
-  private readonly paintingFinishedSound: Howl;
+  private chimes: Record<keyof Level["chimes"], Howl> | null = null;
+
+  /** Tunes the rewards to a painting, and forgets those of the one before. */
+  useChimes({ colorFinished, awakening, paintingFinished }: Level["chimes"]): void {
+    if (this.chimes) for (const chime of Object.values(this.chimes)) chime.unload();
+    this.chimes = {
+      colorFinished: new Howl({ src: [colorFinished], volume: EFFECT_VOLUMES.colorFinished }),
+      awakening: new Howl({ src: [awakening], volume: EFFECT_VOLUMES.awakening }),
+      paintingFinished: new Howl({ src: [paintingFinished], volume: EFFECT_VOLUMES.paintingFinished }),
+    };
+  }
 
   /** A light brush stroke, a little slower on large regions. */
   fill(regionShare: number): void {
@@ -55,14 +58,14 @@ export class SoundEffects {
   }
 
   colorFinished(): void {
-    this.colorFinishedSound.play();
+    this.chimes?.colorFinished.play();
   }
 
   awakening(): void {
-    this.awakeningSound.play();
+    this.chimes?.awakening.play();
   }
 
   paintingFinished(): void {
-    this.paintingFinishedSound.play();
+    this.chimes?.paintingFinished.play();
   }
 }

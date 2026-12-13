@@ -62,9 +62,9 @@ for (const [screen, viewport] of Object.entries(SCREENS)) {
   page.on("pageerror", (error) => console.error(error.message));
   await page.addInitScript(() => localStorage.setItem("painted-atmospheres:settings", JSON.stringify({ muted: true, language: "en", reducedMotion: false })));
   await page.goto(`${ADDRESS}?painting=${PAINTING}`);
-  await page.waitForFunction(() => !document.querySelector(".is-loading"));
+  await page.waitForSelector(".painting-page.is-current .title-screen:not(.is-loading)");
   await capture(page, `${screen}-title`);
-  await page.click(".main-button");
+  await page.click(".is-current .main-button");
   await capture(page, `${screen}-start`);
   const fill = (step: number): Promise<void> =>
     page.evaluate((every) => {

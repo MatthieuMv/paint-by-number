@@ -19,9 +19,12 @@ export class PaletteBar {
   private swatches: Swatch[] = [];
   private selected: number | null = null;
 
-  constructor(private readonly onSelect: (color: number) => void) {
+  constructor(
+    private readonly onSelect: (color: number) => void,
+    signal: AbortSignal,
+  ) {
     this.track.setAttribute("role", "toolbar");
-    whenTranslated(() => this.writeLabels());
+    whenTranslated(() => this.writeLabels(), signal);
     this.element.append(this.track);
     // A mouse wheel only moves up and down: use it to browse the colors.
     this.track.addEventListener("wheel", (event) => this.track.scrollBy({ left: event.deltaY + event.deltaX }), { passive: true });

@@ -1,72 +1,65 @@
 import { NUMBER_SIZES, type NumberSize, type PlayerSettings } from "../core/comfort";
-import { texts, whenTranslated } from "../i18n/language";
+import { currentLanguage, LANGUAGE_NAMES, LANGUAGES, texts, whenTranslated, type Language } from "../i18n/language";
 import { Choice } from "./choice";
-import { createButton, createElement, focusWhenShown, setVisible } from "./elements";
+import { createButton, createElement } from "./elements";
+import { Sheet } from "./sheet";
 
-type Switch = "colorblind" | "reducedMotion" | "developerMode";
+type Switch = "sound" | "colorblind" | "reducedMotion" | "developerMode";
 
 interface SettingsHandlers {
   onChange(changes: Partial<PlayerSettings>): void;
+  onLanguage(language: Language): void;
   onClose(): void;
 }
 
-/** Comfort settings and developer mode. The panel leaves the canvas in view, so every change shows at once. */
-export class SettingsPanel {
-  readonly element = createElement("div", "settings is-hidden");
-  private readonly panel = createElement("section", "settings-panel");
+/** Sound, language, comfort and developer mode. Every change shows at once. */
+export class SettingsPanel extends Sheet {
   private readonly switches: Record<Switch, HTMLButtonElement>;
   private readonly sizeChoice: Choice<NumberSize>;
+  private readonly languageChoice: Choice<Language>;
 
   constructor(private readonly handlers: SettingsHandlers) {
+    super("settings-panel", handlers.onClose);
     this.switches = {
+      sound: this.createSwitch("sound"),
       colorblind: this.createSwitch("colorblind"),
       reducedMotion: this.createSwitch("reducedMotion"),
       developerMode: this.createSwitch("developerMode"),
     };
     this.sizeChoice = new Choice("size-choice", NUMBER_SIZES, (numberSize) => handlers.onChange({ numberSize }));
-    const sizeLabel = createElement("p", "settings-label");
-    const closeButton = createButton("settings-close", "", () => this.close());
-    this.panel.setAttribute("role", "dialog");
-    this.panel.append(this.switches.colorblind, this.switches.reducedMotion, sizeLabel, this.sizeChoice.element, this.switches.developerMode, closeButton);
-    this.panel.addEventListener("click", (event) => event.stopPropagation());
-    this.element.append(this.panel);
-    this.element.inert = true;
-    // Tapping the scene closes the panel, like putting it down.
-    this.element.addEventListener("click", () => this.close());
-    this.element.addEventListener("keydown", (event) => event.key === "Escape" && this.close());
+    this.languageChoice = new Choice("language-choice", LANGUAGES, handlers.onLanguage);
+    const sizeLabel = createElement("span", "settings-label");
+    const languageLabel = createElement("span", "settings-label");
+    const { sound, colorblind, reducedMotion, developerMode } = this.switches;
+    this.panel.append(sound, this.createRow(languageLabel, this.languageChoice), this.createRow(sizeLabel, this.sizeChoice), colorblind, reducedMotion, developerMode, this.closeButton);
 
     whenTranslated(() => {
       this.panel.setAttribute("aria-label", texts().settings);
-      this.switches.colorblind.firstElementChild!.textContent = texts().colorblindMode;
-      this.switches.reducedMotion.firstElementChild!.textContent = texts().reducedMotion;
-      this.switches.developerMode.firstElementChild!.textContent = texts().developerMode;
+      for (const [name, button] of Object.entries(this.switches)) button.firstElementChild!.textContent = texts().switches[name as Switch];
       sizeLabel.textContent = texts().numberSize;
       this.sizeChoice.setLabels(texts().numberSize, texts().numberSizes);
-      closeButton.textContent = texts().done;
+      languageLabel.textContent = texts().language;
+      this.languageChoice.setLabels(texts().language, LANGUAGE_NAMES);
+      this.languageChoice.select(currentLanguage());
+      this.closeButton.textContent = texts().done;
     });
   }
 
   private createSwitch(name: Switch): HTMLButtonElement {
-    const button = createButton("settings-switch", "", () => this.handlers.onChange({ [name]: button.getAttribute("aria-checked") !== "true" }));
+    const button = createButton("settings-row", "", () => this.handlers.onChange({ [name]: button.getAttribute("aria-checked") !== "true" }));
     button.setAttribute("role", "switch");
     button.append(createElement("span", "settings-label"), createElement("span", "switch-track"));
     return button;
   }
 
+  private createRow(label: HTMLElement, choice: Choice<string>): HTMLElement {
+    const row = createElement("div", "settings-row");
+    row.append(label, choice.element);
+    return row;
+  }
+
   show(settings: PlayerSettings): void {
-    this.switches.colorblind.setAttribute("aria-checked", String(settings.colorblind));
-    this.switches.reducedMotion.setAttribute("aria-checked", String(settings.reducedMotion));
-    this.switches.developerMode.setAttribute("aria-checked", String(settings.developerMode));
+    for (const [name, button] of Object.entries(this.switches)) button.setAttribute("aria-checked", String(settings[name as Switch]));
     this.sizeChoice.select(settings.numberSize);
-  }
-
-  open(): void {
-    setVisible(this.element, true);
-    focusWhenShown(this.switches.colorblind);
-  }
-
-  private close(): void {
-    setVisible(this.element, false);
-    this.handlers.onClose();
   }
 }

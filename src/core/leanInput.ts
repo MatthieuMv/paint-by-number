@@ -12,7 +12,10 @@ export class LeanInput {
   private isListening = false;
   private followsTilt = true;
 
-  constructor(private readonly rig: CameraRig) {}
+  constructor(
+    private readonly rig: CameraRig,
+    private readonly signal: AbortSignal,
+  ) {}
 
   /** Reduced motion: the scene no longer moves with the phone. A finger can still turn it. */
   setFollowsTilt(followsTilt: boolean): void {
@@ -31,8 +34,9 @@ export class LeanInput {
     } catch {
       return;
     }
+    if (this.signal.aborted) return;
     this.isListening = true;
-    window.addEventListener("deviceorientation", (event) => this.tilt(event));
+    window.addEventListener("deviceorientation", (event) => this.tilt(event), { signal: this.signal });
   }
 
   pointAt(x: number, y: number): void {

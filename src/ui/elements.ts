@@ -17,7 +17,7 @@ export function createButton(className: string, label: string, onPress: () => vo
 }
 
 export function createIconButton(className: string, label: string, icon: string, onPress: () => void): HTMLButtonElement {
-  const button = createButton(`round-button ${className}`, "", onPress);
+  const button = createButton(className, "", onPress);
   button.setAttribute("aria-label", label);
   button.innerHTML = icon;
   return button;

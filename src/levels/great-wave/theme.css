@@ -1,13 +1,9 @@
 /* Printed ink on paper, and the red of the printer's seal for the one main button. */
 [data-painting="great-wave"] {
-  --backdrop: #ead9b4;
   --display: "Shippori Mincho", "Hiragino Mincho ProN", Georgia, serif;
   --display-style: normal;
   --display-weight: 600;
   --display-scale: 0.82;
-}
-
-:root[data-painting="great-wave"] {
   --gold: #f0c489;
   --shade: 24 50 88;
   --heading: #1b2e54;

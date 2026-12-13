@@ -2,51 +2,52 @@ import { texts, whenTranslated } from "../i18n/language";
 import { createIconButton, setVisible } from "./elements";
 import { ICONS } from "./icons";
 
-/** Back, sound, "see the whole painting" and the developer shortcut. The back button carries the progress ring. */
-export class CornerButtons {
-  readonly home: HTMLButtonElement;
-  readonly sound: HTMLButtonElement;
-  readonly whole: HTMLButtonElement;
-  readonly settings: HTMLButtonElement;
-  readonly wholeColor: HTMLButtonElement;
-  private isMuted = false;
+interface CornerHandlers {
+  onBack(): void;
+  onSettings(): void;
+  onWhole(): void;
+  onWholeColor(): void;
+}
 
-  constructor(handlers: { onHome(): void; onSound(): void; onWhole(): void; onSettings(): void; onWholeColor(): void }) {
-    this.home = createIconButton("home-button is-hidden", "", ICONS.home, handlers.onHome);
-    this.sound = createIconButton("sound-button", "", ICONS.soundOn, handlers.onSound);
-    this.whole = createIconButton("whole-button is-hidden", "", ICONS.whole, handlers.onWhole);
-    this.settings = createIconButton("settings-button", "", ICONS.settings, handlers.onSettings);
-    this.wholeColor = createIconButton("whole-color-button is-hidden", "", ICONS.wholeColor, handlers.onWholeColor);
-    this.home.inert = this.whole.inert = this.wholeColor.inert = true;
+/** Back and settings on every screen, then "see the whole painting" and the developer shortcut while painting. The back button carries the progress ring. */
+export class CornerButtons {
+  readonly back: HTMLButtonElement;
+  readonly settings: HTMLButtonElement;
+  readonly whole: HTMLButtonElement;
+  readonly wholeColor: HTMLButtonElement;
+  private leadsToTitle = false;
+
+  constructor(handlers: CornerHandlers) {
+    this.back = createIconButton("round-button back-button is-ringless is-hidden", "", ICONS.back, handlers.onBack);
+    this.settings = createIconButton("round-button settings-button", "", ICONS.settings, handlers.onSettings);
+    this.whole = createIconButton("round-button whole-button is-hidden", "", ICONS.whole, handlers.onWhole);
+    this.wholeColor = createIconButton("round-button whole-color-button is-hidden", "", ICONS.wholeColor, handlers.onWholeColor);
+    this.back.inert = this.whole.inert = this.wholeColor.inert = true;
     whenTranslated(() => {
-      this.home.setAttribute("aria-label", texts().backToTitle);
-      this.whole.setAttribute("aria-label", texts().seeWholePainting);
+      this.labelBack();
       this.settings.setAttribute("aria-label", texts().settings);
+      this.whole.setAttribute("aria-label", texts().seeWholePainting);
       this.wholeColor.setAttribute("aria-label", texts().paintWholeColor);
-      this.labelSound();
     });
   }
 
   setProgress(progress: number): void {
-    this.home.querySelector<SVGElement>(".value")!.style.strokeDashoffset = String(1 - progress);
+    this.back.querySelector<SVGElement>(".value")!.style.strokeDashoffset = String(1 - progress);
   }
 
-  setMuted(isMuted: boolean): void {
-    this.sound.innerHTML = isMuted ? ICONS.soundOff : ICONS.soundOn;
-    this.isMuted = isMuted;
-    this.labelSound();
+  setBackVisible(isVisible: boolean): void {
+    setVisible(this.back, isVisible);
   }
 
-  private labelSound(): void {
-    this.sound.setAttribute("aria-label", this.isMuted ? texts().turnSoundOn : texts().turnSoundOff);
+  /** From the canvas, back leads to the title, and the ring shows the progress. From the title, it leads to the wall. */
+  setLeadsToTitle(leadsToTitle: boolean): void {
+    this.leadsToTitle = leadsToTitle;
+    this.back.classList.toggle("is-ringless", !leadsToTitle);
+    this.labelBack();
   }
 
-  setHomeVisible(isVisible: boolean): void {
-    setVisible(this.home, isVisible);
-  }
-
-  setSettingsVisible(isVisible: boolean): void {
-    setVisible(this.settings, isVisible);
+  private labelBack(): void {
+    this.back.setAttribute("aria-label", this.leadsToTitle ? texts().backToTitle : texts().backToMovements);
   }
 
   setWholeColorVisible(isVisible: boolean): void {

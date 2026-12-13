@@ -7,14 +7,14 @@ export interface SavedPainting {
   version: string;
   filledRegions: number[];
   selectedColor: number | null;
-  /** From 0 to 1, for the gallery. Missing in saves made before it existed. */
+  /** From 0 to 1, for the wall. Missing in saves made before it existed. */
   progress?: number;
 }
 
-export interface SavedSettings extends Omit<PlayerSettings, "reducedMotion"> {
+export interface SavedSettings extends Omit<PlayerSettings, "sound" | "reducedMotion"> {
   muted: boolean;
   cut: Cut;
-  /** Identifier of the painting on stage. Null until the player visits the gallery. */
+  /** Identifier of the painting opened last. Null until the player opens one. */
   painting: string | null;
   /** Null until the player chooses one: the language of the device is used. */
   language: Language | null;
@@ -55,9 +55,14 @@ export class SaveSystem {
     };
   }
 
+  /** How far the player is in one cut of a painting. */
+  progressOf(painting: string, cut: Cut): number {
+    return this.read<Partial<SavedPainting>>(`painting:${saveNameOf(painting, cut)}`)?.progress ?? 0;
+  }
+
   /** The furthest the player went in a painting, whatever the cut. */
   bestProgress(painting: string): number {
-    return Math.max(...CUTS.map((cut) => this.read<Partial<SavedPainting>>(`painting:${saveNameOf(painting, cut)}`)?.progress ?? 0));
+    return Math.max(...CUTS.map((cut) => this.progressOf(painting, cut)));
   }
 
   savePainting(identifier: string, painting: SavedPainting): void {
@@ -76,15 +81,6 @@ export class SaveSystem {
       reducedMotion: typeof saved.reducedMotion === "boolean" ? saved.reducedMotion : DEFAULT_SETTINGS.reducedMotion,
       developerMode: saved.developerMode === true,
     };
-  }
-
-  /** Read by index.html, which shows this color before the game is loaded. */
-  saveBackdrop(color: string): void {
-    try {
-      this.storage?.setItem(`${KEY_PREFIX}:backdrop`, color);
-    } catch {
-      // Only the first color on screen is lost.
-    }
   }
 
   /** Changes some settings and keeps the others. */

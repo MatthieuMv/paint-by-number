@@ -1,7 +1,7 @@
-import { currentLanguage, LANGUAGE_NAMES, LANGUAGES, texts, whenTranslated, type Language } from "../i18n/language";
+import { currentLanguage, texts, whenTranslated } from "../i18n/language";
 import { CUTS, type Cut, type PaintingCard } from "../levels/level";
 import { Choice } from "./choice";
-import { createButton, createElement, focusWhenShown, setVisible } from "./elements";
+import { createButton, createElement, setVisible } from "./elements";
 import { ICONS } from "./icons";
 
 const ASKING_DURATION = 3500;
@@ -10,16 +10,15 @@ interface TitleHandlers {
   onStart(): void;
   onRestart(): void;
   onCut(cut: Cut): void;
-  onLanguage(language: Language): void;
-  onGallery(): void;
+  onStory(): void;
+  onRetry(): void;
 }
 
 /** Name of the painting, the mood, and one big button. Tapping anywhere works too. */
 export class TitleScreen {
-  readonly element = createElement("main", "title-screen is-loading");
+  readonly element = createElement("div", "title-screen is-loading");
   private readonly mainButton: HTMLButtonElement;
   private readonly restartButton: HTMLButtonElement;
-  private readonly galleryButton: HTMLButtonElement;
   private readonly cutChoice: Choice<Cut>;
   private readonly actions = createElement("div", "title-actions");
   private progress = 0;
@@ -36,18 +35,17 @@ export class TitleScreen {
     const heading = createElement("div", "title-name");
     const name = createElement("h1", "title-heading");
     const artist = createElement("p", "title-artist");
-    const galleryLabel = createElement("span", "");
-    this.galleryButton = createButton("gallery-button", "", () => handlers.onGallery());
-    this.galleryButton.innerHTML = ICONS.paintings;
-    this.galleryButton.append(galleryLabel);
-    heading.append(name, artist, this.galleryButton);
+    const storyLabel = createElement("span", "");
+    const storyButton = createButton("story-button", "", () => handlers.onStory());
+    storyButton.innerHTML = ICONS.story;
+    storyButton.append(storyLabel);
+    heading.append(name, artist, storyButton);
     this.cutChoice = new Choice("cut-choice", CUTS, (chosen) => handlers.onCut(chosen));
     this.cutChoice.select(cut);
-    const languageChoice = new Choice("language-choice", LANGUAGES, (language) => handlers.onLanguage(language));
     this.mainButton = createButton("main-button", "", () => this.start());
     this.restartButton = createButton("quiet-button", "", () => this.askRestart());
-    this.actions.append(this.cutChoice.element, this.mainButton, this.restartButton);
-    this.element.append(heading, this.actions, languageChoice.element);
+    this.showActions();
+    this.element.append(heading, this.actions);
     this.element.addEventListener("click", () => this.start());
 
     whenTranslated(() => {
@@ -55,20 +53,24 @@ export class TitleScreen {
       name.textContent = title;
       artist.textContent = `${painter}, ${origin}`;
       this.cutChoice.setLabels(texts().mood, texts().cuts);
-      galleryLabel.textContent = texts().paintings;
-      languageChoice.setLabels(texts().language, LANGUAGE_NAMES);
-      languageChoice.select(currentLanguage());
+      storyLabel.textContent = texts().aboutPainting;
       if (this.hasFailed) this.showError();
       else this.write();
     });
+  }
+
+  private showActions(): void {
+    this.actions.replaceChildren(this.cutChoice.element, this.mainButton, this.restartButton);
   }
 
   showCut(cut: Cut): void {
     this.cutChoice.select(cut);
   }
 
-  /** Another cut of the painting is on its way. */
+  /** The painting, or another cut of it, is on its way. */
   setLoading(): void {
+    if (this.hasFailed) this.showActions();
+    this.hasFailed = false;
     this.isReady = false;
     this.startsWhenReady = false;
     this.element.classList.add("is-loading");
@@ -95,22 +97,15 @@ export class TitleScreen {
     this.stopAsking();
   }
 
-  /** While the gallery covers the title, the keyboard cannot reach what is behind it. */
-  setCovered(isCovered: boolean): void {
-    this.element.inert = isCovered;
-    if (!isCovered) focusWhenShown(this.galleryButton);
-  }
-
-  /** Makes room for the settings. The name of the painting stays. */
+  /** Makes room for a sheet. The name of the painting stays. */
   setAside(isAside: boolean): void {
     this.element.classList.toggle("is-aside", isAside);
-    this.element.inert = isAside;
   }
 
   showError(): void {
     this.hasFailed = true;
     this.element.classList.remove("is-loading");
-    this.actions.replaceChildren(createElement("p", "error-message", texts().loadingFailed), createButton("main-button", texts().tryAgain, () => location.reload()));
+    this.actions.replaceChildren(createElement("p", "error-message", texts().loadingFailed), createButton("main-button", texts().tryAgain, () => this.handlers.onRetry()));
   }
 
   private write(): void {

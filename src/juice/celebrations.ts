@@ -93,6 +93,13 @@ export class Celebrations {
     this.flights.clear();
   }
 
+  /** The stage is going away: nothing may keep moving it. */
+  dispose(): void {
+    this.cancelRewards();
+    const { uniforms } = this.stage.surface;
+    gsap.killTweensOf([this.stage, this.stage.rig.pose, uniforms.uLight, uniforms.uAlive]);
+  }
+
   private onScreen(element: SceneElement): { x: number; y: number } {
     const { x, y, z } = element.destination().project(this.stage.rig.camera);
     const isInFront = z < 1;

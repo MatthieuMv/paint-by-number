@@ -33,6 +33,18 @@ export class MusicManager {
     this.ambience.start(AUDIO.musicFadeIn);
   }
 
+  /** Between two paintings. The next `play` starts again from silence. */
+  silence(): void {
+    if (this.mood) this.tracks[this.mood].stop(AUDIO.musicFadeOut);
+    this.ambience.stop(AUDIO.musicFadeOut);
+    this.mood = null;
+  }
+
+  dispose(): void {
+    this.mood = null;
+    for (const track of [...Object.values(this.tracks), this.ambience]) track.dispose(AUDIO.musicFadeOut);
+  }
+
   update(): void {
     if (this.mood) this.tracks[this.mood].update();
     this.ambience.update();

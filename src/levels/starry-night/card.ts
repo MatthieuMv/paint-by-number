@@ -23,5 +23,6 @@ export const starryNightCard: PaintingCard = {
     },
   },
   folder: "/paintings/starry-night",
+  aspect: 920 / 726,
   background: "#0b1230",
 };

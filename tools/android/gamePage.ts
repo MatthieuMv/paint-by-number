@@ -64,17 +64,26 @@ export class GamePage {
     await this.runFirst(replaceStorage, JSON.stringify(settings));
   }
 
-  /** Loads the game again. Only from its own address: the app opens any other one in the browser of the phone. */
+  /** Loads the game again, up to the first screen. Only from its own address: the app opens any other one in the browser of the phone. */
   async load(): Promise<void> {
     await this.evaluate("window.isOldPage = true");
     await this.call("Page.reload", { ignoreCache: true });
+    await this.waitFor(`!window.isOldPage && !!document.querySelector(".movement")`);
+    await this.keepScreenOn();
+  }
+
+  /** Opens a movement from the wall. It opens on the painting named in the settings, when that one belongs to it. */
+  async openMovement(movement: string): Promise<void> {
+    await this.evaluate(`document.querySelector('[data-movement="${movement}"]').click()`);
+    await this.waitFor(`!!document.querySelector(".painting-page.is-current .title-screen:not(.is-loading)")`);
+  }
+
+  private async waitFor(condition: string): Promise<void> {
     const limit = Date.now() + READY_TIMEOUT_MS;
-    const isReady = `!window.isOldPage && !!document.querySelector(".main-button") && !document.querySelector(".is-loading")`;
     do {
       if (Date.now() > limit) throw new Error("The game did not load.");
       await Bun.sleep(POLL_MS);
-    } while (!(await this.evaluate<boolean>(isReady).catch(() => false)));
-    await this.keepScreenOn();
+    } while (!(await this.evaluate<boolean>(condition).catch(() => false)));
   }
 
   /** Until the page is closed. Nothing touches the screen during a session, so the phone would fall asleep. */

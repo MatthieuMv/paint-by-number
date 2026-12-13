@@ -6,7 +6,7 @@ import { createButton, createElement, setVisible } from "./elements";
 export class CompletionCard {
   readonly element = createElement("section", "completion-card is-hidden");
 
-  constructor(level: Level, onAdmire: () => void) {
+  constructor(level: Level, onAdmire: () => void, signal: AbortSignal) {
     const quote = createElement("p", "completion-quote");
     const credit = createElement("p", "completion-credit");
     const button = createButton("main-button", "", onAdmire);
@@ -17,7 +17,7 @@ export class CompletionCard {
       quote.textContent = closingLine;
       credit.textContent = closingCredit;
       button.textContent = texts().lookAround;
-    });
+    }, signal);
   }
 
   setVisible(isVisible: boolean): void {

@@ -10,7 +10,7 @@ export interface PaintingTexts {
   artist: string;
   /** Place and date of the painting. */
   origin: string;
-  /** A few sentences about the artwork and its era, for the gallery. */
+  /** A few sentences about the artwork and its era, told on demand from the title screen. */
   story: string;
   /** Short line shown when the painting is finished, with its quotation marks. */
   closingLine: string;
@@ -31,8 +31,15 @@ export interface PaintingCard {
   texts: Record<Language, PaintingTexts>;
   /** Holds the shared textures, and one folder per cut. */
   folder: string;
+  /** Width divided by height. */
+  aspect: number;
   /** Behind everything, and on screen while the scene loads. */
   background: string;
+}
+
+export interface MovementTexts {
+  name: string;
+  dates: string;
 }
 
 export interface Level extends PaintingCard {

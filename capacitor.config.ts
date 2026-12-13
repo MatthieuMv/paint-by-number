@@ -7,7 +7,7 @@ const config: CapacitorConfig = {
   appId: "fr.moinvaziri.paintedatmospheres",
   appName: "Painted Atmospheres",
   webDir: "dist",
-  backgroundColor: "#0b1230",
+  backgroundColor: "#1f302a",
   ...(liveUrl ? { server: { url: liveUrl } } : {}),
 };
 

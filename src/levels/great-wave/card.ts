@@ -23,5 +23,6 @@ export const greatWaveCard: PaintingCard = {
     },
   },
   folder: "/paintings/great-wave",
+  aspect: 920 / 616,
   background: "#ead9b4",
 };

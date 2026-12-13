@@ -1,4 +1,5 @@
-import type { Level, PaintingCard } from "./level";
+import type { Language } from "../i18n/language";
+import type { Level, MovementTexts, PaintingCard } from "./level";
 import { greatWaveCard } from "./great-wave/card";
 import { starryNightCard } from "./starry-night/card";
 
@@ -8,17 +9,59 @@ export interface CatalogEntry {
   loadLevel(): Promise<Level>;
 }
 
-/** Every painting of the game, in the order of the gallery. */
-export const CATALOG: readonly [CatalogEntry, ...CatalogEntry[]] = [
-  { card: starryNightCard, loadLevel: async () => (await import("./starry-night/level")).starryNight },
-  { card: greatWaveCard, loadLevel: async () => (await import("./great-wave/level")).greatWave },
+export interface Movement {
+  identifier: string;
+  texts: Record<Language, MovementTexts>;
+  /** In the order of the swipe. The first one hangs on the wall for the whole movement. */
+  paintings: readonly [CatalogEntry, ...CatalogEntry[]];
+}
+
+/** Every art movement of the game, in the order of the wall. */
+export const MOVEMENTS: readonly [Movement, ...Movement[]] = [
+  {
+    identifier: "post-impressionism",
+    texts: {
+      en: { name: "Post-Impressionism", dates: "1886 – 1905" },
+      fr: { name: "Postimpressionnisme", dates: "1886 – 1905" },
+    },
+    paintings: [{ card: starryNightCard, loadLevel: async () => (await import("./starry-night/level")).starryNight }],
+  },
+  {
+    identifier: "ukiyo-e",
+    texts: {
+      en: { name: "Ukiyo-e", dates: "17th – 19th century" },
+      fr: { name: "Ukiyo-e", dates: "XVIIᵉ – XIXᵉ siècle" },
+    },
+    paintings: [{ card: greatWaveCard, loadLevel: async () => (await import("./great-wave/level")).greatWave }],
+  },
 ];
 
-/** The first known painting among the names, or the first one of the gallery. */
-export function findPainting(...identifiers: (string | null)[]): CatalogEntry {
-  for (const identifier of identifiers) {
-    const entry = CATALOG.find(({ card }) => card.identifier === identifier);
-    if (entry) return entry;
-  }
-  return CATALOG[0];
+export function findPainting(identifier: string | null): CatalogEntry | undefined {
+  return MOVEMENTS.flatMap(({ paintings }) => paintings).find(({ card }) => card.identifier === identifier);
+}
+
+/** The movement that holds a painting, if the game knows it. */
+export function movementOf(painting: string | null): Movement | undefined {
+  return MOVEMENTS.find(({ paintings }) => paintings.some(({ card }) => card.identifier === painting));
+}
+
+/** Where a movement opens: on the painting opened last, or on the first one left to finish. */
+export function paintingToOpen({ paintings }: Movement, lastPainting: string | null, progressOf: (painting: string) => number): CatalogEntry {
+  return paintings.find(({ card }) => card.identifier === lastPainting) ?? paintings.find(({ card }) => progressOf(card.identifier) < 1) ?? paintings[0];
+}
+
+export interface MovementProgress {
+  finished: number;
+  total: number;
+  /** From 0 to 1, with the paintings still in progress. */
+  share: number;
+}
+
+export function progressOfMovement({ paintings }: Movement, progressOf: (painting: string) => number): MovementProgress {
+  const progress = paintings.map(({ card }) => progressOf(card.identifier));
+  return {
+    finished: progress.filter((share) => share >= 1).length,
+    total: progress.length,
+    share: progress.reduce((sum, share) => sum + share, 0) / progress.length,
+  };
 }

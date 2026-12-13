@@ -71,7 +71,7 @@ Input: a high-resolution public-domain image. Output, per painting:
 - `regions.png`: every pixel encodes a region identifier
 - `regions.json`: for each region, its palette color index, label position, area and bounding box
 - `palette.json`: the reduced color palette (12–30 colors, tuned per painting and per cut)
-- `thumbnail.webp`: the finished painting, for the gallery
+- `thumbnail.webp`: the finished painting, for the wall and the title screen
 
 Steps: downscale → k-means color reduction → connected regions → merge regions
 below a minimum area → compute label position (pole of inaccessibility) → export.
@@ -177,11 +177,11 @@ Subtasks:
 - [x] French and English, chosen on the title screen
 - [x] No crickets in the night ambience: too high and repetitive
 - [x] Finishing a color selects the next one in the palette (the closest one before when there is none after)
-- [x] Developer mode in the settings: a button beside the sound button paints the whole selected color, to preview how the scene builds up, and a counter shows the frame rate
+- [x] Developer mode in the settings: a button beside the settings button paints the whole selected color, to preview how the scene builds up, and a counter shows the frame rate
 
 ### Milestone 6 — Accessibility
 
-A settings panel on the title screen. Finding a region needs no hint button: tapping the selected color again shows the next one.
+A settings panel, one tap away on every screen. Finding a region needs no hint button: tapping the selected color again shows the next one.
 
 Subtasks:
 
@@ -222,6 +222,18 @@ Subtasks:
 - [x] A simple gallery of paintings, each with a short story card about the artwork and its era, in French and English
 
 Done when: both paintings can be chosen in the gallery and share the same toolkit, but nobody would guess it by looking at them.
+
+### Main menu
+
+The player chooses an art movement first, then a painting. It has to feel like a visit to a museum.
+
+- [x] Wall of art movements, the first screen: a framed painting, the name, the dates, and the number of finished paintings. A finished movement gets a gilded frame
+- [x] A movement opens on the title screen of one of its paintings. Swipe, soft arrows or arrow keys lead to the others
+- [x] Paintings change without reloading the page, and the memory of the previous one is freed
+- [x] Back button at the top left, settings at the top right of every screen. Sound and language are in the settings
+- [x] The back gesture of Android goes one step back instead of closing the app
+- [ ] Check the swipe, the back gesture and the frame rate on the real phones
+- [ ] More paintings: a movement with a single one has nothing to swipe to
 
 ### Milestone 8 — Native builds
 

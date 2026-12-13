@@ -41,6 +41,12 @@ export class LoopingTrack {
     this.currentPlay = null;
   }
 
+  /** Frees the memory of the music, once it has faded out. */
+  dispose(fadeOut: number): void {
+    this.stop(fadeOut);
+    window.setTimeout(() => this.howl.unload(), fadeOut * 1000);
+  }
+
   /** Called every frame: follows the real playback position, which stands still while the page is hidden. */
   update(): void {
     if (this.currentPlay === null) return;

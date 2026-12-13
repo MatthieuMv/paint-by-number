@@ -9,7 +9,7 @@ export const LANGUAGE_NAMES: Record<Language, string> = { en: "English", fr: "Fr
 const TEXTS: Record<Language, Texts> = { en: ENGLISH, fr: FRENCH };
 
 let current: Language = "en";
-const writers: (() => void)[] = [];
+const writers = new Set<() => void>();
 
 export function isLanguage(value: unknown): value is Language {
   return LANGUAGES.includes(value as Language);
@@ -34,8 +34,9 @@ export function setLanguage(language: Language): void {
   writers.forEach((write) => write());
 }
 
-/** Writes texts now, and again each time the language changes. For elements that live as long as the game. */
-export function whenTranslated(write: () => void): void {
-  writers.push(write);
+/** Writes texts now, and again each time the language changes, until the signal says that the element is gone. */
+export function whenTranslated(write: () => void, signal?: AbortSignal): void {
+  writers.add(write);
+  signal?.addEventListener("abort", () => writers.delete(write));
   write();
 }

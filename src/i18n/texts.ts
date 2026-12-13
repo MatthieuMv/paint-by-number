@@ -16,20 +16,22 @@ export interface Texts {
   loadingFailed: string;
   tryAgain: string;
   backToTitle: string;
-  turnSoundOn: string;
-  turnSoundOff: string;
+  backToMovements: string;
+  previousPainting: string;
+  nextPainting: string;
   seeWholePainting: string;
   colors: string;
   colorNumber(number: number): string;
   settings: string;
-  colorblindMode: string;
-  reducedMotion: string;
+  switches: Record<"sound" | "colorblind" | "reducedMotion" | "developerMode", string>;
   numberSize: string;
   numberSizes: Record<NumberSize, string>;
-  developerMode: string;
   paintWholeColor: string;
   done: string;
-  paintings: string;
+  gameName: string;
+  /** For screen readers: the wall only shows "1 / 3". */
+  paintingsFinished(finished: number, total: number): string;
+  aboutPainting: string;
   close: string;
 }
 
@@ -49,20 +51,21 @@ export const ENGLISH: Texts = {
   loadingFailed: "The painting could not be loaded. Check your connection, then try again.",
   tryAgain: "Try again",
   backToTitle: "Back to the title",
-  turnSoundOn: "Turn sound on",
-  turnSoundOff: "Turn sound off",
+  backToMovements: "Back to the art movements",
+  previousPainting: "Previous painting",
+  nextPainting: "Next painting",
   seeWholePainting: "See the whole painting",
   colors: "Colors",
   colorNumber: (number) => `Color ${number}`,
   settings: "Settings",
-  colorblindMode: "Colorblind mode",
-  reducedMotion: "Reduced motion",
+  switches: { sound: "Sound", colorblind: "Colorblind mode", reducedMotion: "Reduced motion", developerMode: "Developer mode" },
   numberSize: "Number size",
   numberSizes: { normal: "Normal", large: "Large" },
-  developerMode: "Developer mode",
   paintWholeColor: "Paint the whole color",
   done: "Done",
-  paintings: "Paintings",
+  gameName: "Painted Atmospheres",
+  paintingsFinished: (finished, total) => `${finished} of ${total} paintings finished`,
+  aboutPainting: "About the painting",
   close: "Close",
 };
 
@@ -80,19 +83,20 @@ export const FRENCH: Texts = {
   loadingFailed: "Le tableau n’a pas pu être chargé. Vérifiez votre connexion, puis réessayez.",
   tryAgain: "Réessayer",
   backToTitle: "Retour au titre",
-  turnSoundOn: "Activer le son",
-  turnSoundOff: "Couper le son",
+  backToMovements: "Retour aux mouvements artistiques",
+  previousPainting: "Tableau précédent",
+  nextPainting: "Tableau suivant",
   seeWholePainting: "Voir tout le tableau",
   colors: "Couleurs",
   colorNumber: (number) => `Couleur ${number}`,
   settings: "Réglages",
-  colorblindMode: "Mode daltonien",
-  reducedMotion: "Moins de mouvement",
+  switches: { sound: "Son", colorblind: "Mode daltonien", reducedMotion: "Moins de mouvement", developerMode: "Mode développeur" },
   numberSize: "Taille des numéros",
   numberSizes: { normal: "Normale", large: "Grande" },
-  developerMode: "Mode développeur",
   paintWholeColor: "Peindre toute la couleur",
   done: "Terminé",
-  paintings: "Tableaux",
+  gameName: "Painted Atmospheres",
+  paintingsFinished: (finished, total) => `Tableaux terminés${NO_BREAK_SPACE}: ${finished} sur ${total}`,
+  aboutPainting: "À propos du tableau",
   close: "Fermer",
 };

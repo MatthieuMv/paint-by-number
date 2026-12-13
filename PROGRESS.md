@@ -22,15 +22,22 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - Tapping a tiny tile of another color zooms in. Keep it: it makes one-handed play possible (user decision).
 - Finishing a color selects the next number, not the most useful color: the player expects to go through the palette in order.
 - The night ambience is only wind. Crickets were removed: too high and repetitive.
-- Comfort settings (colorblind mode, number size, reduced motion) open from the title screen. Reduced motion follows the device until the player chooses. It only stops the scene from moving with the gyroscope; every animation stays (user decision). Everything that moves by itself reads the scene clock (`sceneTime` in `src/scene/stage.ts`), which the visual tests stop: new scene modules must use it.
+- Settings (sound, language, colorblind mode, number size, reduced motion) open from a button at the top right of every screen, also while painting (user request). There is no separate sound button. Reduced motion follows the device until the player chooses. It only stops the scene from moving with the gyroscope; every animation stays (user decision). Everything that moves by itself reads the scene clock (`sceneTime` in `src/scene/stage.ts`), which the visual tests stop: new scene modules must use it.
 - Number sizes are Normal and Large only (user request). A device that had saved the old third size goes back to Normal.
 - Developer mode (settings panel) adds a button that paints the whole selected color, with the normal reward. It plays on the real save: "Start over" clears it. It also shows a counter: frames per second, slowest frame of the last half second, and the resolution left by `AdaptiveResolution`, which lowers it when frames are slow. Read both: a good frame rate at a low resolution means the phone struggled.
 - Frame rate, measured on a Galaxy A34: 60 fps at ×2.00 from the title to the finale, in both paintings. The whole Starry Night takes about 10 of the 16.7 ms of a frame. The stutters were never the scene itself, but (1) pictures and shaders sent to the graphics card when an element first appeared, (2) the paint pots, whose shadows the browser painted again on every frame of their animations, and (3) the music, unpacked while the camera moved.
 - `AdaptiveResolution` counts slow frames instead of averaging them, so one hiccup no longer lowers the sharpness, and it tries a sharper picture again after a calm moment.
 - A level builds its scene from modules (`src/scene/modules/`, contract in `src/scene/sceneModule.ts`). Modules expose elements: an `Entrance` (from absent to in place) and the point the reward flies to. The stage knows nothing about stars or easels.
 - `bun tests/visual/references.ts save|compare` compares a painting with earlier pictures, pixel by pixel. Run it around every change to a shared module.
-- Choosing another painting saves the choice and reloads the page: the simplest way to free all the memory of the previous one. Each painting keeps its own saves, per cut. The mood, language and comfort settings are shared.
-- The gallery needs only the light `card.ts` of each painting. The rest of a level is downloaded when it is chosen.
+- The game opens on a wall of art movements (user request), never directly on a painting. `src/core/exhibition.ts` knows where the player is: the wall, or a painting of a movement. `Game` only knows one painting.
+- Only one painting is alive at a time. Changing it no longer reloads the page, which would break a swipe: each visit has a new canvas, and `Game.dispose` gives the graphics context, the music and the listeners of the old one back. Anything new that listens to the window must use its signal. The painting stays alive, but stops drawing, while the player is at the wall, so coming back to it is instant.
+- A scene starts to load when its page has come to rest, not during the swipe. Until then, the page shows the finished painting exactly where the canvas will be (`src/scene/titleView.ts`), and it dissolves into the canvas.
+- A movement opens on the painting opened last if it belongs to it, then on the first unfinished one. Its frame on the wall always shows its first painting. A painting counts as finished once, in either mood.
+- The frame becomes gilded when every painting of the movement is finished: adding a painting to a movement gives it back its wooden frame.
+- The wall is green, like the rooms of old museums: it belongs to no painting, and makes gold and blue stand out. It has one column up to three movements, then two on phones and three on wide screens. Paintings are never cropped.
+- Arrows are hidden when there is nothing on their side. Paintings do not go round in a circle.
+- Each painting keeps its own saves, per cut. The mood, language and comfort settings are shared.
+- The wall needs only the light `card.ts` of each painting. The rest of a level is downloaded when it is chosen.
 - The Great Wave takes place on the balcony of a tea house, where visitors cut out of Hokusai's other prints come to look at the sheet (chosen by the user among three mockups; it replaced a paper theatre). There is one single great wave, on the sheet, and everything at sea runs to the right like on the print (play test feedback: many small waves in both directions looked odd).
 - The Great Wave has no kites and no cranes, and its only birds are plovers that fly far away over the bay: birds that came out of the painting looked strange, and still cranes next to flying birds too (user feedback). Nothing passes in front of the sheet.
 - Around The Great Wave, places are written for a tall phone and for a wide screen. `src/scene/sheetSurroundings.ts` brings everything closer to the sheet on shorter phones, so each color brings something visible while painting.
@@ -40,7 +47,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 ## Known issues
 
-
+- Each movement has a single painting, so players cannot see the swipe and the arrows yet. They were tested in a browser with a catalog changed for the test, not on a real phone.
 - Vibration has not been checked on a real phone. The gyroscope was tested by the user on an Android phone and works.
 - The sound was checked by measurement (levels, pitch, crossfades), not by ear.
 - The French closing quote (letter 638 to Theo) was not checked word for word against the published transcription.

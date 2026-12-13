@@ -1,23 +1,20 @@
-import { pauseWhenHidden, setMuted } from "../audio/audioSwitch";
 import { MusicManager } from "../audio/musicManager";
-import { SoundEffects } from "../audio/soundEffects";
-import { CAMERA, POSES, type CameraPose } from "../config/cameraConfig";
-import { BOTTOM_INSET, TOP_INSET } from "../config/interfaceConfig";
+import type { SoundEffects } from "../audio/soundEffects";
+import { CAMERA, POSES } from "../config/cameraConfig";
+import { interfaceInsets } from "../config/interfaceConfig";
 import { TAP } from "../config/paintingConfig";
 import { TIMING } from "../config/timingConfig";
 import { Celebrations } from "../juice/celebrations";
 import { haptics } from "../juice/haptics";
 import { CUTS, type Cut, type Level } from "../levels/level";
-import { landscapeShare } from "../scene/placement";
 import type { Stage } from "../scene/stage";
+import { titlePose } from "../scene/titleView";
 import { CompletionCard } from "../ui/completionCard";
-import { CornerButtons } from "../ui/cornerButtons";
-import { focusWhenShown } from "../ui/elements";
-import { FrameCounter } from "../ui/frameCounter";
+import type { CornerButtons } from "../ui/cornerButtons";
+import type { FrameCounter } from "../ui/frameCounter";
 import { PaletteBar } from "../ui/paletteBar";
-import { SettingsPanel } from "../ui/settingsPanel";
 import type { TitleScreen } from "../ui/titleScreen";
-import { deviceReducesMotion, type PlayerSettings } from "./comfort";
+import type { PlayerSettings } from "./comfort";
 import { GameState } from "./gameState";
 import { Gestures } from "./gestures";
 import { Guide } from "./guide";
@@ -26,7 +23,6 @@ import { saveNameOf, type SaveSystem } from "./saveSystem";
 
 type Moment = "title" | "painting" | "finishing" | "finished";
 
-const SHORT_SCREEN = 480;
 /** Time starts late enough for paint saved at time zero to be long dry. */
 const START_TIME = 100;
 const WHOLE_BUTTON_ZOOM = 1.18;
@@ -34,38 +30,54 @@ const TITLE_LIGHT = 0.5;
 /** Seconds for the canvas to dim, then light up again, around a change of cut. */
 const CUT_FADE = 0.22;
 
-/** Connects the rules, the stage, the sounds and the interface. */
+interface GameSurroundings {
+  title: TitleScreen;
+  saves: SaveSystem;
+  sounds: SoundEffects;
+  corners: CornerButtons;
+  frameCounter: FrameCounter;
+  canvas: HTMLCanvasElement;
+  /** For the interface that belongs to this painting: its pots and its last words. */
+  container: HTMLElement;
+  onTitle(isAtTitle: boolean): void;
+}
+
+/** One painting, from its title to its finished scene. Connects the rules, the stage, the sounds and the interface. */
 export class Game {
   private state!: GameState;
+  private readonly title: TitleScreen;
+  private readonly saves: SaveSystem;
   private readonly sounds: SoundEffects;
+  private readonly corners: CornerButtons;
+  private readonly frameCounter: FrameCounter;
+  /** Ends every listener when the painting goes away. */
+  private readonly ending = new AbortController();
   private readonly music: MusicManager;
   private readonly celebrations: Celebrations;
   private readonly guide: Guide;
   private readonly lean: LeanInput;
   private readonly palette: PaletteBar;
-  private readonly corners: CornerButtons;
   private readonly card: CompletionCard;
-  private readonly settingsPanel: SettingsPanel;
-  private readonly frameCounter = new FrameCounter();
   private paintingArea = 1;
   private cut: Cut;
   private wantedCut: Cut;
   private moment: Moment = "title";
-  private isMuted: boolean;
   private finishTimers: number[] = [];
   private dragged = { x: 0, y: 0 };
+  private frameRequest = 0;
 
   constructor(
     private readonly level: Level,
     private readonly stage: Stage,
-    private readonly title: TitleScreen,
-    private readonly saves: SaveSystem,
-    canvas: HTMLCanvasElement,
-    container: HTMLElement,
+    private readonly surroundings: GameSurroundings,
   ) {
-    const settings = saves.loadSettings();
-    this.cut = this.wantedCut = settings.cut;
-    this.sounds = new SoundEffects(level.chimes);
+    const { title, saves, sounds, corners, frameCounter, canvas, container } = surroundings;
+    this.title = title;
+    this.saves = saves;
+    this.sounds = sounds;
+    this.corners = corners;
+    this.frameCounter = frameCounter;
+    this.cut = this.wantedCut = saves.loadSettings().cut;
     this.music = new MusicManager(level);
     this.celebrations = new Celebrations(stage, this.sounds, level.look);
     this.guide = new Guide(stage, () => this.state, {
@@ -73,29 +85,10 @@ export class Game {
       onMove: () => this.sounds.whoosh(),
       onNoColor: () => this.palette.nudge(0),
     });
-    this.lean = new LeanInput(stage.rig);
-    this.palette = new PaletteBar((color) => this.chooseColor(color));
-    this.corners = new CornerButtons({
-      onHome: () => this.showTitle(),
-      onSound: () => this.toggleSound(),
-      onWhole: () => {
-        this.sounds.whoosh();
-        stage.rig.showWhole();
-        this.guide.touched();
-      },
-      onSettings: () => this.setSettingsOpen(true),
-      onWholeColor: () => this.paintWholeColor(),
-    });
-    this.settingsPanel = new SettingsPanel({ onChange: (changes) => this.changeSettings(changes), onClose: () => this.setSettingsOpen(false) });
-    this.card = new CompletionCard(level, () => this.card.setVisible(false));
-    container.append(this.palette.element, this.card.element, this.corners.whole, this.corners.home, this.corners.settings, this.corners.wholeColor, this.settingsPanel.element, this.corners.sound, this.frameCounter.element);
-
-    this.isMuted = settings.muted;
-    setMuted(this.isMuted);
-    this.corners.setMuted(this.isMuted);
-    pauseWhenHidden();
-    this.applyComfort();
-    window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => this.applyComfort());
+    this.lean = new LeanInput(stage.rig, this.ending.signal);
+    this.palette = new PaletteBar((color) => this.chooseColor(color), this.ending.signal);
+    this.card = new CompletionCard(level, () => this.card.setVisible(false), this.ending.signal);
+    container.append(this.palette.element, this.card.element);
 
     this.openBoard();
     this.listen(canvas);
@@ -116,7 +109,7 @@ export class Game {
     const save = this.saves.loadPainting(this.saveName, layout.version);
     if (save) this.state.restore(save.filledRegions, save.selectedColor);
     this.showWholeState();
-    // Gives older saves the progress that the gallery shows.
+    // Gives older saves the progress that the wall shows.
     if (save && save.progress === undefined) this.save();
   }
 
@@ -132,30 +125,19 @@ export class Game {
     this.celebrations.setAlive(this.state.isFinished ? 1 : 0, 0.8);
   }
 
-  private applyComfort(): void {
-    const { colorblind, numberSize, reducedMotion, developerMode } = this.saves.loadSettings();
-    const settings: PlayerSettings = { colorblind, numberSize, reducedMotion: reducedMotion ?? deviceReducesMotion(), developerMode };
-    this.stage.setComfort(settings);
-    this.lean.setFollowsTilt(!settings.reducedMotion);
-    this.settingsPanel.show(settings);
-    this.frameCounter.setVisible(settings.developerMode);
+  get isAtTitle(): boolean {
+    return this.moment === "title";
   }
 
-  private changeSettings(changes: Partial<PlayerSettings>): void {
-    this.saves.saveSettings(changes);
-    this.applyComfort();
-    this.sounds.select(0, 1);
-    haptics.select();
+  applyComfort(settings: PlayerSettings): void {
+    this.stage.setComfort(settings);
+    this.lean.setFollowsTilt(!settings.reducedMotion);
+    this.corners.setWholeColorVisible(settings.developerMode && this.moment === "painting");
   }
 
   /** While the settings are open, the canvas shows a color to paint, so their effect is visible. */
-  private setSettingsOpen(isOpen: boolean): void {
-    if (this.moment !== "title") return;
-    this.title.setAside(isOpen);
-    this.corners.setSettingsVisible(!isOpen);
-    this.stage.surface.selectColor(isOpen ? (this.state.selectedColor ?? 0) : null);
-    if (isOpen) this.settingsPanel.open();
-    else focusWhenShown(this.corners.settings);
+  setPreview(isShown: boolean): void {
+    if (this.moment === "title") this.stage.surface.selectColor(isShown ? (this.state.selectedColor ?? 0) : null);
   }
 
   private listen(canvas: HTMLCanvasElement): void {
@@ -192,8 +174,9 @@ export class Game {
       onBrush: (x, y) => void (isPainting() && this.brush(x, y)),
       onHover: (x, y) => this.lean.pointAt(x, y),
     });
-    window.addEventListener("resize", () => this.resize());
-    window.addEventListener("keydown", (event) => this.pressKey(event));
+    const { signal } = this.ending;
+    window.addEventListener("resize", () => this.resize(), { signal });
+    window.addEventListener("keydown", (event) => event.key === "0" && this.moment === "painting" && rig.showWhole(), { signal });
   }
 
   /** With the whole painting in view there is nothing to pan: the finger looks around instead. */
@@ -203,28 +186,57 @@ export class Game {
     this.lean.drag(this.dragged.x, this.dragged.y);
   }
 
-  private pressKey(event: KeyboardEvent): void {
-    if (event.key === "m") this.toggleSound();
-    else if (this.moment === "painting" && event.key === "Escape") this.showTitle();
-    else if (this.moment === "painting" && event.key === "0") this.stage.rig.showWhole();
-  }
-
-  /** On a wide screen the title needs room above the canvas. */
-  private get titlePose(): CameraPose {
-    return landscapeShare(this.stage.rig.home) > 0.5 ? POSES.wideTitle : POSES.title;
+  showWhole(): void {
+    this.sounds.whoosh();
+    this.stage.rig.showWhole();
+    this.guide.touched();
   }
 
   async resize(): Promise<void> {
-    const height = window.innerHeight;
-    const compact = height < SHORT_SCREEN ? 0.75 : 1;
-    await this.stage.resize(window.innerWidth, height, TOP_INSET * compact, BOTTOM_INSET * compact);
-    if (this.moment === "title") Object.assign(this.stage.rig.pose, this.titlePose);
+    const { innerWidth: width, innerHeight: height } = window;
+    const { top, bottom } = interfaceInsets(height);
+    await this.stage.resize(width, height, top, bottom);
+    if (this.moment === "title") Object.assign(this.stage.rig.pose, titlePose(width / height));
   }
 
-  run(): void {
+  /** The scene is on screen for the first time. */
+  open(): void {
+    this.resume();
+    this.music.preload(this.state.isFinished ? "completion" : "painting");
+    this.title.setReady(this.state.progress);
+  }
+
+  resume(): void {
+    this.music.play("menu");
+    this.run();
+  }
+
+  silence(): void {
+    this.music.silence();
+  }
+
+  /** Draws nothing more until `resume`. The canvas keeps its last picture. */
+  pause(): void {
+    cancelAnimationFrame(this.frameRequest);
+  }
+
+  /** Frees the painting for good. */
+  dispose(): void {
+    this.ending.abort();
+    this.pause();
+    this.clearFinishTimers();
+    this.music.dispose();
+    this.celebrations.dispose();
+    this.palette.element.remove();
+    this.card.element.remove();
+    this.stage.dispose();
+  }
+
+  private run(): void {
+    this.pause();
     let previous = performance.now();
     const frame = (now: number): void => {
-      requestAnimationFrame(frame);
+      this.frameRequest = requestAnimationFrame(frame);
       const elapsed = now - previous;
       previous = now;
       const isPainting = this.moment === "painting";
@@ -234,16 +246,18 @@ export class Game {
       this.stage.render(START_TIME + now / 1000, elapsed);
       this.frameCounter.addFrame(elapsed, this.stage.pixelRatio);
     };
-    requestAnimationFrame(frame);
-    this.title.setReady(this.state.progress);
-    this.music.preload(this.state.isFinished ? "completion" : "painting");
+    this.frameRequest = requestAnimationFrame(frame);
+  }
+
+  private clearFinishTimers(): void {
+    this.finishTimers.forEach((timer) => window.clearTimeout(timer));
   }
 
   start(): void {
     if (this.moment !== "title") return;
     void this.lean.enableGyroscope();
     this.title.setVisible(false);
-    this.corners.setSettingsVisible(false);
+    this.surroundings.onTitle(false);
     if (this.state.isFinished) {
       this.admire();
       return;
@@ -253,7 +267,6 @@ export class Game {
     this.music.play("painting");
     this.celebrations.movePose(POSES.painting, TIMING.introDuration);
     this.celebrations.setLight(1, TIMING.introDuration);
-    this.corners.setHomeVisible(true);
     this.corners.setWholeColorVisible(this.saves.loadSettings().developerMode);
     this.palette.setVisible(true);
     this.showSelectedColor();
@@ -271,8 +284,8 @@ export class Game {
     this.celebrations.setLight(0, CUT_FADE);
     try {
       const [board] = await Promise.all([this.stage.loadBoard(cut), new Promise((resolve) => window.setTimeout(resolve, CUT_FADE * 1000))]);
-      // The player may have changed their mind while the files were loading.
-      if (this.wantedCut !== cut) return;
+      // The player may have changed their mind, or left, while the files were loading.
+      if (this.wantedCut !== cut || this.ending.signal.aborted) return;
       if (cut !== this.cut) {
         this.cut = cut;
         this.stage.showBoard(board);
@@ -281,7 +294,7 @@ export class Game {
       this.saves.saveSettings({ cut });
     } catch (error) {
       console.error(error);
-      if (this.wantedCut !== cut) return;
+      if (this.wantedCut !== cut || this.ending.signal.aborted) return;
       this.wantedCut = this.cut;
       this.title.showCut(this.cut);
       this.sounds.wrong();
@@ -298,22 +311,22 @@ export class Game {
     this.start();
   }
 
-  private showTitle(): void {
-    this.finishTimers.forEach((timer) => window.clearTimeout(timer));
+  showTitle(): void {
+    this.clearFinishTimers();
     this.moment = "title";
     this.music.play("menu");
     this.sounds.whoosh();
     this.stage.rig.showWhole();
     this.stage.surface.selectColor(null);
-    this.celebrations.movePose(this.titlePose, TIMING.returnDuration);
+    this.celebrations.movePose(titlePose(window.innerWidth / window.innerHeight), TIMING.returnDuration);
     this.celebrations.setLight(TITLE_LIGHT, TIMING.returnDuration);
     this.corners.setWholeColorVisible(false);
     this.palette.setVisible(false);
     this.card.setVisible(false);
-    this.corners.setHomeVisible(false);
+    this.corners.setBackVisible(true);
     this.title.setProgress(this.state.progress);
     this.title.setVisible(true);
-    this.corners.setSettingsVisible(true);
+    this.surroundings.onTitle(true);
   }
 
   private showSelectedColor(): void {
@@ -420,7 +433,7 @@ export class Game {
   }
 
   /** Developer mode: finishes the color in hand, or the first one left, with the same reward as by hand. */
-  private paintWholeColor(): void {
+  paintWholeColor(): void {
     if (this.moment !== "painting") return;
     this.guide.touched();
     if (this.state.selectedColor === null) {
@@ -450,7 +463,7 @@ export class Game {
     this.stage.surface.selectColor(null);
     this.corners.setWholeColorVisible(false);
     this.palette.setVisible(false);
-    this.corners.setHomeVisible(false);
+    this.corners.setBackVisible(false);
     const later = (seconds: number, action: () => void): void => void this.finishTimers.push(window.setTimeout(action, seconds * 1000));
     later(TIMING.finishPause, () => {
       this.music.play("completion");
@@ -466,16 +479,9 @@ export class Game {
   private admire(): void {
     this.moment = "finished";
     this.music.play("completion");
-    this.corners.setHomeVisible(true);
+    this.corners.setBackVisible(true);
     this.celebrations.setLight(1, TIMING.returnDuration);
     this.celebrations.movePose(POSES.admire, TIMING.awakenDuration, "sine.inOut");
-  }
-
-  private toggleSound(): void {
-    this.isMuted = !this.isMuted;
-    setMuted(this.isMuted);
-    this.corners.setMuted(this.isMuted);
-    this.saves.saveSettings({ muted: this.isMuted });
   }
 
   private save(): void {

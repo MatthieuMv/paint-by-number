@@ -130,6 +130,12 @@ export class Stage {
     this.comfort = comfort;
   }
 
+  /** Gives the whole graphics context back, with every picture and shader in it. The canvas cannot be used again. */
+  dispose(): void {
+    this.renderer.dispose();
+    this.renderer.forceContextLoss();
+  }
+
   render(time: number, elapsedMilliseconds: number): void {
     const isResolutionChanged = this.resolution.addFrame(elapsedMilliseconds);
     const { pixelRatio } = this.resolution;
