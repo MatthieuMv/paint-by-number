@@ -1,0 +1,74 @@
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Points, ShaderMaterial } from "three";
+import { FIREFLIES } from "../config/sceneConfig";
+import { createRandom } from "../painting/noiseTexture";
+import type { HomeView } from "./cameraRig";
+
+const SEED = 1890;
+
+const VERTEX_SHADER = /* glsl */ `
+  attribute vec4 fireflySeed;
+  uniform float uTime;
+  uniform float uAwake;
+  uniform float uPointSize;
+  uniform vec3 uArea;
+  varying float vLight;
+
+  void main() {
+    vec3 place = vec3((fireflySeed.x - 0.5) * uArea.x, uArea.y + fireflySeed.y * fireflySeed.y * uArea.z, mix(-1.2, 2.2, fireflySeed.z));
+    float pace = 0.25 + fireflySeed.w * 0.3;
+    place.x += sin(uTime * pace + fireflySeed.w * 40.0) * 1.1 + sin(uTime * pace * 2.7 + fireflySeed.x * 30.0) * 0.3;
+    place.y += sin(uTime * pace * 1.6 + fireflySeed.z * 50.0) * 0.55;
+    float blink = smoothstep(-0.2, 0.9, sin(uTime * (0.9 + fireflySeed.y) + fireflySeed.x * 80.0));
+    vLight = blink * step(fireflySeed.w, uAwake);
+    vec4 viewPosition = modelViewMatrix * vec4(place, 1.0);
+    gl_PointSize = uPointSize * (0.55 + 0.6 * fireflySeed.z);
+    gl_Position = projectionMatrix * viewPosition;
+  }
+`;
+
+const FRAGMENT_SHADER = /* glsl */ `
+  precision highp float;
+  varying float vLight;
+  void main() {
+    float radius = length(gl_PointCoord * 2.0 - 1.0);
+    float glow = pow(max(1.0 - radius, 0.0), 3.0);
+    float core = 1.0 - smoothstep(0.08, 0.2, radius);
+    gl_FragColor = vec4((vec3(0.78, 0.95, 0.32) * glow * 0.8 + vec3(1.0, 1.0, 0.75) * core) * vLight, 1.0);
+  }
+`;
+
+/** Fireflies over the meadow. More of them wake up as the painting advances. */
+export class Fireflies {
+  readonly points: Points<BufferGeometry, ShaderMaterial>;
+
+  constructor() {
+    const random = createRandom(SEED);
+    const geometry = new BufferGeometry();
+    geometry.setAttribute("position", new BufferAttribute(new Float32Array(FIREFLIES.count * 3), 3));
+    geometry.setAttribute("fireflySeed", new BufferAttribute(Float32Array.from({ length: FIREFLIES.count * 4 }, random), 4));
+    const material = new ShaderMaterial({
+      vertexShader: VERTEX_SHADER,
+      fragmentShader: FRAGMENT_SHADER,
+      uniforms: { uTime: { value: 0 }, uAwake: { value: 0 }, uPointSize: { value: 20 }, uArea: { value: [10, -8, 6] } },
+      blending: AdditiveBlending,
+      transparent: true,
+      depthWrite: false,
+    });
+    this.points = new Points(geometry, material);
+    this.points.frustumCulled = false;
+  }
+
+  layout(home: HomeView): void {
+    const bottom = home.centerY - home.height * 0.46;
+    this.points.material.uniforms.uArea!.value = [home.width * 1.1, bottom, home.height * 0.36];
+  }
+
+  update(time: number, awake: number, zoom: number, pixelRatio: number): void {
+    const { uTime, uAwake, uPointSize } = this.points.material.uniforms;
+    uTime!.value = time;
+    uAwake!.value = FIREFLIES.firstShare + (1 - FIREFLIES.firstShare) * awake;
+    uPointSize!.value = FIREFLIES.sizePixels * pixelRatio;
+    // Up close they would distract from the small regions.
+    this.points.visible = zoom < 1.35;
+  }
+}

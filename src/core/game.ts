@@ -1,0 +1,380 @@
+import { pauseWhenHidden, setMuted } from "../audio/audioSwitch";
+import { MusicManager } from "../audio/musicManager";
+import { SoundEffects } from "../audio/soundEffects";
+import { CAMERA, POSES, type CameraPose } from "../config/cameraConfig";
+import { TAP } from "../config/paintingConfig";
+import { TIMING } from "../config/timingConfig";
+import { Celebrations } from "../juice/celebrations";
+import { haptics } from "../juice/haptics";
+import type { Level } from "../levels/level";
+import { landscapeShare } from "../scene/placement";
+import type { Stage } from "../scene/stage";
+import { CompletionCard } from "../ui/completionCard";
+import { CornerButtons } from "../ui/cornerButtons";
+import { PaletteBar } from "../ui/paletteBar";
+import type { TitleScreen } from "../ui/titleScreen";
+import { GameState } from "./gameState";
+import { Gestures } from "./gestures";
+import { Guide } from "./guide";
+import { LeanInput } from "./leanInput";
+import { SaveSystem } from "./saveSystem";
+
+type Moment = "title" | "painting" | "finishing" | "finished";
+
+const TOP_INSET = 66;
+const BOTTOM_INSET = 112;
+const SHORT_SCREEN = 480;
+/** Time starts late enough for paint saved at time zero to be long dry. */
+const START_TIME = 100;
+const WHOLE_BUTTON_ZOOM = 1.18;
+const TITLE_LIGHT = 0.5;
+
+/** Connects the rules, the stage, the sounds and the interface. */
+export class Game {
+  private readonly state: GameState;
+  private readonly sounds = new SoundEffects();
+  private readonly music: MusicManager;
+  private readonly celebrations: Celebrations;
+  private readonly guide: Guide;
+  private readonly lean: LeanInput;
+  private readonly palette: PaletteBar;
+  private readonly corners: CornerButtons;
+  private readonly card: CompletionCard;
+  private readonly saves = SaveSystem.forBrowser();
+  private readonly paintingArea: number;
+  private moment: Moment = "title";
+  private isMuted: boolean;
+  private combo = 0;
+  private lastFillTime = Number.NEGATIVE_INFINITY;
+  private finishTimers: number[] = [];
+  private dragged = { x: 0, y: 0 };
+
+  constructor(
+    private readonly level: Level,
+    private readonly stage: Stage,
+    private readonly title: TitleScreen,
+    canvas: HTMLCanvasElement,
+    container: HTMLElement,
+  ) {
+    const { layout } = stage.data.regionMap;
+    this.paintingArea = layout.width * layout.height;
+    this.state = new GameState(layout.regions, stage.data.palette.length);
+    this.music = new MusicManager(level);
+    this.celebrations = new Celebrations(stage, this.sounds);
+    this.guide = new Guide(stage, this.state, {
+      onAttract: (x, y) => this.moment === "painting" && this.celebrations.attract(x, y),
+      onMove: () => this.sounds.whoosh(),
+    });
+    this.lean = new LeanInput(stage.rig);
+    this.palette = new PaletteBar(stage.data.palette, (color) => this.chooseColor(color));
+    this.corners = new CornerButtons({
+      onHome: () => this.showTitle(),
+      onSound: () => this.toggleSound(),
+      onWhole: () => {
+        this.sounds.whoosh();
+        stage.rig.showWhole();
+        this.guide.touched();
+      },
+    });
+    this.card = new CompletionCard(level, () => this.card.setVisible(false));
+    container.append(this.palette.element, this.card.element, this.corners.whole, this.corners.home, this.corners.sound);
+
+    this.isMuted = this.saves.loadSettings().muted;
+    setMuted(this.isMuted);
+    this.corners.setMuted(this.isMuted);
+    pauseWhenHidden();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) stage.rig.motionAmount = 0;
+
+    this.restoreSave();
+    this.listen(canvas);
+  }
+
+  private restoreSave(): void {
+    const save = this.saves.loadPainting(this.level.identifier, this.stage.data.regionMap.layout.version);
+    if (save) this.state.restore(save.filledRegions, save.selectedColor);
+    this.showWholeState();
+  }
+
+  /** Makes everything on screen match the rules, without celebrations. */
+  private showWholeState(): void {
+    const colors = this.stage.data.palette.map((_, color) => color);
+    this.stage.surface.restore(this.state.filledRegions());
+    this.stage.stars.setEarned(colors.filter((color) => this.state.isColorFinished(color)), this.state.isFinished);
+    this.palette.reset(colors.map((color) => this.state.colorProgress(color)));
+    this.corners.setProgress(this.state.progress);
+    this.celebrations.wakeScene(this.state.progress);
+    this.celebrations.setAlive(this.state.isFinished ? 1 : 0, 0.8);
+  }
+
+  private listen(canvas: HTMLCanvasElement): void {
+    const { rig } = this.stage;
+    const isPainting = (): boolean => this.moment === "painting";
+    new Gestures(canvas, {
+      onTouch: () => {
+        rig.stopFling();
+        this.guide.touched();
+      },
+      onTap: (x, y) => this.tap(x, y),
+      onPan: (deltaX, deltaY) => {
+        this.guide.touched();
+        if (isPainting() && rig.zoom > 1.02) rig.pan(deltaX, deltaY);
+        else this.dragScene(deltaX, deltaY);
+      },
+      onPanEnd: (velocityX, velocityY) => {
+        this.dragged = { x: 0, y: 0 };
+        this.lean.release();
+        if (isPainting()) rig.startFling(velocityX, velocityY);
+      },
+      onPinch: (focusX, focusY, scale, deltaX, deltaY) => {
+        if (!isPainting()) return;
+        this.guide.touched();
+        rig.pan(deltaX, deltaY);
+        rig.zoomAt(focusX, focusY, scale, true);
+      },
+      onWheel: (focusX, focusY, delta) => {
+        if (!isPainting()) return;
+        this.guide.touched();
+        rig.zoomAt(focusX, focusY, Math.exp(-delta * CAMERA.wheelZoomSpeed), false);
+      },
+      onBrushStart: (x, y) => isPainting() && this.brush(x, y),
+      onBrush: (x, y) => void (isPainting() && this.brush(x, y)),
+      onHover: (x, y) => this.lean.pointAt(x, y),
+    });
+    window.addEventListener("resize", () => this.resize());
+    window.addEventListener("keydown", (event) => this.pressKey(event));
+  }
+
+  /** With the whole painting in view there is nothing to pan: the finger looks around instead. */
+  private dragScene(deltaX: number, deltaY: number): void {
+    this.dragged.x += deltaX;
+    this.dragged.y += deltaY;
+    this.lean.drag(this.dragged.x, this.dragged.y);
+  }
+
+  private pressKey(event: KeyboardEvent): void {
+    if (event.key === "m") this.toggleSound();
+    else if (this.moment === "painting" && event.key === "Escape") this.showTitle();
+    else if (this.moment === "painting" && event.key === "0") this.stage.rig.showWhole();
+  }
+
+  /** On a wide screen the title needs room above the canvas. */
+  private get titlePose(): CameraPose {
+    return landscapeShare(this.stage.rig.home) > 0.5 ? POSES.wideTitle : POSES.title;
+  }
+
+  async resize(): Promise<void> {
+    const height = window.innerHeight;
+    const compact = height < SHORT_SCREEN ? 0.75 : 1;
+    await this.stage.resize(window.innerWidth, height, TOP_INSET * compact, BOTTOM_INSET * compact);
+    if (this.moment === "title") Object.assign(this.stage.rig.pose, this.titlePose);
+  }
+
+  run(): void {
+    let previous = performance.now();
+    const frame = (now: number): void => {
+      requestAnimationFrame(frame);
+      const elapsed = now - previous;
+      previous = now;
+      const isPainting = this.moment === "painting";
+      if (isPainting) this.guide.update(Math.min(elapsed / 1000, 0.1));
+      this.corners.setWholeVisible(isPainting && this.stage.rig.zoom > WHOLE_BUTTON_ZOOM);
+      this.music.update();
+      this.stage.render(START_TIME + now / 1000, elapsed);
+    };
+    requestAnimationFrame(frame);
+    this.title.setReady(this.state.progress);
+  }
+
+  start(): void {
+    if (this.moment !== "title") return;
+    void this.lean.enableGyroscope();
+    this.title.setVisible(false);
+    if (this.state.isFinished) {
+      this.admire();
+      return;
+    }
+    this.moment = "painting";
+    this.sounds.whoosh();
+    this.music.play("painting");
+    this.celebrations.movePose(POSES.painting, TIMING.introDuration);
+    this.celebrations.setLight(1, TIMING.introDuration);
+    this.corners.setHomeVisible(true);
+    this.palette.setVisible(true);
+    this.showSelectedColor();
+    this.guide.touched();
+  }
+
+  restart(): void {
+    this.state.reset();
+    this.save();
+    this.showWholeState();
+    this.title.setProgress(0);
+    this.start();
+  }
+
+  private showTitle(): void {
+    this.finishTimers.forEach((timer) => window.clearTimeout(timer));
+    this.moment = "title";
+    this.music.play("menu");
+    this.sounds.whoosh();
+    this.stage.rig.showWhole();
+    this.stage.surface.selectColor(null);
+    this.celebrations.movePose(this.titlePose, TIMING.returnDuration);
+    this.celebrations.setLight(TITLE_LIGHT, TIMING.returnDuration);
+    this.palette.setVisible(false);
+    this.card.setVisible(false);
+    this.corners.setHomeVisible(false);
+    this.title.setProgress(this.state.progress);
+    this.title.setVisible(true);
+  }
+
+  private showSelectedColor(): void {
+    this.palette.select(this.state.selectedColor);
+    this.stage.surface.selectColor(this.state.selectedColor);
+  }
+
+  private chooseColor(color: number): void {
+    if (this.moment !== "painting") return;
+    this.guide.touched();
+    if (color === this.state.selectedColor) {
+      // A second tap on the same pot means "where is it?".
+      this.guide.showNextRegion();
+      return;
+    }
+    if (!this.state.selectColor(color)) return;
+    this.sounds.select(color, this.state.colorCount);
+    haptics.select();
+    this.showSelectedColor();
+    this.save();
+  }
+
+  private tap(x: number, y: number): void {
+    const world = this.stage.rig.screenToCanvas(x, y);
+    if (this.moment === "finished") this.celebrations.paintTouched(world.x, world.y);
+    if (this.moment !== "painting") return;
+
+    const { regionMap } = this.stage.data;
+    const point = this.stage.surface.toMapPoint(world.x, world.y);
+    const exact = regionMap.regionAt(point.x, point.y);
+    const radiusPixels = exact === null ? 0 : this.radiusOnScreen(exact);
+    // A clear tap inside a large region is a choice: only help out when the aim was difficult.
+    const tolerance = exact !== null && !this.state.isFilled(exact) && radiusPixels > TAP.tolerancePixels ? TAP.tolerancePixels / 3 : TAP.tolerancePixels;
+    const target = regionMap.nearestRegion(point.x, point.y, this.toMapLength(tolerance), (region) => this.state.isWanted(region));
+    if (target !== null) this.paint(target, point.x, point.y);
+    else if (exact === null) return;
+    else if (this.state.isFilled(exact)) this.celebrations.paintTouched(world.x, world.y);
+    else if (radiusPixels < TAP.tinyRadiusPixels) this.zoomOn(exact, world.x, world.y);
+    else this.refuse(exact);
+  }
+
+  private brush(x: number, y: number): boolean {
+    this.guide.touched();
+    const world = this.stage.rig.screenToCanvas(x, y);
+    const point = this.stage.surface.toMapPoint(world.x, world.y);
+    const region = this.stage.data.regionMap.regionAt(point.x, point.y);
+    if (region === null || !this.state.isWanted(region)) return false;
+    this.paint(region, point.x, point.y);
+    return true;
+  }
+
+  private radiusOnScreen(region: number): number {
+    const { surface, rig, data } = this.stage;
+    return surface.toWorldLength(data.regionMap.layout.regions[region]!.radius) * rig.pixelsPerUnit;
+  }
+
+  private toMapLength(pixels: number): number {
+    return pixels / this.stage.rig.pixelsPerUnit / this.stage.surface.toWorldLength(1);
+  }
+
+  private zoomOn(region: number, worldX: number, worldY: number): void {
+    const { rig } = this.stage;
+    this.sounds.whoosh();
+    const scale = TAP.comfortableRadiusPixels / this.radiusOnScreen(region);
+    rig.flyTo(worldX, worldY, rig.zoom * scale);
+  }
+
+  private refuse(region: number): void {
+    this.combo = 0;
+    this.stage.surface.showWrong(region);
+    this.sounds.wrong();
+    haptics.wrong();
+    this.palette.nudge(this.state.colorOf(region));
+  }
+
+  private paint(region: number, mapX: number, mapY: number): void {
+    const result = this.state.fill(region);
+    if (!result) return;
+    const { surface, data } = this.stage;
+    const world = surface.toWorldPoint(mapX, mapY);
+    const areaShare = data.regionMap.layout.regions[region]!.area / this.paintingArea;
+    const now = performance.now() / 1000;
+    this.combo = now - this.lastFillTime < TIMING.comboWindow ? this.combo + 1 : 0;
+    this.lastFillTime = now;
+
+    surface.paint(region, mapX, mapY);
+    this.sounds.fill(areaShare, this.combo);
+    this.celebrations.regionPainted(world.x, world.y, data.palette[result.color]!, areaShare);
+    this.celebrations.wakeScene(this.state.progress);
+    this.palette.setProgress(result.color, this.state.colorProgress(result.color));
+    this.corners.setProgress(this.state.progress);
+    this.guide.regionPainted();
+    this.save();
+
+    if (result.colorFinished) {
+      const pot = this.palette.finish(result.color);
+      this.celebrations.colorFinished(result.color, pot.x, pot.y);
+      this.guide.stopFollowing();
+      if (!result.paintingFinished) this.presentNextColor();
+    } else {
+      this.palette.bump(result.color);
+    }
+    if (result.paintingFinished) this.finish();
+  }
+
+  /** Shows the whole painting and the new star in the sky, then hands over the next color. */
+  private presentNextColor(): void {
+    const whilePainting = (seconds: number, action: () => void): void => void window.setTimeout(() => this.moment === "painting" && action(), seconds * 1000);
+    whilePainting(TIMING.nextColorDelay, () => this.showSelectedColor());
+    whilePainting(TIMING.colorFinishedPullBack, () => this.stage.rig.showWhole());
+  }
+
+  private finish(): void {
+    this.moment = "finishing";
+    this.stage.surface.selectColor(null);
+    this.palette.setVisible(false);
+    this.corners.setHomeVisible(false);
+    const later = (seconds: number, action: () => void): void => void this.finishTimers.push(window.setTimeout(action, seconds * 1000));
+    later(TIMING.finishPause, () => {
+      this.music.play("completion");
+      this.celebrations.paintingFinished();
+    });
+    later(TIMING.finishPause + TIMING.cardDelay, () => {
+      this.card.setVisible(true);
+      this.admire();
+    });
+  }
+
+  /** The finished painting in its living scene, free to look around. */
+  private admire(): void {
+    this.moment = "finished";
+    this.music.play("completion");
+    this.corners.setHomeVisible(true);
+    this.celebrations.setLight(1, TIMING.returnDuration);
+    this.celebrations.movePose(POSES.admire, TIMING.awakenDuration, "sine.inOut");
+  }
+
+  private toggleSound(): void {
+    this.isMuted = !this.isMuted;
+    setMuted(this.isMuted);
+    this.corners.setMuted(this.isMuted);
+    this.saves.saveSettings({ muted: this.isMuted });
+  }
+
+  private save(): void {
+    this.saves.savePainting(this.level.identifier, {
+      version: this.stage.data.regionMap.layout.version,
+      filledRegions: this.state.filledRegions(),
+      selectedColor: this.state.selectedColor,
+    });
+  }
+}

@@ -2,10 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0b1230" />
+    <meta name="description" content="Paint The Starry Night, one number at a time, under the sky that inspired it." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <title>Painted Atmospheres</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23123a6b'/%3E%3Cpath d='M20 6a10 10 0 1 0 6 14A8 8 0 0 1 20 6z' fill='%23f2b736'/%3E%3C/svg%3E" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b1230; }
+    </style>
   </head>
-  <body style="margin:0;background:#0b1230;overflow:hidden">
+  <body>
+    <canvas id="stage" aria-label="Painting canvas"></canvas>
+    <div id="interface"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
