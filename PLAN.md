@@ -265,7 +265,8 @@ Subtasks:
 - [x] Store names, chosen by the user: "Allegory" in English, "Allégorie" in French
 - [x] Store descriptions, in French and English (see "Store texts" below)
 - [x] App id, chosen by the user: `com.allegory.paintbynumber`. It cannot change once published
-- [ ] App icon, readable at small sizes, with the Android adaptive and themed versions and the iOS version (replaces the default one of Capacitor)
+- [x] App icon, chosen by the user among twelve: the Girl with a Pearl Earring on a background left to paint. Android adaptive and themed versions, web page, and the large ones for the stores in `store/icon`
+- [ ] Put `store/icon/app-store-1024.png` in the iOS project once it exists
 - [ ] Splash screen that leads into the title screen without a jump (replaces the default one of Capacitor)
 - [ ] Store images: screenshots of both paintings with short captions, in French and English, and the Google Play feature graphic
 - [ ] Motion design: a short trailer where a color is finished and the scene comes alive, with music from `CREDITS.md`, in the formats of Google Play and the App Store
