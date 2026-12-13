@@ -107,7 +107,7 @@ Subtasks:
 ### Milestone 2 — Core painting loop (no polish)
 
 - Show the painting as a canvas of numbered, uncolored regions.
-- Palette bar at the bottom; the most useful color is selected automatically.
+- Palette bar at the bottom; no color is selected on a new painting, and the bar rests on the first one.
 - Tap a region with the right color → it fills. Wrong color → gentle shake, no penalty.
 - Pinch to zoom, drag to pan, auto-zoom on tiny regions.
 - Save progress locally and resume.
@@ -200,7 +200,7 @@ The craft is shared, the art direction is made by hand for each painting.
 
 Design rules:
 
-- Each painting has one signature "wake up" idea that belongs to it alone (The Starry Night: each color lights a star).
+- Each painting has one signature "wake up" idea that belongs to it alone (The Starry Night: an empty field at night fills with Van Gogh's world; The Great Wave: a paper theatre sets its stage).
 - Composition, light, palette, motion and music are chosen for the painting, not inherited from the last one.
 - Rewards never move the camera or interrupt painting.
 - A few excellent paintings are better than a large catalog.
@@ -214,6 +214,7 @@ Subtasks:
 - [x] Take reference screenshots of The Starry Night before the refactor
 - [x] Turn stars, sky, mist, fireflies and lit windows into optional scene modules that each level picks from
 - [x] Let each level define what finishing a color awakens
+- [x] One finished scene per painting, the same for both cuts, split into at least as many distinct elements as the largest palette, and shared out between the colors
 - [x] Split the scenery script into shared brush tools and one composition script per painting
 - [x] Check against the references that The Starry Night looks and plays the same after the refactor
 - [x] Load, unload and switch paintings, each with its own saves

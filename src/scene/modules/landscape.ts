@@ -1,12 +1,19 @@
-import { Mesh, MirroredRepeatWrapping, PlaneGeometry, ShaderMaterial, type Texture } from "three";
+import { Mesh, MirroredRepeatWrapping, PlaneGeometry, ShaderMaterial, Vector3, type Texture } from "three";
 import type { LayerSettings } from "../../config/sceneConfig";
 import type { HomeView } from "../cameraRig";
+import { Entrance } from "../entrance";
 import { heightAtDepth, landscapeShare, mix, scaleAtDepth } from "../placement";
-import type { SceneModule, SceneMoment } from "../sceneModule";
+import type { SceneElement, SceneModule, SceneMoment } from "../sceneModule";
 
 /** Ground painted below the texture, as a share of its height, so camera moves never uncover the sky under it. */
 const GROUND_EXTENSION = 0.85;
+/** The meadow hides the rest of everything behind it: no need to draw more. */
+const FAR_GROUND_EXTENSION = 0.25;
+const MEADOW_DEPTH = 5;
 const SIDE_EXTENSION = 2;
+const PAINTING_SECONDS = 3;
+/** On a wide screen, the middle of a full width layer is hidden: the reward flies to its right side. */
+const VISIBLE_SIDE = 7.2;
 
 const LAYER_VERTEX_SHADER = /* glsl */ `
   varying vec2 vCoordinate;
@@ -25,6 +32,8 @@ const LAYER_FRAGMENT_SHADER = /* glsl */ `
   varying vec2 vCoordinate;
   varying vec2 vWorld;
   uniform sampler2D uStrokes;
+  uniform sampler2D uNoise;
+  uniform float uPresence;
   uniform vec3 uTint;
   uniform float uTime;
   uniform float uSway;
@@ -47,22 +56,31 @@ const LAYER_FRAGMENT_SHADER = /* glsl */ `
     vec3 color = stroke.rgb * uTint * mix(0.82, 1.12, uAwake) * (1.0 - 0.6 * min(below * 2.5, 1.0));
     float lanternLight = exp(-pow(distance(vWorld, uLantern) / max(uLanternReach, 0.001), 2.0)) * step(0.001, uLanternReach);
     color += stroke.rgb * vec3(1.9, 1.25, 0.5) * lanternLight * uFlicker;
-    gl_FragColor = vec4(color, stroke.a * uOpacity);
+    // It is painted in front of the player, patch after patch, from left to right.
+    float patches = texture2D(uNoise, vWorld * vec2(0.011, 0.034)).r * 0.75 + texture2D(uNoise, vWorld * vec2(0.05, 0.16)).r * 0.25;
+    float turn = patches * 0.7 + clamp(vCoordinate.x, 0.0, 1.0) * 0.3;
+    float painted = uPresence >= 1.0 ? 1.0 : 1.0 - smoothstep(uPresence - 0.04, uPresence, turn);
+    gl_FragColor = vec4(color, stroke.a * uOpacity * painted);
   }
 `;
 
 class LandscapeLayer {
   readonly mesh: Mesh<PlaneGeometry, ShaderMaterial>;
+  readonly entrance = new Entrance(PAINTING_SECONDS, "none");
+  private home: HomeView | null = null;
 
   constructor(
     readonly settings: LayerSettings,
     texture: Texture,
+    noise: Texture,
   ) {
     const material = new ShaderMaterial({
       vertexShader: LAYER_VERTEX_SHADER,
       fragmentShader: LAYER_FRAGMENT_SHADER,
       uniforms: {
         uStrokes: { value: texture },
+        uNoise: { value: noise },
+        uPresence: { value: 0 },
         uTint: { value: settings.tint },
         uTime: { value: 0 },
         uSway: { value: settings.sway },
@@ -78,14 +96,16 @@ class LandscapeLayer {
       depthWrite: false,
     });
     const geometry = new PlaneGeometry(1, 1);
-    if (settings.hasGround) {
-      const positions = geometry.getAttribute("position");
-      // Mirrored copies on both sides fill very wide screens.
+    const positions = geometry.getAttribute("position");
+    if (settings.hasGround || settings.isEndless) {
       texture.wrapS = MirroredRepeatWrapping;
       for (let corner = 0; corner < positions.count; corner++) positions.setX(corner, positions.getX(corner) * SIDE_EXTENSION);
+    }
+    if (settings.hasGround) {
       // The two last corners of a plane are the bottom ones.
-      positions.setY(2, -0.5 - GROUND_EXTENSION);
-      positions.setY(3, -0.5 - GROUND_EXTENSION);
+      const extension = settings.depth > MEADOW_DEPTH ? FAR_GROUND_EXTENSION : GROUND_EXTENSION;
+      positions.setY(2, -0.5 - extension);
+      positions.setY(3, -0.5 - extension);
     }
     this.mesh = new Mesh(geometry, material);
     this.mesh.frustumCulled = false;
@@ -93,6 +113,7 @@ class LandscapeLayer {
   }
 
   layout(home: HomeView): void {
+    this.home = home;
     const { portrait, landscape, depth, aspect, groundLine } = this.settings;
     const wide = landscapeShare(home);
     const scale = scaleAtDepth(home, depth);
@@ -102,6 +123,16 @@ class LandscapeLayer {
     const groundY = heightAtDepth(home, depth, mix(portrait.y, landscape.y, wide));
     this.mesh.position.x = mix(portrait.x, landscape.x, wide) * scale;
     this.mesh.position.y = groundY + (groundLine - 0.5) * height;
+  }
+
+  destination(): Vector3 {
+    const { portrait, landscape, depth, hasGround, isEndless } = this.settings;
+    const { home } = this;
+    if (!home) return new Vector3(0, 0, -depth);
+    const { x, y } = this.mesh.position;
+    if (!hasGround && !isEndless) return new Vector3(x, y, -depth);
+    const wide = landscapeShare(home);
+    return new Vector3(wide * VISIBLE_SIDE * scaleAtDepth(home, depth), heightAtDepth(home, depth, mix(portrait.y, landscape.y, wide)), -depth);
   }
 }
 
@@ -118,16 +149,20 @@ export interface Flame {
 const FLAME_DEPTH = 5;
 
 /** The painted world behind and in front of the canvas. */
-export class Landscape implements SceneModule {
+export class Landscape<Name extends string> implements SceneModule {
   readonly objects: Mesh[];
+  readonly elements: Record<Name, SceneElement & { mesh: Mesh }>;
   private readonly layers: LandscapeLayer[];
 
   constructor(
-    settings: LayerSettings[],
-    textures: Texture[],
+    settings: Record<Name, LayerSettings>,
+    textures: Record<Name, Texture>,
+    noise: Texture,
     private readonly flame: Flame | null = null,
   ) {
-    this.layers = settings.map((layer, index) => new LandscapeLayer(layer, textures[index]!));
+    const names = Object.keys(settings) as Name[];
+    this.layers = names.map((name) => new LandscapeLayer(settings[name], textures[name], noise));
+    this.elements = Object.fromEntries(names.map((name, index) => [name, this.layers[index]!])) as Record<Name, LandscapeLayer>;
     this.objects = this.layers.map((layer) => layer.mesh);
   }
 
@@ -143,15 +178,17 @@ export class Landscape implements SceneModule {
   update({ time, awake, zoom }: SceneMoment): void {
     const nearOpacity = 1 - Math.min(Math.max((zoom - 1.05) / 0.45, 0), 1);
     for (const layer of this.layers) {
-      const { uTime, uAwake, uOpacity, uFlicker } = layer.mesh.material.uniforms;
+      const { uTime, uAwake, uOpacity, uFlicker, uPresence } = layer.mesh.material.uniforms;
       uTime!.value = time;
       uAwake!.value = awake;
       uFlicker!.value = this.flame?.strength ?? 0;
       // Grass in front of the lens would cover the canvas.
-      if (layer.settings.hidesWhenZoomed) {
-        uOpacity!.value = nearOpacity;
-        layer.mesh.visible = nearOpacity > 0;
-      }
+      const opacity = layer.settings.hidesWhenZoomed ? nearOpacity : 1;
+      uOpacity!.value = opacity;
+      uPresence!.value = layer.entrance.presence;
+      layer.mesh.visible = layer.entrance.isVisible && opacity > 0;
+      const { spinPeriod } = layer.settings;
+      if (spinPeriod) layer.mesh.rotation.z = (time / spinPeriod) * Math.PI * 2;
     }
   }
 }

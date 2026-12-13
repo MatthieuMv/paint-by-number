@@ -1,12 +1,12 @@
-import gsap from "gsap";
 import { CustomBlending, DynamicDrawUsage, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, OneFactor, OneMinusSrcAlphaFactor, PlaneGeometry, ShaderMaterial, Vector3 } from "three";
 import { PAINTING_WIDTH } from "../../config/paintingConfig";
 import { STARS } from "../../config/sceneConfig";
 import { TIMING } from "../../config/timingConfig";
 import { createRandom } from "../../painting/noiseTexture";
 import type { HomeView } from "../cameraRig";
+import { Entrance } from "../entrance";
 import { heightAtDepth, landscapeShare, mix, scaleAtDepth } from "../placement";
-import type { Awakening, SceneMoment } from "../sceneModule";
+import type { SceneElement, SceneModule, SceneMoment } from "../sceneModule";
 
 const SEED = 1853;
 const PLACEMENT_ATTEMPTS = 400;
@@ -90,7 +90,8 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec4 small = vec4(vec3(0.86, 0.92, 1.0) * pow(1.0 - radius, 2.5) * light, 0.0);
     vec4 color = mix(small, great, vNature.y);
     color = mix(color, moon * mix(0.5, 1.0, light), vNature.z);
-    gl_FragColor = color * twinkle;
+    // Nothing at all before it is lit.
+    gl_FragColor = color * twinkle * smoothstep(0.0, 0.15, vLight);
   }
 `;
 
@@ -101,21 +102,35 @@ interface Star {
   size: number;
 }
 
-/** Small stars, one great star per palette color, and the moon. Finishing a color lights its star. */
-export class Stars implements Awakening {
+/** Stars that light up together. */
+interface Group extends SceneElement {
+  first: number;
+  count: number;
+}
+
+const DUST_SECONDS = 4;
+
+/** Great stars in groups, a dust of small stars, and the moon. Each group is one element of the scene. */
+export class Stars implements SceneModule {
   readonly objects: Mesh[];
+  readonly groups: SceneElement[];
+  readonly dust: SceneElement;
+  readonly moon: SceneElement;
+  private readonly all: Group[];
   private readonly mesh: Mesh<InstancedBufferGeometry, ShaderMaterial>;
   private readonly lights: Float32Array<ArrayBuffer>;
+  private readonly brightness: Float32Array;
   private readonly places: InstancedBufferAttribute;
   private readonly lightAttribute: InstancedBufferAttribute;
-  private readonly moonIndex: number;
+  private readonly greatCount: number;
 
   constructor(
-    private readonly greatCount: number,
+    groupSizes: readonly number[],
     private readonly paintingHeight: number,
   ) {
-    this.moonIndex = greatCount;
-    const total = greatCount + 1 + STARS.smallCount;
+    this.greatCount = groupSizes.reduce((total, size) => total + size, 0);
+    const moonIndex = this.greatCount;
+    const total = this.greatCount + 1 + STARS.smallCount;
     const random = createRandom(SEED);
     const geometry = new InstancedBufferGeometry();
     const quad = new PlaneGeometry(1, 1);
@@ -123,9 +138,10 @@ export class Stars implements Awakening {
     geometry.setAttribute("position", quad.getAttribute("position"));
     const natures = new Float32Array(total * 3);
     this.lights = new Float32Array(total);
+    this.brightness = new Float32Array(total);
     for (let index = 0; index < total; index++) {
-      natures.set([random(), index <= greatCount ? 1 : 0, index === this.moonIndex ? 1 : 0], index * 3);
-      this.lights[index] = index <= greatCount ? STARS.sleepingLight : 0.3 + random() * 0.7;
+      natures.set([random(), index <= moonIndex ? 1 : 0, index === moonIndex ? 1 : 0], index * 3);
+      this.brightness[index] = index <= moonIndex ? 1 : 0.3 + random() * 0.7;
     }
     this.places = new InstancedBufferAttribute(new Float32Array(total * 3), 3);
     this.lightAttribute = new InstancedBufferAttribute(this.lights, 1);
@@ -149,6 +165,23 @@ export class Stars implements Awakening {
     this.mesh.frustumCulled = false;
     this.mesh.position.z = -STARS.depth;
     this.objects = [this.mesh];
+
+    let first = 0;
+    const groups = groupSizes.map((count) => {
+      const group = this.createGroup(first, count, TIMING.starIgniteDuration, "elastic.out(1, 0.45)");
+      first += count;
+      return group;
+    });
+    const moon = this.createGroup(moonIndex, 1, TIMING.starIgniteDuration * 2, "power2.out");
+    const dust = this.createGroup(moonIndex + 1, STARS.smallCount, DUST_SECONDS, "none");
+    this.groups = groups;
+    this.moon = moon;
+    this.dust = dust;
+    this.all = [...groups, moon, dust];
+  }
+
+  private createGroup(first: number, count: number, seconds: number, ease: string): Group {
+    return { first, count, entrance: new Entrance(seconds, ease), destination: () => new Vector3(this.places.getX(first), this.places.getY(first), -STARS.depth) };
   }
 
   layout(home: HomeView): void {
@@ -194,9 +227,8 @@ export class Stars implements Awakening {
     };
 
     const great: Star[] = [];
-    const crowding = Math.min(Math.sqrt(STARS.airyCount / this.greatCount), 1);
     for (let index = 0; index < this.greatCount; index++) {
-      const size = mix(...STARS.greatSize, random()) * mix(home.height * 0.8, home.height * 1.05, wide) * crowding;
+      const size = mix(...STARS.greatSize, random()) * mix(home.height * 0.8, home.height * 1.05, wide);
       const star = findPlace(size, home.height);
       great.push(star);
       placed.push(star);
@@ -205,30 +237,11 @@ export class Stars implements Awakening {
     return [...great, moon, ...small];
   }
 
-  destination(index: number): Vector3 {
-    return new Vector3(this.places.getX(index), this.places.getY(index), -STARS.depth);
-  }
-
-  restore(earnedColors: readonly number[], isMoonEarned: boolean): void {
-    for (let index = 0; index < this.greatCount; index++) this.setLight(index, earnedColors.includes(index) ? 1 : STARS.sleepingLight);
-    this.setLight(this.moonIndex, isMoonEarned ? 1 : 0.35);
-  }
-
-  awaken(index: number): void {
-    const value = { light: this.lights[index]! };
-    gsap.to(value, { light: 1, duration: TIMING.starIgniteDuration, ease: "elastic.out(1, 0.45)", onUpdate: () => this.setLight(index, value.light) });
-  }
-
-  paintingFinished(): void {
-    this.awaken(this.moonIndex);
-  }
-
   update({ time }: SceneMoment): void {
     this.mesh.material.uniforms.uTime!.value = time;
-  }
-
-  private setLight(index: number, light: number): void {
-    this.lights[index] = light;
+    for (const { first, count, entrance } of this.all) {
+      for (let index = first; index < first + count; index++) this.lights[index] = entrance.presence * this.brightness[index]!;
+    }
     this.lightAttribute.needsUpdate = true;
   }
 }

@@ -77,6 +77,32 @@ def cut_from_sky(line: np.ndarray, outline: list[tuple[float, float]], reach: in
     return shape == np.bincount(shape[surely_inside]).argmax()
 
 
+def fill_shapes(size: tuple[int, int], shapes: list[np.ndarray]) -> np.ndarray:
+    """Every pixel covered by one of the polygons."""
+    covered = np.zeros(size, np.uint8)
+    for points in shapes:
+        cv2.fillPoly(covered, [np.round(points).astype(np.int32)], 1)
+    return covered > 0
+
+
+def wash_away(inks: np.ndarray, outline: np.ndarray, background: list[int], gap: int) -> np.ndarray:
+    """What is left inside an outline once the background has been washed away from its edges, without crossing a line."""
+    washable = np.isin(inks, background) | ~outline
+    brush = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (gap, gap))
+    # A wide brush cannot leak through the gaps of a worn line.
+    reachable, _ = ndimage.label(cv2.erode(washable.astype(np.uint8), brush, borderValue=1))
+    outside = np.isin(reachable, np.setdiff1d(np.unique(reachable[~outline]), 0))
+    outside = ndimage.binary_dilation(outside, iterations=gap // 2 + 1, mask=washable)
+    return outline & ~outside
+
+
+def keep_large(shape: np.ndarray, smallest: int) -> np.ndarray:
+    """Drops the scraps that float around a shape."""
+    pieces, count = ndimage.label(shape, np.ones((3, 3)))
+    sizes = ndimage.sum_labels(shape, pieces, np.arange(count + 1))
+    return (sizes >= smallest)[pieces] & shape
+
+
 def print_flat(inks: np.ndarray, colors: list[Color], softness: float) -> np.ndarray:
     """Prints the inks in new flat colors, with clean edges."""
     weights = np.stack([ndimage.gaussian_filter((inks == ink).astype(np.float32), softness) for ink in range(len(colors))])

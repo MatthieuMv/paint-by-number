@@ -12,7 +12,7 @@ export class Guide {
   constructor(
     private readonly stage: Stage,
     private readonly currentState: () => GameState,
-    private readonly handlers: { onAttract(worldX: number, worldY: number): void; onMove(): void },
+    private readonly handlers: { onAttract(worldX: number, worldY: number): void; onMove(): void; onNoColor(): void },
   ) {}
 
   touched(): void {
@@ -30,7 +30,8 @@ export class Guide {
     if (this.sinceTouch > this.nextCall) {
       this.nextCall += IDLE_REPEAT;
       const region = this.nearestRegion();
-      if (region !== null) {
+      if (region === null) this.handlers.onNoColor();
+      else {
         const point = this.labelPoint(region);
         this.handlers.onAttract(point.x, point.y);
       }

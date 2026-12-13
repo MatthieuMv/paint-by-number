@@ -67,6 +67,8 @@ export class PaletteBar {
       button.setAttribute("aria-pressed", String(index === color));
     });
     if (color !== null) this.center(color);
+    // A new painting: the tray shows its first pots.
+    else this.track.scrollTo({ left: 0, behavior: "smooth" });
   }
 
   setProgress(color: number, progress: number): void {

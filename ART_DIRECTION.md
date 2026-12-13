@@ -5,7 +5,7 @@ The craft is shared: brush tools, scene modules, sounds. The art direction is ma
 
 ## Rules
 
-1. **One signature idea.** Each painting wakes up in a way that belongs to it alone. In The Starry Night, each color lights a star. If the idea would also work for another painting, it is not the right one yet.
+1. **One signature idea.** Each painting wakes up in a way that belongs to it alone. In The Starry Night, the empty field fills with Van Gogh's world, stroke by stroke. In The Great Wave, a paper theatre sets its stage. If the idea would also work for another painting, it is not the right one yet.
 2. **Nothing is inherited by default.** Composition, light, palette, motion and music are chosen for the painting. A module is used because the brief asks for it, not because it exists.
 3. **The scene speaks the language of the painter.** Thick strokes for Van Gogh, flat color and cut lines for Hokusai. The world around the canvas is drawn the way the canvas is.
 4. **Rewards never move the camera or interrupt painting.** They happen around the player, who is free to miss them.
@@ -33,7 +33,9 @@ The craft is shared: brush tools, scene modules, sounds. The art direction is ma
 **Palette:** the three or four colors that carry the scene, and the one accent.
 **Depth layers:** from far to near, on a phone and on a wide screen.
 **What holds the painting:** easel, wall, table, something from its world.
-**Signature idea:** what finishing a color awakens.
+**Signature idea:** how the world arrives, color after color.
+
+**Elements:** the finished scene first, the same for both cuts. Then its list of elements, in order, at least as many as the largest palette. Each one is a different thing. Begin almost empty, keep large things for single colors (a mountain, a sky, a sea), and alternate large and small, near and far. More of the same is not an element.
 **The finished painting:** how it comes alive.
 **What moves, and how:** rhythm, direction, speed. What stays still.
 **Music and ambience:** piece, instruments, source and license.

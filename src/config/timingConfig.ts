@@ -9,6 +9,8 @@ export const TIMING = {
   awakenDuration: 5,
   cardDelay: 4.6,
   rewardFlightDuration: 1.25,
+  /** Between two sparks, when a color brings several things. */
+  rewardInterval: 0.7,
   starIgniteDuration: 1.4,
   nextColorDelay: 0.55,
 };

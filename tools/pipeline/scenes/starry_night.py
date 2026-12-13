@@ -1,4 +1,4 @@
-"""The scenery of The Starry Night: sky, hills, village, cypress and grass, all in thick strokes.
+"""The scenery of The Starry Night, all in thick strokes: sky, land, village, and things from other paintings of those years.
 
     python -m scenes.starry_night
 """
@@ -102,10 +102,13 @@ def paint_hill(canvas: BrushCanvas, line: np.ndarray, low: tuple, high: tuple, s
 
 
 def paint_hills() -> None:
-    canvas = BrushCanvas(2048, 620, (20, 44, 88), 21)
+    """Two pictures, because they arrive one after the other: the Alpilles far away, and the hills in front."""
+    canvas = BrushCanvas(2048, 480, (20, 44, 88), 21)
     paint_hill(canvas, ridge(2048, 190, [(62, 5.2, 2.2), (34, 11, 0.4), (10, 31, 1)]), (24, 52, 104), (78, 128, 176), 60, 10, 0.5)
-    paint_hill(canvas, ridge(2048, 300, [(54, 4.1, 0.2), (26, 13, 2.1), (8, 37, 0)]), (17, 42, 86), (52, 98, 148), 56, 9, 0.7)
-    paint_hill(canvas, ridge(2048, 420, [(30, 6.3, 1.2), (14, 17, 0.3)]), (14, 36, 62), (44, 92, 110), 48, 9, 0.3)
+    save_picture(OUTPUT / "mountains.webp", canvas.rgb, canvas.alpha)
+    canvas = BrushCanvas(2048, 420, (17, 42, 86), 22)
+    paint_hill(canvas, ridge(2048, 110, [(54, 4.1, 0.2), (26, 13, 2.1), (8, 37, 0)]), (17, 42, 86), (52, 98, 148), 56, 9, 0.7)
+    paint_hill(canvas, ridge(2048, 230, [(30, 6.3, 1.2), (14, 17, 0.3)]), (14, 36, 62), (44, 92, 110), 48, 9, 0.3)
     save_picture(OUTPUT / "hills.webp", canvas.rgb, canvas.alpha)
 
 
@@ -178,16 +181,193 @@ def paint_village() -> None:
             y = ground[column] + offset + canvas.generator.uniform(-8, 8)
             if canvas.generator.uniform() < 0.4:
                 paint_tree(canvas, x, y + 6, 74 * scale)
-            elif not (row == 0 and abs(x - 1180) < 150):
+            else:
                 paint_house(canvas, x, y, canvas.generator.uniform(62, 96) * scale, canvas.generator.uniform(30, 40) * scale, walls[canvas.generator.integers(4)], roofs[canvas.generator.integers(5)], windows, scale)
-            if row == 0 and abs(x - 1180) < step / 2:
-                paint_church(canvas, 1180, y + 26, windows)
             x += step * canvas.generator.uniform(0.7, 1.15)
     for _ in range(26):
         x = canvas.generator.uniform(20, 2028)
         paint_tree(canvas, x, ground[int(x)] + canvas.generator.uniform(232, 330), canvas.generator.uniform(70, 120))
     save_picture(OUTPUT / "village.webp", canvas.rgb, canvas.alpha)
-    (OUTPUT / "village.json").write_text(json.dumps({"windows": windows}))
+    church = BrushCanvas(300, 320, (14, 34, 52), 34)
+    church_windows: list[list[float]] = []
+    paint_church(church, 170, 300, church_windows)
+    save_picture(OUTPUT / "church.webp", church.rgb, church.alpha)
+    (OUTPUT / "village.json").write_text(json.dumps({"village": windows, "church": church_windows}))
+
+
+def paint_grove() -> None:
+    """A row of olive trees on a low rise. He painted them all that summer, close to the asylum."""
+    canvas = BrushCanvas(2048, 460, (18, 42, 54), 35)
+    ground = ridge(2048, 190, [(20, 6.1, 1.4), (9, 17, 0.2)])
+    paint_hill(canvas, ground, (22, 50, 62), (70, 112, 108), 46, 8, 0.1)
+    for x in np.sort(canvas.generator.uniform(10, 2038, 30)):
+        size = canvas.generator.uniform(90, 150)
+        base = ground[int(x)] + canvas.generator.uniform(4, 60)
+        trunk = [(x, base + 6), (x - 5, base - size * 0.2), (x + 4, base - size * 0.42)]
+        canvas.stroke(np.array(trunk, np.float32), np.array([44, 40, 44], np.float32), size * 0.11)
+        paint_tree(canvas, x, base - size * 0.2, size)
+    save_picture(OUTPUT / "grove.webp", canvas.rgb, canvas.alpha)
+
+
+def paint_swirl(name: str, size: int, spin: int, seed: int) -> None:
+    """The great spiral of the painting: two pale arms that roll into each other."""
+    canvas = BrushCanvas(size, size, (70, 120, 170), seed)
+    middle = size / 2
+    tones = gradient_color([(0.0, (34, 78, 142)), (0.35, (66, 122, 176)), (0.6, (132, 178, 196)), (0.82, (206, 220, 190)), (1.0, (244, 232, 160))])
+    twist = 8.4
+
+    def direction(x: float, y: float) -> float:
+        return np.arctan2(y - middle, x - middle) + spin * (np.pi / 2 + 0.3)
+
+    for length, width, count in ((90, 15, 900), (66, 9, 1500), (44, 5, 700)):
+        for _ in range(count):
+            distance = canvas.generator.uniform(0.02, 1) ** 0.6
+            angle = canvas.generator.uniform(0, 2 * np.pi)
+            arm = 0.5 + 0.5 * np.cos(2 * (angle - spin * (np.log(distance + 0.12) * twist * 0.5)))
+            # The arms thin out, so the spiral has no round edge.
+            if canvas.generator.uniform() > (1.15 - distance) * (0.25 + arm) * 1.5 or distance * (1.1 - 0.25 * arm) > 0.86:
+                continue
+            x, y = middle + np.cos(angle) * distance * middle, middle + np.sin(angle) * distance * middle
+            light = np.clip(arm * 0.85 + (1 - distance) * 0.25 + canvas.generator.normal(0, 0.1), 0, 1)
+            canvas.stroke(canvas.trace(x, y, length * (0.45 + distance * 0.7), direction), tones(light), width * (0.6 + 0.5 * distance))
+    save_picture(OUTPUT / f"{name}.webp", canvas.rgb, canvas.alpha)
+
+
+def paint_dawn() -> None:
+    """The long pale band that runs above the mountains in the painting."""
+    width, height = 2048, 420
+    canvas = BrushCanvas(width, height, (150, 180, 170), 52)
+    tones = gradient_color([(0.0, (52, 104, 158)), (0.4, (124, 172, 186)), (0.75, (206, 216, 170)), (1.0, (246, 232, 168))])
+    line = lambda x: height * 0.55 + 46 * np.sin(x / width * 5 * np.pi / 2 + 0.6) + 20 * np.sin(x / width * 17)
+    slope = lambda x: np.arctan((line(x + 8) - line(x - 8)) / 16)
+    for length, thickness, count in ((150, 15, 900), (110, 9, 1500), (70, 5, 700)):
+        for _ in range(count):
+            x, offset = canvas.generator.uniform(-40, width), canvas.generator.normal(0, 0.34)
+            if abs(offset) > 0.8:
+                continue
+            light = np.clip(1 - abs(offset) * 1.5 + canvas.generator.normal(0, 0.12), 0, 1)
+            canvas.stroke(canvas.trace(x, line(x) + offset * height * 0.5, length, lambda px, _: slope(px)), tones(light), thickness)
+    save_picture(OUTPUT / "dawn.webp", canvas.rgb, canvas.alpha)
+
+
+def paint_smoke() -> None:
+    """Smoke of a chimney, in short curls."""
+    canvas = BrushCanvas(260, 520, (120, 146, 176), 53)
+    center = lambda share: 120 + 46 * share * np.sin(share * 7.5) + 40 * share**2
+    for share in np.sort(canvas.generator.uniform(0, 1, 170)):
+        spread = 5 + 46 * share
+        x, y = center(share) + canvas.generator.uniform(-spread, spread), 506 - share * 470
+        turn = canvas.generator.uniform(0.5, 1.2) * (1 if canvas.generator.uniform() < 0.5 else -1)
+        points = [(x + np.sin(step * turn * 0.5) * spread * 0.34, y - step * (3 + 4 * share)) for step in range(6)]
+        canvas.tapered_stroke(np.array(points, np.float32), np.array([120, 146, 176]) * canvas.generator.uniform(0.62, 1.2), 5 + 9 * share)
+    save_picture(OUTPUT / "smoke.webp", canvas.rgb, canvas.alpha)
+
+
+def paint_haystacks() -> None:
+    """Two stacks of wheat, sheaf upon sheaf."""
+    canvas = BrushCanvas(900, 480, (120, 90, 40), 54)
+    for x, base, width, height in ((300, 452, 330, 330), (650, 462, 270, 250)):
+        for level in np.sort(canvas.generator.uniform(0, 1, 1150)):
+            half = width / 2 * np.sqrt(max(1 - level**2.2, 0)) * (0.86 + 0.14 * np.cos(level * 3))
+            side = canvas.generator.uniform(-1, 1)
+            top = np.array([x + side * half, base - level * height], np.float32)
+            points = np.array([top + [side * step * 3.2, step * 9] for step in range(6)], np.float32)
+            light = np.clip(0.52 - side * 0.34 + canvas.generator.normal(0, 0.16), 0, 1)
+            canvas.tapered_stroke(points, np.array([70, 56, 34]) + (np.array([238, 190, 92]) - np.array([70, 56, 34])) * light, 10)
+    save_picture(OUTPUT / "haystacks.webp", canvas.rgb, canvas.alpha)
+
+
+def paint_irises() -> None:
+    """Irises of the asylum garden, painted the month before The Starry Night."""
+    width, height = 1100, 760
+    canvas = BrushCanvas(width, height, (24, 60, 48), 55)
+    blades = [(canvas.generator.uniform(40, width - 40), canvas.generator.uniform(0.45, 0.9)) for _ in range(170)]
+    for x, reach in sorted(blades, key=lambda blade: -blade[1]):
+        lean = canvas.generator.normal(0, 0.24)
+        length = height * reach
+        points = [(x + lean * length * (step / 9) ** 1.7, height + 10 - length * step / 9) for step in range(10)]
+        green = np.array([30, 78, 62]) + (np.array([112, 160, 110]) - np.array([30, 78, 62])) * canvas.generator.uniform(0, 1) ** 1.6
+        canvas.tapered_stroke(np.array(points, np.float32), green, canvas.generator.uniform(15, 28))
+    flowers = [(130, 250), (270, 150), (400, 290), (520, 110), (640, 250), (770, 160), (880, 300), (985, 220), (210, 400), (560, 420), (830, 440)]
+    for x, y in flowers:
+        canvas.stroke(np.array([(x + 6, y + 190), (x + 2, y + 90), (x, y + 10)], np.float32), np.array([66, 120, 82], np.float32), 10)
+        size = canvas.generator.uniform(62, 84)
+        # Three petals that fall, three that stand.
+        for angle in (2.75, 0.4, 1.57, -2.25, -0.9, -1.57):
+            falls = np.sin(angle) > -0.5
+            tone = np.array([74, 78, 176]) if falls else np.array([118, 122, 212])
+            for spread in np.linspace(-0.42, 0.42, 7):
+                reach = size * (1 - abs(spread) * 0.7) * canvas.generator.uniform(0.88, 1.08)
+                bend = 0.55 * (1 if np.cos(angle) >= 0 else -1) * (1 if falls else -0.5)
+                points = [(x + np.cos(angle + spread + bend * step / 6) * reach * step / 6, y + np.sin(angle + spread + bend * step / 6) * reach * step / 6) for step in range(7)]
+                canvas.tapered_stroke(np.array(points, np.float32)[::-1], tone * canvas.generator.uniform(0.75, 1.25), 15)
+        canvas.stroke(np.array([(x - 8, y + 2), (x, y + 8), (x + 9, y + 3)], np.float32), np.array([240, 186, 70], np.float32), 10)
+    # The stems sink into the dark of the meadow, whatever grows around them.
+    sinking = np.clip((height * 0.97 - np.arange(height)) / (height * 0.36), 0, 1)[:, None]
+    rgb = np.array([16, 38, 34]) + (canvas.rgb - np.array([16, 38, 34])) * (0.25 + 0.75 * sinking[..., None])
+    save_picture(OUTPUT / "irises.webp", rgb.round().astype(np.uint8), (canvas.alpha * sinking**0.8).round().astype(np.uint8))
+
+
+def paint_poppies() -> None:
+    """Dabs of red over the grass."""
+    canvas = BrushCanvas(2048, 300, (170, 50, 34), 56)
+    for depth in np.sort(canvas.generator.uniform(0, 1, 130)):
+        x, y, size = canvas.generator.uniform(10, 2038), 50 + depth * 220, 9 + 13 * depth
+        canvas.tapered_stroke(np.array([(x, y + size * 2.6), (x + 2, y + size), (x + 1, y)], np.float32), np.array([48, 84, 54], np.float32), 4 + depth * 3)
+        for _ in range(4):
+            angle = canvas.generator.uniform(0, np.pi)
+            reach = np.array([np.cos(angle), np.sin(angle) * 0.6]) * size * 0.7
+            center = np.array([x, y]) + canvas.generator.normal(0, size * 0.2, 2)
+            canvas.stroke(np.array([center - reach, center, center + reach], np.float32), np.array([206, 62, 40]) * canvas.generator.uniform(0.75, 1.25), size * 0.8)
+    save_picture(OUTPUT / "poppies.webp", canvas.rgb, canvas.alpha)
+
+
+def paint_chair() -> None:
+    """His yellow chair with the straw seat, and the straw hat he wore to paint outdoors."""
+    canvas = BrushCanvas(560, 860, (150, 110, 46), 57)
+    wood, shade = np.array([214, 164, 70], np.float32), np.array([150, 104, 46], np.float32)
+    outline = np.array([54, 62, 60], np.float32)
+
+    def beam(start: tuple, end: tuple, width: float, tone: np.ndarray) -> None:
+        line = np.linspace(start, end, 6).astype(np.float32)
+        canvas.stroke(line, outline, width + 9)
+        for offset in (-0.28, 0.02, 0.3):
+            canvas.stroke(line + [width * offset, width * offset * 0.4], tone * canvas.generator.uniform(0.86, 1.12), width * 0.5)
+
+    beam((168, 470), (150, 800), 26, shade)
+    beam((404, 452), (424, 770), 26, shade)
+    beam((160, 690), (418, 672), 16, shade)
+    for level, rise in ((120, 0), (232, 4), (344, 8)):
+        beam((170, level + 12 - rise), (398, level - rise), 30, wood)
+    beam((166, 40), (170, 480), 30, wood)
+    beam((396, 26), (402, 462), 30, wood)
+    beam((82, 566), (68, 842), 32, wood)
+    beam((476, 560), (500, 836), 32, wood)
+    beam((76, 730), (492, 724), 18, wood)
+    seat = np.array([(150, 462), (412, 448), (496, 572), (62, 586)], np.int32)
+    cv2.fillPoly(canvas.rgb, [seat], (196, 150, 66))
+    cv2.fillPoly(canvas.alpha, [seat], 255)
+    middle = np.array([280, 520], np.float32)
+    for _ in range(420):
+        # Straw is woven from each side towards the middle.
+        side = canvas.generator.integers(4)
+        first, second = seat[side].astype(np.float32), seat[(side + 1) % 4].astype(np.float32)
+        along, inwards = canvas.generator.uniform(0, 0.8), canvas.generator.uniform(0, 0.94)
+        points = [(first + (second - first) * (along + step * 0.04)) * (1 - inwards) + middle * inwards for step in range(6)]
+        canvas.stroke(np.array(points, np.float32), np.array([218, 176, 92]) * canvas.generator.uniform(0.66, 1.2), 6)
+    for start, end in zip(seat, np.roll(seat, -1, axis=0)):
+        canvas.stroke(np.linspace(start, end, 5).astype(np.float32), outline, 7)
+    # The hat: a wide brim, a low crown and a dark ribbon.
+    for radius in np.linspace(112, 8, 16):
+        turn = np.linspace(0, 2 * np.pi, 26)
+        ring = np.stack([276 + radius * np.cos(turn), 508 + radius * 0.34 * np.sin(turn)], axis=1)
+        canvas.stroke(ring.astype(np.float32), np.array([240, 206, 122]) * canvas.generator.uniform(0.78, 1.08), 9)
+    for level in np.linspace(0, 1, 9):
+        half = 62 * (1 - level**3 * 0.45)
+        arc = np.linspace(0, np.pi, 12)
+        tone = np.array([60, 66, 92]) if level < 0.2 else np.array([246, 212, 128]) * canvas.generator.uniform(0.84, 1.06)
+        canvas.stroke(np.stack([276 + half * np.cos(arc), 500 - level * 56 + half * 0.26 * np.sin(arc)], axis=1).astype(np.float32), tone, 10)
+    save_picture(OUTPUT / "chair.webp", canvas.rgb, canvas.alpha)
 
 
 def paint_cypress() -> None:
@@ -257,7 +437,17 @@ if __name__ == "__main__":
         paint_skies()
     paint_hills()
     paint_village()
+    paint_grove()
+    paint_swirl("swirl", 900, 1, 50)
+    paint_swirl("small-swirl", 620, -1, 51)
+    paint_dawn()
+    paint_smoke()
+    paint_haystacks()
+    paint_irises()
+    paint_poppies()
+    paint_chair()
     paint_cypress()
+    paint_grass("wheat.webp", 420, 5200, 96, 9, (74, 58, 34), (214, 166, 76), 110, 73)
     paint_grass("meadow.webp", 640, 9000, 84, 8, (12, 30, 32), (64, 108, 72), 96, 71)
     paint_grass("foreground.webp", 560, 2400, 210, 13, (6, 16, 20), (36, 70, 54), 270, 72)
     paint_wood()

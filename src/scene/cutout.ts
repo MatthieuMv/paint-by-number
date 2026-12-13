@@ -41,7 +41,6 @@ interface CutoutOptions {
   depth: number;
   /** Continues below the picture by this many times its height. */
   extension?: number;
-  isMirrored?: boolean;
 }
 
 /** A flat picture cut out of paper and stood up in the scene, like theatre scenery. Its origin is the middle of its foot. */
@@ -64,7 +63,7 @@ export class Cutout {
         uPicture: { value: picture },
         uNoise: { value: noise },
         uOpacity: { value: 1 },
-        uRepeat: { value: options.isMirrored ? [-1, 1] : [1, 0] },
+        uRepeat: { value: [1, 0] },
         uPaperScale: { value: [1, 1] },
       },
       transparent: true,
@@ -76,13 +75,17 @@ export class Cutout {
     drawInDepthOrder(this.mesh);
   }
 
-  /** Repeats the picture sideways, for rows that are wider than their picture. */
-  repeat(times: number): void {
+  set isMirrored(isMirrored: boolean) {
+    this.mesh.material.uniforms.uRepeat!.value = isMirrored ? [-1, 1] : [1, 0];
+  }
+
+  /** Repeats the picture sideways, for rows that are wider than their picture. The offset counts in pictures. */
+  repeat(times: number, offset: number): void {
     const { uRepeat, uPicture } = this.mesh.material.uniforms;
     const picture = uPicture!.value as Texture;
     picture.wrapS = RepeatWrapping;
     picture.wrapT = ClampToEdgeWrapping;
-    uRepeat!.value = [times, 0];
+    uRepeat!.value = [times, offset];
   }
 
   set opacity(opacity: number) {

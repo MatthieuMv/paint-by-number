@@ -1,10 +1,10 @@
-import gsap from "gsap";
-import { InstancedBufferAttribute, InstancedBufferGeometry, Mesh, PlaneGeometry, ShaderMaterial, Vector2, type Texture } from "three";
+import { InstancedBufferAttribute, InstancedBufferGeometry, Mesh, PlaneGeometry, ShaderMaterial, Vector2, Vector3, type Texture } from "three";
 import { createRandom } from "../../painting/noiseTexture";
 import type { HomeView } from "../cameraRig";
 import { drawInDepthOrder } from "../cutout";
+import { Entrance } from "../entrance";
 import { heightAtDepth, landscapeShare, mix, scaleAtDepth } from "../placement";
-import type { SceneModule, SceneMoment } from "../sceneModule";
+import type { SceneElement, SceneModule, SceneMoment } from "../sceneModule";
 
 const COUNT = 34;
 const SEED = 1831;
@@ -57,7 +57,8 @@ export interface PloverPath {
 }
 
 /** The foam of the great wave flies off as small birds, once the painting is finished. */
-export class Plovers implements SceneModule {
+export class Plovers implements SceneModule, SceneElement {
+  readonly entrance = new Entrance(TAKE_OFF_SECONDS, "power1.in");
   readonly objects: Mesh[];
   private readonly mesh: Mesh<InstancedBufferGeometry, ShaderMaterial>;
 
@@ -102,19 +103,15 @@ export class Plovers implements SceneModule {
     uSize!.value = mix(portrait.size, landscape.size, wide) * scale;
   }
 
-  /** Shows the flock, or none of it, without any transition. */
-  setFlying(isFlying: boolean): void {
-    gsap.killTweensOf(this.mesh.material.uniforms.uPresence!);
-    this.mesh.material.uniforms.uPresence!.value = isFlying ? 1 : 0;
-  }
-
-  takeOff(): void {
-    gsap.to(this.mesh.material.uniforms.uPresence!, { value: 1, duration: TAKE_OFF_SECONDS, ease: "power1.in" });
+  destination(): Vector3 {
+    const { x, y } = this.mesh.material.uniforms.uStart!.value as Vector2;
+    return new Vector3(x, y, -DEPTH);
   }
 
   update({ time }: SceneMoment): void {
     const { uTime, uPresence } = this.mesh.material.uniforms;
     uTime!.value = time;
-    this.mesh.visible = uPresence!.value > 0;
+    uPresence!.value = this.entrance.presence;
+    this.mesh.visible = this.entrance.isVisible;
   }
 }

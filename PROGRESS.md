@@ -8,8 +8,9 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - Caddy already proxies `https://test.moinvaziri.fr` to port 3000, so that host is used for phone tests.
 - Android test builds are made on the VPS and installed with adb through Tailscale (`bun run deploy:android`, see `README.md`). Each phone is paired once; its port changes, so the command scans for it. The Capacitor CLI runs with bun, so Node.js is not needed. Capacitor stays on version 8 like the plugins. The app id is `fr.moinvaziri.paintedatmospheres`; it cannot change once published on Google Play.
 - A painted region first shows its flat palette color, then dries into the real brush strokes of the painting.
-- The scene wakes up with progress: each finished color lights one star, then windows and fireflies follow.
-- The camera never moves on to the next region by itself (removed on user request). Tapping the selected color again shows one. It does not pull back when a color is finished either (play test feedback): the star lights up without interrupting the player. A round trip (out to the star, then back to the same spot) was play tested too: nice the first times, annoying once repeated. Do not bring it back.
+- The scene starts almost empty, and each finished color brings something new into it (play test feedback: one star or one wave per color was repetitive). Both cuts end with the same scene. Its elements are listed in order in `src/levels/<name>/scene.ts` and shared out between the colors by `src/scene/unfolding.ts`, so a smaller palette brings more per color. A unit test checks that no color is left without one.
+- No color is selected on a new painting (play test feedback). A tap on the canvas then shows which pot it needs, and the first pot nods when nothing happens.
+- The camera never moves on to the next region by itself (removed on user request). Tapping the selected color again shows one. It does not pull back when a color is finished either (play test feedback): the scene changes without interrupting the player. A round trip (out to the star, then back to the same spot) was play tested too: nice the first times, annoying once repeated. Do not bring it back.
 - Press and hold, then drag, paints every matching region under the finger.
 - The scenery is painted by code (`tools/pipeline/scenes/starry_night.py`) instead of being cut out of the painting.
 - The region map is decoded by our own small PNG reader: browsers may alter pixel values, which would change region numbers.
@@ -24,11 +25,11 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - Comfort settings (colorblind mode, number size, reduced motion) open from the title screen. Reduced motion follows the device until the player chooses. Everything that moves by itself reads the scene clock (`sceneTime` in `src/scene/stage.ts`), which stands still in that mode: new scene modules must use it.
 - Number sizes are Normal and Large only (user request). A device that had saved the old third size goes back to Normal.
 - Developer mode (settings panel) adds a button that paints the whole selected color, with the normal reward. It plays on the real save: "Start over" clears it.
-- A level builds its scene from modules (`src/scene/modules/`, contract in `src/scene/sceneModule.ts`) and has one awakening: what a finished color wakes up. The stage knows nothing about stars or easels.
+- A level builds its scene from modules (`src/scene/modules/`, contract in `src/scene/sceneModule.ts`). Modules expose elements: an `Entrance` (from absent to in place) and the point the reward flies to. The stage knows nothing about stars or easels.
 - `bun tests/visual/references.ts save|compare` compares a painting with earlier pictures, pixel by pixel. Run it around every change to a shared module.
 - Choosing another painting saves the choice and reloads the page: the simplest way to free all the memory of the previous one. Each painting keeps its own saves, per cut. The mood, language and comfort settings are shared.
 - The gallery needs only the light `card.ts` of each painting. The rest of a level is downloaded when it is chosen.
-- The Great Wave: the nth finished color raises the nth wave, whatever the color, so the great wave is always the last one.
+- The Great Wave: one single great wave, always last, and everything at sea runs to the right like on the print (play test feedback: many small waves in both directions looked odd). It is traced from the print, and the island, ships, fisherman, pines and small clouds from other prints of the same series (`ink_tracing.py`).
 - Flat things in the scene are drawn in the order of their depth (`drawInDepthOrder`): sorting by distance fails when the camera turns.
 - Region maps accept retouches by hand (`retouches` in the painting settings), for what the eye understands and the colors do not say: the wave and the sky of Hokusai are the same bare paper.
 - The koto, the shakuhachi and the surf are synthesized. They were made darker after measuring them: high sounds get tiring.

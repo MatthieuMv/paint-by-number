@@ -10,7 +10,8 @@ import { createNoiseTexture } from "../painting/noiseTexture";
 import { PaintingSurface } from "../painting/paintingSurface";
 import { CameraRig } from "./cameraRig";
 import { ParticlePool } from "./paintParticles";
-import type { Awakening, SceneModule, SceneMoment } from "./sceneModule";
+import type { SceneModule, SceneMoment } from "./sceneModule";
+import { Unfolding } from "./unfolding";
 
 const PARTICLE_ORDER = 10;
 
@@ -29,6 +30,7 @@ export class Stage {
     private readonly renderer: WebGLRenderer,
     private readonly scene: Scene,
     private readonly modules: SceneModule[],
+    readonly unfolding: Unfolding,
     private readonly createBoard: (cut: Cut) => Promise<Board>,
     private board: Board,
     readonly rig: CameraRig,
@@ -47,15 +49,17 @@ export class Stage {
     return this.board.surface;
   }
 
-  get awakening(): Awakening {
-    return this.board.awakening;
-  }
-
   static async load(canvas: HTMLCanvasElement, level: Level, cut: Cut): Promise<Stage> {
     const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
     renderer.setClearColor(level.background);
     const textureLoader = new TextureLoader();
-    const loadTexture = (path: string): Promise<Texture> => textureLoader.loadAsync(`${level.folder}/${path}`);
+    const loading = new Map<string, Promise<Texture>>();
+    // A picture used twice is loaded, and kept on the graphics card, only once.
+    const loadTexture = (path: string): Promise<Texture> => {
+      const texture = loading.get(path) ?? textureLoader.loadAsync(`${level.folder}/${path}`);
+      loading.set(path, texture);
+      return texture;
+    };
     const noise = createNoiseTexture();
     const [painting, flow, firstData, buildScene] = await Promise.all([
       loadTexture("painting.webp"),
@@ -70,14 +74,14 @@ export class Stage {
     painting.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 4);
     const textures = { painting, flow, noise };
     const firstSurface = new PaintingSurface(firstData, textures, level.look);
-    const { modules, createAwakening } = buildScene(firstSurface.height);
-    const firstBoard = new Board(firstData, firstSurface, createAwakening);
+    const { modules, elements, finale } = buildScene(firstSurface.height);
+    const firstBoard = new Board(firstData, firstSurface);
     const createBoard = async (wanted: Cut): Promise<Board> => {
       const data = await Board.loadData(level, wanted);
-      return new Board(data, new PaintingSurface(data, textures, level.look), createAwakening);
+      return new Board(data, new PaintingSurface(data, textures, level.look));
     };
     const sparkles = new ParticlePool(PARTICLES.sparkleCapacity, level.look.sparkles.kind);
-    const stage = new Stage(renderer, new Scene(), modules, createBoard, firstBoard, new CameraRig(firstSurface.height), sparkles);
+    const stage = new Stage(renderer, new Scene(), modules, new Unfolding(elements, finale), createBoard, firstBoard, new CameraRig(firstSurface.height), sparkles);
     stage.boards.set(cut, Promise.resolve(firstBoard));
     return stage;
   }
@@ -98,7 +102,6 @@ export class Stage {
     this.scene.remove(...this.board.objects);
     this.board = board;
     this.scene.add(...board.objects);
-    void board.awakening.layout(this.rig.home);
   }
 
   /** Sizes in CSS pixels. The insets are the areas covered by the interface. */
@@ -106,7 +109,7 @@ export class Stage {
     this.renderer.setSize(width, height, false);
     this.rig.resize(width, height, top, bottom);
     const { home } = this.rig;
-    await Promise.all([...this.modules, this.awakening].map((module) => module.layout(home)));
+    await Promise.all(this.modules.map((module) => module.layout(home)));
   }
 
   setComfort(comfort: Comfort): void {
@@ -126,7 +129,6 @@ export class Stage {
     this.board.labels.update(pixelsPerUnit, NUMBER_SCALE[this.comfort.numberSize]);
     const moment: SceneMoment = { time: this.sceneTime, isStill: this.comfort.reducedMotion, awake: this.awake, zoom, pixelRatio, pixelsPerUnit };
     for (const module of this.modules) module.update(moment);
-    this.awakening.update(moment);
     this.droplets.update(time, pixelRatio, pixelsPerUnit);
     this.sparkles.update(time, pixelRatio, pixelsPerUnit);
     this.renderer.render(this.scene, this.rig.camera);

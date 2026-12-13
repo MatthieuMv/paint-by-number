@@ -14,7 +14,7 @@ import numpy as np
 from build_painting import load_source
 from carve import PrintBlock, smooth_curve
 from scene_files import save_picture, scene_folder
-from ink_tracing import cut_from_sky, print_flat, remove_specks, separate_inks
+from ink_tracing import cut_from_sky, fill_shapes, print_flat, remove_specks, separate_inks
 
 OUTPUT = scene_folder("great-wave")
 SETTINGS = Path(__file__).parent.parent / "paintings" / "great-wave.json"
@@ -28,8 +28,11 @@ FOAM = (246, 242, 226)
 # Points on the print are written as on a picture 1400 wide.
 PRINT_WIDTH = 1400
 PRINTED_INKS = [(38, 66, 112), (62, 128, 170), (188, 214, 212), (243, 236, 216)]
+RED = (198, 92, 70)
 INKS = [INK, BLUE, PALE, FOAM]
-FOAM_INK = 3
+BLUE_INK, FOAM_INK = 1, 3
+# Its top shows in front of the foot of the great wave.
+SECOND_WAVE = [(392, 604), (430, 545), (455, 518), (474, 512), (500, 522), (530, 538), (560, 548), (590, 604)]
 # Around the great wave, drawn by hand: the cut then follows the lines of Hokusai.
 ROUGH_WAVE = [
     (0, 378), (60, 366), (112, 328), (150, 285), (205, 225), (255, 185), (300, 155), (345, 130), (395, 105), (440, 90), (495, 81), (545, 83),
@@ -56,6 +59,9 @@ def trace_wave() -> tuple[np.ndarray, np.ndarray, float]:
     left, top, right, bottom = TRACED_AREA
     area = np.asarray(painting.crop([round(value * scale) for value in TRACED_AREA]))
     inks = remove_specks(separate_inks(area, PRINTED_INKS, 1.0), 60, FOAM_INK)
+    # A second wave hides the foot of the great one: gives the water back.
+    hidden = fill_shapes(inks.shape, [(np.array(SECOND_WAVE, float) - (left, top)) * scale])
+    inks[hidden & (inks != BLUE_INK)] = 0
     outline = [((x - left) * scale, (y - top) * scale) for x, y in ROUGH_WAVE]
     shape = cut_from_sky(inks == 0, outline, round(15 * scale), 15)
     edge = (slice(round((FACE_EDGE[1] - top) * scale), round((FACE_EDGE[3] - top) * scale)), slice(round((FACE_EDGE[0] - left) * scale), round((FACE_EDGE[2] - left) * scale)))
@@ -110,11 +116,9 @@ def stand_up(name: str, width: int, traced: tuple[np.ndarray, np.ndarray, float]
     save_picture(OUTPUT / name, rgb.round().clip(0, 255).astype(np.uint8), (alpha * 255).round().astype(np.uint8))
 
 
-def paint_waves() -> None:
+def paint_great_wave() -> None:
     traced = trace_wave()
     stand_up("wave-great.webp", 1700, traced, [(250, 170), (172, 262), (136, 330), (112, 430), (102, 560)], 535, 0.5)
-    stand_up("wave-steep.webp", 1100, traced, [(470, 70), (392, 112), (340, 172), (312, 250), (298, 350), (290, 560)], 535, 0.55)
-    stand_up("wave-swell.webp", 1400, traced, [(225, 180), (152, 290), (112, 336), (60, 372), (-10, 396)], 445, 0.1)
 
 
 def paint_sea(name: str, swells: int, height: float, tones: tuple, seed: int) -> None:
@@ -127,7 +131,8 @@ def paint_sea(name: str, swells: int, height: float, tones: tuple, seed: int) ->
     crest = (1 - np.abs(np.sin(np.pi * phase)) ** 0.75) * height + 0.12 * height * np.sin(2 * np.pi * along * 2 + 1)
 
     def contour(drop: float, flattening: float) -> np.ndarray:
-        line = np.stack([along * width, 24 + height + drop - crest * flattening], axis=1)
+        # The crests lean forward: every wave of the scene runs to the right.
+        line = np.stack([along * width + crest * flattening * 0.9, 24 + height + drop - crest * flattening], axis=1)
         return np.concatenate([line, [[1.05 * width, depth + 20], [-0.05 * width, depth + 20]]])
 
     for drop, flattening, tone in zip((0, 11, 34, 70), (1, 0.94, 0.8, 0.6), (FOAM, *tones)):
@@ -174,22 +179,60 @@ def paint_clouds() -> None:
     save_picture(OUTPUT / "clouds.webp", *block.result())
 
 
-def paint_boat() -> None:
-    """The long fast boat that carried fish to the market of Edo."""
-    block = PrintBlock(900, 300, 41, INK, 3)
-    rim = smooth_curve([(20, 40), (120, 130), (300, 176), (560, 182), (760, 150), (880, 92)])
-    keel = smooth_curve([(880, 92), (790, 214), (600, 262), (330, 258), (130, 190), (20, 40)])
-    block.shape(np.concatenate([rim, keel]), (221, 178, 132))
-    inner = smooth_curve([(120, 130), (320, 204), (580, 210), (770, 160)])
-    block.cut(inner, 5)
-    for x in range(330, 720, 52):
-        y = 168 - abs(x - 500) * 0.05
-        robe = np.array([x, y - 16]) + np.stack([27 * np.cos(np.linspace(0, 2 * np.pi, 40)), 25 * np.sin(np.linspace(0, 2 * np.pi, 40))], axis=1)
-        block.shape(robe, DEEP)
-        block.blob(np.array([[x + 20, y - 36]]), np.array([11.0]), (240, 220, 190))
-    front = np.concatenate([smooth_curve([(250, 172), (430, 196), (620, 196), (770, 160)]), smooth_curve([(770, 160), (700, 222), (560, 244), (380, 240), (250, 172)])])
-    block.shape(front, (221, 178, 132), 2.4)
-    save_picture(OUTPUT / "boat.webp", *block.result())
+def paint_kites() -> None:
+    """The kites of Edo at new year, as in the print of the Mitsui shop: one large with two tails, one small."""
+    width, height = 900, 1100
+    block = PrintBlock(width, height, 41, INK, 3)
+    for points, thickness in (([(330, 250), (430, 560), (640, 860), (880, 1090)], 4.0), ([(690, 400), (760, 640), (840, 900), (884, 1090)], 3.2)):
+        string = smooth_curve(points, 120)
+        block.shape(np.concatenate([string, string[::-1] + [thickness, 0]]), INK, 0)
+    for start, sway in ((188, 0), (306, 26)):
+        tail = smooth_curve([(start, 270), (start - 44, 420), (start - 8 + sway, 600), (start - 60, 800), (start - 34 + sway, 980)], 160)
+        share = np.linspace(0, 1, 160)[:, None]
+        block.shape(np.concatenate([tail, (tail + [20, 0] * (1 - share * 0.5))[::-1]]), FOAM, 2)
+    turned = lambda points, x, y, angle: np.array(points, float) @ np.array([[np.cos(angle), np.sin(angle)], [-np.sin(angle), np.cos(angle)]]) + [x, y]
+    large = [(-105, -135), (105, -135), (105, 135), (-105, 135)]
+    sheet = turned(large, 250, 160, 0.16)
+    block.shape(sheet, FOAM, 4)
+    for low, high, tone in ((-135, -92, BLUE), (92, 135, BLUE)):
+        block.shape(turned([(-105, low), (105, low), (105, high), (-105, high)], 250, 160, 0.16), tone, 2)
+    for center in (-62, 0, 62):
+        block.shape(turned([(center - 15, -70), (center + 13, -74), (center + 16, 66), (center - 12, 70)], 250, 160, 0.16), INK, 0)
+    block.shape(turned([(0, -96), (70, -14), (0, 84), (-70, -14)], 690, 350, -0.2), RED, 3.4)
+    for end in ((0, 84), (70, -14)):
+        block.cut(turned([(-end[0], -96 if end[0] == 0 else -14), (0, -14), end], 690, 350, -0.2), 4)
+    save_picture(OUTPUT / "kites.webp", *block.result())
+
+
+def paint_cranes() -> None:
+    """Five cranes on their way, necks stretched, wing tips dipped in ink."""
+    block = PrintBlock(1400, 620, 43, INK, 2.8)
+    for x, y, size, lift in ((1080, 190, 1.1, 1), (830, 110, 0.95, -0.5), (780, 330, 1.0, 0.7), (520, 210, 0.86, 1), (440, 440, 0.9, -0.4)):
+        at = lambda points: smooth_curve([(x + px * size, y + py * size) for px, py in points], 80)
+        wing = lambda side, reach: [(34, 0), (14, -46 * side), (-20, -reach * side), (-78, -(reach + 34) * side), (-52, -reach * 0.62 * side), (-40, -8 * side)]
+        for side, reach, tone in ((-lift, 78, PALE), (lift, 118, FOAM)):
+            outline = at(wing(side, reach))
+            block.shape(outline, tone)
+            tip = at([(-20, -reach * side), (-78, -(reach + 34) * side), (-58, -reach * 0.72 * side), (-30, -reach * 0.86 * side)])
+            block.shape(tip, INK, 0)
+        for drop in (6, 12):
+            leg = at([(-70, drop), (-120, drop + 4), (-168, drop + 2)])
+            block.shape(np.concatenate([leg, leg[::-1] + [0, 3]]), INK, 0)
+        block.shape(at([(-84, 4), (-30, -16), (30, -12), (80, -8), (132, -14), (150, -12), (134, -4), (84, 4), (36, 14), (-30, 16), (-84, 4)]), FOAM)
+        block.shape(at([(148, -14), (190, -9), (148, -6)]), INK, 0)
+        block.blob(np.array([[x + 140 * size, y - 14 * size]]), np.array([4.6 * size]), RED, 0)
+    save_picture(OUTPUT / "cranes.webp", *block.result())
+
+
+def paint_spray() -> None:
+    """Drops thrown off by the great wave. On the print, they fall on Mount Fuji like snow."""
+    block = PrintBlock(1024, 1024, 45, INK, 1.4)
+    random = block.generator
+    for _ in range(170):
+        # Thicker towards the upper left, where the crest is.
+        x, y = random.beta(1.2, 2.2) * 1000 + 12, random.beta(1.1, 1.9) * 1000 + 12
+        block.blob(np.array([[x, y]]), np.array([random.uniform(2.6, 9.5)]), FOAM)
+    save_picture(OUTPUT / "spray.webp", *block.result())
 
 
 def paint_bamboo() -> None:
@@ -224,13 +267,15 @@ def paint_plovers() -> None:
 
 
 if __name__ == "__main__":
-    paint_waves()
+    paint_great_wave()
     paint_sea("sea-far.webp", 7, 34, (PALE, BLUE, BLUE), 11)
     paint_sea("sea-middle.webp", 5, 54, (PALE, BLUE, DEEP), 12)
     paint_sea("sea-near.webp", 4, 76, (PALE, BLUE, DEEP), 13)
     paint_fuji()
     paint_clouds()
-    paint_boat()
+    paint_kites()
+    paint_cranes()
+    paint_spray()
     paint_bamboo()
     paint_clip()
     paint_plovers()

@@ -70,6 +70,7 @@ export class Game {
     this.guide = new Guide(stage, () => this.state, {
       onAttract: (x, y) => this.moment === "painting" && this.celebrations.attract(x, y),
       onMove: () => this.sounds.whoosh(),
+      onNoColor: () => this.palette.nudge(0),
     });
     this.lean = new LeanInput(stage.rig);
     this.palette = new PaletteBar((color) => this.chooseColor(color));
@@ -122,7 +123,8 @@ export class Game {
   private showWholeState(): void {
     const colors = this.stage.data.palette.map((_, color) => color);
     this.stage.surface.restore(this.state.filledRegions());
-    this.stage.awakening.restore(colors.filter((color) => this.state.isColorFinished(color)), this.state.isFinished);
+    this.celebrations.cancelRewards();
+    this.stage.unfolding.restore(this.state.finishedColorCount, colors.length);
     this.palette.reset(colors.map((color) => this.state.colorProgress(color)));
     this.corners.setProgress(this.state.progress);
     this.celebrations.wakeScene(this.state.progress);
@@ -149,7 +151,7 @@ export class Game {
     if (this.moment !== "title") return;
     this.title.setAside(isOpen);
     this.corners.setSettingsVisible(!isOpen);
-    this.stage.surface.selectColor(isOpen ? this.state.selectedColor : null);
+    this.stage.surface.selectColor(isOpen ? (this.state.selectedColor ?? 0) : null);
     if (isOpen) this.settingsPanel.open();
     else focusWhenShown(this.corners.settings);
   }
@@ -338,6 +340,11 @@ export class Game {
     const { regionMap } = this.stage.data;
     const point = this.stage.surface.toMapPoint(world.x, world.y);
     const exact = regionMap.regionAt(point.x, point.y);
+    if (this.state.selectedColor === null) {
+      // Not a mistake: the player has no color in hand yet, so the right pot introduces itself.
+      if (exact !== null) this.palette.nudge(this.state.colorOf(exact));
+      return;
+    }
     const radiusPixels = exact === null ? 0 : this.radiusOnScreen(exact);
     // A clear tap inside a large region is a choice: only help out when the aim was difficult.
     const tolerance = exact !== null && !this.state.isFilled(exact) && radiusPixels > TAP.tolerancePixels ? TAP.tolerancePixels / 3 : TAP.tolerancePixels;
@@ -400,7 +407,7 @@ export class Game {
 
     if (result.colorFinished) {
       const pot = this.palette.finish(result.color);
-      this.celebrations.colorFinished(result.color, pot.x, pot.y);
+      this.celebrations.colorFinished(result.color, this.state.finishedColorCount, pot.x, pot.y);
       if (!result.paintingFinished) this.presentNextColor();
     } else {
       this.palette.bump(result.color);

@@ -10,18 +10,22 @@ const regions = [
 ];
 
 describe("game state", () => {
-  test("starts with the color that covers the largest area", () => {
-    expect(new GameState(regions, 3).selectedColor).toBe(1);
+  test("starts without a color in hand, so nothing can be painted yet", () => {
+    const state = new GameState(regions, 3);
+    expect(state.selectedColor).toBeNull();
+    expect(state.fill(0)).toBeNull();
   });
 
   test("ignores a region of another color", () => {
     const state = new GameState(regions, 3);
+    state.selectColor(1);
     expect(state.fill(0)).toBeNull();
     expect(state.progress).toBe(0);
   });
 
   test("moves on to the next color when one is finished", () => {
     const state = new GameState(regions, 3);
+    state.selectColor(1);
     expect(state.fill(2)).toEqual({ color: 1, colorFinished: true, paintingFinished: false });
     expect(state.selectedColor).toBe(2);
     expect(state.selectColor(1)).toBe(false);
@@ -37,6 +41,7 @@ describe("game state", () => {
 
   test("skips the colors that are already finished", () => {
     const state = new GameState(regions, 3);
+    state.selectColor(1);
     state.fill(2);
     state.selectColor(0);
     state.fill(0);
@@ -46,6 +51,7 @@ describe("game state", () => {
 
   test("finishes when every region is filled", () => {
     const state = new GameState(regions, 3);
+    state.selectColor(1);
     state.fill(2);
     state.selectColor(0);
     state.fill(0);
@@ -63,6 +69,7 @@ describe("game state", () => {
     expect(state.selectedColor).toBe(2);
     state.reset();
     expect(state.progress).toBe(0);
+    expect(state.selectedColor).toBeNull();
   });
 });
 

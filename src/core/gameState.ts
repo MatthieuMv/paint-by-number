@@ -13,16 +13,16 @@ export class GameState {
   private chosenColor: number | null = null;
 
   constructor(
-    private readonly regions: readonly { color: number; area: number }[],
+    private readonly regions: readonly { color: number }[],
     readonly colorCount: number,
   ) {
     this.filled = new Uint8Array(regions.length);
     this.totalByColor = new Array<number>(colorCount).fill(0);
     for (const region of regions) this.totalByColor[region.color]! += 1;
     this.remainingByColor = [...this.totalByColor];
-    this.chosenColor = this.mostUsefulColor();
   }
 
+  /** Null on a new painting: the player picks the first color. */
   get selectedColor(): number | null {
     return this.chosenColor;
   }
@@ -96,22 +96,11 @@ export class GameState {
     return null;
   }
 
-  /** The unfinished color that still covers the largest area: a good one to start with. */
-  mostUsefulColor(): number | null {
-    const remainingArea = new Array<number>(this.colorCount).fill(0);
-    this.regions.forEach((region, index) => {
-      if (!this.isFilled(index)) remainingArea[region.color]! += region.area;
-    });
-    const largest = Math.max(...remainingArea);
-    return largest > 0 ? remainingArea.indexOf(largest) : null;
-  }
-
   restore(filledRegions: readonly number[], selectedColor: number | null): void {
     this.reset();
     for (const region of filledRegions) {
       if (region >= 0 && region < this.regions.length && !this.isFilled(region)) this.markFilled(region);
     }
-    this.chosenColor = this.mostUsefulColor();
     if (selectedColor !== null) this.selectColor(selectedColor);
   }
 
@@ -119,7 +108,7 @@ export class GameState {
     this.filled.fill(0);
     this.filledCount = 0;
     this.totalByColor.forEach((total, color) => (this.remainingByColor[color] = total));
-    this.chosenColor = this.mostUsefulColor();
+    this.chosenColor = null;
   }
 
   private markFilled(region: number): void {

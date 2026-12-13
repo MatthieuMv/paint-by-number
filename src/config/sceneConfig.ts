@@ -24,6 +24,10 @@ export interface LayerSettings {
   hidesWhenZoomed?: boolean;
   /** Continues below its texture. */
   hasGround: boolean;
+  /** Mirrored copies on both sides fill very wide screens. Always true for the ground. */
+  isEndless?: boolean;
+  /** Seconds for one full turn around its own middle. */
+  spinPeriod?: number;
 }
 
 export const SCREEN_SHAPE = {
@@ -48,18 +52,12 @@ export const STARS = {
   smallSize: [0.1, 0.24] as [number, number],
   /** Size of the big stars as a share of the view height. */
   greatSize: [0.085, 0.15] as [number, number],
-  /** With more great stars than this, each one is smaller so the sky stays airy. */
-  airyCount: 18,
   moonSize: 0.34,
-  /** Brightness of a star that has not been earned yet. */
-  sleepingLight: 0.1,
 };
 
 export const FIREFLIES = {
   count: 46,
   sizePixels: 26,
-  /** Share that is awake before anything is painted. */
-  firstShare: 0.25,
 };
 
 export const LANTERN = {

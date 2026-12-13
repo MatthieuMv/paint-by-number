@@ -1,5 +1,6 @@
 import type { Object3D, Texture, Vector3 } from "three";
 import type { HomeView } from "./cameraRig";
+import type { Entrance } from "./entrance";
 
 /** What a module may need to know to draw one frame. */
 export interface SceneMoment {
@@ -22,14 +23,11 @@ export interface SceneModule {
   update(moment: SceneMoment): void;
 }
 
-/** The signature idea of a painting: what finishing a color wakes up. */
-export interface Awakening extends SceneModule {
-  /** Shows what was already earned, without animation. */
-  restore(finishedColors: readonly number[], isPaintingFinished: boolean): void;
-  /** Where the reward of a color flies to. */
-  destination(color: number): Vector3;
-  awaken(color: number): void;
-  paintingFinished(): void;
+/** Something a finished color brings into the scene. */
+export interface SceneElement {
+  entrance: Entrance;
+  /** Where the reward of the color flies to: the place of the element once it has arrived. */
+  destination(): Vector3;
 }
 
 export interface SceneTools {
@@ -42,8 +40,10 @@ export interface SceneTools {
 export interface LevelScene {
   /** Updated in this order. */
   modules: SceneModule[];
-  /** Each cut has its own number of colors, so each cut gets its own awakening. */
-  createAwakening(colorCount: number): Awakening;
+  /** In the order in which they join the scene. At least as many as the largest palette, so every color brings something. */
+  elements: SceneElement[];
+  /** Joins once the painting is finished. */
+  finale: SceneElement[];
 }
 
 /** Called once the size of the canvas is known. */

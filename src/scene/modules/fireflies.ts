@@ -1,15 +1,17 @@
-import { AdditiveBlending, BufferAttribute, BufferGeometry, Points, ShaderMaterial } from "three";
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Points, ShaderMaterial, Vector3 } from "three";
 import { FIREFLIES } from "../../config/sceneConfig";
 import { createRandom } from "../../painting/noiseTexture";
 import type { HomeView } from "../cameraRig";
-import type { SceneModule, SceneMoment } from "../sceneModule";
+import { Entrance } from "../entrance";
+import type { SceneElement, SceneModule, SceneMoment } from "../sceneModule";
 
 const SEED = 1890;
+const WAKING_SECONDS = 6;
 
 const VERTEX_SHADER = /* glsl */ `
   attribute vec4 fireflySeed;
   uniform float uTime;
-  uniform float uAwake;
+  uniform float uPresence;
   uniform float uPointSize;
   uniform vec3 uArea;
   varying float vLight;
@@ -20,7 +22,7 @@ const VERTEX_SHADER = /* glsl */ `
     place.x += sin(uTime * pace + fireflySeed.w * 40.0) * 1.1 + sin(uTime * pace * 2.7 + fireflySeed.x * 30.0) * 0.3;
     place.y += sin(uTime * pace * 1.6 + fireflySeed.z * 50.0) * 0.55;
     float blink = smoothstep(-0.2, 0.9, sin(uTime * (0.9 + fireflySeed.y) + fireflySeed.x * 80.0));
-    vLight = blink * step(fireflySeed.w, uAwake);
+    vLight = blink * step(fireflySeed.w, uPresence);
     vec4 viewPosition = modelViewMatrix * vec4(place, 1.0);
     gl_PointSize = uPointSize * (0.55 + 0.6 * fireflySeed.z);
     gl_Position = projectionMatrix * viewPosition;
@@ -38,8 +40,9 @@ const FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
-/** Fireflies over the meadow. More of them wake up as the painting advances. */
-export class Fireflies implements SceneModule {
+/** Fireflies over the meadow. They wake up one by one. */
+export class Fireflies implements SceneModule, SceneElement {
+  readonly entrance = new Entrance(WAKING_SECONDS, "none");
   readonly objects: Points[];
   private readonly points: Points<BufferGeometry, ShaderMaterial>;
 
@@ -51,7 +54,7 @@ export class Fireflies implements SceneModule {
     const material = new ShaderMaterial({
       vertexShader: VERTEX_SHADER,
       fragmentShader: FRAGMENT_SHADER,
-      uniforms: { uTime: { value: 0 }, uAwake: { value: 0 }, uPointSize: { value: 20 }, uArea: { value: [10, -8, 6] } },
+      uniforms: { uTime: { value: 0 }, uPresence: { value: 0 }, uPointSize: { value: 20 }, uArea: { value: [10, -8, 6] } },
       blending: AdditiveBlending,
       transparent: true,
       depthWrite: false,
@@ -66,12 +69,17 @@ export class Fireflies implements SceneModule {
     this.points.material.uniforms.uArea!.value = [home.width * 1.1, bottom, home.height * 0.36];
   }
 
-  update({ time, awake, zoom, pixelRatio }: SceneMoment): void {
-    const { uTime, uAwake, uPointSize } = this.points.material.uniforms;
+  destination(): Vector3 {
+    const [width, bottom, height] = this.points.material.uniforms.uArea!.value as [number, number, number];
+    return new Vector3(width * 0.3, bottom + height * 0.3, 0);
+  }
+
+  update({ time, zoom, pixelRatio }: SceneMoment): void {
+    const { uTime, uPresence, uPointSize } = this.points.material.uniforms;
     uTime!.value = time;
-    uAwake!.value = FIREFLIES.firstShare + (1 - FIREFLIES.firstShare) * awake;
+    uPresence!.value = this.entrance.presence;
     uPointSize!.value = FIREFLIES.sizePixels * pixelRatio;
     // Up close they would distract from the small regions.
-    this.points.visible = zoom < 1.35;
+    this.points.visible = zoom < 1.35 && this.entrance.isVisible;
   }
 }
