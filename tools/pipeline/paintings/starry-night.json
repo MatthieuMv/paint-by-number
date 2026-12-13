@@ -1,0 +1,29 @@
+{
+  "identifier": "starry-night",
+  "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Vincent_van_Gogh_Starry_Night.jpg",
+  "source_file": "starry-night.jpg",
+  "crop": { "left": 62, "top": 44, "right": 1816, "bottom": 1428 },
+  "colors": 18,
+  "min_region_area": 330,
+  "min_region_radius": 5.0,
+  "flow": {
+    "wind": [1.0, 0.12],
+    "still_below": 0.66,
+    "still_shapes": [
+      [[0.12, 1.0], [0.13, 0.5], [0.17, 0.28], [0.18, 0.06], [0.21, 0.06], [0.23, 0.3], [0.27, 0.55], [0.32, 0.6], [0.4, 0.8], [0.48, 1.0]]
+    ],
+    "vortices": [
+      { "center": [0.49, 0.33], "radius": 0.17, "strength": 1.6 },
+      { "center": [0.71, 0.49], "radius": 0.1, "strength": -1.5 },
+      { "center": [0.89, 0.18], "radius": 0.14, "strength": 1.1 },
+      { "center": [0.35, 0.53], "radius": 0.09, "strength": 1.1 },
+      { "center": [0.11, 0.05], "radius": 0.06, "strength": 1.0 },
+      { "center": [0.235, 0.18], "radius": 0.05, "strength": -1.0 },
+      { "center": [0.345, 0.05], "radius": 0.05, "strength": 1.0 },
+      { "center": [0.61, 0.09], "radius": 0.06, "strength": -1.0 },
+      { "center": [0.71, 0.235], "radius": 0.05, "strength": 1.0 },
+      { "center": [0.325, 0.33], "radius": 0.035, "strength": -1.0 },
+      { "center": [0.13, 0.49], "radius": 0.04, "strength": 1.0 }
+    ]
+  }
+}

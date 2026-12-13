@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Region debug</title>
+    <style>
+      body { margin: 0; padding: 16px; font: 14px/1.5 "Figtree Variable", system-ui, sans-serif; background: #f4f1ea; color: #222; }
+      canvas { display: block; width: 100%; max-width: 1400px; margin-top: 12px; }
+      label { margin-right: 16px; }
+    </style>
+  </head>
+  <body>
+    <label><input id="colors" type="checkbox" checked /> Colors</label>
+    <label><input id="numbers" type="checkbox" checked /> Numbers</label>
+    <span id="summary">Loading…</span>
+    <canvas id="regions"></canvas>
+    <script type="module" src="/src/debug/regionDebug.ts"></script>
+  </body>
+</html>

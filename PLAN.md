@@ -98,11 +98,11 @@ Subtasks:
 
 Subtasks:
 
-- [ ] Python environment and source image (public domain, Wikimedia Commons)
-- [ ] Color reduction, connected regions, small-region merge, smooth borders
-- [ ] Label positions (pole of inaccessibility), `regions.png`, `regions.json`, `palette.json`, `preview.png`
-- [ ] Painting texture and flow map for the completion animation
-- [ ] Debug page showing the regions with their numbers
+- [x] Python environment and source image (public domain, Wikimedia Commons)
+- [x] Color reduction, connected regions, small-region merge, smooth borders
+- [x] Label positions (pole of inaccessibility), `regions.png`, `regions.json`, `palette.json`, `preview.png`
+- [x] Painting texture and flow map for the completion animation
+- [x] Debug page showing the regions with their numbers
 
 ### Milestone 2 — Core painting loop (no polish)
 
