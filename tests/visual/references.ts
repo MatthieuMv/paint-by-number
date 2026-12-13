@@ -55,6 +55,21 @@ async function capture(page: Page, name: string): Promise<void> {
   }
 }
 
+/** The rest of this script fills regions through the code. This one goes through the screen, like a player. */
+async function checkTap(page: Page): Promise<void> {
+  await page.click(".swatch");
+  const place = await page.evaluate(() => {
+    const { game, stage } = (window as unknown as Session).paintedAtmospheres;
+    const { regions } = stage.data.regionMap.layout;
+    const largest = game.state.wantedRegions().reduce((best: number, region: number) => (regions[region].radius > regions[best].radius ? region : best));
+    const point = stage.surface.toWorldPoint(...regions[largest].label);
+    return stage.rig.canvasToScreen(point.x, point.y) as { x: number; y: number };
+  });
+  await page.mouse.click(place.x, place.y);
+  const painted = await page.evaluate(() => (window as unknown as Session).paintedAtmospheres.game.state.filledRegions().length as number);
+  if (painted !== 1) throw new Error("A tap on the canvas paints nothing.");
+}
+
 await mkdir(FOLDER, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 for (const [screen, viewport] of Object.entries(SCREENS)) {
@@ -66,6 +81,7 @@ for (const [screen, viewport] of Object.entries(SCREENS)) {
   await capture(page, `${screen}-title`);
   await page.click(".is-current .main-button");
   await capture(page, `${screen}-start`);
+  await checkTap(page);
   const fill = (step: number): Promise<void> =>
     page.evaluate((every) => {
       const { game } = (window as unknown as Session).paintedAtmospheres;

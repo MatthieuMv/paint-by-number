@@ -33,7 +33,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - Only one painting is alive at a time. Changing it no longer reloads the page, which would break a swipe: each visit has a new canvas, and `Game.dispose` gives the graphics context, the music and the listeners of the old one back. Anything new that listens to the window must use its signal. The painting stays alive, but stops drawing, while the player is at the wall, so coming back to it is instant.
 - A scene starts to load when its page has come to rest, not during the swipe. Until then, the page shows the finished painting exactly where the canvas will be (`src/scene/titleView.ts`), and it dissolves into the canvas.
 - A movement opens on the painting opened last if it belongs to it, then on the first unfinished one. Its frame on the wall always shows its first painting. A painting counts as finished once, in either mood.
-- The frame becomes gilded when every painting of the movement is finished: adding a painting to a movement gives it back its wooden frame.
+- The frame becomes gilded when every painting of the movement is finished: adding a painting to a movement gives it back its wooden frame. Only the material of the frame changes: carved ornaments and a glow were tried, and were too much (user feedback).
 - The wall is green, like the rooms of old museums: it belongs to no painting, and makes gold and blue stand out. It has one column up to three movements, then two on phones and three on wide screens. Paintings are never cropped.
 - Arrows are hidden when there is nothing on their side. Paintings do not go round in a circle.
 - Each painting keeps its own saves, per cut. The mood, language and comfort settings are shared.

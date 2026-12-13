@@ -56,6 +56,8 @@ body {
   width: 100%;
   height: 100%;
   touch-action: none;
+  /* Everything around it lets touches through. */
+  pointer-events: auto;
   outline: none;
 }
 
@@ -217,60 +219,14 @@ button:focus-visible {
 .is-wood::before { border-color: #3a261b #4c3426 #5d412f #422c20; }
 .is-wood::after { border-color: #1d120c #2b1b13 #7b5a41 #24160f; }
 
-/* Wider than the wooden one, carved with leaves and beads, and the wall around it is warm with its light. */
-.is-gilt {
-  --width: calc(var(--moulding) * 1.45);
-  inset: calc(var(--width) * -1);
-  border-width: calc(var(--width) * 0.17);
-  border-color: #fbe7ac #cb9c47 #855a1c #e6c171;
-  box-shadow: 0 3px 5px rgb(4 9 7 / 0.45), 0 22px 34px -6px rgb(4 9 7 / 0.6), 0 0 calc(var(--moulding) * 4) rgb(244 200 110 / 0.2);
-  opacity: 0;
-}
+.is-gilt { border-color: #f7e0a0 #c99a45 #8a5f20 #e3bd6c; }
+.is-gilt::before { border-color: #9a6c26 #c6953f #f0d089 #ad7d31; }
+.is-gilt::after { border-color: #fdeebb #e9c677 #a3752c #f6dd9c; }
 
-.is-gilt::before {
-  border-width: calc(var(--width) * 0.66);
-  border-color: #94671f #b98835 #d9ad5a #a2722a;
-}
-
-.is-gilt::after {
-  inset: calc(var(--width) * 0.66);
-  border-width: calc(var(--width) * 0.17);
-  border-color: #fdeebb #e9c677 #a3752c #f6dd9c;
-}
-
-.ornaments {
-  position: absolute;
-  inset: calc(var(--width) * -0.17);
-  border: var(--width) solid transparent;
-  border-image: url("./gilt-ornaments.svg") 40 round;
-  z-index: 1;
-}
-
+/* Both frames have the same shape: only the material changes, slowly when the movement has just been finished. */
+.is-gilt { opacity: 0; }
 .is-finished .is-gilt { opacity: 1; }
 .is-newly-finished .is-gilt { transition: opacity 1.8s 0.15s ease-in-out; }
-
-/* The light that runs over the gold when a movement has just been finished. */
-.frame-glint {
-  position: absolute;
-  inset: calc(var(--moulding) * -1.45);
-  overflow: hidden;
-  opacity: 0;
-}
-
-.frame-glint::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 40%, rgb(255 246 214 / 0.75) 50%, transparent 60%);
-  transform: translateX(-100%);
-}
-
-.is-newly-finished .frame-glint { opacity: 1; }
-.is-newly-finished .frame-glint::before { animation: glint 1.5s 1.1s ease-in-out both; }
-
-@keyframes glint {
-  to { transform: translateX(100%); }
-}
 
 /* Above the shadow of the frame. */
 .movement-name,

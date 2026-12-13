@@ -47,9 +47,7 @@ export class MovementWall {
     picture.src = `${card.folder}/thumbnail.webp`;
     picture.alt = "";
     picture.draggable = false;
-    const gilt = createElement("span", "moulding is-gilt");
-    gilt.append(createElement("span", "ornaments"));
-    frame.append(createElement("span", "moulding is-wood"), gilt, picture, createElement("span", "frame-glint"));
+    frame.append(createElement("span", "moulding is-wood"), createElement("span", "moulding is-gilt"), picture);
     space.append(frame);
     const name = createElement("span", "movement-name");
     const dates = createElement("span", "movement-dates");
