@@ -1,0 +1,6 @@
+numpy
+scikit-learn
+opencv-python-headless
+Pillow
+scipy
+imageio-ffmpeg

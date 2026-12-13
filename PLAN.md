@@ -1,0 +1,204 @@
+# Project: Painted Atmospheres — a 2.5D paint-by-number game
+
+## Vision
+
+A paint-by-number game where the player colors famous public-domain paintings
+inside a pseudo-3D diorama that recreates the atmosphere that may have inspired
+the painter (e.g. painting "The Starry Night" on an easel under a swirling,
+star-filled night sky, with music of the same era).
+
+**Pillars, in priority order:**
+
+1. **Accessible first:** playable in under 10 seconds, no failure state, no timer, huge tap targets, one-thumb play.
+2. **Immersion second:** layered parallax environment, particles, era-matched music, ambient sound.
+3. **Juice everywhere:** every tap gives animation, sound and haptic feedback.
+
+## Tech stack
+
+- **Language:** TypeScript (strict mode)
+- **Build/dev server:** Vite
+- **Rendering:** Three.js (perspective camera, layered planes for 2.5D, custom shaders for paint fills)
+- **Animation:** GSAP
+- **Audio:** Howler.js
+- **Native wrapper:** Capacitor 8 (Android + iOS), with the Haptics plugin
+- **Content pipeline:** Python 3 (numpy, scikit-learn, opencv-python, Pillow), run offline
+- **Runtime and package manager:** bun (replaces Node.js and npm)
+
+## VPS workflow rules (for Claude)
+
+- Run the dev server with `bun run dev` (port 3000, all interfaces) inside a dedicated `tmux` session named `devserver`, and keep it running.
+- Caddy reverse-proxies the dev server over HTTPS so the game can be tested on a phone (needed for audio unlock, fullscreen and gyroscope).
+- After every change: run `bun run build` (type check included) and `bun test`. Fix all errors before moving on.
+- Commit to git after every working step, with a clear message. Never leave the main branch broken.
+- Keep `PROGRESS.md` up to date: what was done, what is next, known issues.
+- When a decision is ambiguous, choose the simplest option, write it in `PROGRESS.md` under "Decisions", and continue.
+
+## Coding conventions
+
+- Use descriptive names everywhere. Never use short abbreviations: write `index`, not `i`; `event`, not `e`; `element`, not `el`; `context`, not `ctx`.
+- Keep files small and focused: one responsibility per module.
+- Respect the existing code style. When editing a file, match how it is already written.
+- No magic numbers: put tuning values in `src/config/`.
+- Comment the "why", not the "what".
+
+## Project structure
+
+```
+/
+├── PLAN.md
+├── PROGRESS.md
+├── index.html
+├── src/
+│   ├── main.ts
+│   ├── config/            # tuning values (timings, colors, camera, audio levels)
+│   ├── core/              # game loop, state machine, input, save system
+│   ├── scene/             # Three.js scene, camera rig, parallax layers, particles
+│   ├── painting/          # region map, fill shader, number labels, zoom/pan
+│   ├── juice/             # tweens, screen effects, haptics wrappers
+│   ├── audio/             # music manager (crossfades), sound effect manager
+│   ├── ui/                # palette bar, hints, menus (minimal)
+│   └── levels/            # one folder per painting: metadata + environment setup
+├── public/
+│   └── paintings/<painting-id>/   # generated region data, textures, layers, audio
+└── tools/
+    └── pipeline/          # Python scripts that turn a painting into game data
+```
+
+## Content pipeline (tools/pipeline)
+
+Input: a high-resolution public-domain image. Output, per painting:
+
+- `regions.png`: every pixel encodes a region identifier
+- `regions.json`: for each region, its palette color index, label position, area and bounding box
+- `palette.json`: the reduced color palette (12–24 colors, tuned per painting)
+- `preview.png`: the finished painting, for the completion reveal
+
+Steps: downscale → k-means color reduction → connected regions → merge regions
+below a minimum area → compute label position (pole of inaccessibility) → export.
+Expose `--colors` and `--min-region-area` so difficulty can be tuned per painting.
+
+## Milestones
+
+### Milestone 0 — Setup
+
+- Initialize the Vite + TypeScript project, install the dependencies, set up git.
+- Set up the dev server in tmux and the Caddy HTTPS proxy.
+- Done when: a spinning Three.js cube is visible on a phone over HTTPS.
+
+Subtasks:
+
+- [x] Vite + TypeScript (strict) project, dependencies installed with bun
+- [x] Dev server on port 3000 in the `devserver` tmux session, behind the existing Caddy HTTPS proxy
+- [x] Spinning Three.js cube
+
+### Milestone 1 — Content pipeline
+
+- Write the Python pipeline and run it on "The Starry Night" (Van Gogh, 1889). Use a public-domain reproduction from Wikimedia Commons.
+- Done when: the generated files are in `public/paintings/starry-night/` and a debug page shows the regions with their numbers.
+
+Subtasks:
+
+- [ ] Python environment and source image (public domain, Wikimedia Commons)
+- [ ] Color reduction, connected regions, small-region merge, smooth borders
+- [ ] Label positions (pole of inaccessibility), `regions.png`, `regions.json`, `palette.json`, `preview.png`
+- [ ] Painting texture and flow map for the completion animation
+- [ ] Debug page showing the regions with their numbers
+
+### Milestone 2 — Core painting loop (no polish)
+
+- Show the painting as a canvas of numbered, uncolored regions.
+- Palette bar at the bottom; the most useful color is selected automatically.
+- Tap a region with the right color → it fills. Wrong color → gentle shake, no penalty.
+- Pinch to zoom, drag to pan, auto-zoom on tiny regions.
+- Save progress locally and resume.
+- Done when: the whole painting can be completed on a phone.
+
+Subtasks:
+
+- [ ] Load the painting data (region map, palette, textures)
+- [ ] Game state: fill, wrong color, automatic color choice, unit tests
+- [ ] Painting shader: canvas, outlines, highlighted regions, number labels
+- [ ] Palette bar
+- [ ] Input: tap with tolerance, pinch, wheel, drag, auto-zoom on tiny regions
+- [ ] Save and resume
+
+### Milestone 3 — Juice pass
+
+- Fill animation: a brush-stroke or ripple reveal shader, starting from the tap point.
+- Fill sound with slight random pitch variation, plus a light haptic on native builds.
+- Palette color finished → celebratory pop and sparkle.
+- Painting finished → camera pushes in, the painting "comes alive" (subtle animated shader), and the music swells.
+- Done when: every interaction has visual, sound and haptic feedback.
+
+Subtasks:
+
+- [ ] Brush reveal shader from the tap point, paint droplets
+- [ ] Sound effects rendered from code, fill notes tuned to the music
+- [ ] Haptics wrapper
+- [ ] Color finished: glint, sparkles, swatch pop
+- [ ] Painting finished: camera move, painting comes alive, plaque
+
+### Milestone 4 — 2.5D atmosphere
+
+- The painting sits on an easel inside a scene made of 4–6 depth layers (sky, far hills, village, cypress, foreground grass).
+- Slow idle camera drift, plus parallax from the gyroscope (with a touch-drag fallback).
+- Particles: twinkling stars and fireflies. Optional light fog and bloom.
+- Ambient sound bed (night wind, crickets) under the music.
+- Done when: the scene feels alive on a mid-range Android phone at a stable 60 fps.
+
+Subtasks:
+
+- [ ] Depth layers painted with a stroke renderer (sky, hills, village, cypress, grass)
+- [ ] Easel and canvas
+- [ ] Camera rig: idle drift, gyroscope, touch-drag and mouse parallax
+- [ ] Stars, fireflies, fog and glow
+- [ ] Ambient bed: wind and crickets
+- [ ] Adaptive resolution to hold the frame rate
+
+### Milestone 5 — Music
+
+- Era-matched music: Erik Satie, "Gymnopédie No. 1" (1888), for The Starry Night.
+- Use only public-domain or CC0 recordings (e.g. Musopen), or render from public-domain scores. Record the source and license of every track in `CREDITS.md`.
+- Music manager: seamless loops, crossfades between menu, painting and completion.
+
+Subtasks:
+
+- [ ] Gymnopédie recordings (public domain / CC0), encoded and leveled
+- [ ] Completion arrangement rendered from the public-domain score
+- [ ] Music manager: seamless loops and crossfades (menu, painting, completion)
+- [ ] `CREDITS.md`
+
+### Milestone 6 — Onboarding and accessibility
+
+- First launch goes straight into painting, with a 3-step contextual tutorial (no text walls).
+- "Find next region" hint button; tutorial and hints are unlimited.
+- Colorblind mode (patterns or high-contrast numbers), adjustable label size, a reduced-motion option, separate volume controls.
+- Done when: a first-time player starts painting within 10 seconds.
+
+### Milestone 7 — Gallery and more paintings
+
+- A simple gallery of paintings, each with a short story card about the artwork and its era.
+- Add 2–3 more paintings with matching scenes and music, for example:
+    - Hokusai, "The Great Wave" + koto/shakuhachi
+    - Monet, "Impression, Sunrise" + Debussy
+    - Vermeer, "Girl with a Pearl Earring" + Baroque harpsichord
+
+### Milestone 8 — Native builds
+
+- Add Capacitor Android and iOS projects, icons, splash screen, and a fixed orientation.
+- Android builds on the VPS; iOS builds through a cloud macOS CI.
+- Done when: an Android test build installs and runs on a real device.
+
+## Legal rules (must follow)
+
+- Only use paintings that are in the public domain worldwide. Prefer artists who died before 1930 and works published before 1931 (Van Gogh, Monet, Hokusai, Klimt, Seurat, Vermeer, Turner).
+- Do not use Frida Kahlo's name, likeness or works until each work's status has been verified per market. Her name is trademarked.
+- Use images from Wikimedia Commons or museum open-access programs (Rijksmuseum, The Met, Art Institute of Chicago).
+- A public-domain composition does not make its recording public domain. Every audio file needs a documented public-domain or CC0 source.
+- Keep `CREDITS.md` up to date with the source and license of every asset.
+
+## Performance budget
+
+- 60 fps on a mid-range Android phone; first paint within 3 seconds on 4G.
+- Textures at most 2048×2048; compress them (KTX2/Basis) when needed.
+- Lazy-load each painting's assets and music.

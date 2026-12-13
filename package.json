@@ -1,0 +1,30 @@
+{
+  "name": "painted-atmospheres",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "bun test tests/unit"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8",
+    "@capacitor/haptics": "^8",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource/cormorant": "^5.3.1",
+    "gsap": "^3.15.1",
+    "howler": "^2.2.4",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/howler": "^2.2.13",
+    "@types/three": "^0.187.0",
+    "playwright": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
