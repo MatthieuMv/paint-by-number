@@ -133,7 +133,7 @@ Subtasks:
 Subtasks:
 
 - [x] Brush reveal shader from the tap point, paint droplets
-- [x] Sound effects rendered from code, fill notes tuned to the music
+- [x] Sound effects rendered from code, with soft brush strokes for painting
 - [x] Haptics wrapper
 - [x] Color finished: glint, sparkles, swatch pop
 - [x] Painting finished: camera move, painting comes alive, plaque

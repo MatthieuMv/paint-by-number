@@ -13,6 +13,4 @@ export const TIMING = {
   nextColorDelay: 0.55,
   /** Lets the last region of a color fill before the camera pulls back to show its star. */
   colorFinishedPullBack: 0.45,
-  /** Fills closer together than this climb the scale. */
-  comboWindow: 2.4,
 };

@@ -44,8 +44,6 @@ export class Game {
   private readonly paintingArea: number;
   private moment: Moment = "title";
   private isMuted: boolean;
-  private combo = 0;
-  private lastFillTime = Number.NEGATIVE_INFINITY;
   private finishTimers: number[] = [];
   private dragged = { x: 0, y: 0 };
 
@@ -294,7 +292,6 @@ export class Game {
   }
 
   private refuse(region: number): void {
-    this.combo = 0;
     this.stage.surface.showWrong(region);
     this.sounds.wrong();
     haptics.wrong();
@@ -307,12 +304,9 @@ export class Game {
     const { surface, data } = this.stage;
     const world = surface.toWorldPoint(mapX, mapY);
     const areaShare = data.regionMap.layout.regions[region]!.area / this.paintingArea;
-    const now = performance.now() / 1000;
-    this.combo = now - this.lastFillTime < TIMING.comboWindow ? this.combo + 1 : 0;
-    this.lastFillTime = now;
 
     surface.paint(region, mapX, mapY);
-    this.sounds.fill(areaShare, this.combo);
+    this.sounds.fill(areaShare);
     this.celebrations.regionPainted(world.x, world.y, data.palette[result.color]!, areaShare);
     this.celebrations.wakeScene(this.state.progress);
     this.palette.setProgress(result.color, this.state.colorProgress(result.color));

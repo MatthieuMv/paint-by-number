@@ -15,6 +15,10 @@ OUTPUT = PIPELINE_FOLDER.parent.parent / "public" / "audio"
 USER_AGENT = "paint-by-number-build/1.0"
 RATE = 44_100
 MUSIC_LOUDNESS = -21
+BRUSH_COUNT = 10
+BRUSH_SEED = 1853
+BRUSH_LEVEL = 0.06
+BRUSH_BRIGHTEST = 2400
 
 RECORDINGS = {
     "gymnopedie-1": "https://upload.wikimedia.org/wikipedia/commons/9/90/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
@@ -131,21 +135,36 @@ def strings(pitch: float, duration: float, attack: float, release: float, bright
     return filtered(total * envelope[:, None], brightness, "lowpass") / 6
 
 
+def build_brushes() -> None:
+    """Soft bristles on canvas. Heard thousands of times: no pitch, no click, no hiss, and no two alike."""
+    random = np.random.default_rng(BRUSH_SEED)
+    for number in range(1, BRUSH_COUNT + 1):
+        duration = random.uniform(0.2, 0.34)
+        time = seconds(duration)
+        noise = random.normal(size=len(time))
+        # The hair bends as the stroke goes on: the sound moves from a dark band to a slightly lighter one, or back.
+        center = random.uniform(620, 900)
+        dark = filtered(noise, (center * 0.5, center * 1.5), "bandpass", 1)
+        light = filtered(noise, (center * 1.1, center * 2.6), "bandpass", 1)
+        travel = time / duration if random.uniform() < 0.5 else 1 - time / duration
+        stroke = dark / dark.std() * (1 - 0.5 * travel) + light / light.std() * (0.12 + 0.3 * travel)
+        # Irregular grain of the canvas. A regular one would buzz.
+        grain = filtered(random.normal(size=len(time) + RATE), 45, "lowpass")[RATE:]
+        stroke *= 1 + 0.22 * np.clip(grain / grain.std(), -2, 2)
+        # Rounds off the random spikes of the noise, which would crackle.
+        stroke = np.tanh(stroke / stroke.std() * 0.7)
+        # Slow in, slower out: the hand lands and lifts gently.
+        peak = random.uniform(0.28, 0.42)
+        position = time / duration
+        envelope = np.where(position < peak, np.sin(np.pi / 2 * position / peak) ** 2, np.cos(np.pi / 2 * (position - peak) / (1 - peak)) ** 2)
+        stroke = filtered(filtered(stroke * envelope, BRUSH_BRIGHTEST, "lowpass"), 180, "highpass")
+        # Equal energy, not equal peaks, so no variant stands out.
+        stroke *= BRUSH_LEVEL / np.sqrt(np.mean(stroke**2))
+        write_wave(OUTPUT / "effects" / f"brush-{number}.wav", fade_edges(stroke, 0.004, 0.02), np.abs(stroke).max())
+
+
 def build_effects() -> None:
     folder = OUTPUT / "effects"
-    # Played back at different speeds to make the notes of the scale.
-    write_wave(folder / "note.wav", reverb(bell(frequency("A4"), 1.1), 0.9, 0.35)[: int(1.5 * RATE)].mean(axis=1), 0.6)
-
-    for number, (low, high, duration) in enumerate(((900, 3800, 0.24), (700, 3000, 0.3), (1100, 4600, 0.2)), start=1):
-        time = seconds(duration)
-        noise = generator.normal(size=len(time))
-        shape = np.sin(np.pi * (time / duration) ** 0.6) ** 1.5
-        bristles = 0.7 + 0.3 * np.sin(2 * np.pi * (38 + 8 * number) * time + 2 * np.sin(2 * np.pi * 7 * time))
-        swish = filtered(noise * shape * bristles, (low, high), "bandpass")
-        plop_time = seconds(0.11)
-        plop = np.sin(2 * np.pi * np.cumsum(260 + 420 * (plop_time / 0.11) ** 1.5) / RATE) * np.exp(-plop_time * 38)
-        write_wave(folder / f"brush-{number}.wav", fade_edges(mix((0, swish / np.abs(swish).max()), (0, plop * 0.55))), 0.5)
-
     time = seconds(0.16)
     knock = np.sin(2 * np.pi * 196 * time) * np.exp(-time * 42) + 0.5 * np.sin(2 * np.pi * 311 * time) * np.exp(-time * 60)
     write_wave(folder / "wrong.wav", fade_edges(mix((0, knock), (0.085, knock * 0.6))), 0.4)
@@ -265,6 +284,7 @@ def build_recordings() -> None:
 
 if __name__ == "__main__":
     SOURCE.mkdir(exist_ok=True)
+    build_brushes()
     build_effects()
     build_celebrations()
     build_ambience()

@@ -10,12 +10,21 @@ export const AUDIO = {
   ambienceOverlap: 4,
 };
 
-/** Playback speeds that turn the single recorded note (A4) into a D major pentatonic scale: always in tune with Satie. */
-export const NOTE_SEMITONES = [-7, -5, -3, 0, 2, 5, 7, 9, 12, 14, 17];
+/** The sound of painting a region. It plays thousands of times, so it stays under the music and never repeats exactly. */
+export const BRUSH = {
+  variantCount: 10,
+  volume: 0.4,
+  /** Random change of speed and volume, as a share around the normal value. */
+  rateVariation: 0.16,
+  volumeVariation: 0.3,
+  /** Large regions sound like a slower, wider brush. */
+  largeRegionRate: 0.86,
+  /** Strokes closer together than this (seconds) are softer, so painting fast does not add up to noise. */
+  rapidInterval: 0.35,
+  rapidVolume: 0.6,
+};
 
 export const EFFECT_VOLUMES = {
-  note: 0.5,
-  brush: 0.4,
   wrong: 0.4,
   select: 0.35,
   whoosh: 0.3,

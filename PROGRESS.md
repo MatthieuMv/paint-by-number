@@ -13,6 +13,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - The scenery is painted by code (`tools/pipeline/build_starry_scene.py`) instead of being cut out of the painting.
 - The region map is decoded by our own small PNG reader: browsers may alter pixel values, which would change region numbers.
 - Glow is drawn with sprites. No bloom pass, to save frame time on phones.
+- Painting a region plays only a quiet, unpitched brush stroke (10 variants), no note: the player hears it thousands of times (user request).
 
 ## Known issues
 
