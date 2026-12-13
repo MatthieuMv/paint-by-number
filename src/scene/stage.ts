@@ -1,11 +1,11 @@
 import { Scene, TextureLoader, WebGLRenderer, type Texture } from "three";
 import { PARTICLES } from "../config/sceneConfig";
 import { AdaptiveResolution } from "../core/adaptiveResolution";
-import type { Level } from "../levels/level";
-import { loadPainting, type PaintingData } from "../painting/loadPainting";
+import type { Cut, Level } from "../levels/level";
+import { Board } from "../painting/board";
+import type { PaintingData } from "../painting/loadPainting";
 import { createNoiseTexture } from "../painting/noiseTexture";
-import { NumberLabels } from "../painting/numberLabels";
-import { PaintingSurface } from "../painting/paintingSurface";
+import type { PaintingSurface } from "../painting/paintingSurface";
 import { CameraRig } from "./cameraRig";
 import { Easel } from "./easel";
 import { Fireflies } from "./fireflies";
@@ -14,21 +14,19 @@ import { Mist } from "./mist";
 import { ParticlePool } from "./paintParticles";
 import { landscapeShare } from "./placement";
 import { Sky } from "./sky";
-import { Stars } from "./stars";
+import type { Stars } from "./stars";
 
 type SkyShape = "portrait" | "landscape";
 
-const LABEL_ORDER = 5;
 const PARTICLE_ORDER = 10;
-
 
 /** Owns the renderer and everything that is drawn. Knows nothing about the rules. */
 export class Stage {
   readonly droplets = new ParticlePool(PARTICLES.dropletCapacity, "droplet");
   readonly sparkles = new ParticlePool(PARTICLES.sparkleCapacity, "sparkle");
-  readonly stars: Stars;
   private readonly resolution: AdaptiveResolution;
   private readonly skyTextures = new Map<SkyShape, Promise<[Texture, Texture]>>();
+  private readonly boards = new Map<Cut, Promise<Board>>();
   private shownSky: SkyShape | null = null;
   /** From 0 (asleep) to 1 (fully awake): follows the progress of the painting. */
   awake = 0;
@@ -38,9 +36,8 @@ export class Stage {
     private readonly renderer: WebGLRenderer,
     private readonly textureLoader: TextureLoader,
     private readonly scene: Scene,
-    readonly data: PaintingData,
-    readonly surface: PaintingSurface,
-    private readonly labels: NumberLabels,
+    private readonly createBoard: (cut: Cut) => Promise<Board>,
+    private board: Board,
     readonly rig: CameraRig,
     private readonly sky: Sky,
     private readonly landscape: Landscape,
@@ -48,46 +45,75 @@ export class Stage {
     private readonly fireflies: Fireflies,
     private readonly mist: Mist,
   ) {
-    this.stars = new Stars(data.palette.length);
     this.resolution = new AdaptiveResolution(renderer);
-    labels.mesh.renderOrder = LABEL_ORDER;
     this.droplets.points.renderOrder = this.sparkles.points.renderOrder = PARTICLE_ORDER;
-    scene.add(sky.mesh, this.stars.mesh, ...landscape.meshes, mist.group, easel.group, surface.mesh, labels.mesh, fireflies.points, this.droplets.points, this.sparkles.points);
+    scene.add(sky.mesh, ...landscape.meshes, mist.group, easel.group, ...board.meshes, fireflies.points, this.droplets.points, this.sparkles.points);
   }
 
-  static async load(canvas: HTMLCanvasElement, level: Level): Promise<Stage> {
+  get data(): PaintingData {
+    return this.board.data;
+  }
+
+  get surface(): PaintingSurface {
+    return this.board.surface;
+  }
+
+  get stars(): Stars {
+    return this.board.stars;
+  }
+
+  static async load(canvas: HTMLCanvasElement, level: Level, cut: Cut): Promise<Stage> {
     const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
     renderer.setClearColor("#0b1230");
     const textureLoader = new TextureLoader();
     const loadTexture = (path: string): Promise<Texture> => textureLoader.loadAsync(`${level.folder}/${path}`);
-    const [data, painting, flow, wood, windows, layers] = await Promise.all([
-      loadPainting(level.folder),
+    const [painting, flow, wood, windows, layers] = await Promise.all([
       loadTexture("painting.webp"),
       loadTexture("flow.png"),
       loadTexture("scene/wood.webp"),
       fetch(`${level.folder}/scene/village.json`).then((response) => response.json() as Promise<{ windows: [number, number][] }>),
       Promise.all(level.layers.map((layer) => loadTexture(`scene/${layer.texture}`))),
-      NumberLabels.loadFont(),
     ]);
     painting.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 4);
     const noise = createNoiseTexture();
-    const surface = new PaintingSurface(data, { painting, flow, noise });
-    const labels = new NumberLabels(data.regionMap.layout.regions, data.palette.length, surface);
-    return new Stage(
+    const createBoard = (wanted: Cut): Promise<Board> => Board.load(level, wanted, { painting, flow, noise });
+    const board = await createBoard(cut);
+    const { height } = board.surface;
+    const stage = new Stage(
       level,
       renderer,
       textureLoader,
       new Scene(),
-      data,
-      surface,
-      labels,
-      new CameraRig(surface.height),
+      createBoard,
+      board,
+      new CameraRig(height),
       new Sky(noise),
       new Landscape(level.layers, layers, windows.windows, level.villageLayer),
-      new Easel(surface.height, wood),
+      new Easel(height, wood),
       new Fireflies(),
       new Mist(noise),
     );
+    stage.boards.set(cut, Promise.resolve(board));
+    return stage;
+  }
+
+  /** Boards stay in memory, so going back and forth between two cuts is instant. */
+  loadBoard(cut: Cut): Promise<Board> {
+    let board = this.boards.get(cut);
+    if (!board) {
+      board = this.createBoard(cut);
+      // Forgets a failed download, so the next attempt starts again.
+      board.catch(() => this.boards.delete(cut));
+      this.boards.set(cut, board);
+    }
+    return board;
+  }
+
+  showBoard(board: Board): void {
+    this.scene.remove(...this.board.meshes);
+    this.board = board;
+    this.scene.add(...board.meshes);
+    board.stars.layout(this.rig.home, board.surface.height);
   }
 
   /** Sizes in CSS pixels. The insets are the areas covered by the interface. */
@@ -123,7 +149,7 @@ export class Stage {
     this.rig.update(time, Math.min(elapsedMilliseconds / 1000, 0.1));
     const { zoom, pixelsPerUnit } = this.rig;
     this.surface.update(time, pixelRatio);
-    this.labels.update(pixelsPerUnit);
+    this.board.labels.update(pixelsPerUnit);
     this.sky.update(time);
     this.sky.uniforms.uAwake!.value = this.awake;
     this.stars.update(time);

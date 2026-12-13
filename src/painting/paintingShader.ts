@@ -43,6 +43,7 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
     float grain;
     float bristle;
     float line;
+    float calm;
     float edge;
     float hatch;
   };
@@ -80,7 +81,7 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
 
     float isWrong = 1.0 - step(0.5, abs(float(region) - uWrongRegion));
     unpainted = mix(unpainted, uInkColor, isWrong * 0.22 * (1.0 - uWrongTime) * step(uWrongTime, 1.0));
-    unpainted = mix(unpainted, mix(uInkColor, info.rgb * 0.45, isSelected * 0.6), surface.line * mix(0.46, 0.85, isSelected));
+    unpainted = mix(unpainted, mix(uInkColor, info.rgb * 0.45, isSelected * 0.6), surface.line * mix(0.46 * surface.calm, 0.85, isSelected));
     if (state.x < 0.0) return unpainted;
 
     float age = uTime - state.x;
@@ -138,6 +139,9 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
     surface.bristle = texture2D(uNoise, pull * vec2(0.00011, 0.0006)).r * 0.6 + texture2D(uNoise, pull * vec2(0.0003, 0.0021)).r * 0.4;
     float lineWidth = OUTLINE_PIXELS * uPixelRatio;
     surface.line = 1.0 - smoothstep(lineWidth * 0.5, lineWidth * 0.5 + 1.2, borderPixels);
+    // Seen from afar, many small regions would turn into a net of lines: let it fade.
+    float regionPixels = TYPICAL_REGION_SIZE / (mapPixelsPerScreenPixel * uPixelRatio);
+    surface.calm = mix(0.45, 1.0, smoothstep(CROWDED_REGION_PIXELS, CLEAR_REGION_PIXELS, regionPixels));
     surface.edge = 1.0 - smoothstep(0.0, 7.0 * uPixelRatio, borderPixels);
     float hatchPosition = (gl_FragCoord.x + gl_FragCoord.y) / (uPixelRatio * 7.0) - uTime * 0.5;
     surface.hatch = smoothstep(0.35, 0.65, abs(fract(hatchPosition) * 2.0 - 1.0));

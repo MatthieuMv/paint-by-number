@@ -3,9 +3,10 @@
   "source_url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Vincent_van_Gogh_Starry_Night.jpg",
   "source_file": "starry-night.jpg",
   "crop": { "left": 62, "top": 44, "right": 1816, "bottom": 1428 },
-  "colors": 18,
-  "min_region_area": 330,
-  "min_region_radius": 5.0,
+  "cuts": {
+    "cosy": { "colors": 18, "min_region_area": 330, "min_region_radius": 5.0 },
+    "detailed": { "colors": 18, "shades": 30, "min_region_area": 120, "min_region_radius": 3.6, "label_smoothing": 1.4, "median": 3, "stroke_reach": 7, "stroke_contrast": 14 }
+  },
   "flow": {
     "wind": [1.0, 0.12],
     "still_below": 0.66,

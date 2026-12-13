@@ -1,3 +1,4 @@
+import { texts, whenTranslated } from "../i18n/language";
 import { createIconButton, setVisible } from "./elements";
 import { ICONS } from "./icons";
 
@@ -6,12 +7,18 @@ export class CornerButtons {
   readonly home: HTMLButtonElement;
   readonly sound: HTMLButtonElement;
   readonly whole: HTMLButtonElement;
+  private isMuted = false;
 
   constructor(handlers: { onHome(): void; onSound(): void; onWhole(): void }) {
-    this.home = createIconButton("home-button is-hidden", "Back to the title", ICONS.home, handlers.onHome);
-    this.sound = createIconButton("sound-button", "Sound", ICONS.soundOn, handlers.onSound);
-    this.whole = createIconButton("whole-button is-hidden", "See the whole painting", ICONS.whole, handlers.onWhole);
+    this.home = createIconButton("home-button is-hidden", "", ICONS.home, handlers.onHome);
+    this.sound = createIconButton("sound-button", "", ICONS.soundOn, handlers.onSound);
+    this.whole = createIconButton("whole-button is-hidden", "", ICONS.whole, handlers.onWhole);
     this.home.inert = this.whole.inert = true;
+    whenTranslated(() => {
+      this.home.setAttribute("aria-label", texts().backToTitle);
+      this.whole.setAttribute("aria-label", texts().seeWholePainting);
+      this.labelSound();
+    });
   }
 
   setProgress(progress: number): void {
@@ -20,7 +27,12 @@ export class CornerButtons {
 
   setMuted(isMuted: boolean): void {
     this.sound.innerHTML = isMuted ? ICONS.soundOff : ICONS.soundOn;
-    this.sound.setAttribute("aria-label", isMuted ? "Turn sound on" : "Turn sound off");
+    this.isMuted = isMuted;
+    this.labelSound();
+  }
+
+  private labelSound(): void {
+    this.sound.setAttribute("aria-label", this.isMuted ? texts().turnSoundOn : texts().turnSoundOff);
   }
 
   setHomeVisible(isVisible: boolean): void {

@@ -41,6 +41,9 @@ export class PaintingSurface {
         SETTLE_START: PAINTING_LOOK.settleStart.toFixed(3),
         SETTLE_END: PAINTING_LOOK.settleEnd.toFixed(3),
         OUTLINE_PIXELS: PAINTING_LOOK.outlinePixels.toFixed(3),
+        TYPICAL_REGION_SIZE: Math.sqrt((layout.width * layout.height) / layout.regions.length).toFixed(2),
+        CROWDED_REGION_PIXELS: PAINTING_LOOK.crowdedRegionPixels.toFixed(1),
+        CLEAR_REGION_PIXELS: PAINTING_LOOK.clearRegionPixels.toFixed(1),
       },
       uniforms: {
         uRegionMap: { value: regionTexture },

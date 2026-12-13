@@ -208,6 +208,7 @@ def periodic_noise(duration: float, color: float) -> np.ndarray:
 
 
 def build_ambience() -> None:
+    """Wind in the leaves, and nothing else: any recognizable sound would become tiring in a loop."""
     duration = 48.0
     time = seconds(duration)
     channels = []
@@ -218,20 +219,6 @@ def build_ambience() -> None:
         leaves = filtered(high, (900, 4200), "bandpass") * np.clip(gust, 0, 1) ** 2
         channels.append(filtered(low, (90, 520), "bandpass") * (0.35 + 0.65 * gust) * 0.9 + leaves * 0.22)
     night = np.stack(channels, axis=1) * 0.12
-
-    for pitch, chirps, pulses, level, pan in ((4150, 62, 3, 0.03, 0.2), (4480, 49, 3, 0.022, 0.82), (3890, 73, 4, 0.013, 0.55), (5020, 37, 2, 0.01, 0.35)):
-        sound = np.zeros(len(time))
-        for chirp in range(chirps):
-            if generator.uniform() < 0.16:
-                continue
-            for pulse in range(pulses):
-                pulse_time = seconds(0.021)
-                tone = np.sin(2 * np.pi * pitch * pulse_time) * np.sin(np.pi * pulse_time / 0.021) ** 1.3
-                start = int(((chirp + generator.uniform(-0.03, 0.03)) * duration / chirps + 0.1 + pulse * 0.036) * RATE) % len(sound)
-                end = min(start + len(tone), len(sound))
-                sound[start:end] += tone[: end - start]
-        swell = 0.75 + 0.25 * np.sin(2 * np.pi * time / duration * 2 + pitch)
-        night += (sound * swell * level)[:, None] * np.array([np.cos(pan * np.pi / 2), np.sin(pan * np.pi / 2)])
     temporary = SOURCE / "temporary.wav"
     write_wave(temporary, night, 0.7)
     encode(temporary, OUTPUT / "ambience" / "night.mp3", "loudnorm=I=-30:TP=-6", "112k")

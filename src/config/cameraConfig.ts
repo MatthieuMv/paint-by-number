@@ -2,7 +2,7 @@ export const CAMERA = {
   fieldOfView: 40,
   near: 0.5,
   far: 400,
-  maximumZoom: 9,
+  maximumZoom: 12,
   /** Share of the free screen area that the painting fills at zoom 1. */
   fitWidthShare: 0.94,
   fitHeightShare: 0.86,

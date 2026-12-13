@@ -188,8 +188,9 @@ export class Stars {
     };
 
     const great: Star[] = [];
+    const crowding = Math.min(Math.sqrt(STARS.airyCount / this.greatCount), 1);
     for (let index = 0; index < this.greatCount; index++) {
-      const size = mix(...STARS.greatSize, random()) * mix(home.height * 0.8, home.height * 1.05, wide);
+      const size = mix(...STARS.greatSize, random()) * mix(home.height * 0.8, home.height * 1.05, wide) * crowding;
       const star = findPlace(size, home.height);
       great.push(star);
       placed.push(star);

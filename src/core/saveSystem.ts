@@ -1,3 +1,6 @@
+import { isLanguage, type Language } from "../i18n/language";
+import { CUTS, type Cut } from "../levels/level";
+
 export interface SavedPainting {
   /** Identifies the region map: numbers mean nothing on another one. */
   version: string;
@@ -7,12 +10,15 @@ export interface SavedPainting {
 
 export interface SavedSettings {
   muted: boolean;
+  cut: Cut;
+  /** Null until the player chooses one: the language of the device is used. */
+  language: Language | null;
 }
 
 type KeyValueStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 const KEY_PREFIX = "painted-atmospheres";
-const DEFAULT_SETTINGS: SavedSettings = { muted: false };
+const DEFAULT_SETTINGS: SavedSettings = { muted: false, cut: "cosy", language: null };
 
 /** Local progress. Storage can be missing or full (private browsing): the game then simply forgets. */
 export class SaveSystem {
@@ -41,11 +47,17 @@ export class SaveSystem {
   }
 
   loadSettings(): SavedSettings {
-    return { ...DEFAULT_SETTINGS, ...this.read<Partial<SavedSettings>>("settings") };
+    const saved = this.read<Partial<SavedSettings>>("settings") ?? {};
+    return {
+      muted: saved.muted === true,
+      cut: CUTS.find((cut) => cut === saved.cut) ?? DEFAULT_SETTINGS.cut,
+      language: isLanguage(saved.language) ? saved.language : DEFAULT_SETTINGS.language,
+    };
   }
 
-  saveSettings(settings: SavedSettings): void {
-    this.write("settings", settings);
+  /** Changes some settings and keeps the others. */
+  saveSettings(changes: Partial<SavedSettings>): void {
+    this.write("settings", { ...this.loadSettings(), ...changes });
   }
 
   private read<Value>(name: string): Value | null {

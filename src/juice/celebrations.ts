@@ -113,11 +113,12 @@ export class Celebrations {
     this.wakeScene(1);
     stars.igniteMoon();
     const { layout } = this.stage.data.regionMap;
-    for (let index = 0; index < layout.regions.length; index += 2) {
+    const step = Math.max(2, Math.ceil(layout.regions.length / PARTICLES.finaleRegions));
+    for (let index = 0; index < layout.regions.length; index += step) {
       const region = layout.regions[index]!;
       const { x, y } = surface.toWorldPoint(...region.label);
       const delay = (region.label[0] / layout.width) * 2.2 + Math.random() * 0.3;
-      sparkles.burst({ x, y, count: 2, color: index % 4 === 0 ? GOLD : PALE_GOLD, speed: 60, sizePixels: 36, duration: 1.4, delay, lift: 26 });
+      sparkles.burst({ x, y, count: 2, color: index % (step * 2) === 0 ? GOLD : PALE_GOLD, speed: 60, sizePixels: 36, duration: 1.4, delay, lift: 26 });
     }
   }
 }

@@ -11,7 +11,7 @@ export class Guide {
 
   constructor(
     private readonly stage: Stage,
-    private readonly state: GameState,
+    private readonly currentState: () => GameState,
     private readonly handlers: { onAttract(worldX: number, worldY: number): void; onMove(): void },
   ) {}
 
@@ -55,7 +55,7 @@ export class Guide {
     const center = this.stage.rig.targetCenter;
     let nearest: number | null = null;
     let nearestDistance = Number.POSITIVE_INFINITY;
-    for (const region of this.state.wantedRegions()) {
+    for (const region of this.currentState().wantedRegions()) {
       const { x, y } = this.labelPoint(region);
       const distance = Math.hypot(x - center.x, y - center.y);
       if (distance < nearestDistance) {

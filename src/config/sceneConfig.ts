@@ -48,6 +48,8 @@ export const STARS = {
   smallSize: [0.1, 0.24] as [number, number],
   /** Size of the big stars as a share of the view height. */
   greatSize: [0.085, 0.15] as [number, number],
+  /** With more great stars than this, each one is smaller so the sky stays airy. */
+  airyCount: 18,
   moonSize: 0.34,
   /** Brightness of a star that has not been earned yet. */
   sleepingLight: 0.1,
@@ -73,6 +75,8 @@ export const PARTICLES = {
   sparklesPerFill: 5,
   sparklesPerRegion: 4,
   maximumCelebrationSparkles: 260,
+  /** Regions that sparkle at most when the painting is finished. */
+  finaleRegions: 220,
 };
 
 export const RESOLUTION = {

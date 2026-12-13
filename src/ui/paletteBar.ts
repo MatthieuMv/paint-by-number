@@ -1,4 +1,5 @@
 import gsap from "gsap";
+import { texts, whenTranslated } from "../i18n/language";
 import { createElement, readableTextColor, setVisible } from "./elements";
 import { ICONS } from "./icons";
 
@@ -13,13 +14,12 @@ const GONE_DELAY = 900;
 export class PaletteBar {
   readonly element = createElement("div", "palette is-hidden");
   private readonly track = createElement("div", "palette-track");
-  private readonly swatches: Swatch[];
+  private swatches: Swatch[] = [];
   private selected: number | null = null;
 
-  constructor(colors: readonly string[], onSelect: (color: number) => void) {
+  constructor(private readonly onSelect: (color: number) => void) {
     this.track.setAttribute("role", "toolbar");
-    this.track.setAttribute("aria-label", "Colors");
-    this.swatches = colors.map((color, index) => this.createSwatch(color, index, onSelect));
+    whenTranslated(() => this.writeLabels());
     this.element.append(this.track);
     // A mouse wheel only moves up and down: use it to browse the colors.
     this.track.addEventListener("wheel", (event) => this.track.scrollBy({ left: event.deltaY + event.deltaX }), { passive: true });
@@ -28,18 +28,30 @@ export class PaletteBar {
     this.track.addEventListener("transitionend", (event) => event.propertyName === "width" && this.settle());
   }
 
-  private createSwatch(color: string, index: number, onSelect: (color: number) => void): Swatch {
+  /** Replaces every pot: each cut of the painting has its own colors. */
+  setColors(colors: readonly string[]): void {
+    this.selected = null;
+    this.swatches.forEach(({ paint }) => gsap.killTweensOf(paint));
+    this.swatches = colors.map((color, index) => this.createSwatch(color, index));
+    this.track.replaceChildren(...this.swatches.map(({ button }) => button));
+    this.writeLabels();
+  }
+
+  private writeLabels(): void {
+    this.track.setAttribute("aria-label", texts().colors);
+    this.swatches.forEach(({ button }, index) => button.setAttribute("aria-label", texts().colorNumber(index + 1)));
+  }
+
+  private createSwatch(color: string, index: number): Swatch {
     const button = createElement("button", "swatch");
     button.type = "button";
-    button.setAttribute("aria-label", `Color ${index + 1}`);
     button.style.setProperty("--paint", color);
     button.style.setProperty("--digit", readableTextColor(color));
     const paint = createElement("span", "swatch-paint");
     paint.innerHTML = ICONS.check;
     paint.append(createElement("span", "swatch-number", String(index + 1)));
     button.append(createElement("span", "swatch-ring"), paint);
-    button.addEventListener("click", () => onSelect(index));
-    this.track.append(button);
+    button.addEventListener("click", () => this.onSelect(index));
     return { button, paint };
   }
 

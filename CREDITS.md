@@ -8,7 +8,7 @@ Source and license of every asset in the game.
 | --- | --- | --- |
 | Vincent van Gogh, *The Starry Night* (June 1889) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_Starry_Night.jpg) | Public domain (the artist died in 1890) |
 
-`regions.png`, `regions.json`, `palette.json`, `flow.png`, `preview.png` and `painting.webp` are computed from this image by `tools/pipeline/build_painting.py`.
+The `cosy` and `detailed` folders (`regions.png`, `regions.json`, `palette.json`), `flow.png`, `preview.png` and `painting.webp` are computed from this image by `tools/pipeline/build_painting.py`.
 
 The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain).
 
@@ -28,7 +28,7 @@ Musopen asks to be credited and that its recordings are not sold on their own.
 
 ## Sounds
 
-Every sound effect and the night ambience (wind, crickets) are synthesized by `tools/pipeline/build_audio.py`. No samples are used.
+Every sound effect and the night ambience (wind) are synthesized by `tools/pipeline/build_audio.py`. No samples are used.
 
 ## Fonts
 

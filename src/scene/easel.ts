@@ -112,7 +112,10 @@ export class Easel {
     const legY = this.paintingHeight / 2 + 1.3 - LEG_LENGTH / 2;
     this.addBox(0.42, LEG_LENGTH, 0.3, wood, -1.15 - 0.065 * LEG_LENGTH, legY, behind, -legTilt);
     this.addBox(0.42, LEG_LENGTH, 0.3, wood, 1.15 + 0.065 * LEG_LENGTH, legY, behind, legTilt);
-    this.addBox(0.5, LEG_LENGTH * 0.8, 0.26, wood, 0, legY + 2.6, behind + 0.12);
+    // Flat, because the sides of a box would be seen edge-on and flicker through the canvas as a thin line.
+    const post = new Mesh(new PlaneGeometry(0.5, LEG_LENGTH * 0.8), wood);
+    post.position.set(0, legY + 2.6, behind + 0.2);
+    this.group.add(post);
     this.addBox(TRAY.width, TRAY.height, TRAY.depth, wood, 0, trayY, 0.05);
     this.addBox(TRAY.width * 0.985, 0.12, 0.1, wood, 0, trayY + 0.16, 0.45);
     this.addBox(1.5, 0.3, 0.5, wood, 0, this.paintingHeight / 2 + 0.13, -0.08);

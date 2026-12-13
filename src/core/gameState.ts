@@ -85,11 +85,18 @@ export class GameState {
     const color = this.colorOf(region);
     this.markFilled(region);
     const colorFinished = this.isColorFinished(color);
-    if (colorFinished) this.chosenColor = this.mostUsefulColor();
+    if (colorFinished) this.chosenColor = this.neighborColor(color);
     return { color, colorFinished, paintingFinished: this.isFinished };
   }
 
-  /** The unfinished color that still covers the largest area: it gives the most visible progress. */
+  /** The next unfinished color of the palette, or the closest one before when there is none after. */
+  private neighborColor(color: number): number | null {
+    for (let next = color + 1; next < this.colorCount; next++) if (!this.isColorFinished(next)) return next;
+    for (let previous = color - 1; previous >= 0; previous--) if (!this.isColorFinished(previous)) return previous;
+    return null;
+  }
+
+  /** The unfinished color that still covers the largest area: a good one to start with. */
   mostUsefulColor(): number | null {
     const remainingArea = new Array<number>(this.colorCount).fill(0);
     this.regions.forEach((region, index) => {

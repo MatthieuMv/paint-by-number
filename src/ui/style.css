@@ -142,6 +142,12 @@ button:focus-visible {
   transition: color 0.2s;
 }
 
+/* Keeps its place, so the mood choice does not move when one painting is started and the other is not. */
+.quiet-button[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
 .quiet-button.is-asking {
   color: var(--gold);
 }
@@ -156,6 +162,91 @@ button:focus-visible {
   .title-screen { padding-top: clamp(16px, 5vh, 60px); }
   .title-heading { font-size: clamp(44px, 9vh, 84px); }
   .title-artist { margin-top: 8px; }
+}
+
+/* Small choices: mood and language */
+
+.choice {
+  --chosen: 0;
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 4px;
+  border-radius: 26px;
+  background: rgb(10 18 46 / 0.6);
+  cursor: default;
+}
+
+.choice::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / var(--count));
+  border-radius: 22px;
+  background: rgb(247 239 220 / 0.2);
+  transform: translateX(calc(var(--chosen) * 100%));
+  transition: transform 0.45s var(--spring);
+}
+
+.choice-option {
+  position: relative;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 22px;
+  font-size: 16px;
+  font-weight: 550;
+  color: rgb(247 239 220 / 0.72);
+  transition: color 0.25s;
+}
+
+.choice-option[aria-pressed="true"] {
+  color: var(--paper);
+}
+
+.cut-choice {
+  margin-bottom: 14px;
+}
+
+/* Wide screens have little height: the mood sits beside the button, clear of the canvas. */
+@media (min-aspect-ratio: 1/1) {
+  .title-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+  }
+
+  .cut-choice {
+    margin-bottom: 0;
+  }
+
+  .title-actions > .quiet-button,
+  .title-actions > .error-message,
+  .title-actions > .error-message + .main-button {
+    grid-column: 1 / -1;
+  }
+}
+
+.title-screen > .language-choice {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 14px);
+  left: var(--edge);
+  padding: 3px;
+}
+
+.language-choice::before {
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / var(--count));
+}
+
+.language-choice .choice-option {
+  min-height: 40px;
+  padding: 0 13px;
+  font-size: 14px;
 }
 
 /* Corner buttons */

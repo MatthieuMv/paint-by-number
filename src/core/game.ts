@@ -6,7 +6,7 @@ import { TAP } from "../config/paintingConfig";
 import { TIMING } from "../config/timingConfig";
 import { Celebrations } from "../juice/celebrations";
 import { haptics } from "../juice/haptics";
-import type { Level } from "../levels/level";
+import { CUTS, type Cut, type Level } from "../levels/level";
 import { landscapeShare } from "../scene/placement";
 import type { Stage } from "../scene/stage";
 import { CompletionCard } from "../ui/completionCard";
@@ -17,7 +17,7 @@ import { GameState } from "./gameState";
 import { Gestures } from "./gestures";
 import { Guide } from "./guide";
 import { LeanInput } from "./leanInput";
-import { SaveSystem } from "./saveSystem";
+import type { SaveSystem } from "./saveSystem";
 
 type Moment = "title" | "painting" | "finishing" | "finished";
 
@@ -28,10 +28,12 @@ const SHORT_SCREEN = 480;
 const START_TIME = 100;
 const WHOLE_BUTTON_ZOOM = 1.18;
 const TITLE_LIGHT = 0.5;
+/** Seconds for the canvas to dim, then light up again, around a change of cut. */
+const CUT_FADE = 0.22;
 
 /** Connects the rules, the stage, the sounds and the interface. */
 export class Game {
-  private readonly state: GameState;
+  private state!: GameState;
   private readonly sounds = new SoundEffects();
   private readonly music: MusicManager;
   private readonly celebrations: Celebrations;
@@ -40,8 +42,9 @@ export class Game {
   private readonly palette: PaletteBar;
   private readonly corners: CornerButtons;
   private readonly card: CompletionCard;
-  private readonly saves = SaveSystem.forBrowser();
-  private readonly paintingArea: number;
+  private paintingArea = 1;
+  private cut: Cut;
+  private wantedCut: Cut;
   private moment: Moment = "title";
   private isMuted: boolean;
   private finishTimers: number[] = [];
@@ -51,20 +54,20 @@ export class Game {
     private readonly level: Level,
     private readonly stage: Stage,
     private readonly title: TitleScreen,
+    private readonly saves: SaveSystem,
     canvas: HTMLCanvasElement,
     container: HTMLElement,
   ) {
-    const { layout } = stage.data.regionMap;
-    this.paintingArea = layout.width * layout.height;
-    this.state = new GameState(layout.regions, stage.data.palette.length);
+    const settings = saves.loadSettings();
+    this.cut = this.wantedCut = settings.cut;
     this.music = new MusicManager(level);
     this.celebrations = new Celebrations(stage, this.sounds);
-    this.guide = new Guide(stage, this.state, {
+    this.guide = new Guide(stage, () => this.state, {
       onAttract: (x, y) => this.moment === "painting" && this.celebrations.attract(x, y),
       onMove: () => this.sounds.whoosh(),
     });
     this.lean = new LeanInput(stage.rig);
-    this.palette = new PaletteBar(stage.data.palette, (color) => this.chooseColor(color));
+    this.palette = new PaletteBar((color) => this.chooseColor(color));
     this.corners = new CornerButtons({
       onHome: () => this.showTitle(),
       onSound: () => this.toggleSound(),
@@ -77,18 +80,29 @@ export class Game {
     this.card = new CompletionCard(level, () => this.card.setVisible(false));
     container.append(this.palette.element, this.card.element, this.corners.whole, this.corners.home, this.corners.sound);
 
-    this.isMuted = this.saves.loadSettings().muted;
+    this.isMuted = settings.muted;
     setMuted(this.isMuted);
     this.corners.setMuted(this.isMuted);
     pauseWhenHidden();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) stage.rig.motionAmount = 0;
 
-    this.restoreSave();
+    this.openBoard();
     this.listen(canvas);
   }
 
-  private restoreSave(): void {
-    const save = this.saves.loadPainting(this.level.identifier, this.stage.data.regionMap.layout.version);
+  /** Each cut keeps its own progress. The cosy one has the plain name, which older saves also use. */
+  private get saveName(): string {
+    return this.cut === "cosy" ? this.level.identifier : `${this.level.identifier}:${this.cut}`;
+  }
+
+  /** Rules, pots and saved progress for the painting on stage. */
+  private openBoard(): void {
+    const { regionMap, palette } = this.stage.data;
+    const { layout } = regionMap;
+    this.paintingArea = layout.width * layout.height;
+    this.state = new GameState(layout.regions, palette.length);
+    this.palette.setColors(palette);
+    const save = this.saves.loadPainting(this.saveName, layout.version);
     if (save) this.state.restore(save.filledRegions, save.selectedColor);
     this.showWholeState();
   }
@@ -200,6 +214,36 @@ export class Game {
     this.palette.setVisible(true);
     this.showSelectedColor();
     this.guide.touched();
+  }
+
+  /** Swaps the painting for a coarser or finer cut, from the title screen only. */
+  async chooseCut(cut: Cut): Promise<void> {
+    if (this.moment !== "title" || cut === this.wantedCut) return;
+    this.wantedCut = cut;
+    this.title.showCut(cut);
+    this.title.setLoading();
+    this.sounds.select(CUTS.indexOf(cut), CUTS.length);
+    haptics.select();
+    this.celebrations.setLight(0, CUT_FADE);
+    try {
+      const [board] = await Promise.all([this.stage.loadBoard(cut), new Promise((resolve) => window.setTimeout(resolve, CUT_FADE * 1000))]);
+      // The player may have changed their mind while the files were loading.
+      if (this.wantedCut !== cut) return;
+      if (cut !== this.cut) {
+        this.cut = cut;
+        this.stage.showBoard(board);
+        this.openBoard();
+      }
+      this.saves.saveSettings({ cut });
+    } catch (error) {
+      console.error(error);
+      if (this.wantedCut !== cut) return;
+      this.wantedCut = this.cut;
+      this.title.showCut(this.cut);
+      this.sounds.wrong();
+    }
+    this.celebrations.setLight(TITLE_LIGHT, CUT_FADE * 2);
+    this.title.setReady(this.state.progress);
   }
 
   restart(): void {
@@ -323,11 +367,9 @@ export class Game {
     if (result.paintingFinished) this.finish();
   }
 
-  /** Shows the whole painting and the new star in the sky, then hands over the next color. */
+  /** Hands over the next color. The camera stays where the player is working. */
   private presentNextColor(): void {
-    const whilePainting = (seconds: number, action: () => void): void => void window.setTimeout(() => this.moment === "painting" && action(), seconds * 1000);
-    whilePainting(TIMING.nextColorDelay, () => this.showSelectedColor());
-    whilePainting(TIMING.colorFinishedPullBack, () => this.stage.rig.showWhole());
+    window.setTimeout(() => this.moment === "painting" && this.showSelectedColor(), TIMING.nextColorDelay * 1000);
   }
 
   private finish(): void {
@@ -363,7 +405,7 @@ export class Game {
   }
 
   private save(): void {
-    this.saves.savePainting(this.level.identifier, {
+    this.saves.savePainting(this.saveName, {
       version: this.stage.data.regionMap.layout.version,
       filledRegions: this.state.filledRegions(),
       selectedColor: this.state.selectedColor,

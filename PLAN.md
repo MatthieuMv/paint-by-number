@@ -75,7 +75,7 @@ Input: a high-resolution public-domain image. Output, per painting:
 
 Steps: downscale → k-means color reduction → connected regions → merge regions
 below a minimum area → compute label position (pole of inaccessibility) → export.
-Expose `--colors` and `--min-region-area` so difficulty can be tuned per painting.
+The `cuts` of the settings file of each painting hold the number of colors, the smallest region and the amount of detail. Each cut gets its own folder.
 
 ## Milestones
 
@@ -143,7 +143,7 @@ Subtasks:
 - The painting sits on an easel inside a scene made of 4–6 depth layers (sky, far hills, village, cypress, foreground grass).
 - Slow idle camera drift, plus parallax from the gyroscope (with a touch-drag fallback).
 - Particles: twinkling stars and fireflies. Optional light fog and bloom.
-- Ambient sound bed (night wind, crickets) under the music.
+- Ambient sound bed (night wind) under the music.
 - Done when: the scene feels alive on a mid-range Android phone at a stable 60 fps.
 
 Subtasks:
@@ -152,7 +152,7 @@ Subtasks:
 - [x] Easel and canvas
 - [x] Camera rig: idle drift, gyroscope, touch-drag and mouse parallax
 - [x] Stars, fireflies, fog and glow
-- [x] Ambient bed: wind and crickets
+- [x] Ambient bed: wind
 - [x] Adaptive resolution to hold the frame rate
 - [ ] Check 60 fps and the gyroscope on a real mid-range Android phone
 
@@ -168,6 +168,14 @@ Subtasks:
 - [x] Completion arrangement rendered from the public-domain score
 - [x] Music manager: seamless loops and crossfades (menu, painting, completion)
 - [x] `CREDITS.md`
+
+### Play test feedback
+
+- [x] No automatic zoom out when a color is finished; the scene still wakes up with each color
+- [x] Moods: "Cosy" (405 regions, 18 colors) and "Detailed" (1410 regions, 30 colors), chosen freely on the title screen, each with its own progress. The word "difficulty" never appears in the interface
+- [x] French and English, chosen on the title screen
+- [x] No crickets in the night ambience: too high and repetitive
+- [x] Finishing a color selects the next one in the palette (the closest one before when there is none after)
 
 ### Milestone 6 — Onboarding and accessibility
 

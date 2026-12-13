@@ -25,8 +25,23 @@ DARK_LIFT = 5.0
 # Warm accents (stars, windows) stay separate down to a smaller size.
 WARM_AREA_FACTOR = 0.45
 WARM_THRESHOLD = 22.0
-LABEL_SMOOTHING_SIGMA = 2.1
 REGION_UPSCALE_SIGMA = 2.2
+
+
+@dataclass
+class Cut:
+    """How finely a painting is cut into regions. The default values give large, calm shapes."""
+
+    colors: int
+    min_region_area: float
+    min_region_radius: float
+    # Total number of colors once the most varied ones are split into shades. None keeps them whole.
+    shades: int | None = None
+    label_smoothing: float = 2.1
+    # How strongly single brush strokes melt together.
+    median: int = 5
+    stroke_reach: int = 12
+    stroke_contrast: int = 24
 
 
 @dataclass
@@ -41,13 +56,32 @@ def resize_to_width(image: np.ndarray, width: int, interpolation: int) -> np.nda
     return cv2.resize(image, (width, height), interpolation=interpolation)
 
 
-def simplify_painting(image_rgb: np.ndarray) -> np.ndarray:
+def simplify_painting(image_rgb: np.ndarray, cut: Cut) -> np.ndarray:
     """Melt single brush strokes together while keeping the large shapes."""
-    simplified = cv2.medianBlur(image_rgb, 5)
-    return cv2.pyrMeanShiftFiltering(simplified, sp=12, sr=24)
+    simplified = cv2.medianBlur(image_rgb, cut.median)
+    return cv2.pyrMeanShiftFiltering(simplified, sp=cut.stroke_reach, sr=cut.stroke_contrast)
 
 
-def reduce_colors(image_rgb: np.ndarray, color_count: int) -> tuple[np.ndarray, np.ndarray]:
+def split_into_shades(pixels: np.ndarray, labels: np.ndarray, centers: np.ndarray, shade_count: int) -> tuple[np.ndarray, np.ndarray]:
+    """Cut the most varied color in two, again and again, until there are enough shades."""
+    labels = labels.copy()
+    centers = list(centers)
+    spreads = [float(((pixels[labels == label] - center) ** 2).sum()) for label, center in enumerate(centers)]
+    while len(centers) < shade_count:
+        widest = int(np.argmax(spreads))
+        members = np.flatnonzero(labels == widest)
+        model = KMeans(2, n_init=4, random_state=KMEANS_SEED).fit(pixels[members])
+        new_label = len(centers)
+        labels[members[model.labels_ == 1]] = new_label
+        centers[widest] = model.cluster_centers_[0]
+        centers.append(model.cluster_centers_[1])
+        spreads.append(0.0)
+        for label in (widest, new_label):
+            spreads[label] = float(((pixels[labels == label] - centers[label]) ** 2).sum())
+    return labels, np.array(centers)
+
+
+def reduce_colors(image_rgb: np.ndarray, cut: Cut) -> tuple[np.ndarray, np.ndarray]:
     lab = cv2.cvtColor(image_rgb.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
     lab[..., 0] = 100 * (lab[..., 0] / 100) ** SHADOW_LIFT
     pixels = lab.reshape(-1, 3)
@@ -55,17 +89,19 @@ def reduce_colors(image_rgb: np.ndarray, color_count: int) -> tuple[np.ndarray, 
     sample = pixels[generator.choice(len(pixels), min(KMEANS_SAMPLE_COUNT, len(pixels)), replace=False)]
     warmth = np.clip(sample[:, 2], 0, None)
     weights = 1 + CHROMA_SAMPLE_WEIGHT * warmth / max(warmth.max(), 1)
-    model = KMeans(color_count, n_init=6, random_state=KMEANS_SEED).fit(sample, sample_weight=weights)
+    model = KMeans(cut.colors, n_init=6, random_state=KMEANS_SEED).fit(sample, sample_weight=weights)
+    labels, centers = model.predict(pixels), model.cluster_centers_
+    if cut.shades:
+        labels, centers = split_into_shades(pixels, labels, centers, cut.shades)
     # Numbers run from the darkest to the lightest color, so the palette bar reads as a gradient.
-    order = np.argsort(model.cluster_centers_[:, 0])
+    order = np.argsort(centers[:, 0])
     rank = np.empty_like(order)
-    rank[order] = np.arange(color_count)
-    labels = rank[model.predict(pixels)].reshape(lab.shape[:2])
-    return labels, model.cluster_centers_[order]
+    rank[order] = np.arange(len(order))
+    return rank[labels].reshape(lab.shape[:2]), centers[order]
 
 
-def smooth_labels(labels: np.ndarray, label_count: int) -> np.ndarray:
-    votes = [ndimage.gaussian_filter((labels == label).astype(np.float32), LABEL_SMOOTHING_SIGMA) for label in range(label_count)]
+def smooth_labels(labels: np.ndarray, label_count: int, sigma: float) -> np.ndarray:
+    votes = [ndimage.gaussian_filter((labels == label).astype(np.float32), sigma) for label in range(label_count)]
     return np.argmax(votes, axis=0)
 
 
@@ -156,12 +192,13 @@ def border_distance(identifiers: np.ndarray) -> np.ndarray:
     return cv2.distanceTransform((~border).astype(np.uint8), cv2.DIST_L2, 5)
 
 
-def build_region_map(painting_rgb: np.ndarray, color_count: int, min_area: float, min_radius: float) -> RegionMap:
+def build_region_map(painting_rgb: np.ndarray, cut: Cut) -> RegionMap:
     small = resize_to_width(painting_rgb, WORKING_WIDTH, cv2.INTER_AREA)
-    labels, palette_lab = reduce_colors(simplify_painting(small), color_count)
-    labels = smooth_labels(labels, color_count)
+    labels, palette_lab = reduce_colors(simplify_painting(small, cut), cut)
+    color_count = len(palette_lab)
+    labels = smooth_labels(labels, color_count, cut.label_smoothing)
     identifiers, region_colors = connect_regions(labels, color_count)
-    identifiers, region_colors = merge_small_regions(identifiers, region_colors, palette_lab, min_area, min_radius)
+    identifiers, region_colors = merge_small_regions(identifiers, region_colors, palette_lab, cut.min_region_area, cut.min_region_radius)
     used = np.unique(region_colors)
     region_colors = np.searchsorted(used, region_colors)
     small_lab = cv2.cvtColor(small.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)

@@ -13,7 +13,6 @@ import type { PaintingSurface } from "./paintingSurface";
 import type { Region } from "./regionMap";
 import { REGION_STATE_SHADER } from "./regionStateTexture";
 
-const ATLAS_COLUMNS = 5;
 const CELL_PIXELS = 128;
 const FONT_PIXELS = 76;
 const HALO_PIXELS = 14;
@@ -21,9 +20,9 @@ const HALO_PIXELS = 14;
 const CELL_TO_DIGIT_HEIGHT = CELL_PIXELS / (FONT_PIXELS * 0.72);
 
 /** Red holds the digits, green a soft halo that keeps them readable on any color. */
-function drawAtlas(colorCount: number): CanvasTexture {
+function drawAtlas(colorCount: number, columns: number): CanvasTexture {
   const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = ATLAS_COLUMNS * CELL_PIXELS;
+  canvas.width = canvas.height = columns * CELL_PIXELS;
   const context = canvas.getContext("2d")!;
   context.fillStyle = "#000";
   context.fillRect(0, 0, canvas.width, canvas.height);
@@ -33,8 +32,8 @@ function drawAtlas(colorCount: number): CanvasTexture {
   context.lineJoin = "round";
   context.lineWidth = HALO_PIXELS * 2;
   for (let color = 0; color < colorCount; color++) {
-    const x = ((color % ATLAS_COLUMNS) + 0.5) * CELL_PIXELS;
-    const y = (Math.floor(color / ATLAS_COLUMNS) + 0.5) * CELL_PIXELS + FONT_PIXELS * 0.36;
+    const x = ((color % columns) + 0.5) * CELL_PIXELS;
+    const y = (Math.floor(color / columns) + 0.5) * CELL_PIXELS + FONT_PIXELS * 0.36;
     const text = String(color + 1);
     context.strokeStyle = "#0f0";
     context.strokeText(text, x, y);
@@ -124,13 +123,14 @@ export class NumberLabels {
     geometry.setAttribute("labelRegion", new InstancedBufferAttribute(new Float32Array(regions.map((_, index) => index)), 1));
     geometry.instanceCount = regions.length;
 
+    const atlasColumns = Math.ceil(Math.sqrt(colorCount));
     const { uRegionState, uTime, uWrongRegion, uWrongTime, uSelectedColor, uPaperColor } = surface.uniforms;
     const material = new ShaderMaterial({
       vertexShader: VERTEX_SHADER,
       fragmentShader: FRAGMENT_SHADER,
       defines: {
         ...surface.regionState.shaderDefines,
-        ATLAS_COLUMNS: ATLAS_COLUMNS.toFixed(1),
+        ATLAS_COLUMNS: atlasColumns.toFixed(1),
         CELL_TO_DIGIT_HEIGHT: CELL_TO_DIGIT_HEIGHT.toFixed(4),
         LABEL_RADIUS_SHARE: LABEL_LOOK.radiusShare.toFixed(3),
         LABEL_LARGEST_PIXELS: (LABEL_LOOK.largestPixels * 0.72).toFixed(2),
@@ -146,7 +146,7 @@ export class NumberLabels {
         uSelectedColor: uSelectedColor!,
         uPaperColor: uPaperColor!,
         uInkColor: { value: surface.uniforms.uInkColor!.value },
-        uAtlas: { value: drawAtlas(colorCount) },
+        uAtlas: { value: drawAtlas(colorCount, atlasColumns) },
         uPixelsPerUnit: { value: 1 },
       },
       transparent: true,

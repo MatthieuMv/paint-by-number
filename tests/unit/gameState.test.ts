@@ -20,17 +20,34 @@ describe("game state", () => {
     expect(state.progress).toBe(0);
   });
 
-  test("moves on to the next useful color when one is finished", () => {
+  test("moves on to the next color when one is finished", () => {
     const state = new GameState(regions, 3);
     expect(state.fill(2)).toEqual({ color: 1, colorFinished: true, paintingFinished: false });
-    expect(state.selectedColor).toBe(0);
+    expect(state.selectedColor).toBe(2);
     expect(state.selectColor(1)).toBe(false);
     expect(state.fill(2)).toBeNull();
+  });
+
+  test("goes back to the closest color before when the last one is finished", () => {
+    const state = new GameState(regions, 3);
+    state.selectColor(2);
+    state.fill(3);
+    expect(state.selectedColor).toBe(1);
+  });
+
+  test("skips the colors that are already finished", () => {
+    const state = new GameState(regions, 3);
+    state.fill(2);
+    state.selectColor(0);
+    state.fill(0);
+    state.fill(1);
+    expect(state.selectedColor).toBe(2);
   });
 
   test("finishes when every region is filled", () => {
     const state = new GameState(regions, 3);
     state.fill(2);
+    state.selectColor(0);
     state.fill(0);
     expect(state.colorProgress(0)).toBe(0.5);
     state.fill(1);
@@ -75,6 +92,20 @@ describe("save system", () => {
   test("works without storage", () => {
     const saves = new SaveSystem(null);
     saves.saveSettings({ muted: true });
-    expect(saves.loadSettings()).toEqual({ muted: false });
+    expect(saves.loadSettings()).toEqual({ muted: false, cut: "cosy", language: null });
+  });
+
+  test("changes one setting without losing the others", () => {
+    const saves = new SaveSystem(createStorage());
+    saves.saveSettings({ muted: true });
+    saves.saveSettings({ cut: "detailed" });
+    saves.saveSettings({ language: "fr" });
+    expect(saves.loadSettings()).toEqual({ muted: true, cut: "detailed", language: "fr" });
+  });
+
+  test("ignores settings it does not know", () => {
+    const storage = createStorage();
+    storage.setItem("painted-atmospheres:settings", JSON.stringify({ muted: true, cut: "huge", language: "xx" }));
+    expect(new SaveSystem(storage).loadSettings()).toEqual({ muted: true, cut: "cosy", language: null });
   });
 });

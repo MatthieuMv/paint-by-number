@@ -4,8 +4,10 @@ import { loadPainting } from "../painting/loadPainting";
 const BORDER_LEVEL = 10;
 const COLOR_STRENGTH = 0.55;
 
-const paintingName = new URLSearchParams(location.search).get("painting") ?? "starry-night";
-const { regionMap, palette } = await loadPainting(`/paintings/${paintingName}`);
+const parameters = new URLSearchParams(location.search);
+const paintingName = parameters.get("painting") ?? "starry-night";
+const cut = parameters.get("cut") ?? "cosy";
+const { regionMap, palette } = await loadPainting(`/paintings/${paintingName}/${cut}`);
 const { layout, image } = regionMap;
 
 const canvas = document.querySelector<HTMLCanvasElement>("#regions")!;

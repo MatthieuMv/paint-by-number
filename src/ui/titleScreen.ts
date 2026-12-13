@@ -1,44 +1,84 @@
-import type { Level } from "../levels/level";
+import { currentLanguage, LANGUAGE_NAMES, LANGUAGES, texts, whenTranslated, type Language } from "../i18n/language";
+import { CUTS, type Cut, type Level } from "../levels/level";
+import { Choice } from "./choice";
 import { createButton, createElement, setVisible } from "./elements";
 
 const ASKING_DURATION = 3500;
 
-/** Name of the painting and one big button. Tapping anywhere works too. */
+interface TitleHandlers {
+  onStart(): void;
+  onRestart(): void;
+  onCut(cut: Cut): void;
+  onLanguage(language: Language): void;
+}
+
+/** Name of the painting, the mood, and one big button. Tapping anywhere works too. */
 export class TitleScreen {
   readonly element = createElement("main", "title-screen is-loading");
   private readonly mainButton: HTMLButtonElement;
   private readonly restartButton: HTMLButtonElement;
+  private readonly cutChoice: Choice<Cut>;
   private readonly actions = createElement("div", "title-actions");
+  private progress = 0;
   private isReady = false;
+  private hasFailed = false;
   private startsWhenReady = false;
   private askingTimer = 0;
 
   constructor(
     level: Level,
-    private readonly handlers: { onStart(): void; onRestart(): void },
+    cut: Cut,
+    private readonly handlers: TitleHandlers,
   ) {
     const heading = createElement("div", "");
-    heading.append(createElement("h1", "title-heading", level.title), createElement("p", "title-artist", `${level.artist}, ${level.origin}`));
-    this.mainButton = createButton("main-button", "Paint", () => this.start());
-    this.restartButton = createButton("quiet-button", "Start over", () => this.askRestart());
-    this.restartButton.hidden = true;
-    this.actions.append(this.mainButton, this.restartButton);
-    this.element.append(heading, this.actions);
+    const name = createElement("h1", "title-heading");
+    const artist = createElement("p", "title-artist");
+    heading.append(name, artist);
+    this.cutChoice = new Choice("cut-choice", CUTS, (chosen) => handlers.onCut(chosen));
+    this.cutChoice.select(cut);
+    const languageChoice = new Choice("language-choice", LANGUAGES, (language) => handlers.onLanguage(language));
+    this.mainButton = createButton("main-button", "", () => this.start());
+    this.restartButton = createButton("quiet-button", "", () => this.askRestart());
+    this.actions.append(this.cutChoice.element, this.mainButton, this.restartButton);
+    this.element.append(heading, this.actions, languageChoice.element);
     this.element.addEventListener("click", () => this.start());
+
+    whenTranslated(() => {
+      const { title, artist: painter, origin } = level.texts[currentLanguage()];
+      name.textContent = title;
+      artist.textContent = `${painter}, ${origin}`;
+      this.cutChoice.setLabels(texts().mood, texts().cuts);
+      languageChoice.setLabels(texts().language, LANGUAGE_NAMES);
+      languageChoice.select(currentLanguage());
+      if (this.hasFailed) this.showError();
+      else this.write();
+    });
+  }
+
+  showCut(cut: Cut): void {
+    this.cutChoice.select(cut);
+  }
+
+  /** Another cut of the painting is on its way. */
+  setLoading(): void {
+    this.isReady = false;
+    this.startsWhenReady = false;
+    this.element.classList.add("is-loading");
+    this.stopAsking();
   }
 
   /** The game is loaded. A tap made while waiting counts. */
   setReady(progress: number): void {
     this.isReady = true;
     this.element.classList.remove("is-loading");
+    const startsNow = this.startsWhenReady;
+    this.startsWhenReady = false;
     this.setProgress(progress);
-    if (this.startsWhenReady) this.handlers.onStart();
+    if (startsNow) this.handlers.onStart();
   }
 
   setProgress(progress: number): void {
-    const percentage = Math.min(Math.max(Math.round(progress * 100), 1), 99);
-    this.mainButton.textContent = progress === 0 ? "Paint" : progress < 1 ? `Continue, ${percentage}%` : "Admire";
-    this.restartButton.hidden = progress === 0;
+    this.progress = progress;
     this.stopAsking();
   }
 
@@ -47,16 +87,31 @@ export class TitleScreen {
     this.stopAsking();
   }
 
-  showError(message: string): void {
+  showError(): void {
+    this.hasFailed = true;
     this.element.classList.remove("is-loading");
-    this.actions.replaceChildren(createElement("p", "error-message", message), createButton("main-button", "Try again", () => location.reload()));
+    this.actions.replaceChildren(createElement("p", "error-message", texts().loadingFailed), createButton("main-button", texts().tryAgain, () => location.reload()));
+  }
+
+  private write(): void {
+    const isAsking = this.restartButton.classList.contains("is-asking");
+    this.restartButton.textContent = isAsking ? texts().confirmStartOver : texts().startOver;
+    this.restartButton.hidden = !this.isReady || this.progress === 0;
+    this.mainButton.textContent = this.startsWhenReady ? texts().preparing : this.mainLabel();
+  }
+
+  private mainLabel(): string {
+    if (this.progress === 0) return texts().paint;
+    if (this.progress >= 1) return texts().admire;
+    return texts().resume(Math.min(Math.max(Math.round(this.progress * 100), 1), 99));
   }
 
   private start(): void {
+    if (this.hasFailed) return;
     if (this.isReady) this.handlers.onStart();
     else {
       this.startsWhenReady = true;
-      this.mainButton.textContent = "Preparing…";
+      this.write();
     }
   }
 
@@ -68,13 +123,13 @@ export class TitleScreen {
       return;
     }
     this.restartButton.classList.add("is-asking");
-    this.restartButton.textContent = "Tap again to erase your painting";
+    this.write();
     this.askingTimer = window.setTimeout(() => this.stopAsking(), ASKING_DURATION);
   }
 
   private stopAsking(): void {
     window.clearTimeout(this.askingTimer);
     this.restartButton.classList.remove("is-asking");
-    this.restartButton.textContent = "Start over";
+    this.write();
   }
 }

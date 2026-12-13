@@ -10,6 +10,9 @@ export const PAINTING_LOOK = {
   settleStart: 0.35,
   settleEnd: 1.5,
   outlinePixels: 0.55,
+  /** Outlines are faint when a typical region is this small on screen, and at full strength from the second size on. */
+  crowdedRegionPixels: 7,
+  clearRegionPixels: 15,
   glintDuration: 1.5,
   wrongDuration: 0.5,
 };
