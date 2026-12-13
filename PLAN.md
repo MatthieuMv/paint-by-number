@@ -154,7 +154,8 @@ Subtasks:
 - [x] Stars, fireflies, fog and glow
 - [x] Ambient bed: wind
 - [x] Adaptive resolution to hold the frame rate
-- [ ] Check 60 fps and the gyroscope on a real mid-range Android phone (waits for the Android toolkit, blocks nothing else)
+- [x] Check the gyroscope on a real Android phone (tested by the user)
+- [ ] Check 60 fps on a real mid-range Android phone (blocks nothing else)
 
 ### Milestone 5 — Music
 
@@ -176,6 +177,7 @@ Subtasks:
 - [x] French and English, chosen on the title screen
 - [x] No crickets in the night ambience: too high and repetitive
 - [x] Finishing a color selects the next one in the palette (the closest one before when there is none after)
+- [x] Developer mode in the settings: a button beside the sound button paints the whole selected color, to preview how the scene builds up
 
 ### Milestone 6 — Accessibility
 
@@ -185,7 +187,7 @@ Subtasks:
 
 - [x] Settings panel, in French and English, saved on the device, with an effect that shows at once
 - [x] Colorblind mode: the regions to paint stand out by pattern and contrast, never by color alone
-- [x] Adjustable number size
+- [x] Adjustable number size: Normal and Large
 - [x] Reduced motion: follows the device until the player chooses
 - [x] Check all settings in Cosy and Detailed, on phone and wide screens
 

@@ -1,4 +1,4 @@
-import { NUMBER_SIZES, type Comfort } from "./comfort";
+import { NUMBER_SIZES, type PlayerSettings } from "./comfort";
 import { isLanguage, type Language } from "../i18n/language";
 import { CUTS, type Cut } from "../levels/level";
 
@@ -11,7 +11,7 @@ export interface SavedPainting {
   progress?: number;
 }
 
-export interface SavedSettings extends Omit<Comfort, "reducedMotion"> {
+export interface SavedSettings extends Omit<PlayerSettings, "reducedMotion"> {
   muted: boolean;
   cut: Cut;
   /** Identifier of the painting on stage. Null until the player visits the gallery. */
@@ -30,7 +30,7 @@ export function saveNameOf(painting: string, cut: Cut): string {
 }
 
 const KEY_PREFIX = "painted-atmospheres";
-const DEFAULT_SETTINGS: SavedSettings = { muted: false, cut: "cosy", painting: null, language: null, colorblind: false, numberSize: "normal", reducedMotion: null };
+const DEFAULT_SETTINGS: SavedSettings = { muted: false, cut: "cosy", painting: null, language: null, colorblind: false, numberSize: "normal", reducedMotion: null, developerMode: false };
 
 /** Local progress. Storage can be missing or full (private browsing): the game then simply forgets. */
 export class SaveSystem {
@@ -74,6 +74,7 @@ export class SaveSystem {
       colorblind: saved.colorblind === true,
       numberSize: NUMBER_SIZES.find((size) => size === saved.numberSize) ?? DEFAULT_SETTINGS.numberSize,
       reducedMotion: typeof saved.reducedMotion === "boolean" ? saved.reducedMotion : DEFAULT_SETTINGS.reducedMotion,
+      developerMode: saved.developerMode === true,
     };
   }
 

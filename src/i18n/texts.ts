@@ -26,6 +26,8 @@ export interface Texts {
   reducedMotion: string;
   numberSize: string;
   numberSizes: Record<NumberSize, string>;
+  developerMode: string;
+  paintWholeColor: string;
   done: string;
   paintings: string;
   close: string;
@@ -56,7 +58,9 @@ export const ENGLISH: Texts = {
   colorblindMode: "Colorblind mode",
   reducedMotion: "Reduced motion",
   numberSize: "Number size",
-  numberSizes: { normal: "Normal", large: "Large", largest: "Largest" },
+  numberSizes: { normal: "Normal", large: "Large" },
+  developerMode: "Developer mode",
+  paintWholeColor: "Paint the whole color",
   done: "Done",
   paintings: "Paintings",
   close: "Close",
@@ -85,7 +89,9 @@ export const FRENCH: Texts = {
   colorblindMode: "Mode daltonien",
   reducedMotion: "Moins de mouvement",
   numberSize: "Taille des numéros",
-  numberSizes: { normal: "Normale", large: "Grande", largest: "Maximale" },
+  numberSizes: { normal: "Normale", large: "Grande" },
+  developerMode: "Mode développeur",
+  paintWholeColor: "Peindre toute la couleur",
   done: "Terminé",
   paintings: "Tableaux",
   close: "Fermer",

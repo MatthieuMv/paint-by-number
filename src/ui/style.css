@@ -576,7 +576,9 @@ button:focus-visible {
   right: var(--edge);
 }
 
-.settings-button {
+/* They share a place: one shows on the title screen, the other while painting. */
+.settings-button,
+.whole-color-button {
   top: calc(env(safe-area-inset-top) + 14px);
   right: calc(var(--edge) + 54px);
 }
@@ -803,6 +805,9 @@ button:focus-visible {
   .title-heading { font-size: calc(44px * var(--display-scale)); }
   .palette-track { height: 80px; }
   .whole-button { bottom: 92px; }
+  /* The panel is as tall as the screen: it stays clear of the sound button. */
+  .settings { padding-right: calc(var(--edge) + 54px); }
+  .settings-switch { min-height: 46px; }
 }
 
 .reduces-motion *,

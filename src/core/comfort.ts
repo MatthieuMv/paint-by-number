@@ -1,4 +1,4 @@
-export const NUMBER_SIZES = ["normal", "large", "largest"] as const;
+export const NUMBER_SIZES = ["normal", "large"] as const;
 export type NumberSize = (typeof NUMBER_SIZES)[number];
 
 /** How the game adapts to the player. */
@@ -8,6 +8,12 @@ export interface Comfort {
   numberSize: NumberSize;
   /** No background movement, no particles, no camera travel. */
   reducedMotion: boolean;
+}
+
+/** Everything the settings panel changes. */
+export interface PlayerSettings extends Comfort {
+  /** Adds a button that paints a whole color at once, to preview how the scene builds up. */
+  developerMode: boolean;
 }
 
 export function deviceReducesMotion(): boolean {

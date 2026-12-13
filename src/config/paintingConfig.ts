@@ -31,7 +31,7 @@ export const LABEL_LOOK = {
 };
 
 /** Number height for each size the player can choose, compared to the normal one. */
-export const NUMBER_SCALE = { normal: 1, large: 1.3, largest: 1.6 };
+export const NUMBER_SCALE = { normal: 1, large: 1.3 };
 
 export const TAP = {
   /** A tap this close to a matching region counts, in CSS pixels. */

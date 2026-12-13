@@ -66,7 +66,7 @@ describe("game state", () => {
   });
 });
 
-const DEFAULTS = { muted: false, cut: "cosy", painting: null, language: null, colorblind: false, numberSize: "normal", reducedMotion: null } as const;
+const DEFAULTS = { muted: false, cut: "cosy", painting: null, language: null, colorblind: false, numberSize: "normal", reducedMotion: null, developerMode: false } as const;
 
 describe("save system", () => {
   const createStorage = () => {
@@ -107,7 +107,7 @@ describe("save system", () => {
 
   test("ignores settings it does not know", () => {
     const storage = createStorage();
-    storage.setItem("painted-atmospheres:settings", JSON.stringify({ muted: true, cut: "huge", language: "xx", numberSize: "giant", reducedMotion: "yes" }));
+    storage.setItem("painted-atmospheres:settings", JSON.stringify({ muted: true, cut: "huge", language: "xx", numberSize: "largest", reducedMotion: "yes", developerMode: "yes" }));
     expect(new SaveSystem(storage).loadSettings()).toEqual({ ...DEFAULTS, muted: true });
   });
 });

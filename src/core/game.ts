@@ -15,7 +15,7 @@ import { focusWhenShown } from "../ui/elements";
 import { PaletteBar } from "../ui/paletteBar";
 import { SettingsPanel } from "../ui/settingsPanel";
 import type { TitleScreen } from "../ui/titleScreen";
-import { deviceReducesMotion, type Comfort } from "./comfort";
+import { deviceReducesMotion, type PlayerSettings } from "./comfort";
 import { GameState } from "./gameState";
 import { Gestures } from "./gestures";
 import { Guide } from "./guide";
@@ -82,10 +82,11 @@ export class Game {
         this.guide.touched();
       },
       onSettings: () => this.setSettingsOpen(true),
+      onWholeColor: () => this.paintWholeColor(),
     });
-    this.settingsPanel = new SettingsPanel({ onChange: (changes) => this.changeComfort(changes), onClose: () => this.setSettingsOpen(false) });
+    this.settingsPanel = new SettingsPanel({ onChange: (changes) => this.changeSettings(changes), onClose: () => this.setSettingsOpen(false) });
     this.card = new CompletionCard(level, () => this.card.setVisible(false));
-    container.append(this.palette.element, this.card.element, this.corners.whole, this.corners.home, this.corners.settings, this.settingsPanel.element, this.corners.sound);
+    container.append(this.palette.element, this.card.element, this.corners.whole, this.corners.home, this.corners.settings, this.corners.wholeColor, this.settingsPanel.element, this.corners.sound);
 
     this.isMuted = settings.muted;
     setMuted(this.isMuted);
@@ -129,14 +130,14 @@ export class Game {
   }
 
   private applyComfort(): void {
-    const { colorblind, numberSize, reducedMotion } = this.saves.loadSettings();
-    const comfort: Comfort = { colorblind, numberSize, reducedMotion: reducedMotion ?? deviceReducesMotion() };
-    this.stage.setComfort(comfort);
-    this.settingsPanel.show(comfort);
-    document.documentElement.classList.toggle("reduces-motion", comfort.reducedMotion);
+    const { colorblind, numberSize, reducedMotion, developerMode } = this.saves.loadSettings();
+    const settings: PlayerSettings = { colorblind, numberSize, reducedMotion: reducedMotion ?? deviceReducesMotion(), developerMode };
+    this.stage.setComfort(settings);
+    this.settingsPanel.show(settings);
+    document.documentElement.classList.toggle("reduces-motion", settings.reducedMotion);
   }
 
-  private changeComfort(changes: Partial<Comfort>): void {
+  private changeSettings(changes: Partial<PlayerSettings>): void {
     this.saves.saveSettings(changes);
     this.applyComfort();
     this.sounds.select(0, 1);
@@ -247,6 +248,7 @@ export class Game {
     this.celebrations.movePose(POSES.painting, TIMING.introDuration);
     this.celebrations.setLight(1, TIMING.introDuration);
     this.corners.setHomeVisible(true);
+    this.corners.setWholeColorVisible(this.saves.loadSettings().developerMode);
     this.palette.setVisible(true);
     this.showSelectedColor();
     this.guide.touched();
@@ -299,6 +301,7 @@ export class Game {
     this.stage.surface.selectColor(null);
     this.celebrations.movePose(this.titlePose, TIMING.returnDuration);
     this.celebrations.setLight(TITLE_LIGHT, TIMING.returnDuration);
+    this.corners.setWholeColorVisible(false);
     this.palette.setVisible(false);
     this.card.setVisible(false);
     this.corners.setHomeVisible(false);
@@ -405,6 +408,27 @@ export class Game {
     if (result.paintingFinished) this.finish();
   }
 
+  /** Developer mode: finishes the color in hand, or the first one left, with the same reward as by hand. */
+  private paintWholeColor(): void {
+    if (this.moment !== "painting") return;
+    this.guide.touched();
+    if (this.state.selectedColor === null) {
+      this.state.selectColor(this.stage.data.palette.findIndex((_, color) => !this.state.isColorFinished(color)));
+      this.showSelectedColor();
+    }
+    const { surface, data } = this.stage;
+    const regions = this.state.wantedRegions();
+    const last = regions.pop();
+    if (last === undefined) return;
+    const labelOf = (region: number): readonly [number, number] => data.regionMap.layout.regions[region]!.label;
+    // Only the last region makes a sound and saves: hundreds at once would be noise.
+    for (const region of regions) {
+      this.state.fill(region);
+      surface.paint(region, ...labelOf(region));
+    }
+    this.paint(last, ...labelOf(last));
+  }
+
   /** Hands over the next color. The camera stays where the player is working. */
   private presentNextColor(): void {
     window.setTimeout(() => this.moment === "painting" && this.showSelectedColor(), TIMING.nextColorDelay * 1000);
@@ -413,6 +437,7 @@ export class Game {
   private finish(): void {
     this.moment = "finishing";
     this.stage.surface.selectColor(null);
+    this.corners.setWholeColorVisible(false);
     this.palette.setVisible(false);
     this.corners.setHomeVisible(false);
     const later = (seconds: number, action: () => void): void => void this.finishTimers.push(window.setTimeout(action, seconds * 1000));

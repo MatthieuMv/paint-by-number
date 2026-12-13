@@ -22,6 +22,8 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - Finishing a color selects the next number, not the most useful color: the player expects to go through the palette in order.
 - The night ambience is only wind. Crickets were removed: too high and repetitive.
 - Comfort settings (colorblind mode, number size, reduced motion) open from the title screen. Reduced motion follows the device until the player chooses. Everything that moves by itself reads the scene clock (`sceneTime` in `src/scene/stage.ts`), which stands still in that mode: new scene modules must use it.
+- Number sizes are Normal and Large only (user request). A device that had saved the old third size goes back to Normal.
+- Developer mode (settings panel) adds a button that paints the whole selected color, with the normal reward. It plays on the real save: "Start over" clears it.
 - A level builds its scene from modules (`src/scene/modules/`, contract in `src/scene/sceneModule.ts`) and has one awakening: what a finished color wakes up. The stage knows nothing about stars or easels.
 - `bun tests/visual/references.ts save|compare` compares a painting with earlier pictures, pixel by pixel. Run it around every change to a shared module.
 - Choosing another painting saves the choice and reloads the page: the simplest way to free all the memory of the previous one. Each painting keeps its own saves, per cut. The mood, language and comfort settings are shared.
@@ -34,7 +36,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 ## Known issues
 
 
-- Frame rate, gyroscope and vibration have not been checked on a real phone, only in a headless browser.
+- Frame rate and vibration have not been checked on a real phone, only in a headless browser. The gyroscope was tested by the user on an Android phone and works.
 - The sound was checked by measurement (levels, pitch, crossfades), not by ear.
 - The French closing quote (letter 638 to Theo) was not checked word for word against the published transcription.
 - iOS asks for motion permission on the first tap. Refusing it only disables the tilt effect.
