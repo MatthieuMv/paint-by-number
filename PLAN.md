@@ -263,6 +263,7 @@ Subtasks:
 - [ ] Check the name against the stores, trademarks and domain names
 - [x] Use the name in the app, on the title screen and on the web page
 - [x] Store names, chosen by the user: "Allegory" in English, "Allégorie" in French
+- [x] Store descriptions, in French and English (see "Store texts" below)
 - [x] App id, chosen by the user: `com.allegory.paintbynumber`. It cannot change once published
 - [ ] App icon, readable at small sizes, with the Android adaptive and themed versions and the iOS version (replaces the default one of Capacitor)
 - [ ] Splash screen that leads into the title screen without a jump (replaces the default one of Capacitor)
@@ -270,6 +271,34 @@ Subtasks:
 - [ ] Motion design: a short trailer where a color is finished and the scene comes alive, with music from `CREDITS.md`, in the formats of Google Play and the App Store
 
 Done when: the app is recognizable on a home screen, and every image and video the two stores ask for is ready to upload.
+
+### Store texts
+
+Chosen by the user. Google Play accepts 80 characters for the short description. They promise no ads: adding some would mean changing them.
+
+**English: Allegory**
+
+Short description:
+
+> Paint by number: color famous paintings and bring their world to life.
+
+Full description:
+
+> Allegory is a relaxing paint by number coloring game for art lovers. Color after color, bring each painting and its world to life.
+>
+> No ads, no timer, no score: only the pleasure of painting.
+
+**French: Allégorie**
+
+Short description:
+
+> Peinture par numéros : peignez des chefs-d’œuvre et donnez vie à leur univers.
+
+Full description:
+
+> Allégorie est un jeu de coloriage par numéros relaxant, pour les amoureux de l’art. Couleur après couleur, donnez vie à chaque tableau et à l’univers qu’il dépeint.
+>
+> Sans publicité, sans limite de temps, sans score : seulement le plaisir de peindre.
 
 ## Legal rules (must follow)
 
