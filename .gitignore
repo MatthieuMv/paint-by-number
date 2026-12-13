@@ -5,3 +5,4 @@ tools/pipeline/source/
 __pycache__/
 *.log
 .DS_Store
+tests/visual/references/

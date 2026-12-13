@@ -205,11 +205,11 @@ Design rules:
 
 Subtasks:
 
-- [ ] Write `ART_DIRECTION.md`: the rules above, a one-page brief template (mood, time of day, depth layers, signature idea, what moves, music, what to avoid) and the review checklist
+- [x] Write `ART_DIRECTION.md`: the rules above, a one-page brief template (mood, time of day, depth layers, signature idea, what moves, music, what to avoid) and the review checklist
 - [ ] Review checklist, for every painting before it ships: recognizable without its title, signature idea clear, looks right on phone and wide screens, holds the frame rate, play tested in Cosy and Detailed
-- [ ] Write the brief of The Starry Night as the reference example
-- [ ] Write the brief of the second painting, Hokusai's "The Great Wave", before the refactor, so the toolkit is shaped by two paintings
-- [ ] Take reference screenshots of The Starry Night before the refactor
+- [x] Write the brief of The Starry Night as the reference example
+- [x] Write the brief of the second painting, Hokusai's "The Great Wave", before the refactor, so the toolkit is shaped by two paintings
+- [x] Take reference screenshots of The Starry Night before the refactor
 - [ ] Turn stars, sky, mist, fireflies and lit windows into optional scene modules that each level picks from
 - [ ] Let each level define what finishing a color awakens
 - [ ] Split the scenery script into shared brush tools and one composition script per painting
