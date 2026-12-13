@@ -115,7 +115,11 @@ export class ParticlePool {
     this.points.frustumCulled = false;
   }
 
+  /** Draws nothing new while true. */
+  isQuiet = false;
+
   burst({ x, y, z = 0.05, count, color, speed, sizePixels, duration, delay = 0, lift = 0 }: Burst): void {
+    if (this.isQuiet) return;
     this.color.setStyle(color, "srgb-linear");
     for (let particle = 0; particle < count; particle++) {
       const index = this.next;

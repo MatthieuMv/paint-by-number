@@ -87,7 +87,8 @@ export class Celebrations {
   }
 
   movePose(pose: CameraPose, duration: number, ease = "power2.inOut"): void {
-    gsap.to(this.stage.rig.pose, { ...pose, duration, ease, overwrite: true });
+    const isStill = this.stage.rig.motionAmount === 0;
+    gsap.to(this.stage.rig.pose, { ...pose, duration: isStill ? 0 : duration, ease, overwrite: true });
   }
 
   setLight(light: number, duration: number): void {

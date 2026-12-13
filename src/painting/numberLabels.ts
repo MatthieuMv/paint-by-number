@@ -53,6 +53,7 @@ const VERTEX_SHADER = /* glsl */ `
   attribute float labelRegion;
   uniform float uTime;
   uniform float uPixelsPerUnit;
+  uniform float uScale;
   uniform float uWrongRegion;
   uniform float uWrongTime;
   uniform float uSelectedColor;
@@ -67,7 +68,7 @@ const VERTEX_SHADER = /* glsl */ `
     float color = readRegionColor(region).a;
     vIsSelected = 1.0 - step(0.5, abs(color - uSelectedColor));
 
-    float height = min(labelRadius * LABEL_RADIUS_SHARE, LABEL_LARGEST_PIXELS / uPixelsPerUnit);
+    float height = min(labelRadius * LABEL_RADIUS_SHARE * min(uScale, LABEL_CROWDED_SCALE), LABEL_LARGEST_PIXELS * uScale / uPixelsPerUnit);
     float pixels = height * uPixelsPerUnit;
     vOpacity = smoothstep(LABEL_HIDDEN_PIXELS, LABEL_VISIBLE_PIXELS, pixels);
 
@@ -90,15 +91,16 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform sampler2D uAtlas;
   uniform vec3 uInkColor;
   uniform vec3 uPaperColor;
+  uniform float uContrast;
   varying vec2 vAtlasCoordinate;
   varying float vOpacity;
   varying float vIsSelected;
 
   void main() {
     vec2 shape = texture2D(uAtlas, vAtlasCoordinate).rg;
-    vec3 ink = mix(uInkColor, uInkColor * 0.35, vIsSelected);
-    float digit = shape.r * mix(0.82, 1.0, vIsSelected);
-    float halo = shape.g * mix(0.0, 0.8, vIsSelected);
+    vec3 ink = mix(uInkColor, uInkColor * 0.35, max(vIsSelected, uContrast));
+    float digit = shape.r * mix(0.82, 1.0, max(vIsSelected, uContrast));
+    float halo = shape.g * mix(0.0, mix(0.8, 1.0, uContrast), vIsSelected);
     float alpha = max(digit, halo);
     gl_FragColor = vec4(mix(uPaperColor, ink, shape.r), alpha * vOpacity);
   }
@@ -124,7 +126,7 @@ export class NumberLabels {
     geometry.instanceCount = regions.length;
 
     const atlasColumns = Math.ceil(Math.sqrt(colorCount));
-    const { uRegionState, uTime, uWrongRegion, uWrongTime, uSelectedColor, uPaperColor } = surface.uniforms;
+    const { uRegionState, uTime, uWrongRegion, uWrongTime, uSelectedColor, uPaperColor, uContrast } = surface.uniforms;
     const material = new ShaderMaterial({
       vertexShader: VERTEX_SHADER,
       fragmentShader: FRAGMENT_SHADER,
@@ -133,6 +135,7 @@ export class NumberLabels {
         ATLAS_COLUMNS: atlasColumns.toFixed(1),
         CELL_TO_DIGIT_HEIGHT: CELL_TO_DIGIT_HEIGHT.toFixed(4),
         LABEL_RADIUS_SHARE: LABEL_LOOK.radiusShare.toFixed(3),
+        LABEL_CROWDED_SCALE: LABEL_LOOK.crowdedScale.toFixed(3),
         LABEL_LARGEST_PIXELS: (LABEL_LOOK.largestPixels * 0.72).toFixed(2),
         LABEL_HIDDEN_PIXELS: LABEL_LOOK.hiddenPixels.toFixed(2),
         LABEL_VISIBLE_PIXELS: LABEL_LOOK.visiblePixels.toFixed(2),
@@ -145,9 +148,11 @@ export class NumberLabels {
         uWrongTime: uWrongTime!,
         uSelectedColor: uSelectedColor!,
         uPaperColor: uPaperColor!,
+        uContrast: uContrast!,
         uInkColor: { value: surface.uniforms.uInkColor!.value },
         uAtlas: { value: drawAtlas(colorCount, atlasColumns) },
         uPixelsPerUnit: { value: 1 },
+        uScale: { value: 1 },
       },
       transparent: true,
       depthTest: false,
@@ -157,8 +162,9 @@ export class NumberLabels {
     this.mesh.frustumCulled = false;
   }
 
-  /** Screen size of one world unit, in CSS pixels. */
-  update(pixelsPerUnit: number): void {
+  /** Screen size of one world unit, in CSS pixels, and number size compared to the normal one. */
+  update(pixelsPerUnit: number, scale: number): void {
+    this.mesh.material.uniforms.uScale!.value = scale;
     this.mesh.material.uniforms.uPixelsPerUnit!.value = pixelsPerUnit;
   }
 

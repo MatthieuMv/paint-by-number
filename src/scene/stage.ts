@@ -1,5 +1,7 @@
 import { Scene, TextureLoader, WebGLRenderer, type Texture } from "three";
 import { PARTICLES } from "../config/sceneConfig";
+import type { Comfort } from "../core/comfort";
+import { NUMBER_SCALE } from "../config/paintingConfig";
 import { AdaptiveResolution } from "../core/adaptiveResolution";
 import type { Cut, Level } from "../levels/level";
 import { Board } from "../painting/board";
@@ -30,6 +32,9 @@ export class Stage {
   private shownSky: SkyShape | null = null;
   /** From 0 (asleep) to 1 (fully awake): follows the progress of the painting. */
   awake = 0;
+  private comfort: Comfort = { colorblind: false, numberSize: "normal", reducedMotion: false };
+  /** Time for everything that moves by itself. Stands still when the player wants less movement. */
+  private sceneTime = 0;
 
   private constructor(
     private readonly level: Level,
@@ -143,20 +148,29 @@ export class Stage {
     this.sky.layout(this.rig.home);
   }
 
+  setComfort(comfort: Comfort): void {
+    this.comfort = comfort;
+    this.rig.motionAmount = comfort.reducedMotion ? 0 : 1;
+    this.droplets.isQuiet = this.sparkles.isQuiet = comfort.reducedMotion;
+  }
+
   render(time: number, elapsedMilliseconds: number): void {
     this.resolution.addFrame(elapsedMilliseconds);
     const pixelRatio = this.resolution.pixelRatio;
-    this.rig.update(time, Math.min(elapsedMilliseconds / 1000, 0.1));
+    const elapsed = Math.min(elapsedMilliseconds / 1000, 0.1);
+    if (!this.comfort.reducedMotion) this.sceneTime += elapsed;
+    const { sceneTime } = this;
+    this.rig.update(sceneTime, elapsed);
     const { zoom, pixelsPerUnit } = this.rig;
-    this.surface.update(time, pixelRatio);
-    this.board.labels.update(pixelsPerUnit);
-    this.sky.update(time);
+    this.surface.update(time, sceneTime, pixelRatio, this.comfort.colorblind);
+    this.board.labels.update(pixelsPerUnit, NUMBER_SCALE[this.comfort.numberSize]);
+    this.sky.update(sceneTime);
     this.sky.uniforms.uAwake!.value = this.awake;
-    this.stars.update(time);
-    this.mist.update(time);
-    const flicker = this.easel.update(time);
-    this.landscape.update(time, this.awake, zoom, flicker, pixelsPerUnit * pixelRatio);
-    this.fireflies.update(time, this.awake, zoom, pixelRatio);
+    this.stars.update(sceneTime);
+    this.mist.update(sceneTime);
+    const flicker = this.easel.update(sceneTime);
+    this.landscape.update(sceneTime, this.awake, zoom, flicker, pixelsPerUnit * pixelRatio);
+    this.fireflies.update(sceneTime, this.awake, zoom, pixelRatio);
     this.droplets.update(time, pixelRatio, pixelsPerUnit);
     this.sparkles.update(time, pixelRatio, pixelsPerUnit);
     this.renderer.render(this.scene, this.rig.camera);

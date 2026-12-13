@@ -11,8 +11,11 @@ import { landscapeShare } from "../scene/placement";
 import type { Stage } from "../scene/stage";
 import { CompletionCard } from "../ui/completionCard";
 import { CornerButtons } from "../ui/cornerButtons";
+import { focusWhenShown } from "../ui/elements";
 import { PaletteBar } from "../ui/paletteBar";
+import { SettingsPanel } from "../ui/settingsPanel";
 import type { TitleScreen } from "../ui/titleScreen";
+import { deviceReducesMotion, type Comfort } from "./comfort";
 import { GameState } from "./gameState";
 import { Gestures } from "./gestures";
 import { Guide } from "./guide";
@@ -42,6 +45,7 @@ export class Game {
   private readonly palette: PaletteBar;
   private readonly corners: CornerButtons;
   private readonly card: CompletionCard;
+  private readonly settingsPanel: SettingsPanel;
   private paintingArea = 1;
   private cut: Cut;
   private wantedCut: Cut;
@@ -76,15 +80,18 @@ export class Game {
         stage.rig.showWhole();
         this.guide.touched();
       },
+      onSettings: () => this.setSettingsOpen(true),
     });
+    this.settingsPanel = new SettingsPanel({ onChange: (changes) => this.changeComfort(changes), onClose: () => this.setSettingsOpen(false) });
     this.card = new CompletionCard(level, () => this.card.setVisible(false));
-    container.append(this.palette.element, this.card.element, this.corners.whole, this.corners.home, this.corners.sound);
+    container.append(this.palette.element, this.card.element, this.corners.whole, this.corners.home, this.corners.settings, this.settingsPanel.element, this.corners.sound);
 
     this.isMuted = settings.muted;
     setMuted(this.isMuted);
     this.corners.setMuted(this.isMuted);
     pauseWhenHidden();
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) stage.rig.motionAmount = 0;
+    this.applyComfort();
+    window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => this.applyComfort());
 
     this.openBoard();
     this.listen(canvas);
@@ -116,6 +123,31 @@ export class Game {
     this.corners.setProgress(this.state.progress);
     this.celebrations.wakeScene(this.state.progress);
     this.celebrations.setAlive(this.state.isFinished ? 1 : 0, 0.8);
+  }
+
+  private applyComfort(): void {
+    const { colorblind, numberSize, reducedMotion } = this.saves.loadSettings();
+    const comfort: Comfort = { colorblind, numberSize, reducedMotion: reducedMotion ?? deviceReducesMotion() };
+    this.stage.setComfort(comfort);
+    this.settingsPanel.show(comfort);
+    document.documentElement.classList.toggle("reduces-motion", comfort.reducedMotion);
+  }
+
+  private changeComfort(changes: Partial<Comfort>): void {
+    this.saves.saveSettings(changes);
+    this.applyComfort();
+    this.sounds.select(0, 1);
+    haptics.select();
+  }
+
+  /** While the settings are open, the canvas shows a color to paint, so their effect is visible. */
+  private setSettingsOpen(isOpen: boolean): void {
+    if (this.moment !== "title") return;
+    this.title.setAside(isOpen);
+    this.corners.setSettingsVisible(!isOpen);
+    this.stage.surface.selectColor(isOpen ? this.state.selectedColor : null);
+    if (isOpen) this.settingsPanel.open();
+    else focusWhenShown(this.corners.settings);
   }
 
   private listen(canvas: HTMLCanvasElement): void {
@@ -201,6 +233,7 @@ export class Game {
     if (this.moment !== "title") return;
     void this.lean.enableGyroscope();
     this.title.setVisible(false);
+    this.corners.setSettingsVisible(false);
     if (this.state.isFinished) {
       this.admire();
       return;
@@ -268,6 +301,7 @@ export class Game {
     this.corners.setHomeVisible(false);
     this.title.setProgress(this.state.progress);
     this.title.setVisible(true);
+    this.corners.setSettingsVisible(true);
   }
 
   private showSelectedColor(): void {

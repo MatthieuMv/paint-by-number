@@ -183,11 +183,11 @@ A settings panel on the title screen. Finding a region needs no hint button: tap
 
 Subtasks:
 
-- [ ] Settings panel, in French and English, saved on the device, with an effect that shows at once
-- [ ] Colorblind mode: the regions to paint stand out by pattern and contrast, never by color alone
-- [ ] Adjustable number size
-- [ ] Reduced motion: follows the device until the player chooses
-- [ ] Check all settings in Cosy and Detailed, on phone and wide screens
+- [x] Settings panel, in French and English, saved on the device, with an effect that shows at once
+- [x] Colorblind mode: the regions to paint stand out by pattern and contrast, never by color alone
+- [x] Adjustable number size
+- [x] Reduced motion: follows the device until the player chooses
+- [x] Check all settings in Cosy and Detailed, on phone and wide screens
 
 Done when: the game can be played without telling colors apart, without reading small numbers, and without background movement.
 

@@ -87,6 +87,12 @@ export class TitleScreen {
     this.stopAsking();
   }
 
+  /** Makes room for the settings. The name of the painting stays. */
+  setAside(isAside: boolean): void {
+    this.element.classList.toggle("is-aside", isAside);
+    this.element.inert = isAside;
+  }
+
   showError(): void {
     this.hasFailed = true;
     this.element.classList.remove("is-loading");

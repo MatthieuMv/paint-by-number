@@ -1,3 +1,4 @@
+import type { NumberSize } from "../core/comfort";
 import type { Cut } from "../levels/level";
 
 /** Every word of the interface. The texts of a painting live in its level. */
@@ -20,6 +21,12 @@ export interface Texts {
   seeWholePainting: string;
   colors: string;
   colorNumber(number: number): string;
+  settings: string;
+  colorblindMode: string;
+  reducedMotion: string;
+  numberSize: string;
+  numberSizes: Record<NumberSize, string>;
+  done: string;
 }
 
 const NO_BREAK_SPACE = " ";
@@ -43,6 +50,12 @@ export const ENGLISH: Texts = {
   seeWholePainting: "See the whole painting",
   colors: "Colors",
   colorNumber: (number) => `Color ${number}`,
+  settings: "Settings",
+  colorblindMode: "Colorblind mode",
+  reducedMotion: "Reduced motion",
+  numberSize: "Number size",
+  numberSizes: { normal: "Normal", large: "Large", largest: "Largest" },
+  done: "Done",
 };
 
 export const FRENCH: Texts = {
@@ -64,4 +77,10 @@ export const FRENCH: Texts = {
   seeWholePainting: "Voir tout le tableau",
   colors: "Couleurs",
   colorNumber: (number) => `Couleur ${number}`,
+  settings: "Réglages",
+  colorblindMode: "Mode daltonien",
+  reducedMotion: "Moins de mouvement",
+  numberSize: "Taille des numéros",
+  numberSizes: { normal: "Normale", large: "Grande", largest: "Maximale" },
+  done: "Terminé",
 };

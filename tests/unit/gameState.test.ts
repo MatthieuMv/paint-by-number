@@ -66,6 +66,8 @@ describe("game state", () => {
   });
 });
 
+const DEFAULTS = { muted: false, cut: "cosy", language: null, colorblind: false, numberSize: "normal", reducedMotion: null } as const;
+
 describe("save system", () => {
   const createStorage = () => {
     const values = new Map<string, string>();
@@ -92,7 +94,7 @@ describe("save system", () => {
   test("works without storage", () => {
     const saves = new SaveSystem(null);
     saves.saveSettings({ muted: true });
-    expect(saves.loadSettings()).toEqual({ muted: false, cut: "cosy", language: null });
+    expect(saves.loadSettings()).toEqual(DEFAULTS);
   });
 
   test("changes one setting without losing the others", () => {
@@ -100,12 +102,12 @@ describe("save system", () => {
     saves.saveSettings({ muted: true });
     saves.saveSettings({ cut: "detailed" });
     saves.saveSettings({ language: "fr" });
-    expect(saves.loadSettings()).toEqual({ muted: true, cut: "detailed", language: "fr" });
+    expect(saves.loadSettings()).toEqual({ ...DEFAULTS, muted: true, cut: "detailed", language: "fr" });
   });
 
   test("ignores settings it does not know", () => {
     const storage = createStorage();
-    storage.setItem("painted-atmospheres:settings", JSON.stringify({ muted: true, cut: "huge", language: "xx" }));
-    expect(new SaveSystem(storage).loadSettings()).toEqual({ muted: true, cut: "cosy", language: null });
+    storage.setItem("painted-atmospheres:settings", JSON.stringify({ muted: true, cut: "huge", language: "xx", numberSize: "giant", reducedMotion: "yes" }));
+    expect(new SaveSystem(storage).loadSettings()).toEqual({ ...DEFAULTS, muted: true });
   });
 });

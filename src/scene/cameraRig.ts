@@ -106,6 +106,8 @@ export class CameraRig {
   flyTo(x: number, y: number, zoom: number): void {
     this.stopFling();
     this.followRate = CAMERA.followRate * 0.55;
+    // Without motion, the camera is simply there.
+    if (this.motionAmount === 0) this.followRate = CAMERA.instantFollowRate;
     this.target.zoom = Math.min(Math.max(zoom, 1), CAMERA.maximumZoom);
     this.target.x = x;
     this.target.y = y;

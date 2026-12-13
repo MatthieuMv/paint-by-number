@@ -28,6 +28,11 @@ export function setVisible(element: HTMLElement, isVisible: boolean): void {
   element.inert = !isVisible;
 }
 
+/** Moves the keyboard to an element that is just appearing. Browsers refuse while it is still hidden. */
+export function focusWhenShown(element: HTMLElement): void {
+  window.setTimeout(() => element.focus({ preventScroll: true }), 60);
+}
+
 /** White or dark text, whichever reads better on a color. */
 export function readableTextColor(color: string): string {
   const [red, green, blue] = [1, 3, 5].map((start) => parseInt(color.slice(start, start + 2), 16)) as [number, number, number];

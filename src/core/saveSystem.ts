@@ -1,3 +1,4 @@
+import { NUMBER_SIZES, type Comfort } from "./comfort";
 import { isLanguage, type Language } from "../i18n/language";
 import { CUTS, type Cut } from "../levels/level";
 
@@ -8,17 +9,19 @@ export interface SavedPainting {
   selectedColor: number | null;
 }
 
-export interface SavedSettings {
+export interface SavedSettings extends Omit<Comfort, "reducedMotion"> {
   muted: boolean;
   cut: Cut;
   /** Null until the player chooses one: the language of the device is used. */
   language: Language | null;
+  /** Null until the player chooses: the setting of the device is used. */
+  reducedMotion: boolean | null;
 }
 
 type KeyValueStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 const KEY_PREFIX = "painted-atmospheres";
-const DEFAULT_SETTINGS: SavedSettings = { muted: false, cut: "cosy", language: null };
+const DEFAULT_SETTINGS: SavedSettings = { muted: false, cut: "cosy", language: null, colorblind: false, numberSize: "normal", reducedMotion: null };
 
 /** Local progress. Storage can be missing or full (private browsing): the game then simply forgets. */
 export class SaveSystem {
@@ -52,6 +55,9 @@ export class SaveSystem {
       muted: saved.muted === true,
       cut: CUTS.find((cut) => cut === saved.cut) ?? DEFAULT_SETTINGS.cut,
       language: isLanguage(saved.language) ? saved.language : DEFAULT_SETTINGS.language,
+      colorblind: saved.colorblind === true,
+      numberSize: NUMBER_SIZES.find((size) => size === saved.numberSize) ?? DEFAULT_SETTINGS.numberSize,
+      reducedMotion: typeof saved.reducedMotion === "boolean" ? saved.reducedMotion : DEFAULT_SETTINGS.reducedMotion,
     };
   }
 

@@ -31,6 +31,10 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
   uniform float uWrongTime;
   uniform float uAlive;
   uniform float uLight;
+  /** Like uTime, but stands still when the player wants less movement. */
+  uniform float uSceneTime;
+  /** 1 when patterns and contrast must replace color. */
+  uniform float uContrast;
   ${REGION_STATE_SHADER}
 
   const float FLOW_PERIOD = 5.5;
@@ -55,13 +59,13 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
     vec3 flow = texture2D(uFlow, vCoordinate).rgb;
     vec2 direction = (flow.rg * 2.0 - 1.0) * vec2(1.0, -1.0);
     float offset = texture2D(uNoise, vCoordinate * 0.07).r * 0.5;
-    float phaseA = fract(uTime / FLOW_PERIOD + offset);
+    float phaseA = fract(uSceneTime / FLOW_PERIOD + offset);
     float phaseB = fract(phaseA + 0.5);
     float reach = FLOW_REACH * uAlive;
     vec3 colorA = texture2D(uPainting, vCoordinate - direction * (phaseA - 0.5) * reach).rgb;
     vec3 colorB = texture2D(uPainting, vCoordinate - direction * (phaseB - 0.5) * reach).rgb;
     vec3 color = mix(colorA, colorB, abs(phaseA * 2.0 - 1.0));
-    float twinkle = 0.5 + 0.5 * sin(uTime * 1.7 + texture2D(uNoise, vCoordinate * 0.11).r * 40.0);
+    float twinkle = 0.5 + 0.5 * sin(uSceneTime * 1.7 + texture2D(uNoise, vCoordinate * 0.11).r * 40.0);
     return color * (1.0 + flow.b * uAlive * (0.1 + 0.34 * twinkle));
   }
 
@@ -74,14 +78,17 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
     // Pale colors would vanish on paper, dark ones would hide their number.
     vec3 hint = mix(mix(info.rgb, vec3(1.0), 0.1), info.rgb * 0.82, smoothstep(0.45, 0.75, luminance));
     float strength = mix(0.36, 0.66, smoothstep(0.2, 0.7, luminance));
-    float breathing = 0.5 + 0.5 * sin(uTime * 2.6);
+    float breathing = 0.5 + 0.5 * sin(uSceneTime * 2.6);
     strength += breathing * (0.05 + 0.2 * uAttention) + surface.hatch * 0.16 + surface.edge * 0.3;
     vec3 paper = uPaperColor * surface.grain;
     vec3 unpainted = mix(paper, hint, isSelected * strength);
+    // Bold ink stripes on plain paper: readable whatever colors the player can tell apart.
+    vec3 striped = mix(paper, uInkColor * 0.35, surface.hatch * (0.5 + 0.2 * uAttention * breathing));
+    unpainted = mix(unpainted, striped, isSelected * uContrast);
 
     float isWrong = 1.0 - step(0.5, abs(float(region) - uWrongRegion));
     unpainted = mix(unpainted, uInkColor, isWrong * 0.22 * (1.0 - uWrongTime) * step(uWrongTime, 1.0));
-    unpainted = mix(unpainted, mix(uInkColor, info.rgb * 0.45, isSelected * 0.6), surface.line * mix(0.46 * surface.calm, 0.85, isSelected));
+    unpainted = mix(unpainted, mix(uInkColor, mix(info.rgb * 0.45, uInkColor * 0.2, uContrast), isSelected * mix(0.6, 1.0, uContrast)), surface.line * mix(0.46 * surface.calm, mix(0.85, 1.0, uContrast), isSelected));
     if (state.x < 0.0) return unpainted;
 
     float age = uTime - state.x;
@@ -143,7 +150,7 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
     float regionPixels = TYPICAL_REGION_SIZE / (mapPixelsPerScreenPixel * uPixelRatio);
     surface.calm = mix(0.45, 1.0, smoothstep(CROWDED_REGION_PIXELS, CLEAR_REGION_PIXELS, regionPixels));
     surface.edge = 1.0 - smoothstep(0.0, 7.0 * uPixelRatio, borderPixels);
-    float hatchPosition = (gl_FragCoord.x + gl_FragCoord.y) / (uPixelRatio * 7.0) - uTime * 0.5;
+    float hatchPosition = (gl_FragCoord.x + gl_FragCoord.y) / (uPixelRatio * 7.0) - uSceneTime * 0.5;
     surface.hatch = smoothstep(0.35, 0.65, abs(fract(hatchPosition) * 2.0 - 1.0));
 
     vec3 color = regionColor(regionA, surface);

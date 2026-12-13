@@ -66,6 +66,8 @@ export class PaintingSurface {
         uWrongTime: { value: OVER },
         uAlive: { value: 0 },
         uLight: { value: 0 },
+        uSceneTime: { value: 0 },
+        uContrast: { value: 0 },
       },
     });
     this.mesh = new Mesh(new PlaneGeometry(PAINTING_WIDTH, this.height), material);
@@ -112,9 +114,11 @@ export class PaintingSurface {
     this.wrongStart = this.time;
   }
 
-  update(time: number, pixelRatio: number): void {
+  update(time: number, sceneTime: number, pixelRatio: number, isContrasted: boolean): void {
     this.time = time;
     this.uniforms.uTime!.value = time;
+    this.uniforms.uSceneTime!.value = sceneTime;
+    this.uniforms.uContrast!.value = isContrasted ? 1 : 0;
     this.uniforms.uPixelRatio!.value = pixelRatio;
     this.uniforms.uGlintTime!.value = (time - this.glintStart) / PAINTING_LOOK.glintDuration;
     this.uniforms.uWrongTime!.value = (time - this.wrongStart) / PAINTING_LOOK.wrongDuration;

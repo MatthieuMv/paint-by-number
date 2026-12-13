@@ -1,6 +1,6 @@
 # Progress
 
-The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 5 are built. Now: milestone 6, then 7. The check on a real Android phone waits for the toolkit the user is preparing.
+The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. The check on a real Android phone waits for the toolkit the user is preparing.
 
 ## Decisions
 
@@ -20,6 +20,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - Tapping a tiny tile of another color zooms in. Keep it: it makes one-handed play possible (user decision).
 - Finishing a color selects the next number, not the most useful color: the player expects to go through the palette in order.
 - The night ambience is only wind. Crickets were removed: too high and repetitive.
+- Comfort settings (colorblind mode, number size, reduced motion) open from the title screen. Reduced motion follows the device until the player chooses. Everything that moves by itself reads the scene clock (`sceneTime` in `src/scene/stage.ts`), which stands still in that mode: new scene modules must use it.
 
 ## Known issues
 

@@ -40,6 +40,8 @@ body {
 #interface {
   position: absolute;
   inset: 0;
+  /* Not "hidden", which the browser can still scroll to reach a panel waiting outside the screen. */
+  overflow: clip;
   pointer-events: none;
 }
 
@@ -249,6 +251,129 @@ button:focus-visible {
   font-size: 14px;
 }
 
+/* Settings */
+
+.title-actions,
+.language-choice {
+  transition: opacity 0.35s, visibility 0.35s;
+}
+
+.is-aside .title-actions,
+.is-aside .language-choice {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.settings {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: auto;
+  /* Visible at once, so the keyboard can enter it. Hidden only after fading out. */
+  transition: opacity 0.35s;
+}
+
+.settings.is-hidden {
+  transition: opacity 0.35s, visibility 0s 0.35s;
+}
+
+.settings-panel {
+  width: min(100%, 460px);
+  padding: 14px 24px calc(env(safe-area-inset-bottom) + 14px);
+  border-radius: 28px 28px 0 0;
+  background: rgb(10 18 46 / 0.94);
+  transition: transform 0.5s var(--glide);
+}
+
+.settings.is-hidden .settings-panel {
+  transform: translateY(40px);
+}
+
+.settings-label {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.settings-panel > .settings-label {
+  padding: 14px 0 10px;
+}
+
+.settings-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 54px;
+  text-align: left;
+}
+
+.switch-track {
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 32px;
+  border-radius: 16px;
+  background: rgb(247 239 220 / 0.2);
+  transition: background 0.25s;
+}
+
+.switch-track::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--paper);
+  transition: transform 0.35s var(--spring);
+}
+
+[aria-checked="true"] > .switch-track {
+  background: var(--gold);
+}
+
+[aria-checked="true"] > .switch-track::before {
+  background: #33240b;
+  transform: translateX(22px);
+}
+
+.size-choice .choice-option {
+  padding: 0 8px;
+}
+
+.settings-close {
+  display: block;
+  min-height: 48px;
+  margin: 12px auto 0;
+  padding: 0 28px;
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--gold);
+}
+
+/* Beside the canvas instead of over it. */
+@media (min-aspect-ratio: 1/1) {
+  .settings {
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: var(--edge);
+  }
+
+  .settings-panel {
+    width: min(42vw, 360px);
+    padding: 14px 22px 10px;
+    border-radius: 28px;
+  }
+
+  .settings.is-hidden .settings-panel {
+    transform: translateX(40px);
+  }
+}
+
 /* Corner buttons */
 
 .round-button {
@@ -285,6 +410,11 @@ button:focus-visible {
 .sound-button {
   top: calc(env(safe-area-inset-top) + 14px);
   right: var(--edge);
+}
+
+.settings-button {
+  top: calc(env(safe-area-inset-top) + 14px);
+  right: calc(var(--edge) + 54px);
 }
 
 .home-button {
@@ -504,12 +634,14 @@ button:focus-visible {
 }
 
 @media (max-height: 480px) {
+  .is-aside { opacity: 0; }
   .title-screen { padding-top: 20px; padding-bottom: 18px; }
   .title-heading { font-size: 44px; }
   .palette-track { height: 80px; }
   .whole-button { bottom: 92px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * { transition-duration: 0.01s !important; }
+.reduces-motion *,
+.reduces-motion *::before {
+  transition-duration: 0.01s !important;
 }

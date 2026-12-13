@@ -23,10 +23,15 @@ export const LABEL_LOOK = {
   /** Number height compared to the free radius around the label point. */
   radiusShare: 1.02,
   largestPixels: 24,
+  /** Bigger numbers grow at most this much inside small regions, or they would cover their neighbors. */
+  crowdedScale: 1.25,
   /** Numbers fade in between these two sizes: smaller ones would only be noise. */
   hiddenPixels: 6,
   visiblePixels: 8.5,
 };
+
+/** Number height for each size the player can choose, compared to the normal one. */
+export const NUMBER_SCALE = { normal: 1, large: 1.3, largest: 1.6 };
 
 export const TAP = {
   /** A tap this close to a matching region counts, in CSS pixels. */
