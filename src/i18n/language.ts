@@ -31,6 +31,7 @@ export function texts(): Texts {
 export function setLanguage(language: Language): void {
   current = language;
   document.documentElement.lang = language;
+  document.title = texts().gameName;
   writers.forEach((write) => write());
 }
 

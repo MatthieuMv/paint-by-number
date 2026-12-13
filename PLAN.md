@@ -1,4 +1,4 @@
-# Project: Painted Atmospheres — a 2.5D paint-by-number game
+# Project: Allegory — a 2.5D paint-by-number game
 
 ## Vision
 
@@ -254,13 +254,16 @@ Subtasks:
 
 Goal: the game has its own name and face, on the phone and in the stores.
 
-- The name comes first: the icon, the splash screen and the store images all depend on it. "Painted Atmospheres" is the working title.
+- The name came first: the icon, the splash screen and the store images all depend on it. It is "Allegory" in English and "Allégorie" in French. The stores add "paint by number" to it, for search; the game never does.
 - Store images and videos show the real game, and follow `ART_DIRECTION.md` and the legal rules below.
 
 Subtasks:
 
-- [ ] Commercial name: a short list, checked against the stores, trademarks and domain names, then chosen by the user
-- [ ] Use the name everywhere: app, title screen, web page, store pages. Decide on the app id at the same time: it cannot change once published
+- [x] Commercial name, chosen by the user
+- [ ] Check the name against the stores, trademarks and domain names
+- [x] Use the name in the app, on the title screen and on the web page
+- [ ] Store names: "Allegory - Paint by number" in English. The French one, "Allégorie - Peinture par numéro", has 31 characters and Google Play accepts 30
+- [ ] Decide on the app id, which still holds the working title: it cannot change once published
 - [ ] App icon, readable at small sizes, with the Android adaptive and themed versions and the iOS version (replaces the default one of Capacitor)
 - [ ] Splash screen that leads into the title screen without a jump (replaces the default one of Capacitor)
 - [ ] Store images: screenshots of both paintings with short captions, in French and English, and the Google Play feature graphic

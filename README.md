@@ -1,4 +1,4 @@
-# Painted Atmospheres
+# Allegory
 
 A paint-by-number game. Color famous paintings, each one inside the world it comes from: *The Starry Night* on an easel under its own sky, *The Great Wave* on the balcony of a tea house by the sea.
 

@@ -29,6 +29,7 @@ export function saveNameOf(painting: string, cut: Cut): string {
   return cut === "cosy" ? painting : `${painting}:${cut}`;
 }
 
+/** The working title of the game. Changing it would lose the progress of every player. */
 const KEY_PREFIX = "painted-atmospheres";
 const DEFAULT_SETTINGS: SavedSettings = { muted: false, cut: "cosy", painting: null, language: null, colorblind: false, numberSize: "normal", reducedMotion: null, developerMode: false };
 

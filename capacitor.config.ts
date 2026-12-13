@@ -5,7 +5,7 @@ const liveUrl = process.env.LIVE_URL;
 
 const config: CapacitorConfig = {
   appId: "fr.moinvaziri.paintedatmospheres",
-  appName: "Painted Atmospheres",
+  appName: "Allegory",
   webDir: "dist",
   backgroundColor: "#1f302a",
   ...(liveUrl ? { server: { url: liveUrl } } : {}),

@@ -1,6 +1,6 @@
-# Painted Atmospheres
+# Allegory
 
-A paint-by-number game: TypeScript, Vite, Three.js, wrapped for Android with Capacitor 8.
+A paint-by-number game ("Allégorie" in French): TypeScript, Vite, Three.js, wrapped for Android with Capacitor 8.
 
 - `PLAN.md`: roadmap, workflow rules, coding conventions, legal rules, performance budget. Read it before changing code.
 - `PROGRESS.md`: decisions already made, known issues. Keep it up to date.
