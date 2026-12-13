@@ -229,6 +229,17 @@ Done when: both paintings can be chosen in the gallery and share the same toolki
 - Android builds on the VPS; iOS builds through a cloud macOS CI.
 - Done when: an Android test build installs and runs on a real device.
 
+Subtasks:
+
+- [x] Capacitor Android project
+- [x] Android builds on the VPS, installed on every paired phone with one command (`bun run deploy:android --all`)
+- [x] Android test build installed and running on real phones (OnePlus 15R, Galaxy A34)
+- [ ] App icon (still the default one of Capacitor)
+- [ ] Splash screen (still the default one of Capacitor)
+- [ ] Fixed orientation (the app still turns with the phone)
+- [ ] Capacitor iOS project
+- [ ] iOS builds through a cloud macOS CI
+
 ## Legal rules (must follow)
 
 - Only use paintings that are in the public domain worldwide. Prefer artists who died before 1930 and works published before 1931 (Van Gogh, Monet, Hokusai, Klimt, Seurat, Vermeer, Turner).
