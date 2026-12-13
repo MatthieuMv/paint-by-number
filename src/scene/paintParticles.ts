@@ -45,7 +45,20 @@ const DROPLET_FRAGMENT = /* glsl */ `
   }
 `;
 
-const SPARKLE_FRAGMENT = /* glsl */ `
+/** A flat drop with a cut outline, as in a print. */
+const FOAM_FRAGMENT = /* glsl */ `
+  precision highp float;
+  varying vec3 vColor;
+  varying float vFade;
+  void main() {
+    float radius = length(gl_PointCoord * 2.0 - 1.0) * 2.2;
+    float edge = fwidth(radius);
+    vec3 color = mix(vColor, vec3(0.11, 0.18, 0.33), smoothstep(0.72 - edge, 0.72, radius));
+    gl_FragColor = vec4(color, (1.0 - smoothstep(1.0 - edge, 1.0, radius)) * step(0.02, vFade));
+  }
+`;
+
+const LIGHT_FRAGMENT = /* glsl */ `
   precision highp float;
   varying vec3 vColor;
   varying float vFade;
@@ -60,6 +73,18 @@ const SPARKLE_FRAGMENT = /* glsl */ `
     gl_FragColor = vec4(vColor * (rays * (1.0 - radius) + glow) * vFade, 1.0);
   }
 `;
+
+interface ParticleLook {
+  fragmentShader: string;
+  gravity: number;
+  isGlowing: boolean;
+}
+
+const LOOKS: Record<"droplet" | "light" | "foam", ParticleLook> = {
+  droplet: { fragmentShader: DROPLET_FRAGMENT, gravity: 190, isGlowing: false },
+  light: { fragmentShader: LIGHT_FRAGMENT, gravity: 22, isGlowing: true },
+  foam: { fragmentShader: FOAM_FRAGMENT, gravity: 120, isGlowing: false },
+};
 
 export interface Burst {
   x: number;
@@ -87,7 +112,7 @@ export class ParticlePool {
 
   constructor(
     private readonly capacity: number,
-    kind: "droplet" | "sparkle",
+    kind: keyof typeof LOOKS,
   ) {
     const create = (size: number, fill = 0): BufferAttribute => new BufferAttribute(new Float32Array(capacity * size).fill(fill), size).setUsage(DynamicDrawUsage) as BufferAttribute;
     this.attributes = { position: create(3), velocity: create(2), life: create(4, NEVER), color: create(3) };
@@ -96,17 +121,17 @@ export class ParticlePool {
     geometry.setAttribute("particleVelocity", this.attributes.velocity);
     geometry.setAttribute("particleLife", this.attributes.life);
     geometry.setAttribute("particleColor", this.attributes.color);
-    const isDroplet = kind === "droplet";
+    const { fragmentShader, gravity, isGlowing } = LOOKS[kind];
     const material = new ShaderMaterial({
       vertexShader: VERTEX_SHADER,
-      fragmentShader: isDroplet ? DROPLET_FRAGMENT : SPARKLE_FRAGMENT,
+      fragmentShader,
       uniforms: {
         uTime: { value: 0 },
         uPixelRatio: { value: 1 },
         uPixelsPerUnit: { value: 1 },
-        uGravity: { value: isDroplet ? 190 : 22 },
+        uGravity: { value: gravity },
       },
-      blending: isDroplet ? NormalBlending : AdditiveBlending,
+      blending: isGlowing ? AdditiveBlending : NormalBlending,
       transparent: true,
       depthTest: false,
       depthWrite: false,

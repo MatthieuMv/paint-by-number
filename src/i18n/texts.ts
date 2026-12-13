@@ -27,6 +27,8 @@ export interface Texts {
   numberSize: string;
   numberSizes: Record<NumberSize, string>;
   done: string;
+  paintings: string;
+  close: string;
 }
 
 const NO_BREAK_SPACE = " ";
@@ -56,6 +58,8 @@ export const ENGLISH: Texts = {
   numberSize: "Number size",
   numberSizes: { normal: "Normal", large: "Large", largest: "Largest" },
   done: "Done",
+  paintings: "Paintings",
+  close: "Close",
 };
 
 export const FRENCH: Texts = {
@@ -83,4 +87,6 @@ export const FRENCH: Texts = {
   numberSize: "Taille des numéros",
   numberSizes: { normal: "Normale", large: "Grande", largest: "Maximale" },
   done: "Terminé",
+  paintings: "Tableaux",
+  close: "Fermer",
 };

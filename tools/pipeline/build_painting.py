@@ -19,7 +19,9 @@ from regions import Cut, border_distance, build_region_map, find_label
 PIPELINE_FOLDER = Path(__file__).parent
 OUTPUT_FOLDER = PIPELINE_FOLDER.parent.parent / "public" / "paintings"
 USER_AGENT = "paint-by-number-build/1.0"
-PREVIEW_WIDTH = 640
+THUMBNAIL_WIDTH = 920
+# Larger pictures cost download time and memory that no phone screen can show.
+LARGEST_WIDTH = 3072
 # One pixel of distance is stored as this many levels, which keeps the outlines smooth when zoomed in.
 BORDER_DISTANCE_SCALE = 8
 # Coarser steps compress far better, and the shader interpolates between pixels anyway.
@@ -36,8 +38,8 @@ def load_source(settings: dict) -> Image.Image:
     return Image.open(path).convert("RGB").crop((crop["left"], crop["top"], crop["right"], crop["bottom"]))
 
 
-def build_cut(pixels: np.ndarray, cut: Cut, output: Path) -> None:
-    region_map = build_region_map(pixels, cut)
+def build_cut(pixels: np.ndarray, cut: Cut, retouches: list[dict], output: Path) -> None:
+    region_map = build_region_map(pixels, cut, retouches)
     identifiers = region_map.identifiers
     height, width = identifiers.shape
 
@@ -84,12 +86,14 @@ def main() -> None:
 
     for name, values in settings["cuts"].items():
         if arguments.cut in (None, name):
-            build_cut(pixels, Cut(**values), output / name)
+            build_cut(pixels, Cut(**values), settings.get("retouches", []), output / name)
     if arguments.cut:
         return
 
-    painting.save(output / "painting.webp", quality=84, method=6)
-    painting.resize((PREVIEW_WIDTH, round(PREVIEW_WIDTH * painting.height / painting.width)), Image.LANCZOS).save(output / "preview.png", optimize=True)
+    for name, width, quality in (("painting", min(painting.width, LARGEST_WIDTH), 84), ("thumbnail", THUMBNAIL_WIDTH, 78)):
+        size = (width, round(width * painting.height / painting.width))
+        picture = painting if size == painting.size else painting.resize(size, Image.LANCZOS)
+        picture.save(output / f"{name}.webp", quality=quality, method=6)
     Image.fromarray(build_flow(pixels, settings["flow"])).save(output / "flow.png", optimize=True)
 
 

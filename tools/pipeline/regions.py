@@ -56,6 +56,28 @@ def resize_to_width(image: np.ndarray, width: int, interpolation: int) -> np.nda
     return cv2.resize(image, (width, height), interpolation=interpolation)
 
 
+def retouch(image_rgb: np.ndarray, retouches: list[dict]) -> np.ndarray:
+    """Corrections drawn by hand, for what the eye understands and the colors do not say.
+
+    "shift" moves the color of a shape (lightness, green to red, blue to yellow), so it gets its own number.
+    "flatten" gives a shape one single color, which removes stains and wear.
+    "paper" does the same, only for what is at least this light: bare paper that aged unevenly. Points go from 0 to 1.
+    """
+    height, width = image_rgb.shape[:2]
+    lab = cv2.cvtColor(image_rgb.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
+    for correction in retouches:
+        mask = np.zeros((height, width), np.uint8)
+        cv2.fillPoly(mask, [np.array([[x * width, y * height] for x, y in correction["shape"]], np.int32)], 1)
+        inside = mask.astype(bool)
+        if correction.get("flatten"):
+            lab[inside] = np.median(lab[inside], axis=0)
+        if "paper" in correction:
+            bare = inside & (cv2.GaussianBlur(lab[..., 0], (0, 0), 1.5) >= correction["paper"])
+            lab[bare] = np.median(lab[bare], axis=0)
+        lab[inside] += np.array(correction.get("shift", (0, 0, 0)), np.float32)
+    return (np.clip(cv2.cvtColor(lab, cv2.COLOR_LAB2RGB), 0, 1) * 255).round().astype(np.uint8)
+
+
 def simplify_painting(image_rgb: np.ndarray, cut: Cut) -> np.ndarray:
     """Melt single brush strokes together while keeping the large shapes."""
     simplified = cv2.medianBlur(image_rgb, cut.median)
@@ -192,8 +214,10 @@ def border_distance(identifiers: np.ndarray) -> np.ndarray:
     return cv2.distanceTransform((~border).astype(np.uint8), cv2.DIST_L2, 5)
 
 
-def build_region_map(painting_rgb: np.ndarray, cut: Cut) -> RegionMap:
+def build_region_map(painting_rgb: np.ndarray, cut: Cut, retouches: list[dict]) -> RegionMap:
     small = resize_to_width(painting_rgb, WORKING_WIDTH, cv2.INTER_AREA)
+    if retouches:
+        small = retouch(small, retouches)
     labels, palette_lab = reduce_colors(simplify_painting(small, cut), cut)
     color_count = len(palette_lab)
     labels = smooth_labels(labels, color_count, cut.label_smoothing)

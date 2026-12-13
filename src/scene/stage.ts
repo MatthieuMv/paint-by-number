@@ -17,7 +17,6 @@ const PARTICLE_ORDER = 10;
 /** Owns the renderer and everything that is drawn. Knows nothing about the rules, nor about what the scene shows. */
 export class Stage {
   readonly droplets = new ParticlePool(PARTICLES.dropletCapacity, "droplet");
-  readonly sparkles = new ParticlePool(PARTICLES.sparkleCapacity, "sparkle");
   private readonly resolution: AdaptiveResolution;
   private readonly boards = new Map<Cut, Promise<Board>>();
   /** From 0 (asleep) to 1 (fully awake): follows the progress of the painting. */
@@ -33,6 +32,7 @@ export class Stage {
     private readonly createBoard: (cut: Cut) => Promise<Board>,
     private board: Board,
     readonly rig: CameraRig,
+    readonly sparkles: ParticlePool,
   ) {
     this.resolution = new AdaptiveResolution(renderer);
     this.droplets.points.renderOrder = this.sparkles.points.renderOrder = PARTICLE_ORDER;
@@ -53,7 +53,7 @@ export class Stage {
 
   static async load(canvas: HTMLCanvasElement, level: Level, cut: Cut): Promise<Stage> {
     const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-    renderer.setClearColor(level.look.background);
+    renderer.setClearColor(level.background);
     const textureLoader = new TextureLoader();
     const loadTexture = (path: string): Promise<Texture> => textureLoader.loadAsync(`${level.folder}/${path}`);
     const noise = createNoiseTexture();
@@ -76,7 +76,8 @@ export class Stage {
       const data = await Board.loadData(level, wanted);
       return new Board(data, new PaintingSurface(data, textures, level.look), createAwakening);
     };
-    const stage = new Stage(renderer, new Scene(), modules, createBoard, firstBoard, new CameraRig(firstSurface.height));
+    const sparkles = new ParticlePool(PARTICLES.sparkleCapacity, level.look.sparkles.kind);
+    const stage = new Stage(renderer, new Scene(), modules, createBoard, firstBoard, new CameraRig(firstSurface.height), sparkles);
     stage.boards.set(cut, Promise.resolve(firstBoard));
     return stage;
   }
@@ -123,7 +124,7 @@ export class Stage {
     const { zoom, pixelsPerUnit } = this.rig;
     this.surface.update(time, this.sceneTime, pixelRatio, this.comfort.colorblind);
     this.board.labels.update(pixelsPerUnit, NUMBER_SCALE[this.comfort.numberSize]);
-    const moment: SceneMoment = { time: this.sceneTime, awake: this.awake, zoom, pixelRatio, pixelsPerUnit };
+    const moment: SceneMoment = { time: this.sceneTime, isStill: this.comfort.reducedMotion, awake: this.awake, zoom, pixelRatio, pixelsPerUnit };
     for (const module of this.modules) module.update(moment);
     this.awakening.update(moment);
     this.droplets.update(time, pixelRatio, pixelsPerUnit);

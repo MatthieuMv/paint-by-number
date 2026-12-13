@@ -55,6 +55,6 @@ def build_flow(painting_rgb: np.ndarray, settings: dict) -> np.ndarray:
 
     lab = cv2.cvtColor(small.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
     glow = np.clip((lab[..., 0] - 48) / 35, 0, 1) * np.clip((lab[..., 2] - 4) / 35, 0, 1)
-    glow = cv2.GaussianBlur(glow, (0, 0), 3)
+    glow = cv2.GaussianBlur(glow, (0, 0), 3) * settings.get("glow", 1)
     channels = [np.clip(flow_x * moving * 0.5, -1, 1) * 0.5 + 0.5, np.clip(flow_y * moving * 0.5, -1, 1) * 0.5 + 0.5, np.clip(glow * 1.4, 0, 1)]
     return (np.dstack(channels) * 255).round().astype(np.uint8)

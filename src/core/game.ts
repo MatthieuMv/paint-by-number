@@ -20,7 +20,7 @@ import { GameState } from "./gameState";
 import { Gestures } from "./gestures";
 import { Guide } from "./guide";
 import { LeanInput } from "./leanInput";
-import type { SaveSystem } from "./saveSystem";
+import { saveNameOf, type SaveSystem } from "./saveSystem";
 
 type Moment = "title" | "painting" | "finishing" | "finished";
 
@@ -98,9 +98,9 @@ export class Game {
     this.listen(canvas);
   }
 
-  /** Each cut keeps its own progress. The cosy one has the plain name, which older saves also use. */
+  /** Each cut keeps its own progress. */
   private get saveName(): string {
-    return this.cut === "cosy" ? this.level.identifier : `${this.level.identifier}:${this.cut}`;
+    return saveNameOf(this.level.identifier, this.cut);
   }
 
   /** Rules, pots and saved progress for the painting on stage. */
@@ -113,6 +113,8 @@ export class Game {
     const save = this.saves.loadPainting(this.saveName, layout.version);
     if (save) this.state.restore(save.filledRegions, save.selectedColor);
     this.showWholeState();
+    // Gives older saves the progress that the gallery shows.
+    if (save && save.progress === undefined) this.save();
   }
 
   /** Makes everything on screen match the rules, without celebrations. */
@@ -445,6 +447,7 @@ export class Game {
       version: this.stage.data.regionMap.layout.version,
       filledRegions: this.state.filledRegions(),
       selectedColor: this.state.selectedColor,
+      progress: this.state.progress,
     });
   }
 }

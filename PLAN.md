@@ -71,7 +71,7 @@ Input: a high-resolution public-domain image. Output, per painting:
 - `regions.png`: every pixel encodes a region identifier
 - `regions.json`: for each region, its palette color index, label position, area and bounding box
 - `palette.json`: the reduced color palette (12–30 colors, tuned per painting and per cut)
-- `preview.png`: the finished painting, for the completion reveal
+- `thumbnail.webp`: the finished painting, for the gallery
 
 Steps: downscale → k-means color reduction → connected regions → merge regions
 below a minimum area → compute label position (pole of inaccessibility) → export.
@@ -100,7 +100,7 @@ Subtasks:
 
 - [x] Python environment and source image (public domain, Wikimedia Commons)
 - [x] Color reduction, connected regions, small-region merge, smooth borders
-- [x] Label positions (pole of inaccessibility), `regions.png`, `regions.json`, `palette.json`, `preview.png`
+- [x] Label positions (pole of inaccessibility), `regions.png`, `regions.json`, `palette.json`, `thumbnail.webp`
 - [x] Painting texture and flow map for the completion animation
 - [x] Debug page showing the regions with their numbers
 
@@ -213,10 +213,10 @@ Subtasks:
 - [x] Turn stars, sky, mist, fireflies and lit windows into optional scene modules that each level picks from
 - [x] Let each level define what finishing a color awakens
 - [x] Split the scenery script into shared brush tools and one composition script per painting
-- [ ] Check against the references that The Starry Night looks and plays the same after the refactor
-- [ ] Load, unload and switch paintings, each with its own saves
-- [ ] Build "The Great Wave", from its brief to a finished level
-- [ ] A simple gallery of paintings, each with a short story card about the artwork and its era, in French and English
+- [x] Check against the references that The Starry Night looks and plays the same after the refactor
+- [x] Load, unload and switch paintings, each with its own saves
+- [x] Build "The Great Wave", from its brief to a finished level
+- [x] A simple gallery of paintings, each with a short story card about the artwork and its era, in French and English
 
 Done when: both paintings can be chosen in the gallery and share the same toolkit, but nobody would guess it by looking at them.
 

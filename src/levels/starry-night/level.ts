@@ -1,29 +1,12 @@
 import type { Level } from "../level";
+import { starryNightCard } from "./card";
 import { loadStarryScene } from "./scene";
 
 export const starryNight: Level = {
-  identifier: "starry-night",
-  texts: {
-    en: {
-      title: "The Starry Night",
-      artist: "Vincent van Gogh",
-      origin: "Saint-Rémy, June 1889",
-      closingLine: "“Looking at the stars always makes me dream.”",
-      closingCredit: "Vincent van Gogh, letter to his brother Theo, 1888",
-    },
-    fr: {
-      title: "La Nuit étoilée",
-      artist: "Vincent van Gogh",
-      origin: "Saint-Rémy, juin 1889",
-      closingLine: "«\u00a0Toujours la vue des étoiles me fait rêver.\u00a0»",
-      closingCredit: "Vincent van Gogh, lettre à son frère Théo, 1888",
-    },
-  },
-  folder: "/paintings/starry-night",
+  ...starryNightCard,
   look: {
-    background: "#0b1230",
     restingLight: { center: "#fff2d6", edge: "#8094d1" },
-    sparkles: { main: "#ffd66b", pale: "#fff1c2" },
+    sparkles: { kind: "light", main: "#ffd66b", pale: "#fff1c2" },
   },
   loadScene: loadStarryScene,
   music: {

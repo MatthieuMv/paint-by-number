@@ -1,0 +1,20 @@
+/* Printed ink on paper, and the red of the printer's seal for the one main button. */
+[data-painting="great-wave"] {
+  --backdrop: #ead9b4;
+  --display: "Shippori Mincho", "Hiragino Mincho ProN", Georgia, serif;
+  --display-style: normal;
+  --display-weight: 600;
+  --display-scale: 0.82;
+}
+
+:root[data-painting="great-wave"] {
+  --gold: #f0c489;
+  --shade: 24 50 88;
+  --heading: #1b2e54;
+  --heading-quiet: rgb(27 46 84 / 0.86);
+  --heading-shadow: none;
+  --title-veil: radial-gradient(90% 34% at 50% 12%, rgb(243 228 192 / 0.8), transparent), linear-gradient(to top, rgb(16 40 76 / 0.72), transparent 30%);
+  --button: #b8402c;
+  --button-text: #fff6e6;
+  --button-shadow: 0 8px 0 rgb(27 46 84 / 0.22);
+}

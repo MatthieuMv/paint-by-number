@@ -9,6 +9,7 @@
         "@capacitor/haptics": "^8",
         "@fontsource-variable/figtree": "^5.3.1",
         "@fontsource/cormorant": "^5.3.1",
+        "@fontsource/shippori-mincho": "^5.3.1",
         "gsap": "^3.15.1",
         "howler": "^2.2.4",
         "three": "^0.187.0",
@@ -33,6 +34,8 @@
     "@fontsource-variable/figtree": ["@fontsource-variable/figtree@5.3.1", "", {}, "sha512-TIXA8zIYPrUg5Vk3dNvKxRcQdUxx8rXs4UWPg6/YCb1C5WhxQjsVc9KUMRAtyjiD1+Q7MZi13/34AbGTJWkiLw=="],
 
     "@fontsource/cormorant": ["@fontsource/cormorant@5.3.1", "", {}, "sha512-/HMHhJ30aHzIKfpcvfQNDxc3GLaFvtmVHSCGYGy5ySEw0dfJ4WJWMZdZDyXZDhkm/JOPPv/gxsE7JHdIaf0oZw=="],
+
+    "@fontsource/shippori-mincho": ["@fontsource/shippori-mincho@5.3.1", "", {}, "sha512-DaXHjE31B2TG8iuP7iW/RxwpzAa2pcPOQ6VHJDGkRIETO3gw5aLOHycL2Va1Kdft9t5TUyeBQqdrnjQK/57Ebw=="],
 
     "@oxc-project/types": ["@oxc-project/types@0.161.0", "", {}, "sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg=="],
 

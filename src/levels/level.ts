@@ -5,30 +5,37 @@ import type { SceneBuilder, SceneTools } from "../scene/sceneModule";
 export const CUTS = ["cosy", "detailed"] as const;
 export type Cut = (typeof CUTS)[number];
 
-export interface LevelTexts {
+export interface PaintingTexts {
   title: string;
   artist: string;
   /** Place and date of the painting. */
   origin: string;
+  /** A few sentences about the artwork and its era, for the gallery. */
+  story: string;
   /** Short line shown when the painting is finished, with its quotation marks. */
   closingLine: string;
   closingCredit: string;
 }
 
 export interface LevelLook {
-  /** Behind everything, and on screen while the scene loads. */
-  background: string;
   /** Light on the canvas while nobody paints: the middle and the corners. */
   restingLight: { center: string; edge: string };
-  /** Small rewards: the main color and a paler one. */
-  sparkles: { main: string; pale: string };
+  /** Small rewards: sparks of light or drops of foam, in a main color and a paler one. */
+  sparkles: { kind: "light" | "foam"; main: string; pale: string };
 }
 
-export interface Level {
+/** What can be shown before the painting itself is loaded. Kept light: every card is part of the first download. */
+export interface PaintingCard {
+  /** Also the name of its saves, so it never changes. */
   identifier: string;
-  texts: Record<Language, LevelTexts>;
+  texts: Record<Language, PaintingTexts>;
   /** Holds the shared textures, and one folder per cut. */
   folder: string;
+  /** Behind everything, and on screen while the scene loads. */
+  background: string;
+}
+
+export interface Level extends PaintingCard {
   look: LevelLook;
   /** Loads the files of the scene, then builds it from the modules this painting needs. */
   loadScene(tools: SceneTools): Promise<SceneBuilder>;

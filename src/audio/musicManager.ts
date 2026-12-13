@@ -4,7 +4,7 @@ import { LoopingTrack } from "./loopingTrack";
 
 export type Mood = keyof Level["music"];
 
-/** One piece of music at a time, over a constant bed of night sounds. Files load when first needed. */
+/** One piece of music at a time, over the constant ambience of the scene. Files load when first needed. */
 export class MusicManager {
   private readonly tracks: Record<Mood, LoopingTrack>;
   private readonly ambience: LoopingTrack;

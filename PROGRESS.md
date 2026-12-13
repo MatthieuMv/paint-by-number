@@ -23,6 +23,12 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - Comfort settings (colorblind mode, number size, reduced motion) open from the title screen. Reduced motion follows the device until the player chooses. Everything that moves by itself reads the scene clock (`sceneTime` in `src/scene/stage.ts`), which stands still in that mode: new scene modules must use it.
 - A level builds its scene from modules (`src/scene/modules/`, contract in `src/scene/sceneModule.ts`) and has one awakening: what a finished color wakes up. The stage knows nothing about stars or easels.
 - `bun tests/visual/references.ts save|compare` compares a painting with earlier pictures, pixel by pixel. Run it around every change to a shared module.
+- Choosing another painting saves the choice and reloads the page: the simplest way to free all the memory of the previous one. Each painting keeps its own saves, per cut. The mood, language and comfort settings are shared.
+- The gallery needs only the light `card.ts` of each painting. The rest of a level is downloaded when it is chosen.
+- The Great Wave: the nth finished color raises the nth wave, whatever the color, so the great wave is always the last one.
+- Flat things in the scene are drawn in the order of their depth (`drawInDepthOrder`): sorting by distance fails when the camera turns.
+- Region maps accept retouches by hand (`retouches` in the painting settings), for what the eye understands and the colors do not say: the wave and the sky of Hokusai are the same bare paper.
+- The koto, the shakuhachi and the surf are synthesized. They were made darker after measuring them: high sounds get tiring.
 
 ## Known issues
 

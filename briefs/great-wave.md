@@ -18,8 +18,8 @@
 
 **The finished painting:** the great wave swells and foam flies off its crest as small plovers, the birds that Hokusai's foam turns into.
 
-**What moves, and how:** in circles and in steps, like stage machinery moved by hand. The rows move against each other. The sheet sways a little on its cord when the player is not zoomed in. Fuji never moves: it is the still point.
+**What moves, and how:** in circles and in steps, like stage machinery moved by hand. The rows move against each other. The sheet hangs still, because the player aims at it. Fuji never moves either: it is the still point.
 
-**Music and ambience:** koto, then koto and shakuhachi at the end, on a traditional melody in the public domain. Slow surf with long silences, no gulls.
+**Music and ambience:** koto alone while painting, with long silences, in one five-note scale. Koto and shakuhachi at the end, on the traditional song "Sakura". All computed, dark and round, never sharp. Slow surf with long silences, no gulls.
 
-**What to avoid:** anything from The Starry Night: easel, lantern, strokes, stars, sparkles of light, night. No cherry blossoms, no rising sun flag, no "Asian" ornament that has nothing to do with the print.
+**What to avoid:** anything from The Starry Night: easel, lantern, strokes, stars, sparkles of light, night. No cherry blossoms on screen, no rising sun flag, no "Asian" ornament that has nothing to do with the print.

@@ -66,7 +66,7 @@ describe("game state", () => {
   });
 });
 
-const DEFAULTS = { muted: false, cut: "cosy", language: null, colorblind: false, numberSize: "normal", reducedMotion: null } as const;
+const DEFAULTS = { muted: false, cut: "cosy", painting: null, language: null, colorblind: false, numberSize: "normal", reducedMotion: null } as const;
 
 describe("save system", () => {
   const createStorage = () => {
@@ -102,7 +102,7 @@ describe("save system", () => {
     saves.saveSettings({ muted: true });
     saves.saveSettings({ cut: "detailed" });
     saves.saveSettings({ language: "fr" });
-    expect(saves.loadSettings()).toEqual({ ...DEFAULTS, muted: true, cut: "detailed", language: "fr" });
+    expect(saves.loadSettings()).toEqual({ ...DEFAULTS, muted: true, cut: "detailed", painting: null, language: "fr" });
   });
 
   test("ignores settings it does not know", () => {
