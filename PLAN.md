@@ -184,6 +184,29 @@ Subtasks:
 - Colorblind mode (patterns or high-contrast numbers), adjustable label size, a reduced-motion option, separate volume controls.
 - Done when: a first-time player starts painting within 10 seconds.
 
+### Milestone — Art direction and scene toolkit
+
+Goal: every painting feels designed by an artist, never generated from a template.
+The craft is shared, the art direction is made by hand for each painting.
+
+Design rules:
+- Each painting has one signature "wake up" idea that belongs to it alone (The Starry Night: each color lights a star).
+- Composition, light, palette, motion and music are chosen for the painting, not inherited from the last one.
+- Rewards never move the camera or interrupt painting.
+- A few excellent paintings are better than a large catalog.
+
+Subtasks:
+- [ ] Write `ART_DIRECTION.md`: the rules above, and a one-page brief template (mood, time of day, depth layers, signature idea, what moves, music, what to avoid)
+- [ ] Write the brief of The Starry Night as the reference example
+- [ ] Turn stars, sky, mist, fireflies and lit windows into optional scene modules that each level picks from
+- [ ] Let each level define what finishing a color awakens
+- [ ] Split the scenery script into shared brush tools and one composition script per painting
+- [ ] Check that The Starry Night looks and plays the same after the refactor
+- [ ] Prove it with a second, very different painting (a daylight water scene), from brief to finished level
+- [ ] Review checklist before a painting ships: recognizable without its title, signature idea clear, looks right on phone and wide screens, holds the frame rate, play tested in Cosy and Detailed
+
+Done when: the two paintings share the same toolkit, but nobody would guess it by looking at them.
+
 ### Milestone 7 — Gallery and more paintings
 
 - A simple gallery of paintings, each with a short story card about the artwork and its era.
