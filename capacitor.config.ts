@@ -4,7 +4,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 const liveUrl = process.env.LIVE_URL;
 
 const config: CapacitorConfig = {
-  appId: "fr.moinvaziri.paintedatmospheres",
+  appId: "com.allegory.paintbynumber",
   appName: "Allegory",
   webDir: "dist",
   backgroundColor: "#1f302a",

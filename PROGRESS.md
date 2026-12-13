@@ -4,10 +4,10 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 ## Decisions
 
-- The game is called "Allegory" in English and "Allégorie" in French (user decision). Only the store pages add "paint by number" / "peinture par numéro", for search. The app id, the keys of the saves and a few names in the code keep the working title, "Painted Atmospheres": renaming the keys would lose the progress of the players.
+- The game is called "Allegory" in English and "Allégorie" in French (user decision). Only the store pages add "paint by number" / "peinture par numéro", for search. The app id is `com.allegory.paintbynumber`. The keys of the saves and a few names in the code keep the working title, "Painted Atmospheres": renaming the keys would lose the progress of the players.
 - bun replaces npm and Node.js everywhere (user request). Dev server on port 3000.
 - Caddy already proxies `https://test.moinvaziri.fr` to port 3000, so that host is used for phone tests.
-- Android test builds are made on the VPS and installed with adb through Tailscale (`bun run deploy:android`, see `README.md`). Each phone is paired once; its port changes, so the command scans for it. The Capacitor CLI runs with bun, so Node.js is not needed. Capacitor stays on version 8 like the plugins. The app id is `fr.moinvaziri.paintedatmospheres`; it cannot change once published on Google Play.
+- Android test builds are made on the VPS and installed with adb through Tailscale (`bun run deploy:android`, see `README.md`). Each phone is paired once; its port changes, so the command scans for it. The Capacitor CLI runs with bun, so Node.js is not needed. Capacitor stays on version 8 like the plugins. The app id is `com.allegory.paintbynumber`; it cannot change once published on Google Play.
 - A painted region first shows its flat palette color, then dries into the real brush strokes of the painting.
 - The scene starts almost empty, and each finished color brings something new into it (play test feedback: one star or one wave per color was repetitive). Both cuts end with the same scene. Its elements are listed in order in `src/levels/<name>/scene.ts` and shared out between the colors by `src/scene/unfolding.ts`, so a smaller palette brings more per color. A unit test checks that no color is left without one.
 - No color is selected on a new painting (play test feedback). A tap on the canvas then shows which pot it needs, and the first pot nods when nothing happens.

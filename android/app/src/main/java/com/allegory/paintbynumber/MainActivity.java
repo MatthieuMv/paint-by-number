@@ -1,4 +1,4 @@
-package fr.moinvaziri.paintedatmospheres;
+package com.allegory.paintbynumber;
 
 import com.getcapacitor.BridgeActivity;
 

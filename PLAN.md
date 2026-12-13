@@ -263,7 +263,7 @@ Subtasks:
 - [ ] Check the name against the stores, trademarks and domain names
 - [x] Use the name in the app, on the title screen and on the web page
 - [ ] Store names: "Allegory - Paint by number" in English. The French one, "Allégorie - Peinture par numéro", has 31 characters and Google Play accepts 30
-- [ ] Decide on the app id, which still holds the working title: it cannot change once published
+- [x] App id, chosen by the user: `com.allegory.paintbynumber`. It cannot change once published
 - [ ] App icon, readable at small sizes, with the Android adaptive and themed versions and the iOS version (replaces the default one of Capacitor)
 - [ ] Splash screen that leads into the title screen without a jump (replaces the default one of Capacitor)
 - [ ] Store images: screenshots of both paintings with short captions, in French and English, and the Google Play feature graphic
