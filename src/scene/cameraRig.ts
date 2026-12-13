@@ -121,14 +121,6 @@ export class CameraRig {
     return (pixelsPerUnit * this.viewHeight(1)) / this.viewport.height;
   }
 
-  /** Is this point of the canvas on screen, clear of the palette? */
-  isInView(x: number, y: number, margin: number): boolean {
-    const pixelsPerUnit = this.targetPixelsPerUnit;
-    const halfWidth = this.viewport.width / 2 - margin;
-    const halfHeight = (this.viewport.height - this.viewport.top - this.viewport.bottom) / 2 - margin;
-    return Math.abs(x - this.target.x) * pixelsPerUnit < halfWidth && Math.abs(y - this.target.y) * pixelsPerUnit < halfHeight;
-  }
-
   get targetCenter(): { x: number; y: number } {
     return { x: this.target.x, y: this.target.y };
   }

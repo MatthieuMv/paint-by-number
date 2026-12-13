@@ -317,13 +317,11 @@ export class Game {
     this.celebrations.wakeScene(this.state.progress);
     this.palette.setProgress(result.color, this.state.colorProgress(result.color));
     this.corners.setProgress(this.state.progress);
-    this.guide.regionPainted();
     this.save();
 
     if (result.colorFinished) {
       const pot = this.palette.finish(result.color);
       this.celebrations.colorFinished(result.color, pot.x, pot.y);
-      this.guide.stopFollowing();
       if (!result.paintingFinished) this.presentNextColor();
     } else {
       this.palette.bump(result.color);
