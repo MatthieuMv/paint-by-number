@@ -328,6 +328,7 @@ export class Game {
     return pixels / this.stage.rig.pixelsPerUnit / this.stage.surface.toWorldLength(1);
   }
 
+  /** Tapping where the regions are tiny zooms in, so the game can be played with one hand, without pinching. */
   private zoomOn(region: number, worldX: number, worldY: number): void {
     const { rig } = this.stage;
     this.sounds.whoosh();
