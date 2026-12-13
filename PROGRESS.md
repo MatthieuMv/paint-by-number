@@ -10,7 +10,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - The scene wakes up with progress: each finished color lights one star, then windows and fireflies follow.
 - The camera never moves on to the next region by itself (removed on user request). Tapping the selected color again shows one. It does not pull back when a color is finished either (play test feedback): the star lights up without interrupting the player. A round trip (out to the star, then back to the same spot) was play tested too: nice the first times, annoying once repeated. Do not bring it back.
 - Press and hold, then drag, paints every matching region under the finger.
-- The scenery is painted by code (`tools/pipeline/build_starry_scene.py`) instead of being cut out of the painting.
+- The scenery is painted by code (`tools/pipeline/scenes/starry_night.py`) instead of being cut out of the painting.
 - The region map is decoded by our own small PNG reader: browsers may alter pixel values, which would change region numbers.
 - Glow is drawn with sprites. No bloom pass, to save frame time on phones.
 - Painting a region plays only a quiet, smooth brush stroke at constant volume (6 variants), no note: the player hears it thousands of times (user request).
@@ -21,6 +21,8 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - Finishing a color selects the next number, not the most useful color: the player expects to go through the palette in order.
 - The night ambience is only wind. Crickets were removed: too high and repetitive.
 - Comfort settings (colorblind mode, number size, reduced motion) open from the title screen. Reduced motion follows the device until the player chooses. Everything that moves by itself reads the scene clock (`sceneTime` in `src/scene/stage.ts`), which stands still in that mode: new scene modules must use it.
+- A level builds its scene from modules (`src/scene/modules/`, contract in `src/scene/sceneModule.ts`) and has one awakening: what a finished color wakes up. The stage knows nothing about stars or easels.
+- `bun tests/visual/references.ts save|compare` compares a painting with earlier pictures, pixel by pixel. Run it around every change to a shared module.
 
 ## Known issues
 

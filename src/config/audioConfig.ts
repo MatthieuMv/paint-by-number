@@ -25,6 +25,6 @@ export const EFFECT_VOLUMES = {
   select: 0.35,
   whoosh: 0.3,
   colorFinished: 0.6,
-  star: 0.4,
+  awakening: 0.4,
   paintingFinished: 0.85,
 };

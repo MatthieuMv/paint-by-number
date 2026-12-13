@@ -1,7 +1,8 @@
 import { Mesh, PlaneGeometry, ShaderMaterial, type Texture } from "three";
-import { SKY } from "../config/sceneConfig";
-import type { HomeView } from "./cameraRig";
-import { heightAtDepth, scaleAtDepth } from "./placement";
+import { SKY } from "../../config/sceneConfig";
+import type { HomeView } from "../cameraRig";
+import { heightAtDepth, landscapeShare, scaleAtDepth } from "../placement";
+import type { SceneModule, SceneMoment, SceneTools } from "../sceneModule";
 
 const VERTEX_SHADER = /* glsl */ `
   varying vec2 vCoordinate;
@@ -40,11 +41,16 @@ const FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
-/** Strokes of a night sky that drift along their own direction. */
-export class Sky {
-  readonly mesh: Mesh<PlaneGeometry, ShaderMaterial>;
+type Shape = "portrait" | "landscape";
 
-  constructor(noise: Texture) {
+/** Strokes of a night sky that drift along their own direction. Each screen shape has its own picture, loaded when first needed. */
+export class Sky implements SceneModule {
+  readonly objects: Mesh[];
+  private readonly pictures = new Map<Shape, Promise<[Texture, Texture]>>();
+  private shownShape: Shape | null = null;
+  private readonly mesh: Mesh<PlaneGeometry, ShaderMaterial>;
+
+  constructor(private readonly tools: SceneTools) {
     const material = new ShaderMaterial({
       vertexShader: VERTEX_SHADER,
       fragmentShader: FRAGMENT_SHADER,
@@ -57,7 +63,7 @@ export class Sky {
       uniforms: {
         uStrokes: { value: null },
         uFlow: { value: null },
-        uNoise: { value: noise },
+        uNoise: { value: tools.noise },
         uTime: { value: 0 },
         uAwake: { value: 0 },
         uReady: { value: 0 },
@@ -66,13 +72,14 @@ export class Sky {
     });
     this.mesh = new Mesh(new PlaneGeometry(1, 1), material);
     this.mesh.position.z = -SKY.depth;
+    this.objects = [this.mesh];
   }
 
-  get uniforms(): ShaderMaterial["uniforms"] {
+  private get uniforms(): ShaderMaterial["uniforms"] {
     return this.mesh.material.uniforms;
   }
 
-  setTextures(strokes: Texture, flow: Texture): void {
+  private setTextures(strokes: Texture, flow: Texture): void {
     this.uniforms.uStrokes!.value = strokes;
     this.uniforms.uFlow!.value = flow;
     this.uniforms.uReady!.value = 1;
@@ -80,7 +87,22 @@ export class Sky {
     this.uniforms.uAspect!.value = image.width / image.height;
   }
 
-  layout(home: HomeView): void {
+  async layout(home: HomeView): Promise<void> {
+    this.place(home);
+    const shape: Shape = landscapeShare(home) > 0.4 ? "landscape" : "portrait";
+    if (this.shownShape === shape) return;
+    this.shownShape = shape;
+    if (!this.pictures.has(shape)) {
+      this.pictures.set(shape, Promise.all([this.tools.loadTexture(`sky-${shape}.webp`), this.tools.loadTexture(`sky-${shape}-flow.png`)]));
+    }
+    const [strokes, flow] = await this.pictures.get(shape)!;
+    // The screen may have been turned again while the files were loading.
+    if (this.shownShape !== shape) return;
+    this.setTextures(strokes, flow);
+    this.place(home);
+  }
+
+  private place(home: HomeView): void {
     const scale = scaleAtDepth(home, SKY.depth) * SKY.overscan;
     const aspect = this.uniforms.uAspect!.value as number;
     const height = Math.max(home.height, home.width / aspect) * scale;
@@ -88,7 +110,8 @@ export class Sky {
     this.mesh.position.y = heightAtDepth(home, SKY.depth, home.centerY);
   }
 
-  update(time: number): void {
+  update({ time, awake }: SceneMoment): void {
     this.uniforms.uTime!.value = time;
+    this.uniforms.uAwake!.value = awake;
   }
 }

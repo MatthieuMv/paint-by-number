@@ -7,7 +7,7 @@ export interface PaintingData {
   palette: string[];
 }
 
-async function fetchChecked(url: string): Promise<Response> {
+export async function fetchChecked(url: string): Promise<Response> {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`Could not load ${url}: ${response.status}`);
   return response;

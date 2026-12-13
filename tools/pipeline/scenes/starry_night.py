@@ -1,31 +1,24 @@
-"""Paint the scenery around the easel for The Starry Night: sky, hills, village, cypress and grass."""
+"""The scenery of The Starry Night: sky, hills, village, cypress and grass, all in thick strokes.
+
+    python -m scenes.starry_night
+"""
 
 import argparse
 import json
-from pathlib import Path
 
 import cv2
 import numpy as np
 from PIL import Image
 
 from brush import BrushCanvas, gradient_color, smooth_noise
+from scene_files import save_picture, scene_folder
 
-OUTPUT = Path(__file__).parent.parent.parent / "public" / "paintings" / "starry-night" / "scene"
-QUALITY = 82
+OUTPUT = scene_folder("starry-night")
 
 SKY_TONES = gradient_color([
     (0.0, (9, 18, 48)), (0.22, (15, 36, 84)), (0.42, (24, 62, 124)), (0.6, (44, 96, 156)),
     (0.76, (86, 140, 180)), (0.9, (140, 182, 186)), (1.0, (206, 214, 168)),
 ])
-
-
-def save(canvas: BrushCanvas, name: str, transparent: bool = True) -> None:
-    if transparent:
-        image = Image.fromarray(np.dstack([canvas.rgb, canvas.alpha]), "RGBA")
-    else:
-        image = Image.fromarray(canvas.rgb)
-    image.save(OUTPUT / name, quality=QUALITY, method=6)
-    print(name, image.size, (OUTPUT / name).stat().st_size // 1024, "KB")
 
 
 def paint_sky(name: str, width: int, height: int, vortices: list[dict], seed: int) -> None:
@@ -60,7 +53,7 @@ def paint_sky(name: str, width: int, height: int, vortices: list[dict], seed: in
     canvas.scatter(area // 420, 110, 17, direction, color, jitter=7)
     canvas.scatter(area // 190, 74, 9, direction, color, jitter=13)
     canvas.scatter(area // 620, 52, 5, direction, lambda x, y: color(x, y) * 1.25 + 12, jitter=16)
-    save(canvas, f"{name}.webp", transparent=False)
+    save_picture(OUTPUT / f"{name}.webp", canvas.rgb)
 
     flow = np.dstack([flow_x * 0.5 + 0.5, flow_y * 0.5 + 0.5, np.zeros_like(flow_x)])
     small = cv2.resize((flow * 255).astype(np.float32), (width // 8, height // 8), interpolation=cv2.INTER_AREA)
@@ -113,7 +106,7 @@ def paint_hills() -> None:
     paint_hill(canvas, ridge(2048, 190, [(62, 5.2, 2.2), (34, 11, 0.4), (10, 31, 1)]), (24, 52, 104), (78, 128, 176), 60, 10, 0.5)
     paint_hill(canvas, ridge(2048, 300, [(54, 4.1, 0.2), (26, 13, 2.1), (8, 37, 0)]), (17, 42, 86), (52, 98, 148), 56, 9, 0.7)
     paint_hill(canvas, ridge(2048, 420, [(30, 6.3, 1.2), (14, 17, 0.3)]), (14, 36, 62), (44, 92, 110), 48, 9, 0.3)
-    save(canvas, "hills.webp")
+    save_picture(OUTPUT / "hills.webp", canvas.rgb, canvas.alpha)
 
 
 def paint_tree(canvas: BrushCanvas, x: float, y: float, size: float) -> None:
@@ -193,7 +186,7 @@ def paint_village() -> None:
     for _ in range(26):
         x = canvas.generator.uniform(20, 2028)
         paint_tree(canvas, x, ground[int(x)] + canvas.generator.uniform(232, 330), canvas.generator.uniform(70, 120))
-    save(canvas, "village.webp")
+    save_picture(OUTPUT / "village.webp", canvas.rgb, canvas.alpha)
     (OUTPUT / "village.json").write_text(json.dumps({"windows": windows}))
 
 
@@ -226,7 +219,7 @@ def paint_cypress() -> None:
                 tone = np.array([46, 36, 26]) if is_warm else np.array([18, 44, 42])
                 fineness = 1 - 0.82 * end**1.6
                 canvas.tapered_stroke(np.array(points, np.float32), (tone * brightness * canvas.generator.uniform(0.5, 1.15)).astype(np.float32), stroke_width * fineness)
-    save(canvas, "cypress.webp")
+    save_picture(OUTPUT / "cypress.webp", canvas.rgb, canvas.alpha)
 
 
 def paint_grass(name: str, height: int, blades: int, blade_length: float, blade_width: float, dark: tuple, light: tuple, top: float, seed: int) -> None:
@@ -245,7 +238,7 @@ def paint_grass(name: str, height: int, blades: int, blade_length: float, blade_
         points = [(x + lean * length * (step / 6) ** 1.8, root - length * step / 6) for step in range(7)]
         mix = canvas.generator.uniform(0, 1) ** 1.5 * (1 - progress * 0.5)
         canvas.tapered_stroke(np.array(points, np.float32), dark_tone + (light_tone - dark_tone) * mix, blade_width * canvas.generator.uniform(0.6, 1.2))
-    save(canvas, name)
+    save_picture(OUTPUT / name, canvas.rgb, canvas.alpha)
 
 
 def paint_wood() -> None:
@@ -253,7 +246,7 @@ def paint_wood() -> None:
     tones = gradient_color([(0, (78, 48, 28)), (0.5, (128, 84, 48)), (1, (172, 122, 72))])
     noise = smooth_noise(256, 1024, 40, 62)
     canvas.scatter(1500, 260, 9, lambda x, y: np.pi / 2 + (noise[min(max(int(y), 0), 1023), min(max(int(x), 0), 255)] - 0.5) * 0.16, lambda x, y: tones(noise[min(int(y), 1023), min(int(x), 255)]), jitter=10)
-    save(canvas, "wood.webp", transparent=False)
+    save_picture(OUTPUT / "wood.webp", canvas.rgb)
 
 
 if __name__ == "__main__":

@@ -37,7 +37,7 @@ const CUT_FADE = 0.22;
 /** Connects the rules, the stage, the sounds and the interface. */
 export class Game {
   private state!: GameState;
-  private readonly sounds = new SoundEffects();
+  private readonly sounds: SoundEffects;
   private readonly music: MusicManager;
   private readonly celebrations: Celebrations;
   private readonly guide: Guide;
@@ -64,8 +64,9 @@ export class Game {
   ) {
     const settings = saves.loadSettings();
     this.cut = this.wantedCut = settings.cut;
+    this.sounds = new SoundEffects(level.chimes);
     this.music = new MusicManager(level);
-    this.celebrations = new Celebrations(stage, this.sounds);
+    this.celebrations = new Celebrations(stage, this.sounds, level.look);
     this.guide = new Guide(stage, () => this.state, {
       onAttract: (x, y) => this.moment === "painting" && this.celebrations.attract(x, y),
       onMove: () => this.sounds.whoosh(),
@@ -118,7 +119,7 @@ export class Game {
   private showWholeState(): void {
     const colors = this.stage.data.palette.map((_, color) => color);
     this.stage.surface.restore(this.state.filledRegions());
-    this.stage.stars.setEarned(colors.filter((color) => this.state.isColorFinished(color)), this.state.isFinished);
+    this.stage.awakening.restore(colors.filter((color) => this.state.isColorFinished(color)), this.state.isFinished);
     this.palette.reset(colors.map((color) => this.state.colorProgress(color)));
     this.corners.setProgress(this.state.progress);
     this.celebrations.wakeScene(this.state.progress);

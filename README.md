@@ -17,7 +17,7 @@ The generated files are in the repository. To build them again (Python 3):
 cd tools/pipeline
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python build_painting.py paintings/starry-night.json   # regions, palettes, textures
-.venv/bin/python build_starry_scene.py                           # scenery
+.venv/bin/python -m scenes.starry_night                           # scenery, one script per painting
 .venv/bin/python build_audio.py                                  # music, ambience, effects
 ```
 

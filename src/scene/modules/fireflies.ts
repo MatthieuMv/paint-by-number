@@ -1,7 +1,8 @@
 import { AdditiveBlending, BufferAttribute, BufferGeometry, Points, ShaderMaterial } from "three";
-import { FIREFLIES } from "../config/sceneConfig";
-import { createRandom } from "../painting/noiseTexture";
-import type { HomeView } from "./cameraRig";
+import { FIREFLIES } from "../../config/sceneConfig";
+import { createRandom } from "../../painting/noiseTexture";
+import type { HomeView } from "../cameraRig";
+import type { SceneModule, SceneMoment } from "../sceneModule";
 
 const SEED = 1890;
 
@@ -38,8 +39,9 @@ const FRAGMENT_SHADER = /* glsl */ `
 `;
 
 /** Fireflies over the meadow. More of them wake up as the painting advances. */
-export class Fireflies {
-  readonly points: Points<BufferGeometry, ShaderMaterial>;
+export class Fireflies implements SceneModule {
+  readonly objects: Points[];
+  private readonly points: Points<BufferGeometry, ShaderMaterial>;
 
   constructor() {
     const random = createRandom(SEED);
@@ -56,6 +58,7 @@ export class Fireflies {
     });
     this.points = new Points(geometry, material);
     this.points.frustumCulled = false;
+    this.objects = [this.points];
   }
 
   layout(home: HomeView): void {
@@ -63,7 +66,7 @@ export class Fireflies {
     this.points.material.uniforms.uArea!.value = [home.width * 1.1, bottom, home.height * 0.36];
   }
 
-  update(time: number, awake: number, zoom: number, pixelRatio: number): void {
+  update({ time, awake, zoom, pixelRatio }: SceneMoment): void {
     const { uTime, uAwake, uPointSize } = this.points.material.uniforms;
     uTime!.value = time;
     uAwake!.value = FIREFLIES.firstShare + (1 - FIREFLIES.firstShare) * awake;

@@ -1,5 +1,6 @@
 import { Howl } from "howler";
 import { BRUSH, EFFECT_VOLUMES } from "../config/audioConfig";
+import type { Level } from "../levels/level";
 
 const FOLDER = "/audio/effects";
 const RATE_VARIATION = 0.12;
@@ -12,16 +13,22 @@ function vary(amount = RATE_VARIATION): number {
   return 1 + (Math.random() - 0.5) * amount;
 }
 
-/** Short sounds. The melodic ones are tuned to the key of the music. */
+/** Short sounds. The melodic ones belong to the level. */
 export class SoundEffects {
   private readonly brushes = Array.from({ length: BRUSH.variantCount }, (_, index) => createSound(`brush-${index + 1}.wav`, BRUSH.volume));
   private lastBrush = 0;
+
+  constructor(chimes: Level["chimes"]) {
+    this.colorFinishedSound = new Howl({ src: [chimes.colorFinished], volume: EFFECT_VOLUMES.colorFinished });
+    this.awakeningSound = new Howl({ src: [chimes.awakening], volume: EFFECT_VOLUMES.awakening });
+    this.paintingFinishedSound = new Howl({ src: [chimes.paintingFinished], volume: EFFECT_VOLUMES.paintingFinished });
+  }
   private readonly wrongSound = createSound("wrong.wav", EFFECT_VOLUMES.wrong);
   private readonly selectSound = createSound("select.wav", EFFECT_VOLUMES.select);
   private readonly whooshSound = createSound("whoosh.wav", EFFECT_VOLUMES.whoosh);
-  private readonly colorFinishedSound = createSound("color-finished.mp3", EFFECT_VOLUMES.colorFinished);
-  private readonly starSound = createSound("star.mp3", EFFECT_VOLUMES.star);
-  private readonly paintingFinishedSound = createSound("painting-finished.mp3", EFFECT_VOLUMES.paintingFinished);
+  private readonly colorFinishedSound: Howl;
+  private readonly awakeningSound: Howl;
+  private readonly paintingFinishedSound: Howl;
 
   /** A light brush stroke, a little slower on large regions. */
   fill(regionShare: number): void {
@@ -51,8 +58,8 @@ export class SoundEffects {
     this.colorFinishedSound.play();
   }
 
-  star(): void {
-    this.starSound.play();
+  awakening(): void {
+    this.awakeningSound.play();
   }
 
   paintingFinished(): void {

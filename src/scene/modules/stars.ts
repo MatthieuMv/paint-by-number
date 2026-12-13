@@ -1,11 +1,12 @@
 import gsap from "gsap";
 import { CustomBlending, DynamicDrawUsage, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, OneFactor, OneMinusSrcAlphaFactor, PlaneGeometry, ShaderMaterial, Vector3 } from "three";
-import { PAINTING_WIDTH } from "../config/paintingConfig";
-import { STARS } from "../config/sceneConfig";
-import { TIMING } from "../config/timingConfig";
-import { createRandom } from "../painting/noiseTexture";
-import type { HomeView } from "./cameraRig";
-import { heightAtDepth, landscapeShare, mix, scaleAtDepth } from "./placement";
+import { PAINTING_WIDTH } from "../../config/paintingConfig";
+import { STARS } from "../../config/sceneConfig";
+import { TIMING } from "../../config/timingConfig";
+import { createRandom } from "../../painting/noiseTexture";
+import type { HomeView } from "../cameraRig";
+import { heightAtDepth, landscapeShare, mix, scaleAtDepth } from "../placement";
+import type { Awakening, SceneMoment } from "../sceneModule";
 
 const SEED = 1853;
 const PLACEMENT_ATTEMPTS = 400;
@@ -101,14 +102,18 @@ interface Star {
 }
 
 /** Small stars, one great star per palette color, and the moon. Finishing a color lights its star. */
-export class Stars {
-  readonly mesh: Mesh<InstancedBufferGeometry, ShaderMaterial>;
+export class Stars implements Awakening {
+  readonly objects: Mesh[];
+  private readonly mesh: Mesh<InstancedBufferGeometry, ShaderMaterial>;
   private readonly lights: Float32Array<ArrayBuffer>;
   private readonly places: InstancedBufferAttribute;
   private readonly lightAttribute: InstancedBufferAttribute;
   private readonly moonIndex: number;
 
-  constructor(private readonly greatCount: number) {
+  constructor(
+    private readonly greatCount: number,
+    private readonly paintingHeight: number,
+  ) {
     this.moonIndex = greatCount;
     const total = greatCount + 1 + STARS.smallCount;
     const random = createRandom(SEED);
@@ -143,11 +148,12 @@ export class Stars {
     this.mesh = new Mesh(geometry, material);
     this.mesh.frustumCulled = false;
     this.mesh.position.z = -STARS.depth;
+    this.objects = [this.mesh];
   }
 
-  layout(home: HomeView, paintingHeight: number): void {
+  layout(home: HomeView): void {
     const scale = scaleAtDepth(home, STARS.depth);
-    this.composeView(home, paintingHeight).forEach((star, index) => {
+    this.composeView(home, this.paintingHeight).forEach((star, index) => {
       const x = star.x * (home.width / 2) * scale;
       const y = heightAtDepth(home, STARS.depth, home.centerY + star.y * (home.height / 2));
       this.places.setXYZ(index, x, y, star.size * scale);
@@ -199,26 +205,25 @@ export class Stars {
     return [...great, moon, ...small];
   }
 
-  worldPosition(index: number): Vector3 {
+  destination(index: number): Vector3 {
     return new Vector3(this.places.getX(index), this.places.getY(index), -STARS.depth);
   }
 
-  /** Shows earned stars at once, without animation. */
-  setEarned(earnedColors: readonly number[], isMoonEarned: boolean): void {
+  restore(earnedColors: readonly number[], isMoonEarned: boolean): void {
     for (let index = 0; index < this.greatCount; index++) this.setLight(index, earnedColors.includes(index) ? 1 : STARS.sleepingLight);
     this.setLight(this.moonIndex, isMoonEarned ? 1 : 0.35);
   }
 
-  ignite(index: number): void {
+  awaken(index: number): void {
     const value = { light: this.lights[index]! };
     gsap.to(value, { light: 1, duration: TIMING.starIgniteDuration, ease: "elastic.out(1, 0.45)", onUpdate: () => this.setLight(index, value.light) });
   }
 
-  igniteMoon(): void {
-    this.ignite(this.moonIndex);
+  paintingFinished(): void {
+    this.awaken(this.moonIndex);
   }
 
-  update(time: number): void {
+  update({ time }: SceneMoment): void {
     this.mesh.material.uniforms.uTime!.value = time;
   }
 

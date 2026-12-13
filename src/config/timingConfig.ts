@@ -8,7 +8,7 @@ export const TIMING = {
   finishPushDuration: 3.4,
   awakenDuration: 5,
   cardDelay: 4.6,
-  starFlightDuration: 1.25,
+  rewardFlightDuration: 1.25,
   starIgniteDuration: 1.4,
   nextColorDelay: 0.55,
 };

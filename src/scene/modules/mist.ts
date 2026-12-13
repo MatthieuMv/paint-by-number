@@ -1,6 +1,7 @@
-import { Group, Mesh, PlaneGeometry, ShaderMaterial, type Texture } from "three";
-import type { HomeView } from "./cameraRig";
-import { heightAtDepth, landscapeShare, mix, scaleAtDepth } from "./placement";
+import { Mesh, PlaneGeometry, ShaderMaterial, type Texture } from "three";
+import type { HomeView } from "../cameraRig";
+import { heightAtDepth, landscapeShare, mix, scaleAtDepth } from "../placement";
+import type { SceneModule, SceneMoment } from "../sceneModule";
 
 const DEPTH = 44;
 const OPACITY = 0.34;
@@ -29,8 +30,8 @@ const FRAGMENT_SHADER = /* glsl */ `
 `;
 
 /** A thin bank of mist drifting between the hills and the village. */
-export class Mist {
-  readonly group = new Group();
+export class Mist implements SceneModule {
+  readonly objects: Mesh[];
   private readonly mesh: Mesh<PlaneGeometry, ShaderMaterial>;
 
   constructor(noise: Texture) {
@@ -44,7 +45,7 @@ export class Mist {
     });
     this.mesh = new Mesh(new PlaneGeometry(1, 1), material);
     this.mesh.position.z = -DEPTH;
-    this.group.add(this.mesh);
+    this.objects = [this.mesh];
   }
 
   layout(home: HomeView): void {
@@ -54,7 +55,7 @@ export class Mist {
     this.mesh.position.y = heightAtDepth(home, DEPTH, mix(-4.7, -1.35, wide));
   }
 
-  update(time: number): void {
+  update({ time }: SceneMoment): void {
     this.mesh.material.uniforms.uTime!.value = time;
   }
 }

@@ -1,10 +1,9 @@
-import { AdditiveBlending, BufferAttribute, BufferGeometry, Mesh, MirroredRepeatWrapping, PlaneGeometry, Points, ShaderMaterial, type Texture } from "three";
-import { LANTERN, type LayerSettings } from "../config/sceneConfig";
-import { createRandom } from "../painting/noiseTexture";
-import type { HomeView } from "./cameraRig";
-import { heightAtDepth, landscapeShare, mix, scaleAtDepth } from "./placement";
+import { Mesh, MirroredRepeatWrapping, PlaneGeometry, ShaderMaterial, type Texture } from "three";
+import type { LayerSettings } from "../../config/sceneConfig";
+import type { HomeView } from "../cameraRig";
+import { heightAtDepth, landscapeShare, mix, scaleAtDepth } from "../placement";
+import type { SceneModule, SceneMoment } from "../sceneModule";
 
-const WINDOW_SEED = 88;
 /** Ground painted below the texture, as a share of its height, so camera moves never uncover the sky under it. */
 const GROUND_EXTENSION = 0.85;
 const SIDE_EXTENSION = 2;
@@ -49,31 +48,6 @@ const LAYER_FRAGMENT_SHADER = /* glsl */ `
     float lanternLight = exp(-pow(distance(vWorld, uLantern) / max(uLanternReach, 0.001), 2.0)) * step(0.001, uLanternReach);
     color += stroke.rgb * vec3(1.9, 1.25, 0.5) * lanternLight * uFlicker;
     gl_FragColor = vec4(color, stroke.a * uOpacity);
-  }
-`;
-
-const WINDOW_VERTEX_SHADER = /* glsl */ `
-  attribute float windowSeed;
-  uniform float uTime;
-  uniform float uAwake;
-  uniform float uPixelSize;
-  varying float vLight;
-  void main() {
-    // Windows light up one after the other as the painting advances.
-    vLight = smoothstep(windowSeed * 0.85, windowSeed * 0.85 + 0.08, uAwake + 0.06);
-    vLight *= 0.85 + 0.15 * sin(uTime * (2.0 + windowSeed * 3.0) + windowSeed * 60.0);
-    gl_PointSize = uPixelSize;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  }
-`;
-
-const WINDOW_FRAGMENT_SHADER = /* glsl */ `
-  precision highp float;
-  varying float vLight;
-  void main() {
-    float radius = length(gl_PointCoord * 2.0 - 1.0);
-    float glow = pow(max(1.0 - radius, 0.0), 2.2);
-    gl_FragColor = vec4(vec3(1.0, 0.7, 0.26) * glow * vLight * 0.85, 1.0);
   }
 `;
 
@@ -131,61 +105,53 @@ class LandscapeLayer {
   }
 }
 
-/** The painted world behind and in front of the easel. */
-export class Landscape {
-  readonly meshes: (Mesh | Points)[];
+/** A flame close to the canvas that also lights the layers around it. */
+export interface Flame {
+  readonly x: number;
+  readonly y: number;
+  readonly reach: number;
+  /** Changes all the time: read it on every frame. */
+  readonly strength: number;
+}
+
+/** Farther layers are out of reach of the flame. */
+const FLAME_DEPTH = 5;
+
+/** The painted world behind and in front of the canvas. */
+export class Landscape implements SceneModule {
+  readonly objects: Mesh[];
   private readonly layers: LandscapeLayer[];
-  private readonly windows: Points<BufferGeometry, ShaderMaterial>;
 
-  constructor(settings: LayerSettings[], textures: Texture[], windowPlaces: [number, number][], villageLayer: number) {
+  constructor(
+    settings: LayerSettings[],
+    textures: Texture[],
+    private readonly flame: Flame | null = null,
+  ) {
     this.layers = settings.map((layer, index) => new LandscapeLayer(layer, textures[index]!));
-    this.windows = this.createWindows(windowPlaces);
-    this.layers[villageLayer]!.mesh.add(this.windows);
-    this.meshes = this.layers.map((layer) => layer.mesh);
+    this.objects = this.layers.map((layer) => layer.mesh);
   }
 
-  private createWindows(places: [number, number][]): Points<BufferGeometry, ShaderMaterial> {
-    const random = createRandom(WINDOW_SEED);
-    const geometry = new BufferGeometry();
-    // The points live inside the village plane, which spans from -0.5 to 0.5.
-    geometry.setAttribute("position", new BufferAttribute(new Float32Array(places.flatMap(([x, y]) => [x - 0.5, 0.5 - y, 0.001])), 3));
-    geometry.setAttribute("windowSeed", new BufferAttribute(new Float32Array(places.map(() => random())), 1));
-    const material = new ShaderMaterial({
-      vertexShader: WINDOW_VERTEX_SHADER,
-      fragmentShader: WINDOW_FRAGMENT_SHADER,
-      uniforms: { uTime: { value: 0 }, uAwake: { value: 0 }, uPixelSize: { value: 30 } },
-      blending: AdditiveBlending,
-      transparent: true,
-      depthWrite: false,
-    });
-    return new Points(geometry, material);
-  }
-
-  layout(home: HomeView, lanternX: number, lanternY: number): void {
+  layout(home: HomeView): void {
     for (const layer of this.layers) {
       layer.layout(home);
-      const isNearEasel = Math.abs(layer.settings.depth) < 5;
-      layer.mesh.material.uniforms.uLantern!.value = [lanternX, lanternY];
-      layer.mesh.material.uniforms.uLanternReach!.value = isNearEasel ? LANTERN.glowSize * 0.33 : 0;
+      if (!this.flame || Math.abs(layer.settings.depth) >= FLAME_DEPTH) continue;
+      layer.mesh.material.uniforms.uLantern!.value = [this.flame.x, this.flame.y];
+      layer.mesh.material.uniforms.uLanternReach!.value = this.flame.reach;
     }
   }
 
-  update(time: number, awake: number, zoom: number, flicker: number, pixelsPerUnit: number): void {
+  update({ time, awake, zoom }: SceneMoment): void {
     const nearOpacity = 1 - Math.min(Math.max((zoom - 1.05) / 0.45, 0), 1);
     for (const layer of this.layers) {
       const { uTime, uAwake, uOpacity, uFlicker } = layer.mesh.material.uniforms;
       uTime!.value = time;
       uAwake!.value = awake;
-      uFlicker!.value = flicker;
+      uFlicker!.value = this.flame?.strength ?? 0;
       // Grass in front of the lens would cover the canvas.
       if (layer.settings.hidesWhenZoomed) {
         uOpacity!.value = nearOpacity;
         layer.mesh.visible = nearOpacity > 0;
       }
     }
-    const { uTime, uAwake, uPixelSize } = this.windows.material.uniforms;
-    uTime!.value = time;
-    uAwake!.value = awake;
-    uPixelSize!.value = Math.min(pixelsPerUnit * 0.75, 160);
   }
 }

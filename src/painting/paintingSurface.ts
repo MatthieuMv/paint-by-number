@@ -1,5 +1,6 @@
 import { Color, DataTexture, Mesh, NearestFilter, PlaneGeometry, ShaderMaterial, type Texture } from "three";
 import { PAINTING_LOOK, PAINTING_WIDTH } from "../config/paintingConfig";
+import type { LevelLook } from "../levels/level";
 import type { PaintingData } from "./loadPainting";
 import { PAINTING_FRAGMENT_SHADER, PAINTING_VERTEX_SHADER } from "./paintingShader";
 import { RegionStateTexture } from "./regionStateTexture";
@@ -21,6 +22,7 @@ export class PaintingSurface {
   constructor(
     private readonly data: PaintingData,
     textures: { painting: Texture; flow: Texture; noise: Texture },
+    look: LevelLook,
   ) {
     const { layout, image } = data.regionMap;
     this.unitsPerMapPixel = PAINTING_WIDTH / layout.width;
@@ -66,6 +68,8 @@ export class PaintingSurface {
         uWrongTime: { value: OVER },
         uAlive: { value: 0 },
         uLight: { value: 0 },
+        uRestingCenter: { value: new Color().setStyle(look.restingLight.center, "srgb-linear") },
+        uRestingEdge: { value: new Color().setStyle(look.restingLight.edge, "srgb-linear") },
         uSceneTime: { value: 0 },
         uContrast: { value: 0 },
       },

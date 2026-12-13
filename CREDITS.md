@@ -14,7 +14,7 @@ The quote on the last screen is translated from Van Gogh's letter to his brother
 
 ## Scenery
 
-Sky, hills, village, cypress, grass and wood are original, painted by code in `tools/pipeline/build_starry_scene.py`.
+Sky, hills, village, cypress, grass and wood are original, painted by code in `tools/pipeline/scenes/starry_night.py`.
 
 ## Music
 

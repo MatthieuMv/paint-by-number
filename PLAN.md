@@ -210,9 +210,9 @@ Subtasks:
 - [x] Write the brief of The Starry Night as the reference example
 - [x] Write the brief of the second painting, Hokusai's "The Great Wave", before the refactor, so the toolkit is shaped by two paintings
 - [x] Take reference screenshots of The Starry Night before the refactor
-- [ ] Turn stars, sky, mist, fireflies and lit windows into optional scene modules that each level picks from
-- [ ] Let each level define what finishing a color awakens
-- [ ] Split the scenery script into shared brush tools and one composition script per painting
+- [x] Turn stars, sky, mist, fireflies and lit windows into optional scene modules that each level picks from
+- [x] Let each level define what finishing a color awakens
+- [x] Split the scenery script into shared brush tools and one composition script per painting
 - [ ] Check against the references that The Starry Night looks and plays the same after the refactor
 - [ ] Load, unload and switch paintings, each with its own saves
 - [ ] Build "The Great Wave", from its brief to a finished level

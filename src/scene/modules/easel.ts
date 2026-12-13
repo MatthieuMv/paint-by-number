@@ -17,8 +17,10 @@ import {
   TorusGeometry,
   type Texture,
 } from "three";
-import { PAINTING_WIDTH } from "../config/paintingConfig";
-import { LANTERN } from "../config/sceneConfig";
+import { PAINTING_WIDTH } from "../../config/paintingConfig";
+import { LANTERN } from "../../config/sceneConfig";
+import type { SceneModule, SceneMoment } from "../sceneModule";
+import type { Flame } from "./landscape";
 
 const CANVAS_THICKNESS = 0.28;
 const LEG_LENGTH = 20;
@@ -58,10 +60,14 @@ function createGlow(width: number, height: number, color: string, power: number,
 }
 
 /** Wooden easel, stretched canvas edges and the lantern that lights them. */
-export class Easel {
-  readonly group = new Group();
-  readonly lanternX = LANTERN.x;
-  readonly lanternY: number;
+export class Easel implements SceneModule {
+  readonly objects: Group[];
+  /** The lantern, for the grass around it. */
+  readonly flame: Flame;
+  private readonly group = new Group();
+  private readonly lanternX = LANTERN.x;
+  private readonly lanternY: number;
+  private flicker = 0;
   private readonly lanternGlow: Mesh<PlaneGeometry, ShaderMaterial>;
   private readonly lanternCore: Mesh<PlaneGeometry, ShaderMaterial>;
   private readonly lanternLight = new PointLight("#ffb45e", LIGHT_INTENSITY, 22, 1.6);
@@ -75,6 +81,16 @@ export class Easel {
     woodTexture.wrapS = woodTexture.wrapT = RepeatWrapping;
     const trayY = -paintingHeight / 2 - TRAY.height / 2;
     this.lanternY = trayY - LANTERN.dropBelowTray;
+    this.objects = [this.group];
+    const readFlicker = (): number => this.flicker;
+    this.flame = {
+      x: this.lanternX,
+      y: this.lanternY,
+      reach: LANTERN.glowSize * 0.33,
+      get strength() {
+        return readFlicker();
+      },
+    };
     this.buildShadow();
     this.buildCanvas();
     this.buildFrame(new MeshLambertMaterial({ map: woodTexture }), trayY);
@@ -151,13 +167,14 @@ export class Easel {
     this.group.add(this.lantern, this.lanternCore, this.lanternGlow);
   }
 
-  /** Returns the strength of the flame, so the grass around flickers with it. */
-  update(time: number): number {
-    const flicker = 0.86 + 0.07 * Math.sin(time * 7.3) + 0.05 * Math.sin(time * 12.7 + 1) + 0.04 * Math.sin(time * 3.1 + 2);
+  layout(): void {}
+
+  update({ time }: SceneMoment): void {
+    this.flicker = 0.86 + 0.07 * Math.sin(time * 7.3) + 0.05 * Math.sin(time * 12.7 + 1) + 0.04 * Math.sin(time * 3.1 + 2);
+    const { flicker } = this;
     this.lanternLight.intensity = LIGHT_INTENSITY * flicker;
     this.lanternCore.material.uniforms.uStrength!.value = 0.9 * flicker;
     this.lanternGlow.material.uniforms.uStrength!.value = 0.5 * flicker;
     this.lantern.rotation.z = Math.sin(time * 0.9) * 0.035;
-    return flicker;
   }
 }

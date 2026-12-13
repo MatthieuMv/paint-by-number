@@ -31,6 +31,8 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
   uniform float uWrongTime;
   uniform float uAlive;
   uniform float uLight;
+  uniform vec3 uRestingCenter;
+  uniform vec3 uRestingEdge;
   /** Like uTime, but stands still when the player wants less movement. */
   uniform float uSceneTime;
   /** 1 when patterns and contrast must replace color. */
@@ -162,7 +164,7 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
 
     vec2 fromCenter = vCoordinate - vec2(0.5, 0.42);
     float vignette = 1.0 - dot(fromCenter, fromCenter) * 0.9;
-    vec3 nightLight = mix(vec3(0.5, 0.58, 0.82), vec3(1.0, 0.95, 0.84), clamp(vignette * 1.1, 0.0, 1.0));
-    gl_FragColor = vec4(color * mix(nightLight, vec3(1.0), uLight), 1.0);
+    vec3 restingLight = mix(uRestingEdge, uRestingCenter, clamp(vignette * 1.1, 0.0, 1.0));
+    gl_FragColor = vec4(color * mix(restingLight, vec3(1.0), uLight), 1.0);
   }
 `;
