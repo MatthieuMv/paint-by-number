@@ -11,14 +11,24 @@ bun run test
 
 ## Android
 
-Needs JDK 21 and the Android SDK (platform 36 and platform tools) in `~/Android/Sdk`; the build downloads the rest. The phone is reached through Tailscale, so it can be on any Wi-Fi.
+Needs JDK 21 and the Android SDK (platform 36 and platform tools) in `~/Android/Sdk`; the build downloads the rest. The phones are reached through Tailscale, so they can be on any Wi-Fi.
 
 ```sh
-~/Android/Sdk/platform-tools/adb pair <phone Tailscale IP>:<pairing port>   # once
-bun run deploy:android <phone Tailscale IP>:<port>   # build, install, open; the port is on the Wireless debugging screen
-bun run deploy:android                               # when the phone is still connected
-bun run deploy:android --live                        # the app loads the dev server instead of its own files
+bun run deploy:android                # the only phone: build, install, open
+bun run deploy:android --all          # every phone online in Tailscale
+bun run deploy:android --live         # the app loads the dev server instead of its own files
+bun run deploy:android --build-only   # only the APK
 ```
+
+Each phone needs Wi-Fi, Tailscale and Wireless debugging (in Developer options) turned on. The command finds its port, which changes each time Wireless debugging is turned on.
+
+A new phone is paired once. On the phone, tap the words "Wireless debugging", then "Pair device with pairing code", and keep that screen open:
+
+```sh
+~/Android/Sdk/platform-tools/adb pair <phone Tailscale IP>:<pairing port>
+```
+
+A paired phone gives this machine broad control over it: pair only your own test phones.
 
 ## Content pipeline
 

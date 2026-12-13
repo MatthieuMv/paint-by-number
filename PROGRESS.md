@@ -1,12 +1,12 @@
 # Progress
 
-The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. The check on a real Android phone waits for the toolkit the user is preparing.
+The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. The Android toolkit is ready (`bun run deploy:android`); the checks on a real phone are still to do.
 
 ## Decisions
 
 - bun replaces npm and Node.js everywhere (user request). Dev server on port 3000.
 - Caddy already proxies `https://test.moinvaziri.fr` to port 3000, so that host is used for phone tests.
-- Android test builds are made on the VPS and installed with adb through Tailscale (`bun run deploy:android`, see `README.md`). The Capacitor CLI runs with bun, so Node.js is not needed. Capacitor stays on version 8 like the plugins. The app id is `fr.moinvaziri.paintedatmospheres`; it cannot change once published on Google Play.
+- Android test builds are made on the VPS and installed with adb through Tailscale (`bun run deploy:android`, see `README.md`). Each phone is paired once; its port changes, so the command scans for it. The Capacitor CLI runs with bun, so Node.js is not needed. Capacitor stays on version 8 like the plugins. The app id is `fr.moinvaziri.paintedatmospheres`; it cannot change once published on Google Play.
 - A painted region first shows its flat palette color, then dries into the real brush strokes of the painting.
 - The scene wakes up with progress: each finished color lights one star, then windows and fireflies follow.
 - The camera never moves on to the next region by itself (removed on user request). Tapping the selected color again shows one. It does not pull back when a color is finished either (play test feedback): the star lights up without interrupting the player. A round trip (out to the star, then back to the same spot) was play tested too: nice the first times, annoying once repeated. Do not bring it back.
