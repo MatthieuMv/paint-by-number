@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "bun test tests/unit",
-    "deploy:android": "bun tools/android/deploy.ts"
+    "deploy:android": "bun tools/android/deploy.ts",
+    "profile:android": "bun tools/android/profile.ts"
   },
   "dependencies": {
     "@capacitor/android": "^8",

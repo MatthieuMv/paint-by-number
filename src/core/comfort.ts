@@ -6,7 +6,7 @@ export interface Comfort {
   /** Patterns and contrast show what to paint, instead of color. */
   colorblind: boolean;
   numberSize: NumberSize;
-  /** No background movement, no particles, no camera travel. */
+  /** The scene does not move with the phone. All animations stay. */
   reducedMotion: boolean;
 }
 

@@ -1,6 +1,6 @@
 # Progress
 
-The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. The Android toolkit is ready (`bun run deploy:android`); the checks on a real phone are still to do.
+The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
 
 ## Decisions
 
@@ -22,9 +22,11 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - Tapping a tiny tile of another color zooms in. Keep it: it makes one-handed play possible (user decision).
 - Finishing a color selects the next number, not the most useful color: the player expects to go through the palette in order.
 - The night ambience is only wind. Crickets were removed: too high and repetitive.
-- Comfort settings (colorblind mode, number size, reduced motion) open from the title screen. Reduced motion follows the device until the player chooses. Everything that moves by itself reads the scene clock (`sceneTime` in `src/scene/stage.ts`), which stands still in that mode: new scene modules must use it.
+- Comfort settings (colorblind mode, number size, reduced motion) open from the title screen. Reduced motion follows the device until the player chooses. It only stops the scene from moving with the gyroscope; every animation stays (user decision). Everything that moves by itself reads the scene clock (`sceneTime` in `src/scene/stage.ts`), which the visual tests stop: new scene modules must use it.
 - Number sizes are Normal and Large only (user request). A device that had saved the old third size goes back to Normal.
 - Developer mode (settings panel) adds a button that paints the whole selected color, with the normal reward. It plays on the real save: "Start over" clears it. It also shows a counter: frames per second, slowest frame of the last half second, and the resolution left by `AdaptiveResolution`, which lowers it when frames are slow. Read both: a good frame rate at a low resolution means the phone struggled.
+- Frame rate, measured on a Galaxy A34: 60 fps at ×2.00 from the title to the finale, in both paintings. The whole Starry Night takes about 10 of the 16.7 ms of a frame. The stutters were never the scene itself, but (1) pictures and shaders sent to the graphics card when an element first appeared, (2) the paint pots, whose shadows the browser painted again on every frame of their animations, and (3) the music, unpacked while the camera moved.
+- `AdaptiveResolution` counts slow frames instead of averaging them, so one hiccup no longer lowers the sharpness, and it tries a sharper picture again after a calm moment.
 - A level builds its scene from modules (`src/scene/modules/`, contract in `src/scene/sceneModule.ts`). Modules expose elements: an `Entrance` (from absent to in place) and the point the reward flies to. The stage knows nothing about stars or easels.
 - `bun tests/visual/references.ts save|compare` compares a painting with earlier pictures, pixel by pixel. Run it around every change to a shared module.
 - Choosing another painting saves the choice and reloads the page: the simplest way to free all the memory of the previous one. Each painting keeps its own saves, per cut. The mood, language and comfort settings are shared.
@@ -37,7 +39,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 ## Known issues
 
 
-- Frame rate and vibration have not been checked on a real phone, only in a headless browser. The gyroscope was tested by the user on an Android phone and works.
+- Vibration has not been checked on a real phone. The gyroscope was tested by the user on an Android phone and works.
 - The sound was checked by measurement (levels, pitch, crossfades), not by ear.
 - The French closing quote (letter 638 to Theo) was not checked word for word against the published transcription.
 - iOS asks for motion permission on the first tap. Refusing it only disables the tilt effect.

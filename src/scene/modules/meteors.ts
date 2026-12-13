@@ -11,7 +11,6 @@ const VERTEX_SHADER = /* glsl */ `
   attribute vec4 meteorNature;
   uniform float uTime;
   uniform float uPeriod;
-  uniform float uIsStill;
   uniform vec4 uArea;
   varying vec2 vOffset;
   varying float vLight;
@@ -24,7 +23,7 @@ const VERTEX_SHADER = /* glsl */ `
     float cycle = uTime / (uPeriod * mix(0.8, 1.3, meteorNature.x)) + meteorNature.y;
     float turn = floor(cycle);
     // Crosses the sky in about a second, then nothing for a long time.
-    float flight = mix(fract(cycle) * uPeriod / 1.1, 0.5, uIsStill);
+    float flight = fract(cycle) * uPeriod / 1.1;
     vLight = smoothstep(0.0, 0.2, flight) * (1.0 - smoothstep(0.55, 1.0, flight));
     vec2 place = uArea.xy + uArea.zw * (vec2(hash(turn + meteorNature.z * 91.0), hash(turn * 1.7 + meteorNature.w * 47.0)) - 0.5);
     float angle = mix(-0.75, -0.4, meteorNature.z);
@@ -67,7 +66,7 @@ export class Meteors implements SceneModule, SceneElement {
     const material = new ShaderMaterial({
       vertexShader: VERTEX_SHADER,
       fragmentShader: FRAGMENT_SHADER,
-      uniforms: { uTime: { value: 0 }, uPeriod: { value: period }, uIsStill: { value: 0 }, uArea: { value: [0, 0, 1, 1] }, uPresence: { value: 0 } },
+      uniforms: { uTime: { value: 0 }, uPeriod: { value: period }, uArea: { value: [0, 0, 1, 1] }, uPresence: { value: 0 } },
       blending: AdditiveBlending,
       transparent: true,
       depthWrite: false,
@@ -91,10 +90,9 @@ export class Meteors implements SceneModule, SceneElement {
     return new Vector3(x, y, -DEPTH);
   }
 
-  update({ time, isStill }: SceneMoment): void {
-    const { uTime, uIsStill, uPresence } = this.mesh.material.uniforms;
+  update({ time }: SceneMoment): void {
+    const { uTime, uPresence } = this.mesh.material.uniforms;
     uTime!.value = time;
-    uIsStill!.value = isStill ? 1 : 0;
     uPresence!.value = this.entrance.presence;
     this.mesh.visible = this.entrance.isVisible;
   }

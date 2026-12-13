@@ -17,6 +17,10 @@ export class LoopingTrack {
     this.howl = new Howl({ src: [url], volume: 0, preload: false });
   }
 
+  preload(): void {
+    if (this.howl.state() === "unloaded") this.howl.load();
+  }
+
   start(fadeIn: number): void {
     if (this.isWanted) return;
     this.isWanted = true;
@@ -26,7 +30,7 @@ export class LoopingTrack {
     if (this.howl.state() === "loaded") begin();
     else {
       this.howl.once("load", begin);
-      if (this.howl.state() === "unloaded") this.howl.load();
+      this.preload();
     }
   }
 

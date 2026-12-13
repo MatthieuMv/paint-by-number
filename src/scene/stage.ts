@@ -9,6 +9,7 @@ import { fetchChecked, type PaintingData } from "../painting/loadPainting";
 import { createNoiseTexture } from "../painting/noiseTexture";
 import { PaintingSurface } from "../painting/paintingSurface";
 import { CameraRig } from "./cameraRig";
+import { GraphicsWarmUp } from "./graphicsWarmUp";
 import { ParticlePool } from "./paintParticles";
 import type { SceneModule, SceneMoment } from "./sceneModule";
 import { Unfolding } from "./unfolding";
@@ -19,11 +20,12 @@ const PARTICLE_ORDER = 10;
 export class Stage {
   readonly droplets = new ParticlePool(PARTICLES.dropletCapacity, "droplet");
   private readonly resolution: AdaptiveResolution;
+  private readonly warmUp: GraphicsWarmUp;
   private readonly boards = new Map<Cut, Promise<Board>>();
   /** From 0 (asleep) to 1 (fully awake): follows the progress of the painting. */
   awake = 0;
-  private comfort: Comfort = { colorblind: false, numberSize: "normal", reducedMotion: false };
-  /** Time for everything that moves by itself. Stands still when the player wants less movement. */
+  private comfort: Pick<Comfort, "colorblind" | "numberSize"> = { colorblind: false, numberSize: "normal" };
+  /** Time for everything that moves by itself. It does not jump after a pause. */
   private sceneTime = 0;
 
   private constructor(
@@ -36,7 +38,9 @@ export class Stage {
     readonly rig: CameraRig,
     readonly sparkles: ParticlePool,
   ) {
-    this.resolution = new AdaptiveResolution(renderer);
+    this.resolution = new AdaptiveResolution(window.devicePixelRatio);
+    renderer.setPixelRatio(this.resolution.pixelRatio);
+    this.warmUp = new GraphicsWarmUp(renderer, scene, rig.camera);
     this.droplets.points.renderOrder = this.sparkles.points.renderOrder = PARTICLE_ORDER;
     scene.add(...modules.flatMap((module) => module.objects), ...board.objects, this.droplets.points, this.sparkles.points);
   }
@@ -56,6 +60,8 @@ export class Stage {
   static async load(canvas: HTMLCanvasElement, level: Level, cut: Cut): Promise<Stage> {
     const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
     renderer.setClearColor(level.background);
+    // Asking for the errors of a shader waits until it is compiled.
+    renderer.debug.checkShaderErrors = import.meta.env.DEV;
     const textureLoader = new TextureLoader();
     const loading = new Map<string, Promise<Texture>>();
     // A picture used twice is loaded, and kept on the graphics card, only once.
@@ -94,7 +100,10 @@ export class Stage {
   loadBoard(cut: Cut): Promise<Board> {
     let board = this.boards.get(cut);
     if (!board) {
-      board = this.createBoard(cut);
+      board = this.createBoard(cut).then(async (created) => {
+        await this.warmUp.prepare(created.objects);
+        return created;
+      });
       // Forgets a failed download, so the next attempt starts again.
       board.catch(() => this.boards.delete(cut));
       this.boards.set(cut, board);
@@ -114,24 +123,24 @@ export class Stage {
     this.rig.resize(width, height, top, bottom);
     const { home } = this.rig;
     await Promise.all(this.modules.map((module) => module.layout(home)));
+    await this.warmUp.prepare(this.scene.children);
   }
 
   setComfort(comfort: Comfort): void {
     this.comfort = comfort;
-    this.rig.motionAmount = comfort.reducedMotion ? 0 : 1;
-    this.droplets.isQuiet = this.sparkles.isQuiet = comfort.reducedMotion;
   }
 
   render(time: number, elapsedMilliseconds: number): void {
-    this.resolution.addFrame(elapsedMilliseconds);
-    const pixelRatio = this.resolution.pixelRatio;
+    const isResolutionChanged = this.resolution.addFrame(elapsedMilliseconds);
+    const { pixelRatio } = this.resolution;
+    if (isResolutionChanged) this.renderer.setPixelRatio(pixelRatio);
     const elapsed = Math.min(elapsedMilliseconds / 1000, 0.1);
-    if (!this.comfort.reducedMotion) this.sceneTime += elapsed;
+    this.sceneTime += elapsed;
     this.rig.update(this.sceneTime, elapsed);
     const { zoom, pixelsPerUnit } = this.rig;
     this.surface.update(time, this.sceneTime, pixelRatio, this.comfort.colorblind);
     this.board.labels.update(pixelsPerUnit, NUMBER_SCALE[this.comfort.numberSize]);
-    const moment: SceneMoment = { time: this.sceneTime, isStill: this.comfort.reducedMotion, awake: this.awake, zoom, pixelRatio, pixelsPerUnit };
+    const moment: SceneMoment = { time: this.sceneTime, awake: this.awake, zoom, pixelRatio, pixelsPerUnit };
     for (const module of this.modules) module.update(moment);
     this.droplets.update(time, pixelRatio, pixelsPerUnit);
     this.sparkles.update(time, pixelRatio, pixelsPerUnit);

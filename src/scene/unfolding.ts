@@ -31,7 +31,7 @@ export class Unfolding {
     return this.shares[finishedColorCount - 1] ?? [];
   }
 
-  paintingFinished(isStill: boolean): void {
-    this.finale.forEach(({ entrance }) => entrance.play(isStill));
+  paintingFinished(): void {
+    this.finale.forEach(({ entrance }) => entrance.play());
   }
 }

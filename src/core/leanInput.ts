@@ -9,18 +9,29 @@ interface PermissionedOrientation {
 export class LeanInput {
   private neutral: { beta: number; gamma: number } | null = null;
   private hasGyroscope = false;
+  private isListening = false;
+  private followsTilt = true;
 
   constructor(private readonly rig: CameraRig) {}
 
+  /** Reduced motion: the scene no longer moves with the phone. A finger can still turn it. */
+  setFollowsTilt(followsTilt: boolean): void {
+    this.followsTilt = followsTilt;
+    if (followsTilt || !this.hasGyroscope) return;
+    this.hasGyroscope = false;
+    this.release();
+  }
+
   /** Has to run inside a tap: iOS asks the player for permission. */
   async enableGyroscope(): Promise<void> {
-    if (!("DeviceOrientationEvent" in window) || this.neutral) return;
+    if (!("DeviceOrientationEvent" in window) || this.isListening) return;
     const orientation = DeviceOrientationEvent as unknown as PermissionedOrientation;
     try {
       if (orientation.requestPermission && (await orientation.requestPermission()) !== "granted") return;
     } catch {
       return;
     }
+    this.isListening = true;
     window.addEventListener("deviceorientation", (event) => this.tilt(event));
   }
 
@@ -40,7 +51,7 @@ export class LeanInput {
   }
 
   private tilt(event: DeviceOrientationEvent): void {
-    if (event.beta === null || event.gamma === null) return;
+    if (!this.followsTilt || event.beta === null || event.gamma === null) return;
     this.hasGyroscope = true;
     this.neutral ??= { beta: event.beta, gamma: event.gamma };
     // The resting position slowly follows the hand, so lying down or sitting up both feel neutral.

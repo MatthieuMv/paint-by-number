@@ -4,7 +4,7 @@ import { LoopingTrack } from "./loopingTrack";
 
 export type Mood = keyof Level["music"];
 
-/** One piece of music at a time, over the constant ambience of the scene. Files load when first needed. */
+/** One piece of music at a time, over the constant ambience of the scene. Files load when first needed, unless they were asked for earlier. */
 export class MusicManager {
   private readonly tracks: Record<Mood, LoopingTrack>;
   private readonly ambience: LoopingTrack;
@@ -17,6 +17,12 @@ export class MusicManager {
       completion: new LoopingTrack(level.music.completion, AUDIO.completionVolume, AUDIO.loopOverlap),
     };
     this.ambience = new LoopingTrack(level.ambience, AUDIO.ambienceVolume, AUDIO.ambienceOverlap);
+  }
+
+  /** Unpacking minutes of music freezes the game for a few frames: better before the camera moves. */
+  preload(mood: Mood): void {
+    this.tracks[mood].preload();
+    this.ambience.preload();
   }
 
   play(mood: Mood): void {

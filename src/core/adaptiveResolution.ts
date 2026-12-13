@@ -1,14 +1,19 @@
-import type { WebGLRenderer } from "three";
 import { RESOLUTION } from "../config/sceneConfig";
 
-/** Renders fewer pixels when the device cannot keep up. Smooth beats sharp. */
+/** Renders fewer pixels while the device cannot keep up, and comes back to a sharp picture when it can. Smooth beats sharp. */
 export class AdaptiveResolution {
-  private ratio = Math.min(window.devicePixelRatio, RESOLUTION.maximumPixelRatio);
-  private totalTime = 0;
+  private ratio: number;
+  private readonly highest: number;
+  private readonly lowest: number;
   private frameCount = 0;
+  private slowFrameCount = 0;
+  private samplesAtEase = 0;
+  private patience = RESOLUTION.patience;
+  private isOnTrial = false;
 
-  constructor(private readonly renderer: WebGLRenderer) {
-    renderer.setPixelRatio(this.ratio);
+  constructor(devicePixelRatio: number) {
+    this.ratio = this.highest = Math.min(devicePixelRatio, RESOLUTION.maximumPixelRatio);
+    this.lowest = Math.min(RESOLUTION.minimumPixelRatio, devicePixelRatio);
   }
 
   get pixelRatio(): number {
@@ -19,15 +24,34 @@ export class AdaptiveResolution {
   addFrame(milliseconds: number): boolean {
     // Long gaps come from loading or from a hidden page, not from slow drawing.
     if (milliseconds > 250) return false;
-    this.totalTime += milliseconds;
     this.frameCount += 1;
+    if (milliseconds > RESOLUTION.slowFrame) this.slowFrameCount += 1;
     if (this.frameCount < RESOLUTION.sampleSize) return false;
-    const average = this.totalTime / this.frameCount;
-    this.totalTime = this.frameCount = 0;
-    const lowest = Math.min(RESOLUTION.minimumPixelRatio, window.devicePixelRatio);
-    if (average < RESOLUTION.slowFrame || this.ratio <= lowest) return false;
-    this.ratio = Math.max(this.ratio * RESOLUTION.stepFactor, lowest);
-    this.renderer.setPixelRatio(this.ratio);
+    // Counts slow frames instead of averaging: one long hiccup would look like a whole second of slow drawing.
+    const slowShare = this.slowFrameCount / this.frameCount;
+    this.frameCount = this.slowFrameCount = 0;
+    if (slowShare >= RESOLUTION.struggleShare) return this.lower();
+    this.samplesAtEase = slowShare <= RESOLUTION.easeShare ? this.samplesAtEase + 1 : 0;
+    return this.samplesAtEase >= this.patience && this.raise();
+  }
+
+  private lower(): boolean {
+    this.samplesAtEase = 0;
+    // The sharper picture was too much: wait longer before the next attempt.
+    if (this.isOnTrial) this.patience = Math.min(this.patience * 2, RESOLUTION.longestPatience);
+    this.isOnTrial = false;
+    return this.change(Math.max(this.ratio * RESOLUTION.stepFactor, this.lowest));
+  }
+
+  private raise(): boolean {
+    this.samplesAtEase = 0;
+    this.isOnTrial = this.ratio < this.highest;
+    return this.change(Math.min(this.ratio / RESOLUTION.stepFactor, this.highest));
+  }
+
+  private change(ratio: number): boolean {
+    if (ratio === this.ratio) return false;
+    this.ratio = ratio;
     return true;
   }
 }

@@ -9,6 +9,8 @@ interface Swatch {
 }
 
 const GONE_DELAY = 900;
+/** Compared to the size of a selected pot. */
+const POT_SCALE = { bump: 1.13, pop: 1.29, settled: 0.95 };
 
 /** The paint pots at the bottom of the screen. Finished colors leave, so the choice gets simpler. */
 export class PaletteBar {
@@ -98,7 +100,7 @@ export class PaletteBar {
 
   bump(color: number): void {
     const { paint } = this.swatches[color]!;
-    gsap.fromTo(paint, { scale: 1.42 }, { scale: 1.26, duration: 0.45, ease: "elastic.out(1.2, 0.5)", clearProps: "transform" });
+    gsap.fromTo(paint, { scale: POT_SCALE.bump }, { scale: 1, duration: 0.45, ease: "elastic.out(1.2, 0.5)", clearProps: "transform" });
   }
 
   /** Pop, check mark, then the pot leaves the tray. Returns the screen position of the pot. */
@@ -108,7 +110,7 @@ export class PaletteBar {
     this.setProgress(color, 1);
     button.classList.add("is-finished");
     button.inert = true;
-    gsap.fromTo(paint, { scale: 1.26 }, { keyframes: [{ scale: 1.62, duration: 0.16 }, { scale: 1.2, duration: 0.5, ease: "elastic.out(1.2, 0.45)" }, { scale: 0, duration: 0.25, delay: 0.1, ease: "back.in(2)" }] });
+    gsap.fromTo(paint, { scale: 1 }, { keyframes: [{ scale: POT_SCALE.pop, duration: 0.16 }, { scale: POT_SCALE.settled, duration: 0.5, ease: "elastic.out(1.2, 0.45)" }, { scale: 0, duration: 0.25, delay: 0.1, ease: "back.in(2)" }] });
     window.setTimeout(() => {
       if (button.classList.contains("is-finished")) button.classList.add("is-gone");
     }, GONE_DELAY);

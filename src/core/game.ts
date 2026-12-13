@@ -2,6 +2,7 @@ import { pauseWhenHidden, setMuted } from "../audio/audioSwitch";
 import { MusicManager } from "../audio/musicManager";
 import { SoundEffects } from "../audio/soundEffects";
 import { CAMERA, POSES, type CameraPose } from "../config/cameraConfig";
+import { BOTTOM_INSET, TOP_INSET } from "../config/interfaceConfig";
 import { TAP } from "../config/paintingConfig";
 import { TIMING } from "../config/timingConfig";
 import { Celebrations } from "../juice/celebrations";
@@ -25,8 +26,6 @@ import { saveNameOf, type SaveSystem } from "./saveSystem";
 
 type Moment = "title" | "painting" | "finishing" | "finished";
 
-const TOP_INSET = 66;
-const BOTTOM_INSET = 112;
 const SHORT_SCREEN = 480;
 /** Time starts late enough for paint saved at time zero to be long dry. */
 const START_TIME = 100;
@@ -137,9 +136,9 @@ export class Game {
     const { colorblind, numberSize, reducedMotion, developerMode } = this.saves.loadSettings();
     const settings: PlayerSettings = { colorblind, numberSize, reducedMotion: reducedMotion ?? deviceReducesMotion(), developerMode };
     this.stage.setComfort(settings);
+    this.lean.setFollowsTilt(!settings.reducedMotion);
     this.settingsPanel.show(settings);
     this.frameCounter.setVisible(settings.developerMode);
-    document.documentElement.classList.toggle("reduces-motion", settings.reducedMotion);
   }
 
   private changeSettings(changes: Partial<PlayerSettings>): void {
@@ -237,6 +236,7 @@ export class Game {
     };
     requestAnimationFrame(frame);
     this.title.setReady(this.state.progress);
+    this.music.preload(this.state.isFinished ? "completion" : "painting");
   }
 
   start(): void {

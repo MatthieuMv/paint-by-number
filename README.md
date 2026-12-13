@@ -22,6 +22,15 @@ bun run deploy:android --build-only   # only the APK
 
 Each phone needs Wi-Fi, Tailscale and Wireless debugging (in Developer options) turned on. The command finds its port, which changes each time Wireless debugging is turned on.
 
+To measure the frame rate of the installed game, with its screen on and the app in front:
+
+```sh
+bun run profile:android               # plays a whole painting and prints the frame rate of each step
+bun run profile:android --spikes      # and what happened during the slowest frames
+```
+
+It plays on a copy kept in memory, so the progress of the player is not touched.
+
 A new phone is paired once. On the phone, tap the words "Wireless debugging", then "Pair device with pairing code", and keep that screen open:
 
 ```sh

@@ -30,8 +30,6 @@ export class CameraRig {
   readonly camera = new PerspectiveCamera(CAMERA.fieldOfView, 1, CAMERA.near, CAMERA.far);
   /** Tweened by the game when it moves from one moment to another. */
   readonly pose: CameraPose = { ...POSES.title };
-  /** 1 lets the scene drift, 0 holds it still. */
-  motionAmount = 1;
   private readonly view: View = { x: 0, y: 0, zoom: 1 };
   private readonly target: View = { x: 0, y: 0, zoom: 1 };
   private readonly fling = { x: 0, y: 0 };
@@ -106,8 +104,6 @@ export class CameraRig {
   flyTo(x: number, y: number, zoom: number): void {
     this.stopFling();
     this.followRate = CAMERA.followRate * 0.55;
-    // Without motion, the camera is simply there.
-    if (this.motionAmount === 0) this.followRate = CAMERA.instantFollowRate;
     this.target.zoom = Math.min(Math.max(zoom, 1), CAMERA.maximumZoom);
     this.target.x = x;
     this.target.y = y;
@@ -168,7 +164,7 @@ export class CameraRig {
 
   private placeCamera(time: number): void {
     const height = this.viewHeight(this.view.zoom);
-    const freedom = (1 - smoothstep(1, PARALLAX.calmZoom, this.view.zoom)) * this.motionAmount;
+    const freedom = 1 - smoothstep(1, PARALLAX.calmZoom, this.view.zoom);
     const driftX = Math.sin(time * PARALLAX.driftSpeed) * PARALLAX.driftAmount;
     const driftY = Math.sin(time * PARALLAX.driftSpeed * 1.37 + 1) * PARALLAX.driftAmount * 0.7;
     const offsetX = (this.pose.offsetX + (this.lean.x + driftX) * freedom) * height;

@@ -19,7 +19,7 @@ export class Entrance {
     this.presence = isShown ? 1 : 0;
   }
 
-  play(isStill: boolean): void {
-    gsap.to(this, { presence: 1, duration: isStill ? 0 : this.seconds, ease: this.ease, overwrite: true });
+  play(): void {
+    gsap.to(this, { presence: 1, duration: this.seconds, ease: this.ease, overwrite: true });
   }
 }

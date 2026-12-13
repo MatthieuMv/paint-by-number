@@ -4,10 +4,8 @@ import type { Entrance } from "./entrance";
 
 /** What a module may need to know to draw one frame. */
 export interface SceneMoment {
-  /** Scene clock, in seconds. It stands still when the player wants less movement. */
+  /** Scene clock, in seconds. */
   time: number;
-  /** True when the player wants less movement: changes happen at once. */
-  isStill: boolean;
   /** From 0 (asleep) to 1 (fully awake): follows the progress of the painting. */
   awake: number;
   zoom: number;

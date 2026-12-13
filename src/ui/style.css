@@ -87,6 +87,7 @@ button:focus-visible {
   cursor: pointer;
   pointer-events: auto;
   transition: opacity 0.7s var(--glide), visibility 0.7s;
+  will-change: opacity;
 }
 
 .title-screen::before {
@@ -595,6 +596,8 @@ button:focus-visible {
   height: 100%;
   transform: rotate(-90deg);
   stroke-width: 2.5;
+  /* Changes with every region: keeps the button under it from being painted again. */
+  will-change: transform;
 }
 
 .progress-ring .track {
@@ -644,8 +647,11 @@ button:focus-visible {
   transition: transform 0.7s var(--glide), opacity 0.5s, visibility 0.5s;
 }
 
+/* Outside the screen but not invisible: the browser paints the pots in advance, not while the tray slides in. */
 .palette.is-hidden {
   transform: translateY(100%);
+  opacity: 1;
+  visibility: visible;
 }
 
 .palette-track {
@@ -681,20 +687,24 @@ button:focus-visible {
   transition: width 0.5s var(--glide), opacity 0.35s;
 }
 
+/* Painted once, at the size of a selected pot, and then only moved and scaled: painting its shadows
+   again on every frame of an animation would cost a phone more time than the whole scene. */
 .swatch-paint {
   position: relative;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
+  width: 60px;
+  height: 60px;
   border-radius: 52% 48% 55% 45% / 48% 55% 45% 52%;
   background: var(--paint);
   color: var(--digit);
-  font-size: 17px;
+  font-size: 21.25px;
   font-weight: 680;
   font-variant-numeric: tabular-nums;
-  box-shadow: inset 0 3px 5px rgb(255 255 255 / 0.28), inset 0 -5px 8px rgb(0 0 0 / 0.24), 0 0 0 1.5px rgb(247 239 220 / 0.2);
-  transition: transform 0.45s var(--spring), border-radius 0.6s;
+  box-shadow: inset 0 3.75px 6.25px rgb(255 255 255 / 0.28), inset 0 -6.25px 10px rgb(0 0 0 / 0.24), 0 0 0 1.9px rgb(247 239 220 / 0.2);
+  transform: scale(0.8);
+  transition: transform 0.45s var(--spring);
+  will-change: transform;
 }
 
 .swatch:nth-child(3n) .swatch-paint { border-radius: 47% 53% 46% 54% / 55% 46% 54% 45%; }
@@ -703,14 +713,12 @@ button:focus-visible {
 .swatch-paint::before {
   content: "";
   position: absolute;
-  top: 15%;
-  left: 20%;
-  width: 30%;
-  height: 16%;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.5);
+  top: 13%;
+  left: 18%;
+  width: 34%;
+  height: 20%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.5) 70%, transparent);
   transform: rotate(-28deg);
-  filter: blur(1px);
 }
 
 .swatch-ring {
@@ -728,7 +736,7 @@ button:focus-visible {
 }
 
 .swatch:active .swatch-paint {
-  transform: scale(0.9);
+  transform: scale(0.72);
 }
 
 .swatch.is-selected {
@@ -736,7 +744,7 @@ button:focus-visible {
 }
 
 .swatch.is-selected .swatch-paint {
-  transform: scale(1.26);
+  transform: none;
 }
 
 .swatch.is-selected .swatch-ring {
@@ -752,7 +760,7 @@ button:focus-visible {
 
 .swatch-check {
   position: absolute;
-  width: 26px;
+  width: 32.5px;
   fill: none;
   stroke: var(--digit);
   stroke-width: 3.4;
@@ -768,6 +776,8 @@ button:focus-visible {
 
 .swatch.is-finished .swatch-check {
   stroke-dashoffset: 0;
+  /* It is drawn little by little: on its own layer, the pot under it is not painted again. */
+  will-change: transform;
   transition: stroke-dashoffset 0.35s 0.08s ease-out;
 }
 
@@ -824,9 +834,4 @@ button:focus-visible {
   /* The panel is as tall as the screen: it stays clear of the sound button. */
   .settings { padding-right: calc(var(--edge) + 54px); }
   .settings-switch { min-height: 46px; }
-}
-
-.reduces-motion *,
-.reduces-motion *::before {
-  transition-duration: 0.01s !important;
 }

@@ -47,19 +47,28 @@ const LAYER_FRAGMENT_SHADER = /* glsl */ `
 
   void main() {
     // Stems are fixed at the ground and bend more towards their tips.
-    float stem = max(vCoordinate.y - (1.0 - uGroundLine) + 0.25, 0.0);
-    float gust = sin(uTime * uSwayFrequency + vCoordinate.x * 9.0) + 0.5 * sin(uTime * uSwayFrequency * 2.3 + vCoordinate.x * 31.0);
+    float bend = 0.0;
+    #ifdef SWAYS
+      float stem = max(vCoordinate.y - (1.0 - uGroundLine) + 0.25, 0.0);
+      float gust = sin(uTime * uSwayFrequency + vCoordinate.x * 9.0) + 0.5 * sin(uTime * uSwayFrequency * 2.3 + vCoordinate.x * 31.0);
+      bend = gust * uSway * stem;
+    #endif
     float below = max(-vCoordinate.y, 0.0);
     // Mirroring the texture continues the strokes into the ground.
-    vec4 stroke = texture2D(uStrokes, vec2(vCoordinate.x - gust * uSway * stem, abs(vCoordinate.y)));
+    vec4 stroke = texture2D(uStrokes, vec2(vCoordinate.x - bend, abs(vCoordinate.y)));
     stroke.a = below > 0.0 ? 1.0 : stroke.a;
     vec3 color = stroke.rgb * uTint * mix(0.82, 1.12, uAwake) * (1.0 - 0.6 * min(below * 2.5, 1.0));
-    float lanternLight = exp(-pow(distance(vWorld, uLantern) / max(uLanternReach, 0.001), 2.0)) * step(0.001, uLanternReach);
-    color += stroke.rgb * vec3(1.9, 1.25, 0.5) * lanternLight * uFlicker;
+    #ifdef NEAR_FLAME
+      vec2 fromLantern = (vWorld - uLantern) / uLanternReach;
+      color += stroke.rgb * vec3(1.9, 1.25, 0.5) * exp(-dot(fromLantern, fromLantern)) * uFlicker;
+    #endif
     // It is painted in front of the player, patch after patch, from left to right.
-    float patches = texture2D(uNoise, vWorld * vec2(0.011, 0.034)).r * 0.75 + texture2D(uNoise, vWorld * vec2(0.05, 0.16)).r * 0.25;
-    float turn = patches * 0.7 + clamp(vCoordinate.x, 0.0, 1.0) * 0.3;
-    float painted = uPresence >= 1.0 ? 1.0 : 1.0 - smoothstep(uPresence - 0.04, uPresence, turn);
+    float painted = 1.0;
+    if (uPresence < 1.0) {
+      float patches = texture2D(uNoise, vWorld * vec2(0.011, 0.034)).r * 0.75 + texture2D(uNoise, vWorld * vec2(0.05, 0.16)).r * 0.25;
+      float turn = patches * 0.7 + clamp(vCoordinate.x, 0.0, 1.0) * 0.3;
+      painted = 1.0 - smoothstep(uPresence - 0.04, uPresence, turn);
+    }
     gl_FragColor = vec4(color, stroke.a * uOpacity * painted);
   }
 `;
@@ -73,10 +82,13 @@ class LandscapeLayer {
     readonly settings: LayerSettings,
     texture: Texture,
     noise: Texture,
+    readonly isNearFlame: boolean,
   ) {
     const material = new ShaderMaterial({
       vertexShader: LAYER_VERTEX_SHADER,
       fragmentShader: LAYER_FRAGMENT_SHADER,
+      // Most layers cover the whole width of the screen: each one only pays for what it uses.
+      defines: { ...(settings.sway > 0 && { SWAYS: true }), ...(isNearFlame && { NEAR_FLAME: true }) },
       uniforms: {
         uStrokes: { value: texture },
         uNoise: { value: noise },
@@ -161,7 +173,7 @@ export class Landscape<Name extends string> implements SceneModule {
     private readonly flame: Flame | null = null,
   ) {
     const names = Object.keys(settings) as Name[];
-    this.layers = names.map((name) => new LandscapeLayer(settings[name], textures[name], noise));
+    this.layers = names.map((name) => new LandscapeLayer(settings[name], textures[name], noise, flame !== null && Math.abs(settings[name].depth) < FLAME_DEPTH));
     this.elements = Object.fromEntries(names.map((name, index) => [name, this.layers[index]!])) as Record<Name, LandscapeLayer>;
     this.objects = this.layers.map((layer) => layer.mesh);
   }
@@ -169,7 +181,7 @@ export class Landscape<Name extends string> implements SceneModule {
   layout(home: HomeView): void {
     for (const layer of this.layers) {
       layer.layout(home);
-      if (!this.flame || Math.abs(layer.settings.depth) >= FLAME_DEPTH) continue;
+      if (!this.flame || !layer.isNearFlame) continue;
       layer.mesh.material.uniforms.uLantern!.value = [this.flame.x, this.flame.y];
       layer.mesh.material.uniforms.uLanternReach!.value = this.flame.reach;
     }

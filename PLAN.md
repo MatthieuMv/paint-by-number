@@ -155,7 +155,7 @@ Subtasks:
 - [x] Ambient bed: wind
 - [x] Adaptive resolution to hold the frame rate
 - [x] Check the gyroscope on a real Android phone (tested by the user)
-- [ ] Check 60 fps on a real mid-range Android phone (blocks nothing else)
+- [x] Check 60 fps on a real mid-range Android phone (Galaxy A34, `bun run profile:android`)
 
 ### Milestone 5 — Music
 
@@ -188,10 +188,10 @@ Subtasks:
 - [x] Settings panel, in French and English, saved on the device, with an effect that shows at once
 - [x] Colorblind mode: the regions to paint stand out by pattern and contrast, never by color alone
 - [x] Adjustable number size: Normal and Large
-- [x] Reduced motion: follows the device until the player chooses
+- [x] Reduced motion: the scene no longer moves with the phone, and all animations stay. Follows the device until the player chooses
 - [x] Check all settings in Cosy and Detailed, on phone and wide screens
 
-Done when: the game can be played without telling colors apart, without reading small numbers, and without background movement.
+Done when: the game can be played without telling colors apart, without reading small numbers, and without a scene that moves with the phone.
 
 ### Milestone 7 — Art direction and scene toolkit
 
@@ -239,6 +239,9 @@ Done when: both paintings can be chosen in the gallery and share the same toolki
 
 ## Performance budget
 
-- 60 fps on a mid-range Android phone; first paint within 3 seconds on 4G.
+- 60 fps on a mid-range Android phone (Galaxy A34, at pixel ratio 2), also while a color is finished. Measure with `bun run profile:android`.
+- Nothing is prepared in the middle of a reward: pictures and shaders reach the graphics card while loading (`src/scene/graphicsWarmUp.ts`).
+- Interface animations only move, scale or fade an element that has its own layer. Never animate something that the browser has to paint again, such as a shadow, a blur or a line being drawn, unless it is small and alone on its layer.
+- First paint within 3 seconds on 4G.
 - Textures at most 2048×2048; compress them (KTX2/Basis) when needed.
 - Lazy-load each painting's assets and music.

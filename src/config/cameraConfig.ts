@@ -11,8 +11,6 @@ export const CAMERA = {
   /** How fast the camera catches up with its target, per second. */
   followRate: 9,
   directFollowRate: 30,
-  /** Fast enough to arrive within one frame. */
-  instantFollowRate: 1000,
   flingDecay: 4.5,
   wheelZoomSpeed: 0.0016,
 };

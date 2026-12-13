@@ -38,7 +38,12 @@ async function difference(before: ArrayBuffer, after: ArrayBuffer): Promise<{ sh
 
 async function capture(page: Page, name: string): Promise<void> {
   for (const time of SCENE_TIMES) {
-    await page.evaluate((sceneTime) => void ((window as unknown as Session).paintedAtmospheres.stage.sceneTime = sceneTime), time);
+    await page.evaluate((sceneTime) => {
+      const { stage } = (window as unknown as Session).paintedAtmospheres;
+      // Stops the scene clock and the random sparks, which makes every picture repeatable.
+      Object.defineProperty(stage, "sceneTime", { get: () => sceneTime, set: () => undefined, configurable: true });
+      stage.droplets.burst = stage.sparkles.burst = () => undefined;
+    }, time);
     await page.waitForTimeout(SETTLE_MILLISECONDS);
     const image = await page.screenshot();
     const file = `${FOLDER}/${name}-${time}.png`;
@@ -55,8 +60,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 for (const [screen, viewport] of Object.entries(SCREENS)) {
   const page = await browser.newPage({ viewport });
   page.on("pageerror", (error) => console.error(error.message));
-  // Reduced motion freezes the scene clock, which makes every picture repeatable.
-  await page.addInitScript(() => localStorage.setItem("painted-atmospheres:settings", JSON.stringify({ muted: true, language: "en", reducedMotion: true })));
+  await page.addInitScript(() => localStorage.setItem("painted-atmospheres:settings", JSON.stringify({ muted: true, language: "en", reducedMotion: false })));
   await page.goto(`${ADDRESS}?painting=${PAINTING}`);
   await page.waitForFunction(() => !document.querySelector(".is-loading"));
   await capture(page, `${screen}-title`);

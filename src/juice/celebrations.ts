@@ -77,7 +77,7 @@ export class Celebrations {
       },
       onComplete: () => {
         this.flights.delete(flight);
-        element.entrance.play(this.isStill);
+        element.entrance.play();
         // One chime per color, even when it brings several things.
         if (index === 0) this.sounds.awakening();
         const target = this.onScreen(element);
@@ -99,12 +99,8 @@ export class Celebrations {
     return { x: ((isInFront ? x : 0) + 1) * 0.5 * window.innerWidth, y: (1 - (isInFront ? y : 1)) * 0.5 * window.innerHeight };
   }
 
-  private get isStill(): boolean {
-    return this.stage.rig.motionAmount === 0;
-  }
-
   movePose(pose: CameraPose, duration: number, ease = "power2.inOut"): void {
-    gsap.to(this.stage.rig.pose, { ...pose, duration: this.isStill ? 0 : duration, ease, overwrite: true });
+    gsap.to(this.stage.rig.pose, { ...pose, duration, ease, overwrite: true });
   }
 
   setLight(light: number, duration: number): void {
@@ -128,7 +124,7 @@ export class Celebrations {
     this.movePose(POSES.finished, TIMING.finishPushDuration, "power2.inOut");
     this.setAlive(1, TIMING.awakenDuration);
     this.wakeScene(1);
-    unfolding.paintingFinished(this.isStill);
+    unfolding.paintingFinished();
     const { layout } = this.stage.data.regionMap;
     const step = Math.max(2, Math.ceil(layout.regions.length / PARTICLES.finaleRegions));
     for (let index = 0; index < layout.regions.length; index += step) {

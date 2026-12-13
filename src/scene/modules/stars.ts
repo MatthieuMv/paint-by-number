@@ -28,6 +28,8 @@ const VERTEX_SHADER = /* glsl */ `
     float breathing = 1.0 + 0.05 * sin(uTime * 1.3 + starNature.x * 40.0) * min(starLight, 1.0);
     vec3 worldPosition = vec3(starPlace.xy + position.xy * starPlace.z * breathing, 0.0);
     gl_Position = projectionMatrix * modelViewMatrix * vec4(worldPosition, 1.0);
+    // Drawn only once lit: the great ones and the moon cover a large part of the sky.
+    if (starLight <= 0.0) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
   }
 `;
 

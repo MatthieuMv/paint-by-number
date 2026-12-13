@@ -33,7 +33,7 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
   uniform float uLight;
   uniform vec3 uRestingCenter;
   uniform vec3 uRestingEdge;
-  /** Like uTime, but stands still when the player wants less movement. */
+  /** Scene clock. Unlike uTime, it does not run while the page is hidden. */
   uniform float uSceneTime;
   /** 1 when patterns and contrast must replace color. */
   uniform float uContrast;
