@@ -14,3 +14,9 @@ export const TIMING = {
   starIgniteDuration: 1.4,
   nextColorDelay: 0.55,
 };
+
+/** Frame counter of the developer mode. */
+export const FRAME_COUNTER = {
+  refreshMilliseconds: 500,
+  longestFrameMilliseconds: 1000,
+};

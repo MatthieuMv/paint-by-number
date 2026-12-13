@@ -177,7 +177,7 @@ Subtasks:
 - [x] French and English, chosen on the title screen
 - [x] No crickets in the night ambience: too high and repetitive
 - [x] Finishing a color selects the next one in the palette (the closest one before when there is none after)
-- [x] Developer mode in the settings: a button beside the sound button paints the whole selected color, to preview how the scene builds up
+- [x] Developer mode in the settings: a button beside the sound button paints the whole selected color, to preview how the scene builds up, and a counter shows the frame rate
 
 ### Milestone 6 — Accessibility
 

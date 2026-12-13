@@ -12,6 +12,7 @@ import type { Stage } from "../scene/stage";
 import { CompletionCard } from "../ui/completionCard";
 import { CornerButtons } from "../ui/cornerButtons";
 import { focusWhenShown } from "../ui/elements";
+import { FrameCounter } from "../ui/frameCounter";
 import { PaletteBar } from "../ui/paletteBar";
 import { SettingsPanel } from "../ui/settingsPanel";
 import type { TitleScreen } from "../ui/titleScreen";
@@ -46,6 +47,7 @@ export class Game {
   private readonly corners: CornerButtons;
   private readonly card: CompletionCard;
   private readonly settingsPanel: SettingsPanel;
+  private readonly frameCounter = new FrameCounter();
   private paintingArea = 1;
   private cut: Cut;
   private wantedCut: Cut;
@@ -87,7 +89,7 @@ export class Game {
     });
     this.settingsPanel = new SettingsPanel({ onChange: (changes) => this.changeSettings(changes), onClose: () => this.setSettingsOpen(false) });
     this.card = new CompletionCard(level, () => this.card.setVisible(false));
-    container.append(this.palette.element, this.card.element, this.corners.whole, this.corners.home, this.corners.settings, this.corners.wholeColor, this.settingsPanel.element, this.corners.sound);
+    container.append(this.palette.element, this.card.element, this.corners.whole, this.corners.home, this.corners.settings, this.corners.wholeColor, this.settingsPanel.element, this.corners.sound, this.frameCounter.element);
 
     this.isMuted = settings.muted;
     setMuted(this.isMuted);
@@ -136,6 +138,7 @@ export class Game {
     const settings: PlayerSettings = { colorblind, numberSize, reducedMotion: reducedMotion ?? deviceReducesMotion(), developerMode };
     this.stage.setComfort(settings);
     this.settingsPanel.show(settings);
+    this.frameCounter.setVisible(settings.developerMode);
     document.documentElement.classList.toggle("reduces-motion", settings.reducedMotion);
   }
 
@@ -230,6 +233,7 @@ export class Game {
       this.corners.setWholeVisible(isPainting && this.stage.rig.zoom > WHOLE_BUTTON_ZOOM);
       this.music.update();
       this.stage.render(START_TIME + now / 1000, elapsed);
+      this.frameCounter.addFrame(elapsed, this.stage.pixelRatio);
     };
     requestAnimationFrame(frame);
     this.title.setReady(this.state.progress);

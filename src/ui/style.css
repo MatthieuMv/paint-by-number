@@ -616,6 +616,22 @@ button:focus-visible {
   background: rgb(var(--shade) / 0.72);
 }
 
+/* Above the buttons, where nothing else is written. */
+.frame-counter {
+  position: absolute;
+  top: env(safe-area-inset-top);
+  left: 50%;
+  margin: 0;
+  padding: 0 8px;
+  border-radius: 0 0 8px 8px;
+  background: rgb(var(--shade) / 0.72);
+  font-size: 11px;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
 /* Palette */
 
 .palette {

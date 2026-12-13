@@ -41,6 +41,10 @@ export class Stage {
     scene.add(...modules.flatMap((module) => module.objects), ...board.objects, this.droplets.points, this.sparkles.points);
   }
 
+  get pixelRatio(): number {
+    return this.resolution.pixelRatio;
+  }
+
   get data(): PaintingData {
     return this.board.data;
   }

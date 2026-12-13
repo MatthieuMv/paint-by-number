@@ -12,7 +12,7 @@ export interface Comfort {
 
 /** Everything the settings panel changes. */
 export interface PlayerSettings extends Comfort {
-  /** Adds a button that paints a whole color at once, to preview how the scene builds up. */
+  /** Adds a frame counter, and a button that paints a whole color at once, to preview how the scene builds up. */
   developerMode: boolean;
 }
 
