@@ -56,7 +56,7 @@ star-filled night sky, with music of the same era).
 │   ├── painting/          # region map, fill shader, number labels, zoom/pan
 │   ├── juice/             # tweens, screen effects, haptics wrappers
 │   ├── audio/             # music manager (crossfades), sound effect manager
-│   ├── ui/                # palette bar, hints, menus (minimal)
+│   ├── ui/                # palette bar, title screen, settings (minimal)
 │   └── levels/            # one folder per painting: metadata + environment setup
 ├── public/
 │   └── paintings/<painting-id>/   # generated region data, textures, layers, audio
@@ -70,7 +70,7 @@ Input: a high-resolution public-domain image. Output, per painting:
 
 - `regions.png`: every pixel encodes a region identifier
 - `regions.json`: for each region, its palette color index, label position, area and bounding box
-- `palette.json`: the reduced color palette (12–24 colors, tuned per painting)
+- `palette.json`: the reduced color palette (12–30 colors, tuned per painting and per cut)
 - `preview.png`: the finished painting, for the completion reveal
 
 Steps: downscale → k-means color reduction → connected regions → merge regions
@@ -154,7 +154,7 @@ Subtasks:
 - [x] Stars, fireflies, fog and glow
 - [x] Ambient bed: wind
 - [x] Adaptive resolution to hold the frame rate
-- [ ] Check 60 fps and the gyroscope on a real mid-range Android phone
+- [ ] Check 60 fps and the gyroscope on a real mid-range Android phone (waits for the Android toolkit, blocks nothing else)
 
 ### Milestone 5 — Music
 
@@ -177,43 +177,48 @@ Subtasks:
 - [x] No crickets in the night ambience: too high and repetitive
 - [x] Finishing a color selects the next one in the palette (the closest one before when there is none after)
 
-### Milestone 6 — Onboarding and accessibility
+### Milestone 6 — Accessibility
 
-- First launch goes straight into painting, with a 3-step contextual tutorial (no text walls).
-- "Find next region" hint button; tutorial and hints are unlimited.
-- Colorblind mode (patterns or high-contrast numbers), adjustable label size, a reduced-motion option, separate volume controls.
-- Done when: a first-time player starts painting within 10 seconds.
+A settings panel on the title screen. Finding a region needs no hint button: tapping the selected color again shows the next one.
 
-### Milestone — Art direction and scene toolkit
+Subtasks:
+
+- [ ] Settings panel, in French and English, saved on the device, with an effect that shows at once
+- [ ] Colorblind mode: the regions to paint stand out by pattern and contrast, never by color alone
+- [ ] Adjustable number size
+- [ ] Reduced motion: follows the device until the player chooses
+- [ ] Check all settings in Cosy and Detailed, on phone and wide screens
+
+Done when: the game can be played without telling colors apart, without reading small numbers, and without background movement.
+
+### Milestone 7 — Art direction and scene toolkit
 
 Goal: every painting feels designed by an artist, never generated from a template.
 The craft is shared, the art direction is made by hand for each painting.
 
 Design rules:
+
 - Each painting has one signature "wake up" idea that belongs to it alone (The Starry Night: each color lights a star).
 - Composition, light, palette, motion and music are chosen for the painting, not inherited from the last one.
 - Rewards never move the camera or interrupt painting.
 - A few excellent paintings are better than a large catalog.
 
 Subtasks:
-- [ ] Write `ART_DIRECTION.md`: the rules above, and a one-page brief template (mood, time of day, depth layers, signature idea, what moves, music, what to avoid)
+
+- [ ] Write `ART_DIRECTION.md`: the rules above, a one-page brief template (mood, time of day, depth layers, signature idea, what moves, music, what to avoid) and the review checklist
+- [ ] Review checklist, for every painting before it ships: recognizable without its title, signature idea clear, looks right on phone and wide screens, holds the frame rate, play tested in Cosy and Detailed
 - [ ] Write the brief of The Starry Night as the reference example
+- [ ] Write the brief of the second painting, Hokusai's "The Great Wave", before the refactor, so the toolkit is shaped by two paintings
+- [ ] Take reference screenshots of The Starry Night before the refactor
 - [ ] Turn stars, sky, mist, fireflies and lit windows into optional scene modules that each level picks from
 - [ ] Let each level define what finishing a color awakens
 - [ ] Split the scenery script into shared brush tools and one composition script per painting
-- [ ] Check that The Starry Night looks and plays the same after the refactor
-- [ ] Prove it with a second, very different painting (a daylight water scene), from brief to finished level
-- [ ] Review checklist before a painting ships: recognizable without its title, signature idea clear, looks right on phone and wide screens, holds the frame rate, play tested in Cosy and Detailed
+- [ ] Check against the references that The Starry Night looks and plays the same after the refactor
+- [ ] Load, unload and switch paintings, each with its own saves
+- [ ] Build "The Great Wave", from its brief to a finished level
+- [ ] A simple gallery of paintings, each with a short story card about the artwork and its era, in French and English
 
-Done when: the two paintings share the same toolkit, but nobody would guess it by looking at them.
-
-### Milestone 7 — Gallery and more paintings
-
-- A simple gallery of paintings, each with a short story card about the artwork and its era.
-- Add 2–3 more paintings with matching scenes and music, for example:
-    - Hokusai, "The Great Wave" + koto/shakuhachi
-    - Monet, "Impression, Sunrise" + Debussy
-    - Vermeer, "Girl with a Pearl Earring" + Baroque harpsichord
+Done when: both paintings can be chosen in the gallery and share the same toolkit, but nobody would guess it by looking at them.
 
 ### Milestone 8 — Native builds
 

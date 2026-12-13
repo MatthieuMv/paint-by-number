@@ -1,6 +1,6 @@
 # Progress
 
-The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 5 are built. Next: milestone 6.
+The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 5 are built. Now: milestone 6, then 7. The check on a real Android phone waits for the toolkit the user is preparing.
 
 ## Decisions
 
