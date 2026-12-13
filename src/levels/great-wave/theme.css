@@ -13,7 +13,7 @@
   --heading: #1b2e54;
   --heading-quiet: rgb(27 46 84 / 0.86);
   --heading-shadow: none;
-  --title-veil: radial-gradient(90% 34% at 50% 12%, rgb(243 228 192 / 0.8), transparent), linear-gradient(to top, rgb(16 40 76 / 0.72), transparent 30%);
+  --title-veil: radial-gradient(100% 30% at 50% 13%, rgb(243 228 192 / 0.94) 35%, transparent), linear-gradient(to top, rgb(16 40 76 / 0.72), transparent 30%);
   --button: #b8402c;
   --button-text: #fff6e6;
   --button-shadow: 0 8px 0 rgb(27 46 84 / 0.22);

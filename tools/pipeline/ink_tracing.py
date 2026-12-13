@@ -59,24 +59,6 @@ def remove_specks(inks: np.ndarray, smallest: int, protected: int) -> np.ndarray
     return result
 
 
-def cut_from_sky(line: np.ndarray, outline: list[tuple[float, float]], reach: int, gap: int) -> np.ndarray:
-    """The shape inside a rough outline drawn by hand, refined: within reach of it, the cut follows the printed lines."""
-    rough = np.zeros(line.shape, np.uint8)
-    cv2.fillPoly(rough, [np.round(outline).astype(np.int32)], 1)
-    ellipse = lambda size: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (size, size))
-    surely_sky = cv2.dilate(rough, ellipse(2 * reach + 1)) == 0
-    surely_inside = cv2.erode(rough, ellipse(2 * reach + 1)) > 0
-    # A wide brush of sky cannot leak through the gaps of a worn line.
-    walls = (cv2.dilate(line.astype(np.uint8), ellipse(gap)) > 0) | surely_inside
-    labels, _ = ndimage.label(~walls)
-    sky = np.isin(labels, np.unique(labels[surely_sky & ~walls]))
-    # Then it slips a short way into the hollows between the claws, without crossing a line.
-    sky = ndimage.binary_dilation(sky, iterations=round(gap * 0.8), mask=~line & ~surely_inside)
-    shape, _ = ndimage.label(~((sky | surely_sky) & ~line))
-    # Drops and scraps of line floating in the sky are left behind.
-    return shape == np.bincount(shape[surely_inside]).argmax()
-
-
 def fill_shapes(size: tuple[int, int], shapes: list[np.ndarray]) -> np.ndarray:
     """Every pixel covered by one of the polygons."""
     covered = np.zeros(size, np.uint8)

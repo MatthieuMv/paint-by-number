@@ -5,7 +5,7 @@ The craft is shared: brush tools, scene modules, sounds. The art direction is ma
 
 ## Rules
 
-1. **One signature idea.** Each painting wakes up in a way that belongs to it alone. In The Starry Night, the empty field fills with Van Gogh's world, stroke by stroke. In The Great Wave, a paper theatre sets its stage. If the idea would also work for another painting, it is not the right one yet.
+1. **One signature idea.** Each painting wakes up in a way that belongs to it alone. In The Starry Night, the empty field fills with Van Gogh's world, stroke by stroke. In The Great Wave, people from other prints come to look at your sheet. If the idea would also work for another painting, it is not the right one yet.
 2. **Nothing is inherited by default.** Composition, light, palette, motion and music are chosen for the painting. A module is used because the brief asks for it, not because it exists.
 3. **The scene speaks the language of the painter.** Thick strokes for Van Gogh, flat color and cut lines for Hokusai. The world around the canvas is drawn the way the canvas is.
 4. **Rewards never move the camera or interrupt painting.** They happen around the player, who is free to miss them.

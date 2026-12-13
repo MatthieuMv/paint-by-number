@@ -200,7 +200,7 @@ The craft is shared, the art direction is made by hand for each painting.
 
 Design rules:
 
-- Each painting has one signature "wake up" idea that belongs to it alone (The Starry Night: an empty field at night fills with Van Gogh's world; The Great Wave: a paper theatre sets its stage).
+- Each painting has one signature "wake up" idea that belongs to it alone (The Starry Night: an empty field at night fills with Van Gogh's world; The Great Wave: people from other prints come to look at your sheet).
 - Composition, light, palette, motion and music are chosen for the painting, not inherited from the last one.
 - Rewards never move the camera or interrupt painting.
 - A few excellent paintings are better than a large catalog.

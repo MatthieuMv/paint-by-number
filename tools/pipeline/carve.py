@@ -44,17 +44,6 @@ class PrintBlock:
                 cv2.polylines(target, fixed, True, edge, self._length(width * 2), cv2.LINE_AA, SUBPIXEL_BITS)
             cv2.fillPoly(target, fixed, body, cv2.LINE_AA, SUBPIXEL_BITS)
 
-    def shape_within(self, boundary: np.ndarray, points: np.ndarray, color: Color, line: float) -> None:
-        """A flat shape that never leaves the boundary, such as snow on a mountain."""
-        before = self._rgb.copy()
-        mask = np.zeros(self._alpha.shape, np.uint8)
-        cv2.fillPoly(mask, [self._fixed(boundary)], 255, cv2.LINE_AA, SUBPIXEL_BITS)
-        opacity = self._alpha.copy()
-        self.shape(points, color, line)
-        share = mask[..., None].astype(np.float32) / 255
-        self._rgb = (self._rgb * share + before * (1 - share)).round().astype(np.uint8)
-        self._alpha = opacity
-
     def cut(self, points: np.ndarray, width: float, color: Color | None = None) -> None:
         """A carved line that swells in the middle and dies at both ends. Stays inside what is already printed."""
         points = np.asarray(points, float)

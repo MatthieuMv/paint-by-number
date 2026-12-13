@@ -17,16 +17,15 @@ The quote on the last screen is translated from Van Gogh's letter to his brother
 
 Everything around The Starry Night is original, painted by code in `tools/pipeline/scenes/starry_night.py`. The irises, the chair, the wheat and the olive trees are nods to other paintings by Van Gogh, not copies.
 
-Around The Great Wave, the sky, sea, Mount Fuji, long clouds, headland, kites, cranes, spray, bamboo and small birds are original, drawn by `tools/pipeline/scenes/great_wave.py`. The great wave is traced from the print itself. The other pieces are traced by `tools/pipeline/scenes/hokusai_views.py` from prints of the same series, *Thirty-six Views of Mount Fuji* (about 1830–32), scanned by the Metropolitan Museum of Art and published on Wikimedia Commons under CC0:
+Around The Great Wave, the sky, the water, the floor, the rail, the roof, the clothes-pegs and the small birds are original, drawn by code in `src/scene/modules/` and `tools/pipeline/scenes/great_wave.py`. Everything else is cut out of prints of the same series, *Thirty-six Views of Mount Fuji* (about 1830–32), by `tools/pipeline/scenes/hokusai_views.py` and `cargo_ship.py`. The prints were scanned by the Metropolitan Museum of Art and published on Wikimedia Commons under CC0:
 
 | Piece | Print | Scan |
 | --- | --- | --- |
-| Island and village | *Enoshima in Sagami Province* | DP141035 |
-| Cargo ships | *At Sea off Kazusa* | DP141056 |
-| Fisherman on his rock | *Kajikazawa in Kai Province* | DP141013 |
-| Pines | *Hodogaya on the Tōkaidō* | DP141038 |
-| Barge, ferry and fishing boat | *Tsukudajima in Musashi Province* | DP141039 |
-| Small clouds | *South Wind, Clear Sky* (Red Fuji) | DP141053 |
+| Boy, mother and child, lady, master, apprentice, amazed man, pilgrims, bell | *Sazai Hall at the Temple of the Five Hundred Arhats* | DP141020 |
+| Waitress, resting ladies, curtain, sign | *Yoshida on the Tōkaidō* | DP141007 |
+| Mount Fuji, shore, rowing boat, waves at the balcony | *Tago Bay near Ejiri on the Tōkaidō* | DP141037 |
+| Cranes | *Umezawa Manor in Sagami Province* | DP140983 |
+| Cargo ship | *At Sea off Kazusa* | DP141056 |
 
 ## Music
 

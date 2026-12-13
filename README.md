@@ -1,6 +1,6 @@
 # Painted Atmospheres
 
-A paint-by-number game. Color famous paintings, each one inside the world it comes from: *The Starry Night* on an easel under its own sky, *The Great Wave* on a cord above a paper sea.
+A paint-by-number game. Color famous paintings, each one inside the world it comes from: *The Starry Night* on an easel under its own sky, *The Great Wave* on the balcony of a tea house by the sea.
 
 ```sh
 bun install
@@ -48,7 +48,7 @@ cd tools/pipeline
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python build_painting.py paintings/starry-night.json   # regions, palettes, textures
 .venv/bin/python -m scenes.starry_night                           # scenery, one script per painting
-.venv/bin/python -m scenes.great_wave && .venv/bin/python -m scenes.hokusai_views
+.venv/bin/python -m scenes.great_wave && .venv/bin/python -m scenes.hokusai_views && .venv/bin/python -m scenes.cargo_ship
 .venv/bin/python build_audio.py                                  # music, ambience, effects
 .venv/bin/python build_wave_audio.py                             # the same for The Great Wave
 ```

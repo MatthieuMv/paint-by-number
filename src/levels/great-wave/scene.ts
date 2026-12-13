@@ -1,76 +1,86 @@
 import type { Texture } from "three";
+import { Balcony, type BalconyPlaces } from "../../scene/modules/balcony";
+import { Bay, type BayInks, type BayPlaces } from "../../scene/modules/bay";
 import { HangingSheet } from "../../scene/modules/hangingSheet";
-import { PaperSky } from "../../scene/modules/paperSky";
+import { PaperSky, type SkyInks } from "../../scene/modules/paperSky";
 import { Plovers } from "../../scene/modules/plovers";
 import { Scenery, type SceneryPiece } from "../../scene/modules/scenery";
-import { Sea, type SeaRow } from "../../scene/modules/sea";
 import type { SceneBuilder, SceneElement, SceneTools } from "../../scene/sceneModule";
 
-const SKY = { high: "#5f8ea6", middle: "#e9dab8", low: "#f3e2bb", glow: "#e7a987" };
+const SKY: SkyInks = { bareHigh: "#faeed2", bareLow: "#f6d6b0", high: "#2c6796", middle: "#84b4c2", glow: "#f0bc8c" };
+const WATER: BayInks = { bare: "#dedcc6", water: ["#96c0be", "#6098ac", "#346c96", "#1e4876"], darkLine: "#1a3c68", paleLine: "#c4ded8" };
+const WOOD = { wood: "#eed08e", line: "#463e48" };
 
-const ROWS: SeaRow[] = [
-  { texture: "sea-far.webp", aspect: 1024 / 420, depth: 44, tileWidth: 4.6, speed: 0.05, portrait: { calm: -6.2, risen: -5.7 }, landscape: { calm: -2, risen: -1.7 }, circle: { radius: 0.1, period: 17 } },
-  { texture: "sea-middle.webp", aspect: 1024 / 420, depth: 28, tileWidth: 6.4, speed: 0.08, portrait: { calm: -7.7, risen: -7.2 }, landscape: { calm: -3.2, risen: -2.8 }, circle: { radius: 0.18, period: 15 } },
-  { texture: "sea-near.webp", aspect: 1024 / 420, depth: 12, tileWidth: 8.2, speed: 0.12, portrait: { calm: -9.3, risen: -8.8 }, landscape: { calm: -4.3, risen: -3.9 }, circle: { radius: 0.26, period: 13 } },
-  { texture: "sea-near.webp", aspect: 1024 / 420, depth: -2, tileWidth: 10.5, speed: 0.17, portrait: { calm: -11.2, risen: -10.8 }, landscape: { calm: -5.4, risen: -5.1 }, circle: { radius: 0.34, period: 11 }, hidesWhenZoomed: true },
-];
+/** In painting units, as seen from the framed view: the sheet is about 10.7 wide and 7.5 high, and its middle is at 0. */
+const HORIZON = { portrait: 5.3, landscape: 0 };
+const BAY: BayPlaces = { horizon: HORIZON, reach: { portrait: 19, landscape: 6.6 }, waves: { crest: { portrait: -5.2, landscape: -2 }, height: { portrait: 2.2, landscape: 2.2 } } };
+const BALCONY: BalconyPlaces = {
+  floor: { portrait: -7.1, landscape: -4.1 },
+  railWidth: { portrait: 5.9, landscape: 5.9 },
+  vanishing: { portrait: 14.8, landscape: 8 },
+  boardWidth: { portrait: 0.7, landscape: 0.85 },
+  beam: { portrait: 10.5, landscape: 5.4 },
+  curtainHeight: { portrait: 1.25, landscape: 1.2 },
+};
 
-type PieceName = "fuji" | "cloudBank" | "smallClouds" | "island" | "farShip" | "greatWave" | "barge" | "cargoShip" | "ferry" | "fishingBoat" | "pines" | "fisherman" | "kites" | "cranes" | "spray";
+type PieceName = "fuji" | "shore" | "farShore" | "cranes" | "ship" | "boat" | "sign" | "bell" | "boy" | "mother" | "lady" | "master" | "apprentice" | "amazedMan" | "waitress" | "pilgrims" | "restingLadies";
 
-/** On a phone there is room above and below the sheet, on a wide screen on both sides. The great wave comes from the left, like on the print, and leaves Fuji free. */
+const visitor = { walks: true, hasShadow: true } as const;
+/** On a phone there is room above and below the sheet, on a wide screen on both sides. Everything at sea runs to the right, like on the print. */
 const PIECES: Record<PieceName, SceneryPiece> = {
-  fuji: { texture: "fuji.webp", aspect: 1200 / 480, stands: { depth: 76 }, extension: 0.5, portrait: { x: 1.5, y: 2.9, width: 7.2 }, landscape: { x: 7.6, y: -2, width: 9.4 }, comesFrom: "below", seconds: 3.2 },
-  smallClouds: { texture: "small-clouds.webp", aspect: 1400 / 642, stands: { depth: 88 }, portrait: { x: 1.4, y: 6.7, width: 8 }, landscape: { x: 7, y: 1.9, width: 6.4 }, comesFrom: "right", seconds: 4, drift: { reach: 0.3, period: 170 } },
-  cloudBank: { texture: "clouds.webp", aspect: 1400 / 420, stands: { depth: 72 }, portrait: { x: 4.3, y: 3.8, width: 5 }, landscape: { x: 9, y: 0, width: 3.8 }, comesFrom: "right", seconds: 4, drift: { reach: 0.4, period: 140 } },
-  island: { texture: "island.webp", aspect: 1400 / 517, stands: { behindRow: 0, order: 2 }, portrait: { x: 4.4, y: -0.12, width: 7, isMirrored: true }, landscape: { x: 8.2, y: -0.12, width: 7 }, comesFrom: "right", seconds: 3.4 },
-  farShip: { texture: "cargo-ship.webp", aspect: 1200 / 819, stands: { behindRow: 0, order: 1 }, portrait: { x: 0.9, y: -0.15, width: 1.1 }, landscape: { x: -5.85, y: -0.15, width: 0.9 }, comesFrom: "left", seconds: 5, floats: 0.4, roll: 0.02 },
-  greatWave: { texture: "wave-great.webp", aspect: 1700 / 1248, stands: { behindRow: 1, order: 6 }, extension: 0.35, portrait: { x: -6.1, y: 2, width: 18 }, landscape: { x: -8.4, y: -1.1, width: 12 }, comesFrom: "below", seconds: 4.2, floats: 1 },
-  barge: { texture: "barge.webp", aspect: 900 / 546, stands: { behindRow: 1, order: 3 }, portrait: { x: 3, y: -0.35, width: 2.3 }, landscape: { x: 8.6, y: -0.35, width: 2.2 }, comesFrom: "right", seconds: 4.4, floats: 1, roll: 0.04 },
-  cargoShip: { texture: "cargo-ship.webp", aspect: 1200 / 819, stands: { behindRow: 1, order: 2 }, portrait: { x: 0.2, y: -0.4, width: 3.3 }, landscape: { x: -7, y: -0.4, width: 3.2 }, comesFrom: "left", seconds: 5, floats: 1, roll: 0.035 },
-  ferry: { texture: "ferry.webp", aspect: 800 / 306, stands: { behindRow: 1, order: 1 }, portrait: { x: -4.2, y: -0.2, width: 2 }, landscape: { x: 6.3, y: -0.2, width: 1.6 }, comesFrom: "left", seconds: 4, floats: 1, roll: 0.05 },
-  pines: { texture: "pines.webp", aspect: 1000 / 1120, stands: { behindRow: 2, order: 3 }, portrait: { x: 4.8, y: -0.8, width: 4 }, landscape: { x: 9.2, y: -0.8, width: 3.5 }, comesFrom: "below", seconds: 3 },
-  fishingBoat: { texture: "fishing-boat.webp", aspect: 800 / 338, stands: { behindRow: 2, order: 1 }, portrait: { x: 1.6, y: -0.25, width: 2.6 }, landscape: { x: 6.8, y: -0.25, width: 2.2 }, comesFrom: "right", seconds: 4, floats: 1, roll: 0.06 },
-  fisherman: { texture: "fisherman.webp", aspect: 1100 / 534, stands: { behindRow: 2, order: 2 }, portrait: { x: -2.9, y: -0.8, width: 5.8 }, landscape: { x: -7.4, y: -0.85, width: 5 }, comesFrom: "below", seconds: 3 },
-  kites: { texture: "kites.webp", aspect: 900 / 1100, stands: { depth: 18 }, portrait: { x: 3.7, y: 3.2, width: 3.2 }, landscape: { x: 7.3, y: -1.1, width: 3.2 }, comesFrom: "above", seconds: 3.4, roll: 0.04, drift: { reach: 0.2, period: 19 } },
-  cranes: { texture: "cranes.webp", aspect: 1400 / 620, stands: { depth: 24 }, portrait: { x: -1.6, y: 5.2, width: 3.8 }, landscape: { x: -7.4, y: 1.6, width: 3.2 }, comesFrom: "left", seconds: 6, drift: { reach: 0.7, period: 47 } },
-  spray: { texture: "spray.webp", aspect: 1, stands: { depth: 20 }, portrait: { x: 1.6, y: 3.6, width: 5.4 }, landscape: { x: -6.6, y: -1.4, width: 4.4 }, comesFrom: "left", seconds: 5, drift: { reach: 0.25, period: 23 } },
+  fuji: { texture: "fuji.webp", depth: 76, portrait: { x: -0.3, y: 5.2, height: 3.5 }, landscape: { x: 5.3, y: -0.1, height: 3.4 }, comesFrom: "below", seconds: 3.2 },
+  farShore: { texture: "shore.webp", depth: 62, portrait: { x: -3.8, y: 4.85, height: 1.9 }, landscape: { x: -8, y: -0.5, height: 2.1 }, comesFrom: "left", seconds: 4, arrivesWith: "shore", isMirrored: true },
+  shore: { texture: "shore.webp", depth: 60, portrait: { x: 2.8, y: 4.6, height: 2.7 }, landscape: { x: 5.2, y: -0.6, height: 2.7 }, comesFrom: "right", seconds: 4 },
+  cranes: { texture: "cranes.webp", depth: 45, portrait: { x: -1.9, y: 5.95, height: 1.75 }, landscape: { x: -6.7, y: 0.9, height: 1.5 }, comesFrom: "left", seconds: 6, drift: { reach: 0.35, period: 31 } },
+  ship: { texture: "cargo-ship.webp", depth: 30, portrait: { x: -3.1, y: 3.95, height: 2.3 }, landscape: { x: -7, y: -0.95, height: 2.5 }, comesFrom: "left", seconds: 5.5, floats: { reach: 0.06, period: 7 }, roll: 0.025 },
+  boat: { texture: "boat.webp", depth: 14, portrait: { x: 2.6, y: 3.9, height: 1.35 }, landscape: { x: 7.3, y: -1.15, height: 1.3 }, comesFrom: "left", seconds: 5, isMirrored: true, floats: { reach: 0.08, period: 6 }, roll: 0.03 },
+  sign: { texture: "sign.webp", depth: 0.46, portrait: { x: -3.2, y: 8.1, height: 2 }, landscape: { x: -7.4, y: 2.6, height: 2 }, comesFrom: "above", seconds: 2.6, swing: 0.012 },
+  bell: { texture: "bell.webp", depth: 0.44, portrait: { x: 4.6, y: 7.7, height: 2 }, landscape: { x: 6, y: 2.1, height: 2.4 }, comesFrom: "above", seconds: 2.4, swing: 0.09 },
+
+  boy: { ...visitor, texture: "boy.webp", depth: 1.8, portrait: { x: -4.4, y: -7.15, height: 3.3 }, landscape: { x: -8.5, y: -4.2, height: 3.6 }, comesFrom: "left", seconds: 2.4 },
+  lady: { ...visitor, texture: "lady.webp", depth: 1.6, portrait: { x: -1.2, y: -7.85, height: 4 }, landscape: { x: -6.2, y: -5, height: 4.4 }, comesFrom: "left", seconds: 3.8 },
+  amazedMan: { ...visitor, texture: "amazed-man.webp", depth: 1.55, portrait: { x: 3.35, y: -7.8, height: 3.75 }, landscape: { x: 7.8, y: -4.9, height: 4.1 }, comesFrom: "right", seconds: 3 },
+  master: { ...visitor, texture: "master.webp", depth: 1.5, portrait: { x: 0.45, y: -7.95, height: 3.7 }, landscape: { x: 6, y: -5, height: 4.1 }, comesFrom: "right", seconds: 4 },
+  mother: { ...visitor, texture: "mother.webp", depth: 1.4, portrait: { x: -2.8, y: -8.3, height: 4.5 }, landscape: { x: -7.5, y: -5.4, height: 4.9 }, comesFrom: "left", seconds: 3.2 },
+  apprentice: { ...visitor, texture: "apprentice.webp", depth: 1.3, portrait: { x: 1.85, y: -8.25, height: 4 }, landscape: { x: 6.95, y: -5.5, height: 4.5 }, comesFrom: "right", seconds: 3.6 },
+  waitress: { ...visitor, texture: "waitress.webp", depth: 1.2, portrait: { x: 4.6, y: -8.7, height: 4.2 }, landscape: { x: 8.75, y: -5.9, height: 4.6 }, comesFrom: "right", seconds: 2.6 },
+  restingLadies: { texture: "resting-ladies.webp", depth: 1, portrait: { x: -2.9, y: -9.3, height: 2 }, landscape: { x: -3.2, y: -5.9, height: 2.3 }, comesFrom: "left", seconds: 3.2, hasShadow: true },
+  pilgrims: { texture: "pilgrims.webp", depth: 0.9, portrait: { x: 1.3, y: -9.4, height: 2.1 }, landscape: { x: 2.8, y: -6, height: 2.4 }, comesFrom: "right", seconds: 3.4, hasShadow: true },
 };
 
 /**
  * What each color brings, in this order. Both cuts end with the same scene, and the larger palette has 20 colors.
- * Something wide and something small take turns, so no two colors in a row feel the same.
+ * People, the view and the tea house take turns, so no two colors in a row feel the same.
  */
 export const WAVE_ORDER = [
-  "fuji", "middleSea", "band", "cloudBank", "ferry", "island", "nearSea", "smallClouds", "pines", "fishingBoat",
-  "cranes", "cargoShip", "glow", "kites", "frontSea", "fisherman", "farShip", "barge", "spray", "greatWave",
+  "sky", "boy", "fuji", "mother", "curtain", "lady", "bay", "cranes", "waves", "waitress",
+  "shore", "master", "ship", "apprentice", "sign", "pilgrims", "boat", "amazedMan", "bell", "restingLadies",
 ] as const; // prettier-ignore
 
-/** A paper theatre by the sea. The sheet hangs over a flat calm, and each color brings a piece of scenery on stage. */
+/** The balcony of a tea house by the sea, where people from other prints come to look at the painting. */
 export async function loadWaveScene(tools: SceneTools): Promise<SceneBuilder> {
   const load = (names: string[]): Promise<Texture[]> => Promise.all(names.map((name) => tools.loadTexture(name)));
   const names = Object.keys(PIECES) as PieceName[];
-  const [rows, pieces, [bamboo, clip, birds]] = await Promise.all([load(ROWS.map((row) => row.texture)), load(names.map((name) => PIECES[name].texture)), load(["bamboo.webp", "clip.webp", "plovers.webp"])]);
+  const [pieces, [rail, roof, curtain, waves, clip, birds]] = await Promise.all([
+    load(names.map((name) => PIECES[name].texture)),
+    load(["rail.webp", "roof.webp", "curtain.webp", "waves.webp", "clip.webp", "plovers.webp"]),
+  ]);
   return (paintingHeight) => {
-    const sky = new PaperSky(tools.noise, SKY);
-    const sea = new Sea(ROWS, rows, tools.noise);
+    const sky = new PaperSky(tools.noise, SKY, { horizon: HORIZON, reach: { portrait: 5.6, landscape: 5.6 } });
+    const bay = new Bay(waves!, tools.noise, WATER, BAY);
+    const balcony = new Balcony({ rail: rail!, roof: roof!, curtain: curtain! }, tools.noise, WOOD, BALCONY);
     const textures = Object.fromEntries(names.map((name, index) => [name, pieces[index]!])) as Record<PieceName, Texture>;
-    const scenery = new Scenery(PIECES, textures, tools.noise, sea);
+    const scenery = new Scenery(PIECES, textures, tools.noise);
     const plovers = new Plovers(birds!, {
-      portrait: { start: [0.2, 4.6], reach: [7, 4.6], size: 0.95 },
-      landscape: { start: [-4.6, 2.4], reach: [14, 2.2], size: 0.8 },
+      height: { portrait: 7.3, landscape: 1.9 },
+      spread: { portrait: 1.9, landscape: 1.7 },
+      size: { portrait: 0.5, landscape: 0.45 },
     });
-    const elements: Record<(typeof WAVE_ORDER)[number], SceneElement> = {
-      ...scenery.elements,
-      band: sky.band,
-      glow: sky.glow,
-      middleSea: sea.elements[1]!,
-      nearSea: sea.elements[2]!,
-      frontSea: sea.elements[3]!,
-    };
+    const elements: Record<(typeof WAVE_ORDER)[number], SceneElement> = { ...scenery.elements, sky, bay, waves: bay.waves, curtain: balcony.curtain };
     return {
-      modules: [sky, sea, scenery, new HangingSheet(paintingHeight, { bamboo: bamboo!, clip: clip! }, tools.noise), plovers],
+      modules: [sky, bay, balcony, scenery, new HangingSheet(paintingHeight, clip!, tools.noise, BALCONY.beam), plovers],
       elements: WAVE_ORDER.map((name) => elements[name]),
-      finale: [plovers],
+      finale: [scenery.joy, plovers],
     };
   };
 }

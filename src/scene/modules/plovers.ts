@@ -3,36 +3,40 @@ import { createRandom } from "../../painting/noiseTexture";
 import type { HomeView } from "../cameraRig";
 import { drawInDepthOrder } from "../cutout";
 import { Entrance } from "../entrance";
-import { heightAtDepth, landscapeShare, mix, scaleAtDepth } from "../placement";
+import { heightAtDepth, scaleAtDepth } from "../placement";
 import type { SceneElement, SceneModule, SceneMoment } from "../sceneModule";
+import { heightAround, sizeAround, type ByScreen } from "../sheetSurroundings";
 
-const COUNT = 34;
+const COUNT = 16;
+const FLOCKS = 2;
+/** Share of the crossing between the first and the last bird of a flock. */
+const FLOCK_LENGTH = 0.17;
 const SEED = 1831;
-const DEPTH = 22;
-const TAKE_OFF_SECONDS = 9;
+/** Over the bay: in front of the mountain and the shore, behind the ships, the sheet and everything near the player. */
+const DEPTH = 50;
+/** Seconds to cross the whole view. */
+const CROSSING = 30;
+const MARGIN = 1;
 
 const VERTEX_SHADER = /* glsl */ `
   attribute vec4 birdNature;
-  uniform float uTime;
-  uniform float uPresence;
+  uniform float uFlown;
   uniform vec2 uStart;
   uniform vec2 uReach;
   uniform float uSize;
   varying vec2 vCoordinate;
-  varying float vOpacity;
 
   void main() {
-    // birdNature: moment in the cycle, side of the path, size, rhythm of the wings.
-    float journey = fract(uTime / mix(15.0, 23.0, birdNature.y) + birdNature.x);
-    float away = pow(journey, 0.85);
-    vec2 path = vec2(away, (0.25 + birdNature.y) * sin(away * 2.2) + 0.1 * sin(away * 9.0 + birdNature.x * 40.0));
-    float size = uSize * birdNature.z * mix(0.35, 1.0, smoothstep(0.0, 0.25, journey));
+    // birdNature: place in the flock, height, size, rhythm of the wings.
+    float flown = uFlown - birdNature.x;
+    float journey = fract(flown);
+    float height = (birdNature.y - 0.5) * 0.9 + 0.35 * sin(journey * 3.1416) + 0.12 * sin(journey * 21.0 + birdNature.y * 9.0);
     // Two carved wing positions, changed by hand: nothing in between.
-    float beat = step(0.5, fract(uTime * mix(1.6, 2.6, birdNature.w) + birdNature.x * 7.0));
+    float beat = step(0.5, fract(uFlown * mix(46.0, 70.0, birdNature.w) + birdNature.x * 7.0));
     vCoordinate = vec2((uv.x + beat) * 0.5, uv.y);
-    if (uReach.x < 0.0) vCoordinate.x = (1.0 - uv.x + beat) * 0.5;
-    vOpacity = step(birdNature.x, uPresence) * step(0.02, journey);
-    vec2 place = uStart + path * uReach + position.xy * size;
+    // Nobody appears in the middle of the sky: each bird starts from outside the view.
+    float size = uSize * birdNature.z * step(0.0, flown);
+    vec2 place = uStart + vec2(journey, height) * uReach + position.xy * size;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(place, 0.0, 1.0);
   }
 `;
@@ -40,31 +44,32 @@ const VERTEX_SHADER = /* glsl */ `
 const FRAGMENT_SHADER = /* glsl */ `
   precision highp float;
   varying vec2 vCoordinate;
-  varying float vOpacity;
   uniform sampler2D uPicture;
   void main() {
     vec4 picture = texture2D(uPicture, vCoordinate);
-    gl_FragColor = vec4(picture.rgb, picture.a * vOpacity);
-    if (gl_FragColor.a < 0.01) discard;
+    if (picture.a < 0.01) discard;
+    gl_FragColor = picture;
   }
 `;
 
-export interface PloverPath {
-  /** Where the foam turns into birds, then how far they fly, in painting units. */
-  start: [number, number];
-  reach: [number, number];
-  size: number;
+export interface PloverSky {
+  /** Middle of the flock, above the middle of the canvas, and how far it spreads up and down, in painting units. */
+  height: ByScreen;
+  spread: ByScreen;
+  size: ByScreen;
 }
 
-/** The foam of the great wave flies off as small birds, once the painting is finished. */
+/** Small flocks that cross the bay, far away, once the painting is finished. They fly to the right, like everything at sea. */
 export class Plovers implements SceneModule, SceneElement {
-  readonly entrance = new Entrance(TAKE_OFF_SECONDS, "power1.in");
+  readonly entrance = new Entrance(1);
   readonly objects: Mesh[];
   private readonly mesh: Mesh<InstancedBufferGeometry, ShaderMaterial>;
+  /** Scene time at which the first bird took off. */
+  private takeOff: number | null = null;
 
   constructor(
     picture: Texture,
-    private readonly paths: { portrait: PloverPath; landscape: PloverPath },
+    private readonly sky: PloverSky,
   ) {
     const random = createRandom(SEED);
     const geometry = new InstancedBufferGeometry();
@@ -72,17 +77,13 @@ export class Plovers implements SceneModule, SceneElement {
     geometry.index = quad.index;
     geometry.setAttribute("position", quad.getAttribute("position"));
     geometry.setAttribute("uv", quad.getAttribute("uv"));
-    const natures = Float32Array.from({ length: COUNT * 4 }, (_, index) => {
-      // Spread over the whole cycle, so the stream of birds never stops.
-      if (index % 4 === 0) return (Math.floor(index / 4) + random() * 0.8) / COUNT;
-      return index % 4 === 2 ? 0.6 + random() * 0.6 : random();
-    });
-    geometry.setAttribute("birdNature", new InstancedBufferAttribute(natures, 4));
+    const natures = Array.from({ length: COUNT }, (_, index) => [(index % FLOCKS) / FLOCKS + random() * FLOCK_LENGTH, random(), 0.75 + random() * 0.4, random()]).flat();
+    geometry.setAttribute("birdNature", new InstancedBufferAttribute(new Float32Array(natures), 4));
     geometry.instanceCount = COUNT;
     const material = new ShaderMaterial({
       vertexShader: VERTEX_SHADER,
       fragmentShader: FRAGMENT_SHADER,
-      uniforms: { uPicture: { value: picture }, uTime: { value: 0 }, uPresence: { value: 0 }, uStart: { value: new Vector2() }, uReach: { value: new Vector2() }, uSize: { value: 1 } },
+      uniforms: { uPicture: { value: picture }, uFlown: { value: 0 }, uStart: { value: new Vector2() }, uReach: { value: new Vector2() }, uSize: { value: 1 } },
       transparent: true,
       depthWrite: false,
     });
@@ -94,13 +95,12 @@ export class Plovers implements SceneModule, SceneElement {
   }
 
   layout(home: HomeView): void {
-    const wide = landscapeShare(home);
     const scale = scaleAtDepth(home, DEPTH);
-    const { portrait, landscape } = this.paths;
     const { uStart, uReach, uSize } = this.mesh.material.uniforms;
-    uStart!.value.set(mix(portrait.start[0], landscape.start[0], wide) * scale, heightAtDepth(home, DEPTH, mix(portrait.start[1], landscape.start[1], wide)));
-    uReach!.value.set(mix(portrait.reach[0], landscape.reach[0], wide) * scale, mix(portrait.reach[1], landscape.reach[1], wide) * scale);
-    uSize!.value = mix(portrait.size, landscape.size, wide) * scale;
+    const halfWidth = home.width * 0.65 + MARGIN;
+    uStart!.value.set(-halfWidth * scale, heightAtDepth(home, DEPTH, heightAround(home, this.sky.height)));
+    uReach!.value.set(2 * halfWidth * scale, sizeAround(home, this.sky.spread, "above") * scale);
+    uSize!.value = sizeAround(home, this.sky.size, "above") * scale;
   }
 
   destination(): Vector3 {
@@ -109,9 +109,14 @@ export class Plovers implements SceneModule, SceneElement {
   }
 
   update({ time }: SceneMoment): void {
-    const { uTime, uPresence } = this.mesh.material.uniforms;
-    uTime!.value = time;
-    uPresence!.value = this.entrance.presence;
-    this.mesh.visible = this.entrance.isVisible;
+    const { presence, isVisible } = this.entrance;
+    this.mesh.visible = isVisible;
+    if (!isVisible) {
+      this.takeOff = null;
+      return;
+    }
+    // In a painting that was finished before, the birds are already on their way.
+    this.takeOff ??= presence === 1 ? time - CROSSING : time;
+    this.mesh.material.uniforms.uFlown!.value = (time - this.takeOff) / CROSSING;
   }
 }

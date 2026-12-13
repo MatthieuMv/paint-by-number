@@ -1,6 +1,6 @@
-"""Scenery for The Great Wave taken from other prints of the same series, "Thirty-six Views of Mount Fuji".
+"""People, boats and landscapes for The Great Wave, cut out of other prints of the same series, "Thirty-six Views of Mount Fuji".
 
-Each piece is cut out of its print and printed again in the few inks of the scene.
+They keep the ink and the paper of the prints. Only their edges are cut again.
 
     python -m scenes.hokusai_views
 """
@@ -9,61 +9,59 @@ import time
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
+from functools import cache
 from pathlib import Path
 
 import cv2
 import numpy as np
 from PIL import Image
 
-from carve import PrintBlock, smooth_curve
-from ink_tracing import Color, fill_shapes, keep_large, print_flat, remove_specks, separate_inks, wash_away
+from carve import Color, smooth_curve
 from scene_files import save_picture, scene_folder
 
 OUTPUT = scene_folder("great-wave")
 SOURCES = Path(__file__).parent.parent / "source"
 COMMONS = "https://commons.wikimedia.org/wiki/Special:FilePath/"
-SERIES = ", from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei) MET "
+SERIES = "from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei"
 # All scanned by the Metropolitan Museum of Art, which gives them to everyone (CC0).
 PRINTS = {
-    "enoshima": f"冨嶽三十六景 相州江の島-Enoshima in Sagami Province (Sōshū Enoshima){SERIES}DP141035.jpg",
-    "kazusa": f"冨嶽三十六景 上総の海路-At Sea off Kazusa (Kazusa no kairo){SERIES}DP141056.jpg",
-    "kajikazawa": f"冨嶽三十六景 甲州石班沢-Kajikazawa in Kai Province (Kōshū Kajikazawa){SERIES}DP141013.jpg",
-    "hodogaya": f"冨嶽三十六景 東海道保土ケ谷-Hodogaya on the Tōkaidō (Tōkaidō Hodogaya){SERIES}DP141038.jpg",
-    "tsukuda": f"冨嶽三十六景 武陽佃島-Tsukudajima in Musashi Province (Buyō Tsukudajima){SERIES}DP141039.jpg",
-    "redfuji": f"冨嶽三十六景 凱風快晴-South Wind, Clear Sky (Gaifū kaisei), also known as Red Fuji{SERIES}DP141053.jpg",
+    "sazai": f"冨嶽三十六景 五百らかん寺さざゐどう-Sazai Hall at the Temple of the Five Hundred Arhats (Gohyaku Rakanji Sazaidō), {SERIES}) MET DP141020.jpg",
+    "yoshida": f"冨嶽三十六景 東海道吉田-Yoshida on the Tōkaidō (Tōkaidō Yoshida), {SERIES}) MET DP141007.jpg",
+    "tago": f"冨嶽三十六景 東海道江尻田子の浦略図-Tago Bay near Ejiri on the Tōkaidō (Tōkaidō Ejiri Tago no ura ryaku zu), {SERIES}) MET DP141037.jpg",
+    "umezawa": f"「冨嶽三十六景 相州梅沢左」-“Umezawa Manor in Sagami Province,” {SERIES}, Sōshū Umezawa zai) MET DP140983.jpg",
+    "kazusa": f"冨嶽三十六景 上総の海路-At Sea off Kazusa (Kazusa no kairo), {SERIES}) MET DP141056.jpg",
 }
 
-INK, BLUE, PALE, FOAM = (27, 46, 84), (56, 122, 168), (172, 206, 212), (246, 242, 226)
-RED, BROWN, GREEN, MOSS, OCHRE, STONE = (198, 92, 70), (142, 88, 78), (58, 108, 106), (146, 174, 132), (226, 196, 138), (196, 186, 164)
-CLOUD = (250, 244, 226)
+INK: Color = (27, 44, 76)
+# The paper of every print is brought to this color, so pieces from different prints belong together.
+PAPER: Color = (248, 236, 208)
+SATURATION = 1.1
 
-# Points on a print are written as on a picture 1400 wide.
-PRINT_WIDTH = 1400
+# Points on a print are written as on a picture 1920 wide.
+PRINT_WIDTH = 1920
 Points = list[tuple[float, float]]
+
+# In points of the print.
+MARGIN = 16
+# How far the cut may move inside the outline drawn by hand, and outside.
+LOOSE, TIGHT = (9, 5), (3, 2)
+LINE = 1.1
 
 
 @dataclass
 class Piece:
     print: str
-    area: tuple[int, int, int, int]
-    # Ink as scanned, and ink of the scene. The first one is also the ink of the lines.
-    inks: list[tuple[Color, Color]]
-    # Drawn by hand, a little outside of the subject.
-    outlines: list[Points]
-    # Inks that are washed away from the outline inwards.
-    background: list[int] = field(default_factory=list)
-    # Inks that are never part of the subject, even when it surrounds them.
-    see_through: list[int] = field(default_factory=list)
-    # Shapes that keep the color of the paper, such as a sail.
-    papers: list[Points] = field(default_factory=list)
-    paper_ink: int = 0
-    # Fine lines that the scan lost, drawn again.
-    lines: list[Points] = field(default_factory=list)
-    width: int = 1024
-    smallest: int = 600
+    # Drawn by hand, close to the edge of the subject.
+    outline: Points
+    # What shows between an arm and a body, or between two legs.
+    holes: list[Points] = field(default_factory=list)
+    reach: tuple[float, float] = LOOSE
+    # One of the two, in pixels.
+    width: int | None = None
+    height: int | None = None
 
 
-def load_print(name: str) -> Image.Image:
+def open_print(name: str) -> Image.Image:
     path = SOURCES / f"{name}.jpg"
     if not path.exists():
         request = urllib.request.Request(COMMONS + urllib.parse.quote(PRINTS[name]), headers={"User-Agent": "painted-atmospheres-pipeline/1.0"})
@@ -73,190 +71,336 @@ def load_print(name: str) -> Image.Image:
     return Image.open(path).convert("RGB")
 
 
-def trace(piece: Piece) -> tuple[np.ndarray, np.ndarray]:
-    source = load_print(piece.print)
-    scale = source.width / PRINT_WIDTH
-    # The tracing is tuned for prints of this size.
-    enlarging = max(round(2.7 / scale), 1)
-    area = source.crop([round(value * scale) for value in piece.area])
-    if enlarging > 1:
-        area = area.resize((area.width * enlarging, area.height * enlarging), Image.LANCZOS)
-        scale *= enlarging
-    rgb = np.asarray(area)
-    place = lambda points: (np.array(points, float) - piece.area[:2]) * scale
+@cache
+def load_print(name: str) -> np.ndarray:
+    picture = np.asarray(open_print(name)).astype(np.float32)
+    paper = np.array([np.percentile(picture[..., channel], 92) for channel in range(3)])
+    picture = np.clip(picture / paper * np.array(PAPER), 0, 255)
+    grey = picture.mean(axis=2, keepdims=True)
+    return np.clip(grey + (picture - grey) * SATURATION, 0, 255).round().astype(np.uint8)
 
-    inks = remove_specks(separate_inks(rgb, [scanned for scanned, _ in piece.inks], 1.0), 60, -1)
-    papers = fill_shapes(inks.shape, [place(paper) for paper in piece.papers])
-    inks[papers & (inks != 0)] = piece.paper_ink
-    outline = fill_shapes(inks.shape, [place(points) for points in piece.outlines]) | papers
-    shape = wash_away(inks, outline, piece.background, 9) | papers
-    shape &= ~np.isin(inks, piece.see_through)
-    shape = keep_large(shape, piece.smallest)
 
-    # A line all around holds the piece together on the new background.
-    edge = np.zeros(inks.shape, np.uint8)
-    if not piece.see_through:
-        edge = shape.astype(np.uint8) - cv2.erode(np.pad(shape, ((0, 9), (0, 0)), mode="edge").astype(np.uint8), np.ones((5, 5), np.uint8), borderValue=1)[: len(shape)]
-    inks[edge > 0] = 0
-    for points in piece.lines:
-        drawn = np.zeros(inks.shape, np.uint8)
-        cv2.polylines(drawn, [np.round(place(points)).astype(np.int32)], False, 1, round(1.5 * scale), cv2.LINE_AA)
-        inks[drawn > 0] = 0
-        shape |= drawn > 0
+def crop(name: str, area: tuple[int, int, int, int]) -> np.ndarray:
+    """A rectangle of a print: left, top, right, bottom."""
+    picture = load_print(name)
+    scale = picture.shape[1] / PRINT_WIDTH
+    left, top, right, bottom = (round(value * scale) for value in area)
+    return picture[top:bottom, left:right]
+
+
+def ellipse(reach: float) -> np.ndarray:
+    size = 2 * round(reach) + 1
+    return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (size, size))
+
+
+def find_edge(rgb: np.ndarray, rough: np.ndarray, reach: tuple[float, float], scale: float) -> np.ndarray:
+    """Moves the outline drawn by hand onto the real edge of the subject."""
+    surely_inside = cv2.erode(rough, ellipse(reach[0] * scale)) > 0
+    surely_outside = cv2.dilate(rough, ellipse(reach[1] * scale)) == 0
+    guess = np.where(rough > 0, cv2.GC_PR_FGD, cv2.GC_PR_BGD).astype(np.uint8)
+    guess[surely_inside], guess[surely_outside] = cv2.GC_FGD, cv2.GC_BGD
+    cv2.grabCut(rgb[..., ::-1].copy(), guess, None, np.zeros((1, 65)), np.zeros((1, 65)), 4, cv2.GC_INIT_WITH_MASK)
+    shape = np.isin(guess, (cv2.GC_FGD, cv2.GC_PR_FGD)).astype(np.uint8) * 255
+    shape = cv2.morphologyEx(cv2.morphologyEx(shape, cv2.MORPH_CLOSE, ellipse(2.4 * scale)), cv2.MORPH_OPEN, ellipse(1.1 * scale))
+    contours, _ = cv2.findContours(shape, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    shape[:] = 0
+    cv2.drawContours(shape, [contour for contour in contours if cv2.contourArea(contour) > 220 * scale**2], -1, 255, -1)
+    return shape
+
+
+def cut_out(piece: Piece) -> tuple[np.ndarray, np.ndarray]:
+    scale = load_print(piece.print).shape[1] / PRINT_WIDTH
+    points = np.array(piece.outline, float)
+    left, top = np.maximum(points.min(axis=0) - MARGIN, 0).astype(int)
+    right, bottom = (points.max(axis=0) + MARGIN).astype(int)
+    rgb = crop(piece.print, (left, top, right, bottom)).copy()
+
+    def cover(shape: Points) -> np.ndarray:
+        covered = np.zeros(rgb.shape[:2], np.uint8)
+        cv2.fillPoly(covered, [np.round((np.array(shape, float) - (left, top)) * scale).astype(np.int32)], 255)
+        return covered
+
+    shape = find_edge(rgb, cover(piece.outline), piece.reach, scale)
+    for hole in piece.holes:
+        shape[cover(hole) > 0] = 0
+    shape = (cv2.GaussianBlur(shape, (0, 0), 1.1 * scale) > 127).astype(np.uint8) * 255
+    # A cut line all around, like the ones of the print, so no trace of the old background shows.
+    line = cv2.subtract(cv2.dilate(shape, ellipse(0.5)), cv2.erode(shape, ellipse(LINE * scale)))
+    share = cv2.GaussianBlur(line, (0, 0), 0.8)[..., None] / 255
+    colors = rgb * (1 - share) + np.array(INK) * share
+    # The ink continues outside of the edge: no pale fringe once the picture is reduced.
+    colors = np.where(shape[..., None] > 0, colors, np.array(INK)).astype(np.float32)
 
     rows, columns = np.nonzero(shape)
-    window = (slice(rows.min(), rows.max() + 1), slice(columns.min(), columns.max() + 1))
-    inks, shape = np.pad(inks[window], 4, mode="edge"), np.pad(shape[window], 4)
-    shape[-4:] = shape[-5]
-    size = (piece.width, round(piece.width * inks.shape[0] / inks.shape[1]))
-    flat = cv2.resize(print_flat(inks, [color for _, color in piece.inks], 0.8).astype(np.float32), size, interpolation=cv2.INTER_AREA)
-    alpha = cv2.resize(shape.astype(np.float32), size, interpolation=cv2.INTER_AREA)
-    return flat.round().clip(0, 255).astype(np.uint8), (alpha * 255).round().astype(np.uint8)
+    window = (slice(max(rows.min() - 2, 0), rows.max() + 1), slice(max(columns.min() - 2, 0), columns.max() + 3))
+    colors, shape = colors[window], shape[window]
+    height, width = shape.shape
+    size = (piece.width, round(piece.width * height / width)) if piece.width else (round(piece.height * width / height), piece.height)
+    reduce = lambda picture: cv2.resize(picture, size, interpolation=cv2.INTER_AREA if size[0] < width else cv2.INTER_CUBIC)
+    return reduce(colors).round().clip(0, 255).astype(np.uint8), reduce(shape)
 
 
-SAIL = [
-    *smooth_curve([(632, 142), (611, 195), (606, 250), (590, 300), (584, 350), (594, 405), (622, 462), (658, 522), (702, 575), (775, 612)], 40).tolist(),
-    *smooth_curve([(800, 604), (742, 572), (702, 530), (688, 480), (687, 420), (700, 370), (732, 325), (782, 280), (850, 222), (910, 180), (975, 142)], 40).tolist(),
-]
-BOAT_INKS = [((70, 84, 104), INK), ((99, 132, 139), BLUE), ((229, 208, 170), FOAM), ((200, 188, 152), STONE), ((158, 160, 136), PALE)]
+def draw_edge(rgb: np.ndarray, points: np.ndarray, thickness: int, is_closed: bool = True) -> None:
+    cv2.polylines(rgb, [np.round(points).astype(np.int32)], is_closed, INK, thickness, cv2.LINE_AA)
 
-PINES = Piece(
-    print="hodogaya",
-    area=(255, 62, 625, 552),
-    inks=[((56, 72, 82), INK), ((78, 108, 100), GREEN), ((211, 152, 127), RED), ((38, 76, 112), BLUE), ((100, 136, 156), BLUE), ((167, 183, 164), PALE), ((205, 200, 170), PALE), ((241, 213, 173), FOAM), ((180, 189, 118), MOSS)],
-    outlines=[
-        [(275, 66), (560, 66), (612, 130), (612, 172), (565, 182), (618, 200), (612, 232), (545, 228), (536, 305), (482, 312), (492, 340), (522, 345), (558, 386), (574, 404), (562, 426), (505, 412), (478, 385), (446, 432), (300, 432), (322, 350), (318, 285), (322, 215), (312, 172), (312, 145), (275, 130)],
-        [(318, 428), (362, 428), (364, 520), (340, 575), (322, 655), (282, 655), (288, 590), (320, 505)],
-        [(412, 428), (446, 428), (442, 500), (406, 565), (388, 655), (346, 655), (362, 580), (392, 530), (410, 490)],
-    ],
-    see_through=[3, 4, 5, 6, 7, 8],
-    width=640,
-    smallest=1500,
-)
+
+def cut_curtain() -> None:
+    """The blue curtain of the tea house. It repeats sideways, in a mirror each time."""
+    rgb = cv2.resize(crop("yoshida", (205, 116, 1500, 217)), (2048, 160), interpolation=cv2.INTER_AREA)
+    draw_edge(rgb, np.array([(0, 158), (2048, 158)]), 4, is_closed=False)
+    # Free space below, so the hem can ripple in the wind.
+    free = 24
+    alpha = np.full((160 + free, 2048), 255, np.uint8)
+    alpha[160:] = 0
+    save_picture(OUTPUT / "curtain.webp", np.pad(rgb, ((0, free), (0, 0), (0, 0)), mode="edge"), alpha)
+
+
+# The sign of the tea house says "Fuji-view tea house". On the print, the curtain covers its top.
+SIGN = [(492, 217), (1045, 217), (1045, 345), (988, 399), (492, 391)]
+CURTAIN_HEM = [
+    (480, 230), (530, 229), (550, 227), (640, 229), (652, 226), (700, 226), (750, 227), (770, 225), (785, 222), (795, 221), (800, 221), (812, 224), (855, 227), (863, 233), (900, 235),
+    (960, 234), (1000, 237), (1060, 238), (1060, 200), (480, 200),
+]  # fmt: skip
+
+
+def cut_sign() -> None:
+    left, top, right, bottom = 488, 213, 1049, 403
+    rgb = crop("yoshida", (left, top, right, bottom)).copy()
+    scale = rgb.shape[1] / (right - left)
+    place = lambda points: (np.array(points, float) - (left, top)) * scale
+    hidden = np.zeros(rgb.shape[:2], np.uint8)
+    cv2.fillPoly(hidden, [np.round(place(CURTAIN_HEM)).astype(np.int32)], 1)
+    bare = np.median(crop("yoshida", (714, 240, 730, 320)).reshape(-1, 3), axis=0)
+    rgb[hidden > 0] = bare
+    alpha = np.zeros(rgb.shape[:2], np.uint8)
+    cv2.fillPoly(alpha, [np.round(place(SIGN)).astype(np.int32)], 255)
+    thickness = round(3 * scale)
+    draw_edge(rgb, place(SIGN), thickness)
+    cv2.polylines(alpha, [np.round(place(SIGN)).astype(np.int32)], True, 255, thickness)
+    size = (900, round(900 * rgb.shape[0] / rgb.shape[1]))
+    picture, shape = hang_up(cv2.resize(rgb, size, interpolation=cv2.INTER_AREA), cv2.resize(alpha, size, interpolation=cv2.INTER_AREA), 200, (60, 830), 7)
+    save_picture(OUTPUT / "sign.webp", picture, shape)
+
+
+def hang_up(rgb: np.ndarray, alpha: np.ndarray, length: int, columns: tuple[int, ...], thickness: int) -> tuple[np.ndarray, np.ndarray]:
+    """Adds cords above a picture."""
+    rgb, alpha = np.pad(rgb, ((length, 0), (0, 0), (0, 0)), constant_values=0), np.pad(alpha, ((length, 0), (0, 0)))
+    rgb[:length] = INK
+    for column in columns:
+        # Down to the first thing it meets.
+        end = length + int(np.argmax(alpha[length:, column] > 200)) + 4
+        rgb[length:end, column - thickness // 2 : column + thickness // 2 + 1] = INK
+        alpha[:end, column - thickness // 2 : column + thickness // 2 + 1] = 255
+    return rgb, alpha
+
+
+# The waves that end the bay of Tago, from their crests down to the edge of the print.
+CRESTS = [
+    (32, 1229), (70, 1226), (100, 1214), (130, 1195), (150, 1182), (172, 1172), (195, 1167), (215, 1168), (235, 1178), (250, 1195), (265, 1209), (290, 1221), (325, 1229), (350, 1227),
+    (366, 1208), (392, 1192), (420, 1180), (450, 1165), (500, 1140), (545, 1120), (575, 1112), (610, 1113), (650, 1119), (685, 1127), (706, 1138), (722, 1158), (738, 1176), (755, 1190),
+    (772, 1198), (800, 1203), (835, 1198), (866, 1189),
+]  # fmt: skip
+
+
+def cut_waves() -> None:
+    """The waves against the foot of the balcony. They repeat sideways, in a mirror each time."""
+    left, top, right, bottom = 32, 1106, 866, 1278
+    rgb = cv2.resize(crop("tago", (left, top, right, bottom)), (1400, round(1400 * (bottom - top) / (right - left))), interpolation=cv2.INTER_AREA).copy()
+    scale = 1400 / (right - left)
+    line = (smooth_curve(CRESTS, 240) - (left, top)) * scale
+    alpha = np.zeros(rgb.shape[:2], np.uint8)
+    cv2.fillPoly(alpha, [np.round(np.concatenate([line, [[1400, 999], [0, 999]]])).astype(np.int32)], 255, cv2.LINE_AA)
+    draw_edge(rgb, line, 5, is_closed=False)
+    save_picture(OUTPUT / "waves.webp", rgb, alpha)
+
 
 PIECES = {
-    "island": Piece(
-        print="enoshima",
-        area=(0, 220, 1180, 690),
-        inks=[((80, 76, 68), INK), ((120, 156, 133), GREEN), ((168, 183, 134), MOSS), ((241, 208, 146), OCHRE), ((105, 158, 165), BLUE), ((250, 228, 195), FOAM), ((196, 180, 152), STONE)],
-        outlines=[[
-            (14, 300), (40, 282), (62, 290), (75, 246), (105, 244), (130, 275), (165, 320), (205, 345), (245, 375), (262, 378), (275, 340), (310, 332), (350, 350), (362, 328), (372, 328),
-            (385, 345), (400, 290), (425, 290), (440, 340), (470, 345), (485, 395), (515, 405), (530, 420), (618, 418), (640, 370), (680, 360), (755, 400), (755, 440), (775, 450), (790, 415),
-            (890, 435), (900, 452), (930, 455), (960, 495), (975, 560), (950, 590), (1000, 610), (1085, 632), (1120, 630), (1130, 645), (1100, 655), (14, 655),
-        ]],
-        background=[3, 5],
-        width=1400,
-    ),
-    "cargo-ship": Piece(
-        print="kazusa",
-        area=(100, 70, 1230, 830),
-        inks=[((56, 80, 98), INK), ((220, 141, 116), RED), ((158, 121, 106), BROWN), ((100, 132, 118), GREEN), ((189, 191, 111), MOSS), ((250, 230, 197), FOAM), ((110, 155, 170), BLUE), ((178, 192, 168), PALE)],
-        outlines=[
-            [
-                (120, 512), (136, 480), (172, 478), (203, 520), (210, 580), (326, 608), (330, 598), (345, 608), (378, 608), (385, 600), (410, 600), (414, 612), (490, 615), (500, 618), (520, 608), (620, 622), (700, 622),
-                (775, 612), (800, 586), (850, 556), (900, 544), (1010, 498), (1020, 484), (1032, 484), (1052, 474), (1055, 472), (1080, 472), (1100, 458), (1132, 438), (1196, 455), (1197, 560),
-                (1085, 690), (1005, 778), (900, 792), (760, 808), (560, 812), (490, 787), (400, 792), (340, 782), (288, 762), (228, 682), (196, 620), (180, 557), (140, 550),
-            ],
-            [(612, 131), (800, 118), (1000, 134), (998, 146), (800, 137), (614, 148)],
-            [(796, 84), (816, 84), (819, 610), (799, 610)],
+    "boy": Piece(
+        print="sazai",
+        outline=[
+            (143, 800), (165, 785), (200, 778), (222, 762), (255, 758), (270, 762), (285, 735), (318, 705), (325, 712), (305, 735), (292, 762), (285, 790), (312, 796),
+            (318, 812), (300, 835), (268, 855), (240, 868), (232, 890), (252, 910), (272, 935), (262, 960), (250, 985), (238, 1010), (255, 1025), (258, 1040),
+            (240, 1048), (225, 1055), (210, 1052), (206, 1020), (212, 980), (205, 940), (195, 930), (165, 942), (148, 938), (146, 900), (152, 860), (160, 840),
         ],
-        background=[5, 6, 7],
-        papers=[SAIL],
-        paper_ink=5,
-        lines=[SAIL[:40], SAIL[40:], [(606, 252), (682, 300), (880, 560)], [(586, 312), (330, 560), (314, 615)], [(812, 100), (940, 285), (1020, 500)], [(975, 142), (940, 285), (1070, 470)]],
-        width=1200,
+        height=525,
     ),
-    "fisherman": Piece(
-        print="kajikazawa",
-        area=(30, 300, 1200, 900),
-        inks=[((64, 84, 102), INK), ((85, 126, 138), STONE), ((192, 105, 88), RED), ((128, 154, 152), MOSS), ((185, 184, 164), MOSS), ((240, 216, 182), FOAM)],
-        outlines=[
+    "mother": Piece(
+        print="sazai",
+        outline=[
+            (475, 748), (474, 735), (480, 722), (488, 716), (487, 705), (500, 701), (520, 702), (532, 710), (540, 718), (546, 728), (549, 745), (546, 758), (540, 766),
+            (534, 772), (548, 777), (560, 787), (565, 805), (564, 840), (567, 865), (576, 882), (562, 886), (548, 893), (548, 915), (541, 930), (542, 943), (549, 946),
+            (545, 957), (536, 960), (536, 976), (522, 981), (512, 990), (510, 1010), (511, 1045), (530, 1070), (545, 1095), (555, 1115), (560, 1140), (566, 1165),
+            (565, 1175), (540, 1183), (520, 1180), (505, 1172), (500, 1183), (490, 1187), (490, 1178), (497, 1168), (472, 1162), (475, 1145), (478, 1132), (462, 1136),
+            (459, 1140), (471, 1172), (458, 1178), (457, 1183), (462, 1200), (467, 1215), (462, 1228), (440, 1234), (436, 1230), (450, 1215), (452, 1207), (440, 1190),
+            (430, 1170), (425, 1180), (432, 1190), (430, 1197), (420, 1195), (397, 1188), (400, 1182), (415, 1180), (413, 1170), (405, 1160), (398, 1165), (395, 1175),
+            (388, 1160), (375, 1170), (362, 1165), (368, 1150), (378, 1145), (385, 1115), (378, 1095), (380, 1085), (378, 1060), (375, 1045), (380, 1030), (385, 1018),
+            (376, 1005), (380, 985), (395, 975), (410, 973), (410, 965), (411, 930), (414, 905), (425, 875), (437, 860), (428, 868), (412, 850), (415, 838),
+            (425, 825), (455, 808), (470, 790), (480, 780), (495, 775), (500, 770), (485, 762), (477, 755),
+        ],
+        reach=TIGHT,
+        height=728,
+    ),
+    "lady": Piece(
+        print="sazai",
+        outline=[
+            (588, 732), (605, 728), (612, 705), (632, 690), (655, 690), (672, 704), (694, 700), (694, 708), (680, 718), (684, 734), (674, 752), (668, 766), (690, 775),
+            (705, 790), (725, 805), (738, 812), (728, 822), (706, 824), (708, 845), (712, 870), (690, 884), (672, 880), (670, 905), (666, 930), (650, 945), (660, 985),
+            (682, 1030), (696, 1060), (690, 1080), (680, 1105), (660, 1108), (640, 1110), (632, 1135), (612, 1150), (585, 1142), (565, 1135), (562, 1110), (585, 1060),
+            (605, 1010), (612, 970), (610, 945), (580, 935), (565, 920), (570, 880), (580, 850), (605, 840), (590, 815), (592, 780), (625, 770), (632, 755),
+            (615, 745), (590, 742),
+        ],
+        height=644,
+    ),
+    "master": Piece(
+        print="sazai",
+        outline=[
+            (822, 735), (822, 715), (830, 706), (845, 702), (862, 706), (871, 720), (868, 735), (880, 734), (888, 738), (900, 738), (908, 750), (913, 762), (910, 775),
+            (914, 795), (918, 820), (916, 838), (908, 850), (900, 855), (897, 868), (890, 880), (882, 895), (876, 900), (876, 915), (871, 932), (865, 948), (863, 965),
+            (863, 990), (868, 1015), (872, 1030), (880, 1040), (886, 1060), (889, 1085), (885, 1100), (870, 1110), (850, 1114), (830, 1110), (815, 1103), (805, 1097),
+            (788, 1097), (775, 1093), (774, 1086), (783, 1060), (791, 1020), (795, 980), (797, 950), (800, 920), (803, 905), (790, 897), (785, 887), (795, 885),
+            (783, 870), (775, 850), (757, 843), (756, 835), (762, 820), (755, 815), (758, 800), (763, 790), (758, 780), (765, 775), (780, 755), (795, 748), (800, 740),
+            (812, 735),
+        ],
+        reach=TIGHT,
+        height=595,
+    ),
+    "apprentice": Piece(
+        print="sazai",
+        outline=[
+            (922, 820), (922, 800), (930, 787), (945, 781), (960, 785), (970, 797), (973, 815), (970, 830), (968, 842), (975, 848), (990, 850), (1000, 858),
+            (1005, 875), (1012, 890), (1014, 905), (1010, 915), (1012, 935), (1015, 950), (1010, 975), (1000, 990), (992, 1001), (985, 1008), (976, 1006), (975, 1018),
+            (970, 1026), (978, 1037), (974, 1042), (966, 1036), (960, 1040), (958, 1055), (956, 1070), (958, 1090), (962, 1110), (968, 1128), (976, 1145), (980, 1160),
+            (978, 1172), (973, 1180), (980, 1190), (987, 1198), (983, 1205), (982, 1225), (970, 1228), (955, 1232), (948, 1228), (955, 1220), (962, 1210), (964, 1195),
+            (962, 1183), (950, 1178), (942, 1166), (943, 1180), (948, 1190), (948, 1205), (940, 1207), (930, 1200), (908, 1202), (900, 1198), (903, 1190), (920, 1187),
+            (932, 1180), (931, 1170), (920, 1170), (915, 1155), (905, 1145), (900, 1140), (903, 1120), (892, 1135), (892, 1120), (898, 1105), (890, 1098), (888, 1080),
+            (889, 1040), (890, 1025), (895, 1010), (893, 985), (885, 970), (876, 960), (874, 945), (876, 925), (885, 905), (886, 890), (890, 880), (898, 865),
+            (908, 850), (920, 842), (932, 840), (926, 832),
+        ],
+        reach=TIGHT,
+        height=651,
+    ),
+    "amazed-man": Piece(
+        print="sazai",
+        outline=[
+            (1078, 740), (1077, 720), (1081, 704), (1090, 694), (1112, 690), (1140, 692), (1165, 700), (1185, 710), (1194, 720), (1194, 728), (1210, 742), (1214, 755),
+            (1211, 765), (1218, 790), (1218, 815), (1195, 835), (1205, 870), (1218, 910), (1215, 940), (1190, 950), (1165, 950), (1165, 1000), (1172, 1040),
+            (1188, 1085), (1186, 1100), (1165, 1108), (1140, 1112), (1110, 1105), (1082, 1098), (1080, 1085), (1092, 1030), (1106, 992), (1114, 975), (1114, 954),
+            (1106, 957), (1100, 955), (1105, 940), (1108, 920), (1113, 900), (1114, 872), (1108, 868), (1100, 862), (1097, 848), (1075, 845), (1045, 835), (1032, 815),
+            (1045, 795), (1070, 785), (1078, 772), (1087, 763), (1081, 755),
+        ],
+        holes=[
             [
-                (36, 860), (90, 800), (170, 745), (262, 682), (300, 640), (412, 552), (510, 528), (548, 505), (560, 494), (582, 466), (600, 452), (632, 460), (652, 500), (690, 492), (722, 476), (738, 470), (735, 440),
-                (700, 412), (694, 372), (730, 334), (770, 318), (812, 320), (832, 350), (850, 388), (862, 402), (848, 412), (822, 400), (790, 390), (775, 392), (766, 420), (768, 480), (775, 494),
-                (812, 500), (838, 520), (834, 545), (788, 552), (738, 588), (700, 640), (655, 690), (600, 705), (520, 735), (492, 770), (545, 800), (600, 860),
+                (1122, 704), (1134, 706), (1144, 713), (1143, 729), (1138, 725), (1133, 718), (1129, 711),
             ],
         ],
-        background=[5],
-        lines=[smooth_curve([(772, 400), (778, 430), (802, 442), (832, 430), (850, 402)], 40).tolist(), [(850, 400), (1070, 850)], [(850, 400), (1100, 850)], [(852, 400), (1150, 850)]],
-        width=1100,
+        reach=TIGHT,
+        height=609,
     ),
-    "fishing-boat": Piece(
-        print="tsukuda",
-        area=(915, 690, 1310, 860),
-        inks=BOAT_INKS,
-        outlines=[[
-            (924, 730), (942, 726), (1000, 752), (986, 735), (990, 704), (1030, 692), (1042, 712), (1062, 760), (1094, 782), (1098, 754), (1130, 748), (1184, 768), (1188, 800), (1292, 783), (1300, 790),
-            (1292, 816), (1182, 846), (1100, 842), (1020, 812), (972, 790), (942, 766),
-        ]],
-        background=[2, 3, 4],
+    "waitress": Piece(
+        print="yoshida",
+        outline=[
+            (892, 715), (905, 712), (925, 722), (932, 770), (942, 785), (945, 735), (955, 710), (985, 700), (1005, 698), (1030, 710), (1025, 740), (1030, 755),
+            (1052, 775), (1048, 800), (1055, 835), (1090, 840), (1115, 880), (1118, 920), (1105, 945), (1083, 952), (1083, 965), (1071, 969), (1070, 981), (1055, 980),
+            (1056, 967), (1050, 976), (1043, 985), (1042, 1005), (1042, 1020), (1065, 1050), (1065, 1100), (1060, 1140), (1040, 1160), (1005, 1165), (965, 1155),
+            (925, 1150), (920, 1125), (940, 1060), (950, 1035), (958, 1008), (966, 975), (976, 945), (984, 925), (991, 922), (989, 908), (976, 888), (966, 878),
+            (948, 868), (955, 830), (935, 830), (915, 800), (915, 745),
+        ],
+        reach=TIGHT,
+        height=672,
+    ),
+    "pilgrims": Piece(
+        print="sazai",
+        outline=[
+            (1220, 1040), (1235, 1025), (1290, 1022), (1335, 1040), (1365, 1045), (1362, 1015), (1380, 1002), (1405, 1002), (1425, 1015), (1428, 1045), (1405, 1065),
+            (1415, 1120), (1412, 1150), (1435, 1165), (1450, 1185), (1432, 1165), (1445, 1095), (1470, 1090), (1480, 1070), (1500, 1060), (1515, 1045), (1505, 1030),
+            (1510, 1000), (1506, 985), (1515, 970), (1545, 965), (1565, 980), (1585, 965), (1630, 970), (1640, 1000), (1640, 1150), (1620, 1160), (1590, 1155),
+            (1560, 1155), (1555, 1205), (1530, 1222), (1500, 1215), (1480, 1215), (1465, 1232), (1440, 1235), (1415, 1225), (1390, 1232), (1350, 1248), (1330, 1250),
+            (1300, 1235), (1262, 1228), (1225, 1208), (1222, 1075),
+        ],
+        height=336,
+    ),
+    "resting-ladies": Piece(
+        print="yoshida",
+        outline=[
+            (492, 620), (494, 605), (505, 595), (520, 590), (545, 592), (560, 597), (575, 607), (586, 612), (587, 622), (586, 636), (578, 628), (580, 640), (572, 655),
+            (561, 663), (575, 668), (583, 675), (600, 675), (615, 685), (622, 692), (632, 690), (632, 672), (645, 658), (665, 648), (690, 635), (695, 600), (715, 582),
+            (745, 582), (760, 600), (765, 630), (780, 640), (760, 652), (745, 675), (748, 705), (780, 725), (778, 790), (810, 805), (850, 820), (865, 850), (868, 880),
+            (890, 882), (915, 890), (920, 915), (900, 925), (870, 925), (830, 930), (790, 920), (720, 905), (670, 912), (625, 900), (600, 905), (560, 915), (510, 905),
+            (470, 920), (380, 930), (345, 915), (328, 890), (340, 845), (360, 825), (405, 810), (400, 760), (405, 720), (425, 700), (440, 697), (455, 703), (468, 690),
+            (482, 683), (484, 674), (494, 666), (506, 662), (496, 650), (491, 635),
+        ],
+        holes=[
+            [
+                (592, 735), (600, 745), (625, 752), (640, 757), (641, 765), (637, 780), (634, 793), (615, 797), (600, 805), (592, 815), (588, 830), (588, 836),
+                (578, 832), (565, 820), (578, 815), (585, 805), (580, 790), (568, 782), (578, 770), (588, 755),
+            ],
+            [
+                (586, 836), (594, 846), (612, 856), (618, 863), (630, 858), (637, 867), (627, 880), (620, 892), (628, 902), (640, 909), (600, 914), (590, 909),
+                (603, 890), (613, 872), (611, 860), (592, 850),
+            ],
+        ],
+        reach=TIGHT,
+        height=322,
+    ),
+    "cranes": Piece(
+        print="umezawa",
+        outline=[
+            (660, 322), (690, 315), (745, 325), (745, 345), (775, 345), (790, 325), (770, 300), (765, 290), (800, 288), (840, 295), (850, 305), (870, 280), (890, 268),
+            (912, 265), (912, 278), (890, 288), (875, 300), (870, 315), (905, 318), (950, 335), (950, 345), (905, 335), (870, 345), (845, 358), (850, 365), (872, 380),
+            (870, 388), (820, 380), (780, 385), (745, 395), (725, 410), (705, 445), (690, 465), (685, 460), (700, 430), (670, 438), (655, 435), (680, 405), (690, 380),
+            (710, 368), (702, 340), (690, 330), (662, 330),
+        ],
+        width=340,
+    ),
+    "fuji": Piece(
+        print="tago",
+        outline=[
+            (150, 512), (200, 492), (300, 464), (500, 425), (700, 370), (850, 330), (1000, 270), (1120, 210), (1200, 155), (1265, 95), (1320, 93), (1380, 150), (1460, 205),
+            (1520, 232), (1600, 243), (1665, 255), (1660, 265), (1560, 290), (1545, 315), (1620, 320), (1690, 330), (1680, 345), (1440, 360), (1380, 375), (1400, 390),
+            (1330, 400), (1180, 410), (1090, 395), (960, 410), (1040, 430), (1180, 440), (1270, 455), (1290, 470), (1160, 475), (800, 490), (860, 510), (640, 520),
+            (300, 525), (200, 521),
+        ],
+        width=1500,
+    ),
+    "shore": Piece(
+        print="tago",
+        outline=[
+            (240, 655), (330, 625), (420, 612), (520, 625), (650, 620), (670, 580), (715, 560), (760, 570), (850, 585), (930, 600), (1100, 610), (1160, 600),
+            (1230, 620), (1300, 605), (1400, 620), (1440, 620), (1450, 580), (1500, 555), (1505, 510), (1540, 490), (1590, 505), (1635, 520), (1620, 580), (1680, 595),
+            (1750, 600), (1800, 590), (1840, 565), (1885, 560), (1885, 820), (1840, 815), (1700, 790), (1690, 765), (1500, 760), (1250, 770), (1000, 745), (850, 735),
+            (780, 765), (560, 745), (400, 735), (460, 700), (400, 680), (240, 665),
+        ],
+        width=1500,
+    ),
+    "boat": Piece(
+        print="tago",
+        outline=[
+            (150, 590), (165, 592), (250, 760), (262, 700), (280, 695), (310, 705), (340, 760), (320, 830), (420, 880), (600, 970), (800, 1050), (950, 1080),
+            (1010, 1085), (1030, 1060), (1080, 1060), (1130, 1080), (1150, 1040), (1200, 1010), (1270, 1000), (1380, 1010), (1440, 960), (1450, 925), (1530, 955),
+            (1515, 1005), (1530, 1010), (1515, 1050), (1450, 1100), (1380, 1150), (1200, 1172), (1000, 1178), (950, 1170), (900, 1130), (820, 1135), (760, 1155),
+            (700, 1125), (560, 1095), (430, 1085), (360, 1030), (290, 900),
+        ],
         width=800,
     ),
-    "barge": Piece(
-        print="tsukuda",
-        area=(365, 585, 800, 865),
-        inks=BOAT_INKS,
-        outlines=[[
-            (377, 628), (466, 618), (470, 640), (500, 668), (500, 625), (522, 598), (556, 604), (560, 640), (592, 636), (612, 648), (736, 736), (752, 690), (762, 648), (780, 650), (776, 730), (796, 770),
-            (790, 800), (744, 856), (700, 836), (600, 846), (540, 838), (470, 808), (420, 772), (392, 700),
-        ]],
-        background=[2, 3, 4],
-        width=900,
-    ),
-    "ferry": Piece(
-        print="tsukuda",
-        area=(795, 570, 1150, 712),
-        inks=BOAT_INKS,
-        outlines=[[(806, 652), (852, 656), (856, 624), (884, 617), (900, 640), (908, 672), (925, 662), (960, 641), (1050, 646), (1112, 668), (1128, 578), (1142, 578), (1134, 668), (1141, 678), (1122, 692), (1050, 704), (950, 704), (880, 692), (822, 680)]],
-        background=[2, 3, 4],
-        width=800,
-    ),
-}
+}  # fmt: skip
+
+BELL = Piece(
+    print="sazai",
+    outline=[
+        (1130, 290), (1148, 290), (1150, 330), (1162, 360), (1168, 372), (1158, 378), (1155, 398), (1130, 398), (1120, 378), (1112, 372), (1125, 345),
+    ],
+    width=110,
+)  # fmt: skip
 
 
-def trace_small_clouds() -> None:
-    """The flock of small clouds above the red Fuji. Only whole clouds are taken."""
-    source = load_print("redfuji")
-    scale = source.width / PRINT_WIDTH
-    area = np.asarray(source.crop([round(value * scale) for value in (196, 148, 800, 425)]))
-    lab = cv2.cvtColor(cv2.medianBlur(area, 9).astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
-    white = cv2.GaussianBlur((lab[..., 2] > -2).astype(np.float32), (0, 0), 3) > 0.5
-    _, pieces, boxes, _ = cv2.connectedComponentsWithStats(white.astype(np.uint8))
-    height, width = white.shape
-    whole = [index for index, (x, y, w, h, size) in enumerate(boxes) if index and size > 2500 and x > 2 and y > 2 and x + w < width - 2 and y + h < height - 2]
-    shape = np.isin(pieces, whole).astype(np.float32)
-    size = (1400, round(1400 * height / width))
-    alpha = cv2.resize(shape, size, interpolation=cv2.INTER_AREA)
-    save_picture(OUTPUT / "small-clouds.webp", np.full((size[1], size[0], 3), CLOUD, np.uint8), (alpha * 255).round().astype(np.uint8))
-
-
-def plant_pines() -> None:
-    """The pines of Hodogaya, on a headland drawn for them."""
-    colors, opacity = trace(PINES)
-    width, height, ground = 1000, 1120, 250
-    block = PrintBlock(width, height, 81, INK, 2.6)
-    top = height - ground
-    slope = smooth_curve([(0, height), (60, top + 120), (170, top + 46), (360, top + 8), (560, top), (760, top + 34), (900, top + 110), (960, height)], 160)
-    block.shape(np.concatenate([slope, [[960, height + 20], [0, height + 20]]]), STONE)
-    grass = [(x, y + 34 + 16 * np.sin(x / 31) + 9 * np.sin(x / 11)) for x, y in slope[::-1]]
-    block.shape_within(np.concatenate([slope, [[960, height + 20], [0, height + 20]]]), np.concatenate([slope - [0, 6], np.array(grass)]), MOSS, 1.6)
-    for x, y, length in ((210, 120, 90), (330, 92, 120), (470, 104, 100), (610, 88, 130), (740, 112, 90), (840, 150, 60), (140, 176, 60), (400, 170, 80), (560, 186, 80), (690, 180, 70)):
-        block.cut(smooth_curve([(x, top + y), (x - 8, top + y + length * 0.4), (x + 10, top + y + length)], 30), 4)
-    for _ in range(150):
-        x, y = slope[block.generator.integers(14, 146)]
-        block.blob(np.array([[x, y + block.generator.uniform(4, 34)]]), np.array([block.generator.uniform(1.4, 3.2)]), GREEN, 0)
-    land, land_opacity = block.result()
-    tree = Image.fromarray(np.dstack([colors, opacity]), "RGBA")
-    tree = tree.resize((round(tree.width * 900 / tree.height), 900), Image.LANCZOS)
-    picture = Image.new("RGBA", (width, height), (*INK, 0))
-    picture.alpha_composite(tree, (150, 0))
-    picture.alpha_composite(Image.fromarray(np.dstack([land, land_opacity]), "RGBA"))
-    result = np.asarray(picture)
-    save_picture(OUTPUT / "pines.webp", result[..., :3], result[..., 3])
+def cut_bell() -> None:
+    save_picture(OUTPUT / "bell.webp", *hang_up(*cut_out(BELL), 110, (44,), 4))
 
 
 if __name__ == "__main__":
     for name, piece in PIECES.items():
-        save_picture(OUTPUT / f"{name}.webp", *trace(piece))
-    plant_pines()
-    trace_small_clouds()
+        save_picture(OUTPUT / f"{name}.webp", *cut_out(piece))
+    cut_bell()
+    cut_curtain()
+    cut_sign()
+    cut_waves()
