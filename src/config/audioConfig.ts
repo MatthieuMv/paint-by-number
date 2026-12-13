@@ -10,18 +10,14 @@ export const AUDIO = {
   ambienceOverlap: 4,
 };
 
-/** The sound of painting a region. It plays thousands of times, so it stays under the music and never repeats exactly. */
+/** The sound of painting a region. It plays thousands of times, always at the same volume. */
 export const BRUSH = {
-  variantCount: 10,
-  volume: 0.4,
-  /** Random change of speed and volume, as a share around the normal value. */
-  rateVariation: 0.16,
-  volumeVariation: 0.3,
-  /** Large regions sound like a slower, wider brush. */
-  largeRegionRate: 0.86,
-  /** Strokes closer together than this (seconds) are softer, so painting fast does not add up to noise. */
-  rapidInterval: 0.35,
-  rapidVolume: 0.6,
+  variantCount: 6,
+  volume: 0.32,
+  /** Small random change of speed, as a share around the normal value. */
+  rateVariation: 0.08,
+  /** Large regions sound like a slightly slower brush. */
+  largeRegionRate: 0.92,
 };
 
 export const EFFECT_VOLUMES = {

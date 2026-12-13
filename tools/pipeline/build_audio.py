@@ -7,7 +7,7 @@ from pathlib import Path
 
 import imageio_ffmpeg
 import numpy as np
-from scipy.signal import butter, fftconvolve, resample_poly, sosfilt
+from scipy.signal import butter, fftconvolve, hilbert, resample_poly, sosfilt
 
 PIPELINE_FOLDER = Path(__file__).parent
 SOURCE = PIPELINE_FOLDER / "source"
@@ -15,10 +15,10 @@ OUTPUT = PIPELINE_FOLDER.parent.parent / "public" / "audio"
 USER_AGENT = "paint-by-number-build/1.0"
 RATE = 44_100
 MUSIC_LOUDNESS = -21
-BRUSH_COUNT = 10
+BRUSH_COUNT = 6
 BRUSH_SEED = 1853
 BRUSH_LEVEL = 0.06
-BRUSH_BRIGHTEST = 2400
+LEVELING_PASSES = 3
 
 RECORDINGS = {
     "gymnopedie-1": "https://upload.wikimedia.org/wikipedia/commons/9/90/Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg",
@@ -135,32 +135,32 @@ def strings(pitch: float, duration: float, attack: float, release: float, bright
     return filtered(total * envelope[:, None], brightness, "lowpass") / 6
 
 
+def smooth_noise(count: int, low: float, high: float, random: np.random.Generator) -> np.ndarray:
+    """Noise without its natural flutter: leveling the loudness a few times leaves an even breath."""
+    frequencies = np.fft.rfftfreq(count, 1 / RATE)
+    # A rounded band without hard edges.
+    band = np.exp(-0.5 * (np.log2(np.maximum(frequencies, 1) / np.sqrt(low * high)) / (np.log2(high / low) / 2)) ** 2)
+    noise = np.fft.irfft(np.fft.rfft(random.normal(size=count)) * band, count)
+    for _ in range(LEVELING_PASSES):
+        noise = noise / (np.abs(hilbert(noise)) + 1e-9)
+        noise = np.fft.irfft(np.fft.rfft(noise) * band, count)
+    return noise / noise.std()
+
+
 def build_brushes() -> None:
-    """Soft bristles on canvas. Heard thousands of times: no pitch, no click, no hiss, and no two alike."""
+    """A soft, wet brush gliding on canvas. Heard thousands of times: no pitch, no click, no hiss, no rustle."""
     random = np.random.default_rng(BRUSH_SEED)
     for number in range(1, BRUSH_COUNT + 1):
-        duration = random.uniform(0.2, 0.34)
-        time = seconds(duration)
-        noise = random.normal(size=len(time))
-        # The hair bends as the stroke goes on: the sound moves from a dark band to a slightly lighter one, or back.
-        center = random.uniform(620, 900)
-        dark = filtered(noise, (center * 0.5, center * 1.5), "bandpass", 1)
-        light = filtered(noise, (center * 1.1, center * 2.6), "bandpass", 1)
-        travel = time / duration if random.uniform() < 0.5 else 1 - time / duration
-        stroke = dark / dark.std() * (1 - 0.5 * travel) + light / light.std() * (0.12 + 0.3 * travel)
-        # Irregular grain of the canvas. A regular one would buzz.
-        grain = filtered(random.normal(size=len(time) + RATE), 45, "lowpass")[RATE:]
-        stroke *= 1 + 0.22 * np.clip(grain / grain.std(), -2, 2)
-        # Rounds off the random spikes of the noise, which would crackle.
-        stroke = np.tanh(stroke / stroke.std() * 0.7)
-        # Slow in, slower out: the hand lands and lifts gently.
-        peak = random.uniform(0.28, 0.42)
-        position = time / duration
-        envelope = np.where(position < peak, np.sin(np.pi / 2 * position / peak) ** 2, np.cos(np.pi / 2 * (position - peak) / (1 - peak)) ** 2)
-        stroke = filtered(filtered(stroke * envelope, BRUSH_BRIGHTEST, "lowpass"), 180, "highpass")
-        # Equal energy, not equal peaks, so no variant stands out.
+        duration = random.uniform(0.28, 0.34)
+        position = seconds(duration) / duration
+        center = random.uniform(0.94, 1.06)
+        stroke = smooth_noise(len(position), 330 * center, 1050 * center, random)
+        # One round swell: quick enough to answer the tap, without any corner.
+        warped = position**0.72
+        stroke *= np.sin(np.pi * warped) ** 2
+        # Equal energy, so no variant stands out.
         stroke *= BRUSH_LEVEL / np.sqrt(np.mean(stroke**2))
-        write_wave(OUTPUT / "effects" / f"brush-{number}.wav", fade_edges(stroke, 0.004, 0.02), np.abs(stroke).max())
+        write_wave(OUTPUT / "effects" / f"brush-{number}.wav", stroke, np.abs(stroke).max())
 
 
 def build_effects() -> None:
