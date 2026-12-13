@@ -115,12 +115,12 @@ Subtasks:
 
 Subtasks:
 
-- [ ] Load the painting data (region map, palette, textures)
-- [ ] Game state: fill, wrong color, automatic color choice, unit tests
-- [ ] Painting shader: canvas, outlines, highlighted regions, number labels
-- [ ] Palette bar
-- [ ] Input: tap with tolerance, pinch, wheel, drag, auto-zoom on tiny regions
-- [ ] Save and resume
+- [x] Load the painting data (region map, palette, textures)
+- [x] Game state: fill, wrong color, automatic color choice, unit tests
+- [x] Painting shader: canvas, outlines, highlighted regions, number labels
+- [x] Palette bar
+- [x] Input: tap with tolerance, pinch, wheel, drag, auto-zoom on tiny regions
+- [x] Save and resume
 
 ### Milestone 3 — Juice pass
 
@@ -132,11 +132,11 @@ Subtasks:
 
 Subtasks:
 
-- [ ] Brush reveal shader from the tap point, paint droplets
-- [ ] Sound effects rendered from code, fill notes tuned to the music
-- [ ] Haptics wrapper
-- [ ] Color finished: glint, sparkles, swatch pop
-- [ ] Painting finished: camera move, painting comes alive, plaque
+- [x] Brush reveal shader from the tap point, paint droplets
+- [x] Sound effects rendered from code, fill notes tuned to the music
+- [x] Haptics wrapper
+- [x] Color finished: glint, sparkles, swatch pop
+- [x] Painting finished: camera move, painting comes alive, plaque
 
 ### Milestone 4 — 2.5D atmosphere
 
@@ -148,12 +148,13 @@ Subtasks:
 
 Subtasks:
 
-- [ ] Depth layers painted with a stroke renderer (sky, hills, village, cypress, grass)
-- [ ] Easel and canvas
-- [ ] Camera rig: idle drift, gyroscope, touch-drag and mouse parallax
-- [ ] Stars, fireflies, fog and glow
-- [ ] Ambient bed: wind and crickets
-- [ ] Adaptive resolution to hold the frame rate
+- [x] Depth layers painted with a stroke renderer (sky, hills, village, cypress, grass)
+- [x] Easel and canvas
+- [x] Camera rig: idle drift, gyroscope, touch-drag and mouse parallax
+- [x] Stars, fireflies, fog and glow
+- [x] Ambient bed: wind and crickets
+- [x] Adaptive resolution to hold the frame rate
+- [ ] Check 60 fps and the gyroscope on a real mid-range Android phone
 
 ### Milestone 5 — Music
 
@@ -163,10 +164,10 @@ Subtasks:
 
 Subtasks:
 
-- [ ] Gymnopédie recordings (public domain / CC0), encoded and leveled
-- [ ] Completion arrangement rendered from the public-domain score
-- [ ] Music manager: seamless loops and crossfades (menu, painting, completion)
-- [ ] `CREDITS.md`
+- [x] Gymnopédie recordings (public domain / CC0), encoded and leveled
+- [x] Completion arrangement rendered from the public-domain score
+- [x] Music manager: seamless loops and crossfades (menu, painting, completion)
+- [x] `CREDITS.md`
 
 ### Milestone 6 — Onboarding and accessibility
 

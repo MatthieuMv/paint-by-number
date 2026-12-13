@@ -34,7 +34,7 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
   ${REGION_STATE_SHADER}
 
   const float FLOW_PERIOD = 5.5;
-  const float FLOW_REACH = 0.02;
+  const float FLOW_REACH = 0.013;
 
   // Values shared by the four map pixels around a fragment.
   struct Surface {
@@ -53,7 +53,7 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
     if (uAlive <= 0.001) return texture2D(uPainting, vCoordinate).rgb;
     vec3 flow = texture2D(uFlow, vCoordinate).rgb;
     vec2 direction = (flow.rg * 2.0 - 1.0) * vec2(1.0, -1.0);
-    float offset = texture2D(uNoise, vCoordinate * 0.6).r * 0.35;
+    float offset = texture2D(uNoise, vCoordinate * 0.07).r * 0.5;
     float phaseA = fract(uTime / FLOW_PERIOD + offset);
     float phaseB = fract(phaseA + 0.5);
     float reach = FLOW_REACH * uAlive;
@@ -86,9 +86,9 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
     float age = uTime - state.x;
     float progress = clamp(age / SPREAD_DURATION, 0.0, 1.0);
     float eased = 1.0 - pow(1.0 - progress, 2.6);
-    float softness = 0.12 * state.w + 4.0;
-    float front = eased * (state.w * 1.25 + softness * 2.0);
-    float distanceFromTap = distance(surface.mapPosition, state.yz) + (surface.bristle - 0.5) * (state.w * 0.34 + 10.0);
+    float softness = 0.05 * state.w + 4.0;
+    float front = eased * (state.w * 1.35 + softness * 2.0 + 8.0);
+    float distanceFromTap = distance(surface.mapPosition, state.yz) + (surface.bristle - 0.5) * (state.w * 0.6 + 14.0);
     float cover = max(1.0 - smoothstep(front - softness, front, distanceFromTap), step(1.0, progress));
 
     // Wet paint is flat and glossy at the moving edge, then dries into the real brush strokes.
@@ -133,7 +133,9 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
     surface.painting = paintingColor();
     float weave = texture2D(uNoise, mapPosition * vec2(0.012, 0.11)).r + texture2D(uNoise, mapPosition * vec2(0.11, 0.012)).r;
     surface.grain = 0.965 + 0.035 * weave;
-    surface.bristle = texture2D(uNoise, mapPosition * 0.0062).r * 0.65 + texture2D(uNoise, mapPosition * 0.026).r * 0.35;
+    // Long flat grains: the marks of a brush pulled sideways.
+    vec2 pull = vec2(mapPosition.x + mapPosition.y * 0.35, mapPosition.y - mapPosition.x * 0.35);
+    surface.bristle = texture2D(uNoise, pull * vec2(0.00011, 0.0006)).r * 0.6 + texture2D(uNoise, pull * vec2(0.0003, 0.0021)).r * 0.4;
     float lineWidth = OUTLINE_PIXELS * uPixelRatio;
     surface.line = 1.0 - smoothstep(lineWidth * 0.5, lineWidth * 0.5 + 1.2, borderPixels);
     surface.edge = 1.0 - smoothstep(0.0, 7.0 * uPixelRatio, borderPixels);

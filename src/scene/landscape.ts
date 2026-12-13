@@ -1,4 +1,4 @@
-import { AdditiveBlending, BufferAttribute, BufferGeometry, Mesh, PlaneGeometry, Points, ShaderMaterial, type Texture } from "three";
+import { AdditiveBlending, BufferAttribute, BufferGeometry, Mesh, MirroredRepeatWrapping, PlaneGeometry, Points, ShaderMaterial, type Texture } from "three";
 import { LANTERN, type LayerSettings } from "../config/sceneConfig";
 import { createRandom } from "../painting/noiseTexture";
 import type { HomeView } from "./cameraRig";
@@ -7,13 +7,14 @@ import { heightAtDepth, landscapeShare, mix, scaleAtDepth } from "./placement";
 const WINDOW_SEED = 88;
 /** Ground painted below the texture, as a share of its height, so camera moves never uncover the sky under it. */
 const GROUND_EXTENSION = 0.85;
+const SIDE_EXTENSION = 2;
 
 const LAYER_VERTEX_SHADER = /* glsl */ `
   varying vec2 vCoordinate;
   varying vec2 vWorld;
   void main() {
     // Below the texture the coordinate turns negative: that part is plain dark ground.
-    vCoordinate = vec2(uv.x, position.y + 0.5);
+    vCoordinate = position.xy + 0.5;
     vec4 world = modelMatrix * vec4(position, 1.0);
     vWorld = world.xy;
     gl_Position = projectionMatrix * viewMatrix * world;
@@ -105,6 +106,9 @@ class LandscapeLayer {
     const geometry = new PlaneGeometry(1, 1);
     if (settings.hasGround) {
       const positions = geometry.getAttribute("position");
+      // Mirrored copies on both sides fill very wide screens.
+      texture.wrapS = MirroredRepeatWrapping;
+      for (let corner = 0; corner < positions.count; corner++) positions.setX(corner, positions.getX(corner) * SIDE_EXTENSION);
       // The two last corners of a plane are the bottom ones.
       positions.setY(2, -0.5 - GROUND_EXTENSION);
       positions.setY(3, -0.5 - GROUND_EXTENSION);

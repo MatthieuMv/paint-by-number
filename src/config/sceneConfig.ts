@@ -47,8 +47,8 @@ export const STARS = {
   smallCount: 70,
   smallSize: [0.1, 0.24] as [number, number],
   /** Size of the big stars as a share of the view height. */
-  greatSize: [0.075, 0.125] as [number, number],
-  moonSize: 0.3,
+  greatSize: [0.085, 0.15] as [number, number],
+  moonSize: 0.34,
   /** Brightness of a star that has not been earned yet. */
   sleepingLight: 0.1,
 };

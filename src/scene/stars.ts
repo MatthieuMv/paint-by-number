@@ -1,5 +1,5 @@
 import gsap from "gsap";
-import { AdditiveBlending, DynamicDrawUsage, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, PlaneGeometry, ShaderMaterial, Vector3 } from "three";
+import { CustomBlending, DynamicDrawUsage, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, OneFactor, OneMinusSrcAlphaFactor, PlaneGeometry, ShaderMaterial, Vector3 } from "three";
 import { PAINTING_WIDTH } from "../config/paintingConfig";
 import { STARS } from "../config/sceneConfig";
 import { TIMING } from "../config/timingConfig";
@@ -16,7 +16,8 @@ const VERTEX_SHADER = /* glsl */ `
   attribute float starLight;
   uniform float uTime;
   varying vec2 vOffset;
-  varying vec3 vNature;
+  // Not interpolated: rounding errors would scramble the random numbers drawn from the seed.
+  flat varying vec3 vNature;
   varying float vLight;
 
   void main() {
@@ -33,10 +34,15 @@ const VERTEX_SHADER = /* glsl */ `
 const FRAGMENT_SHADER = /* glsl */ `
   precision highp float;
   varying vec2 vOffset;
-  varying vec3 vNature;
+  // Not interpolated: rounding errors would scramble the random numbers drawn from the seed.
+  flat varying vec3 vNature;
   varying float vLight;
   uniform float uTime;
   const float FULL_TURN = 6.2831853;
+
+  float hash(float value) {
+    return fract(sin(value * 12.9898) * 43758.5453);
+  }
 
   void main() {
     float radius = length(vOffset);
@@ -44,39 +50,46 @@ const FRAGMENT_SHADER = /* glsl */ `
     float angle = atan(vOffset.y, vOffset.x);
     float seed = vNature.x;
     float light = clamp(vLight, 0.0, 1.0);
-    float twinkle = 0.82 + 0.18 * sin(uTime * (1.6 + seed * 2.0) + seed * 50.0);
+    float twinkle = 0.88 + 0.12 * sin(uTime * (1.6 + seed * 2.0) + seed * 50.0);
 
-    // Dashes of paint turning around the star, ring after ring.
-    float ringPosition = radius * mix(6.5, 9.0, vNature.z);
+// Dashes of paint turning around the star. Each has its own length, place and tone.
+    float ringPosition = radius * mix(6.0, 8.0, vNature.z) + 0.22 * sin(angle * 3.0 + seed * 30.0);
     float ring = floor(ringPosition);
-    float spin = (mod(ring, 2.0) * 2.0 - 1.0) * uTime * 0.035 + ring * 0.37 + seed * 7.0;
-    float dashPosition = fract((angle / FULL_TURN + spin) * (5.0 + ring * 4.0));
-    dashPosition = abs(dashPosition * 2.0 - 1.0);
+    float spin = (mod(ring, 2.0) * 2.0 - 1.0) * uTime * 0.02 + hash(ring + seed * 91.0);
+    float dashCount = 3.0 + ring * 2.0;
+    float dashPosition = fract(angle / FULL_TURN + spin) * dashCount;
+    float chance = hash(floor(dashPosition) * 7.3 + ring * 31.7 + seed * 113.0);
+    float along = abs(fract(dashPosition) * 2.0 - 1.0);
     float across = abs(fract(ringPosition) * 2.0 - 1.0);
-    float dash = (1.0 - smoothstep(0.62, 0.9, dashPosition)) * (1.0 - smoothstep(0.5, 0.95, across));
-    float reach = mix(0.25, 1.0, light);
-    float falloff = 1.0 - smoothstep(0.15, reach, radius);
+    // Rounded ends and a thin body, like a short stroke of thick paint.
+    float dashLength = mix(0.55, 0.9, chance);
+    float dash = 1.0 - smoothstep(0.35, 0.72, across * 0.8 + pow(along / dashLength, 4.0) * 0.5);
+    dash *= step(0.14, chance) * mix(0.55, 1.0, chance);
+    float falloff = 1.0 - smoothstep(0.35, mix(0.3, 1.0, light), radius);
 
-    vec3 warm = mix(vec3(1.0, 0.86, 0.42), vec3(1.0, 0.95, 0.75), seed);
-    vec3 cool = mix(vec3(0.55, 0.78, 0.72), vec3(0.6, 0.76, 0.95), seed);
-    vec3 halo = mix(warm, cool, smoothstep(0.2, 0.75, radius));
-    float glow = pow(1.0 - radius, 3.0);
+    vec3 warm = mix(vec3(1.0, 0.76, 0.26), vec3(1.0, 0.9, 0.55), seed);
+    vec3 cool = mix(vec3(0.5, 0.74, 0.62), vec3(0.5, 0.7, 0.86), seed);
+    vec3 halo = mix(warm, cool, smoothstep(0.3, 0.85, radius + (chance - 0.5) * 0.35));
+    float glow = pow(1.0 - radius, 2.6);
     // A sleeping star is a faint dot, not a disc.
-    float core = 1.0 - smoothstep(0.07 * light, mix(0.11, 0.17, light), radius);
-    vec3 great = halo * (dash * falloff * 0.75 + glow * 0.5) * light + warm * core * mix(0.5, 1.1, light);
+    float core = 1.0 - smoothstep(0.09 * light, mix(0.11, 0.19, light), radius);
+    vec4 great = vec4(halo, 1.0) * dash * falloff * 0.82 * light;
+    great += vec4(warm * glow * 0.6, glow * 0.25) * light;
+    great = mix(great, vec4(mix(warm, vec3(1.0, 0.97, 0.82), 0.45), 1.0) * mix(0.5, 1.0, light), core * mix(0.5, 1.0, light));
 
     // The moon: a warm crescent in a wide halo.
     float disc = 1.0 - smoothstep(0.235, 0.25, radius);
     float bite = 1.0 - smoothstep(0.185, 0.205, length(vOffset - vec2(0.085, 0.055)));
     float crescent = disc * (1.0 - bite);
-    float moonDash = dash * falloff * smoothstep(0.22, 0.3, radius);
-    vec3 moon = mix(vec3(0.98, 0.9, 0.5), vec3(0.55, 0.76, 0.72), smoothstep(0.3, 0.85, radius)) * moonDash * 0.62;
-    moon += vec3(1.0, 0.68, 0.2) * crescent * 1.05 + vec3(0.95, 0.88, 0.5) * disc * bite * 0.42 + vec3(1.0, 0.85, 0.5) * glow * 0.42;
+    vec3 moonHalo = mix(vec3(0.97, 0.86, 0.4), vec3(0.5, 0.72, 0.62), smoothstep(0.35, 0.9, radius + (chance - 0.5) * 0.3));
+    vec4 moon = vec4(moonHalo, 1.0) * dash * falloff * 0.8 + vec4(vec3(1.0, 0.82, 0.42) * glow * 0.55, glow * 0.3);
+    moon = mix(moon, vec4(0.95, 0.86, 0.46, 1.0), disc * bite * 0.8);
+    moon = mix(moon, vec4(0.98, 0.66, 0.16, 1.0), crescent);
 
-    vec3 small = vec3(0.86, 0.92, 1.0) * pow(1.0 - radius, 2.5) * light;
-    vec3 color = mix(small, great, vNature.y);
-    color = mix(color, moon * mix(0.45, 1.0, light), vNature.z);
-    gl_FragColor = vec4(color * twinkle, 1.0);
+    vec4 small = vec4(vec3(0.86, 0.92, 1.0) * pow(1.0 - radius, 2.5) * light, 0.0);
+    vec4 color = mix(small, great, vNature.y);
+    color = mix(color, moon * mix(0.5, 1.0, light), vNature.z);
+    gl_FragColor = color * twinkle;
   }
 `;
 
@@ -120,7 +133,10 @@ export class Stars {
       vertexShader: VERTEX_SHADER,
       fragmentShader: FRAGMENT_SHADER,
       uniforms: { uTime: { value: 0 } },
-      blending: AdditiveBlending,
+      // Between glow and opaque paint: the strokes keep their yellow over the blue sky.
+      blending: CustomBlending,
+      blendSrc: OneFactor,
+      blendDst: OneMinusSrcAlphaFactor,
       transparent: true,
       depthWrite: false,
     });

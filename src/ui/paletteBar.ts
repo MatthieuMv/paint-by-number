@@ -14,6 +14,7 @@ export class PaletteBar {
   readonly element = createElement("div", "palette is-hidden");
   private readonly track = createElement("div", "palette-track");
   private readonly swatches: Swatch[];
+  private selected: number | null = null;
 
   constructor(colors: readonly string[], onSelect: (color: number) => void) {
     this.track.setAttribute("role", "toolbar");
@@ -22,7 +23,9 @@ export class PaletteBar {
     this.element.append(this.track);
     // A mouse wheel only moves up and down: use it to browse the colors.
     this.track.addEventListener("wheel", (event) => this.track.scrollBy({ left: event.deltaY + event.deltaX }), { passive: true });
-    new ResizeObserver(() => this.checkFit()).observe(this.track);
+    new ResizeObserver(() => this.settle()).observe(this.element);
+    // Pots change the length of the tray when they grow, shrink or leave.
+    this.track.addEventListener("transitionend", (event) => event.propertyName === "width" && this.settle());
   }
 
   private createSwatch(color: string, index: number, onSelect: (color: number) => void): Swatch {
@@ -46,12 +49,12 @@ export class PaletteBar {
   }
 
   select(color: number | null): void {
+    this.selected = color;
     this.swatches.forEach(({ button }, index) => {
       button.classList.toggle("is-selected", index === color);
       button.setAttribute("aria-pressed", String(index === color));
     });
-    // Wait for the swatch to take its new width before centering it.
-    if (color !== null) window.setTimeout(() => this.center(color), 60);
+    if (color !== null) this.center(color);
   }
 
   setProgress(color: number, progress: number): void {
@@ -94,9 +97,13 @@ export class PaletteBar {
     gsap.fromTo(paint, { scale: 1.26 }, { keyframes: [{ scale: 1.62, duration: 0.16 }, { scale: 1.2, duration: 0.5, ease: "elastic.out(1.2, 0.45)" }, { scale: 0, duration: 0.25, delay: 0.1, ease: "back.in(2)" }] });
     window.setTimeout(() => {
       if (button.classList.contains("is-finished")) button.classList.add("is-gone");
-      window.setTimeout(() => this.checkFit(), 520);
     }, GONE_DELAY);
     return { x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 };
+  }
+
+  private settle(): void {
+    this.checkFit();
+    if (this.selected !== null) this.center(this.selected);
   }
 
   private center(color: number): void {
