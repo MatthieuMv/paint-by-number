@@ -18,11 +18,21 @@ const study = {
   finale: "music/dulcimer-innsbruck-dance",
   finaleDuration: 2800,
   async prepare(scene, format, load) {
-    const art = await load("../vine-" + format + ".webp")
-    scene.paint = vineyard(scene.querySelector("canvas"), format, art)
-    placeEasel(scene, "box")
+    const [ground, painted] = await Promise.all([
+      load("../vine-" + format + ".webp"),
+      load("../../easels/painted/box-" + format + ".webp"),
+    ])
+    const canvas = scene.querySelector("canvas")
+    let render, showingBox
+    scene.paint = position => {
+      const withBox = boxToggle.checked && scene.parentElement.dataset.mode !== "empty"
+      if (showingBox !== withBox) {
+        showingBox = withBox
+        render = vineyard(canvas, format, ground, withBox ? painted : null)
+      }
+      render(position)
+    }
   },
 }
-document.getElementById("easel-toggle").onchange = event => {
-  document.body.toggleAttribute("data-bare", !event.target.checked)
-}
+const boxToggle = document.getElementById("easel-toggle")
+boxToggle.onchange = () => show(+step.value)

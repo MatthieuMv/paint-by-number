@@ -63,10 +63,10 @@ function glide(context, phone, fraction) {
   context.restore()
 }
 
-function vineyard(canvas, format, art) {
+function vineyard(canvas, format, groundArt, painted) {
   const phone = format === "phone"
-  const width = canvas.width = art.naturalWidth
-  const height = canvas.height = art.naturalHeight
+  const width = canvas.width = groundArt.naturalWidth
+  const height = canvas.height = groundArt.naturalHeight
   const display = canvas.getContext("2d")
   function surface() {
     const layer = document.createElement("canvas")
@@ -74,12 +74,27 @@ function vineyard(canvas, format, art) {
     layer.height = height
     return layer.getContext("2d", { willReadFrequently: true })
   }
+  // Keep the coordinates of the original motion study for both editions.
+  let art = groundArt
+  if (painted) {
+    const plate = surface()
+    plate.drawImage(painted, 0, 0, width, height)
+    art = plate.canvas
+  }
   const wall = surface()
   const settled = surface()
   const mask = surface()
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path")
   const wallSample = phone ? [230, 521, 505, 632] : [660, 152, 404, 627]
-  wall.drawImage(art, ...wallSample, 0, 0, width, height)
+  wall.drawImage(groundArt, ...wallSample, 0, 0, width, height)
+  const loose = new Path2D(phone
+    ? "M476 1471 Q569 1464 599 1558 L562 1622 Q681 1648 649 1718 L457 1722 L513 1599 Z"
+    : "M391 825 Q457 779 555 848 L541 877 H366 Z")
+  if (painted) {
+    loose.moveTo(phone ? 389 : 669, phone ? 1710 : 910)
+    if (phone) loose.ellipse(327, 1710, 62, 40, .1, 0, Math.PI * 2)
+    else loose.ellipse(625, 910, 44, 26, 0, 0, Math.PI * 2)
+  }
   // The box stands on the near stone from the outset. The two later
   // strokes extend the sill towards the basket and the copper jug.
   const ledge = surface()
@@ -93,7 +108,31 @@ function vineyard(canvas, format, art) {
   ledge.fillRect(0, edge, width, height - edge)
   ledge.globalCompositeOperation = "source-in"
   ledge.drawImage(art, 0, 0)
+  if (painted) {
+    ledge.globalCompositeOperation = "destination-out"
+    ledge.filter = "blur(9px)"
+    ledge.fill(loose)
+    ledge.fillRect(0, edge - 40, phone ? 280 : 610, height - edge + 80)
+  }
   wall.drawImage(ledge.canvas, 0, 0)
+  if (painted) {
+    // Set the box, its cast shadow and the two lid supports in the opening.
+    // The small grapes at the foot of the box arrive later with the fruit.
+    wall.save()
+    wall.scale(width / painted.width, height / painted.height)
+    // Continue the dark front of the box and the stone under the loose fruit.
+    if (phone) wall.drawImage(painted, 177, 754, 33, 56, 117, 754, 62, 56)
+    else wall.drawImage(painted, 606, 778, 74, 59, 530, 778, 76, 59)
+    wall.clip(new Path2D(phone
+      ? "M61 179 Q60 141 75 144 Q89 142 87 179 Z M293 179 L291 146 Q313 133 318 179 Z M71 618 H286 L295 685 L322 677 L311 694 L346 687 L346 695 L311 707 L329 725 V776 L175 790 L163 767 L119 765 L115 730 L79 686 Z"
+      : "M572 127 L576 91 Q584 75 605 86 V127 Z M838 125 L839 83 Q864 76 867 97 L872 125 Z M551 657 H932 V704 L1019 687 L1019 699 L981 711 L1046 704 V713 L948 735 L956 755 L958 820 L590 825 L570 790 L548 786 L533 732 L550 705 Z"))
+    wall.drawImage(painted, 0, 0)
+    wall.restore()
+  }
+  // The smaller basket in the new upright composition leaves room for
+  // a bunch of gold grapes over the rim and a leaf below the paint box.
+  const harvest = new Path2D("M67 1545 Q161 1524 180 1644 L165 1687 L119 1651 Z")
+  const leaf = new Path2D("M79 1640 L197 1619 L291 1670 L268 1764 L183 1820 L88 1767 Z")
   const bird = phone ? [619, 198, 29, 23] : [1453, 306, 21, 21]
   const jug = new Path2D(phone
     ? "M560 1547 Q562 1471 623 1424 Q644 1320 566 1270 L612 1263 L651 1301 L627 1250 L664 1198 L691 1171 L746 1226 C848 1186 864 1316 802 1412 Q886 1557 794 1632 L804 1677 L602 1686 Z"
@@ -112,6 +151,9 @@ function vineyard(canvas, format, art) {
     layer.drawImage(art, ...sample, ...target)
     return layer.canvas
   }
+  const basketBehindGrapes = phone && painted
+    ? ground(harvest, [0, 1658, 92, 63], [47, 1508, 162, 193], 8)
+    : null
   const skyBehindGrapes = phone ? null : ground(bunch, [346, 290, 98, 102], [187, 164, 196, 241], 10)
   const hillBehindJug = phone ? null : ground(jug, [1189, 430, 161, 397], [1301, 396, 344, 500], 9)
   const emptySky = surface()
@@ -122,9 +164,6 @@ function vineyard(canvas, format, art) {
   emptySky.filter = "none"
   emptySky.globalCompositeOperation = "source-in"
   emptySky.drawImage(art, phone ? -53 : -48, 0)
-  const loose = new Path2D(phone
-    ? "M476 1471 Q569 1464 599 1558 L562 1622 Q681 1648 649 1718 L457 1722 L513 1599 Z"
-    : "M391 825 Q457 779 555 848 L541 877 H366 Z")
   let completed = -1
 
   function stroke(mark, thickness, amount, blur = 6) {
@@ -185,7 +224,7 @@ function vineyard(canvas, format, art) {
           if (!phone) stroke("M377 120 L451 252", 166, progress, 9)
           break
         case 12:
-          if (phone) stroke("M191 1650 L-4 1668", 146, progress)
+          if (phone) stroke(painted ? "M240 1680 L140 1740" : "M191 1650 L-4 1668", 146, progress)
           else stroke("M1239 817 L1359 801", 100, progress)
           break
         case 13:
@@ -199,7 +238,7 @@ function vineyard(canvas, format, art) {
           if (!phone) stroke("M1260 48 L1383 188", 158, progress)
           break
         case 17:
-          if (phone) stroke("M367 1494 L431 1655", 97, progress)
+          if (phone) stroke(painted ? "M101 1550 L151 1666" : "M367 1494 L431 1655", 106, progress)
           else stroke("M140 692 L342 712", 103, progress)
           break
         case 18:
@@ -212,6 +251,7 @@ function vineyard(canvas, format, art) {
           if (!phone) stroke("M1605 439 L1530 747", 232, progress, 12)
           break
         case 21:
+          if (painted) stroke(phone ? "M352 1715 L282 1700" : "M642 910 L604 909", 94, progress)
           if (phone) stroke("M580 1686 L483 1707", 108, progress)
           else stroke("M1559 815 L1677 699", 191, progress)
           break
@@ -219,6 +259,8 @@ function vineyard(canvas, format, art) {
       // Reserve the two largest foreground silhouettes for the last quarter.
       mask.globalCompositeOperation = "destination-out"
       mask.filter = "blur(3px)"
+      if (phone && painted && step < 12) mask.fill(leaf)
+      if (phone && painted && step < 17) mask.fill(harvest)
       if (phone && step < 20) mask.fill(jug)
       if (phone && step < 22) mask.fill(bunch)
       if (step < 21) {
@@ -245,6 +287,12 @@ function vineyard(canvas, format, art) {
     mask.restore()
     context.save()
     context.globalAlpha = easeVintage(fraction * 4)
+    if (basketBehindGrapes && step === 6) {
+      context.save()
+      context.globalAlpha = progress
+      context.drawImage(basketBehindGrapes, 0, 0)
+      context.restore()
+    }
     context.drawImage(mask.canvas, 0, 0)
     context.restore()
     if (step === 23 && fraction < 1) glide(context, phone, fraction)

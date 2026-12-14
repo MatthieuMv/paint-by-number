@@ -2,7 +2,7 @@
 
 [Play the motion study](index.html) · [Four moments](study.jpg) · [Compare the easels](../../easels/index.html) · [Three original settings](../index.html)
 
-The user chose C. A vine opens a view of the hillside where the fruit grew. An open paint box supports the work on the near edge of the stone sill. The oak lid slides up on two rails, leaving a glimpse of the grapes between them. The little brush cup picks up the copper of the ewer. Switch **Box easel** off to compare the same view with the painting alone.
+The user chose C. A vine opens a view of the hillside where the fruit grew. An open paint box supports the work on the near edge of the stone sill. The raised lid braces the panel. Two brushes rest on the lip and the catch picks up the copper of the ewer. Switch **Box easel** off to see the original vineyard study.
 
 Choose **Sound** and **Play** to follow a whole cut. Step forward with the right arrow. **Controls** marks the buttons and palette. **Scene only** shows where the setting continues behind the panel. **Finished** holds the portrait in place as the garden grows.
 
@@ -21,4 +21,4 @@ The [sequence](study.js) groups 23 arrivals by completed color. The [drawing](vi
 
 The study keeps the existing dulcimer arrangement of *Innsbruck, ich muss dich lassen*. With the first leaf, quiet rustling replaces the old cellar ambience. The dance begins as the swallow crosses. The bird has no sound effect.
 
-The 41 numbered panels are game captures in palette order. The completed panel is the existing [portrait](../../../public/paintings/autumn/thumbnail.webp). The [phone](../vine-phone.webp) and [wide](../vine-wide.webp) paintings come from concept C. See the [credits](../../../CREDITS.md) for sources. The scene and easel are under review outside the game. The playable level still uses the harvest giant.
+The 41 numbered panels are game captures in palette order. The completed panel is the existing [portrait](../../../public/paintings/autumn/thumbnail.webp). The new [phone](../../easels/painted/box-phone.webp) and [wide](../../easels/painted/box-wide.webp) compositions include the box in the still life. **Scene only** uses the original [phone](../vine-phone.webp) and [wide](../vine-wide.webp) paintings from concept C. See the [credits](../../../CREDITS.md) for sources. The scene and easel are under review outside the game. The playable level still uses the harvest giant.
