@@ -24,6 +24,7 @@ THUMBNAIL_WIDTH = 920
 # Larger pictures cost download time and memory that no phone screen can show.
 LARGEST_WIDTH = 3072
 LARGEST_HEIGHT = 3072
+PAINTING_QUALITY = 84
 # One pixel of distance is stored as this many levels, which keeps the outlines smooth when zoomed in.
 BORDER_DISTANCE_SCALE = 8
 # Coarser steps compress far better, and the shader interpolates between pixels anyway.
@@ -100,7 +101,10 @@ def main() -> None:
     if arguments.cut:
         return
 
-    for name, width, quality in (("painting", min(painting.width, LARGEST_WIDTH, round(LARGEST_HEIGHT * painting.width / painting.height)), 84), ("thumbnail", THUMBNAIL_WIDTH, 78)):
+    # A grain as fine as gold leaf makes a heavy file: such a painting may ask for a lower quality.
+    painting_quality = settings.get("quality", PAINTING_QUALITY)
+    largest = min(painting.width, LARGEST_WIDTH, round(LARGEST_HEIGHT * painting.width / painting.height))
+    for name, width, quality in (("painting", largest, painting_quality), ("thumbnail", THUMBNAIL_WIDTH, 78)):
         size = (width, round(width * painting.height / painting.width))
         picture = painting if size == painting.size else painting.resize(size, Image.LANCZOS)
         picture.save(output / f"{name}.webp", quality=quality, method=6)
