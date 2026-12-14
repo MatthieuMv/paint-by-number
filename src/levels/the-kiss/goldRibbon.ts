@@ -37,6 +37,7 @@ const FRAGMENT_SHADER = /* glsl */ `
   varying float vStart;
   uniform float uPresence;
   uniform float uRooted;
+  uniform float uBlaze;
   ${GOLD_LIGHT}
 
   void main() {
@@ -66,7 +67,7 @@ const FRAGMENT_SHADER = /* glsl */ `
       float since = laying - vStart - leaf.y * 0.07;
       float laid = smoothstep(0.0, 0.015, since);
       if (shape * laid < 0.004) discard;
-      vec3 color = goldLeaf(vPlace, leaf, 1.5 * exp(-since * 13.0) * step(uPresence, 0.999));
+      vec3 color = goldLeaf(vPlace, leaf, 1.5 * exp(-since * 13.0) * step(uPresence, 0.999) + uBlaze * (0.22 + 0.30 * leaf.x));
 
       // Two leaves overlap, or leave a crack with the red ground in it.
       vec2 inCell = vec2(fract(along), fract(up));
@@ -90,8 +91,8 @@ export class GoldRibbon {
   readonly gold: Mesh<BufferGeometry, ShaderMaterial>;
   private readonly presence: IUniform<number> = { value: 0 };
 
-  /** Every branch shares one value: how much of the meadow is there. */
-  constructor(light: GoldLight, rooted: IUniform<number>) {
+  /** Every branch shares one value: how much of the meadow is there. `blaze` is light that a branch keeps at any angle. */
+  constructor(light: GoldLight, rooted: IUniform<number>, blaze = 0) {
     const create = (isContour: boolean): Mesh<BufferGeometry, ShaderMaterial> =>
       new Mesh(
         new BufferGeometry(),
@@ -99,7 +100,7 @@ export class GoldRibbon {
           vertexShader: VERTEX_SHADER,
           fragmentShader: FRAGMENT_SHADER,
           defines: { LEAF: LEAF.toFixed(3), ROOT_HEIGHT: `(${ROOT_HEIGHT.toFixed(2)})`, ...(isContour ? { CONTOUR: true } : {}) },
-          uniforms: { ...light.uniforms, uPresence: this.presence, uRooted: rooted },
+          uniforms: { ...light.uniforms, uPresence: this.presence, uRooted: rooted, uBlaze: { value: blaze } },
           transparent: true,
           depthWrite: false,
           side: DoubleSide,

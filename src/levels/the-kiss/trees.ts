@@ -23,7 +23,7 @@ export class Trees implements SceneModule {
 
   constructor(light: GoldLight) {
     const names = Object.keys(GILDING_SECONDS) as BranchName[];
-    this.branches = Object.fromEntries(names.map((name) => [name, new GoldRibbon(light, this.root)])) as Record<BranchName, GoldRibbon>;
+    this.branches = Object.fromEntries(names.map((name) => [name, new GoldRibbon(light, this.root, name === "kiss" ? 1 : 0)])) as Record<BranchName, GoldRibbon>;
     this.elements = Object.fromEntries(
       names.map((name) => [name, { entrance: new Entrance(GILDING_SECONDS[name], "none"), destination: () => this.middleOf(name) }]),
     ) as Record<BranchName, SceneElement>;

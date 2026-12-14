@@ -1,4 +1,4 @@
-import { MirroredRepeatWrapping, RepeatWrapping, type IUniform, type Texture } from "three";
+import { RepeatWrapping, type IUniform, type Texture } from "three";
 import type { HomeView } from "../../scene/cameraRig";
 import type { SceneMoment } from "../../scene/sceneModule";
 
@@ -49,10 +49,6 @@ export class GoldLight {
     this.uniforms.uFeast.value = this.waveStart === undefined ? 0 : Math.min((time - this.waveStart) / FEAST_SECONDS, 1);
     this.uniforms.uWave.value[2] = this.waveStart === undefined ? WAVE_START : Math.min(WAVE_START + (time - this.waveStart) * WAVE_SPEED, WAVE_END);
   }
-}
-
-export function repeatInMirror(texture: Texture): void {
-  texture.wrapS = texture.wrapT = MirroredRepeatWrapping;
 }
 
 /** Keeps the place in painting units for the light. */
@@ -114,7 +110,7 @@ export const GOLD_LIGHT = /* glsl */ `
     float glint = exp(-square / 0.0045);
     float light = 0.13 + 0.16 * leaf.x + 0.34 * crease.b * (0.4 + sheen) + 0.40 * sheen + 0.62 * glint;
     light += uFeast * (0.02 + 0.16 * leaf.y * crease.b);
-    light += (extra + waveAt(place)) * (0.35 + 0.75 * crease.b);
+    light += (extra + 1.5 * waveAt(place)) * (0.35 + 0.75 * crease.b);
     // Leaves are never from the same book: redder, or greener.
     return goldRamp(light) * mix(vec3(1.03, 0.94, 0.84), vec3(0.95, 1.0, 0.92), leaf.y);
   }
