@@ -6,6 +6,7 @@ import { PaperSky, type SkyInks } from "../../scene/modules/paperSky";
 import { Plovers } from "../../scene/modules/plovers";
 import { Scenery, type SceneryPiece } from "../../scene/modules/scenery";
 import type { SceneBuilder, SceneElement, SceneTools } from "../../scene/sceneModule";
+import { ELEMENT_ORDER } from "./elements";
 
 const SKY: SkyInks = { bareHigh: "#faeed2", bareLow: "#f6d6b0", high: "#2c6796", middle: "#84b4c2", glow: "#f0bc8c" };
 const WATER: BayInks = { bare: "#dedcc6", water: ["#96c0be", "#6098ac", "#346c96", "#1e4876"], darkLine: "#1a3c68", paleLine: "#c4ded8" };
@@ -47,15 +48,6 @@ const PIECES: Record<PieceName, SceneryPiece> = {
   pilgrims: { texture: "pilgrims.webp", depth: 0.9, portrait: { x: 1.3, y: -9.4, height: 2.1 }, landscape: { x: 2.8, y: -6, height: 2.4 }, comesFrom: "right", seconds: 3.4, hasShadow: true },
 };
 
-/**
- * What each color brings, in this order. Both cuts end with the same scene, and the larger palette has 20 colors.
- * People, the view and the tea house take turns, so no two colors in a row feel the same.
- */
-export const WAVE_ORDER = [
-  "sky", "boy", "fuji", "mother", "curtain", "lady", "bay", "plovers", "waves", "waitress",
-  "shore", "master", "ship", "apprentice", "sign", "pilgrims", "boat", "amazedMan", "bell", "restingLadies",
-] as const; // prettier-ignore
-
 /** The balcony of a tea house by the sea, where people from other prints come to look at the painting. */
 export async function loadWaveScene(tools: SceneTools): Promise<SceneBuilder> {
   const load = (names: string[]): Promise<Texture[]> => Promise.all(names.map((name) => tools.loadTexture(name)));
@@ -75,10 +67,10 @@ export async function loadWaveScene(tools: SceneTools): Promise<SceneBuilder> {
       spread: { portrait: 1.9, landscape: 1.7 },
       size: { portrait: 0.5, landscape: 0.45 },
     });
-    const elements: Record<(typeof WAVE_ORDER)[number], SceneElement> = { ...scenery.elements, sky, bay, plovers, waves: bay.waves, curtain: balcony.curtain };
+    const elements: Record<(typeof ELEMENT_ORDER)[number], SceneElement> = { ...scenery.elements, sky, bay, plovers, waves: bay.waves, curtain: balcony.curtain };
     return {
       modules: [sky, bay, balcony, scenery, new HangingSheet(paintingHeight, clip!, tools.noise, BALCONY.beam), plovers],
-      elements: WAVE_ORDER.map((name) => elements[name]),
+      elements: ELEMENT_ORDER.map((name) => elements[name]),
       finale: [scenery.joy],
     };
   };

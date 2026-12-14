@@ -8,12 +8,15 @@ Source and license of every asset in the game.
 | --- | --- | --- |
 | Vincent van Gogh, *The Starry Night* (June 1889) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_Starry_Night.jpg) | Public domain (the artist died in 1890) |
 | Katsushika Hokusai, *Under the Wave off Kanagawa*, known as *The Great Wave* (about 1830–32) | [The Metropolitan Museum of Art, JP1847](https://www.metmuseum.org/art/collection/search/45434), through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg) | Public domain (the artist died in 1849), open access |
+| Johannes Vermeer, *Girl with a Pearl Earring* (about 1665) | Mauritshuis, The Hague, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg) (`1665_Girl_with_a_Pearl_Earring.jpg`) | Public domain (the artist died in 1675) |
 
-The icon of the game is made from another painting by `tools/pipeline/build_icon.py`: Johannes Vermeer, *Girl with a Pearl Earring* (about 1665), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg), public domain (the artist died in 1675).
+The icon of the game is made from *Girl with a Pearl Earring* by `tools/pipeline/build_icon.py`.
+
+The website of the Mauritshuis asks for non-commercial use of the photos that it offers for download. The files here come from Wikimedia Commons, which marks them as public domain: a faithful photo of a painting in the public domain gets no new right in the European Union (directive 2019/790, article 14).
 
 The `cosy` and `detailed` folders (`regions.png`, `regions.json`, `palette.json`), `flow.png`, `thumbnail.webp` and `painting.webp` are computed from these images by `tools/pipeline/build_painting.py`.
 
-The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain).
+The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain). The one of *Girl with a Pearl Earring* is from Marcel Proust's letter to Jean-Louis Vaudoyer, May 1921 (the author died in 1922, public domain), as transcribed in the [catalog of the sale of the letter](https://www.aguttes.com/en/lot/102888/12607518-proust-marcel-1871-1922-lettre-autographe-signee-adressee-a).
 
 ## Scenery
 
@@ -27,6 +30,16 @@ Around The Great Wave, the sky, the water, the floor, the rail, the roof, the cl
 | Waitress, resting ladies, curtain, sign | *Yoshida on the Tōkaidō* | DP141007 |
 | Mount Fuji, shore, rowing boat, waves at the balcony | *Tago Bay near Ejiri on the Tōkaidō* | DP141037 |
 | Cargo ship | *At Sea off Kazusa* | DP141056 |
+
+Around *Girl with a Pearl Earring*, the dark room, its light, the shutters, the pearls, the letter, the glass ball, the dust and the swifts are original, made by code in `src/levels/girl-with-a-pearl-earring/` and `tools/pipeline/scenes/girl_with_a_pearl_earring.py`. Everything else is cut out of five other paintings by Johannes Vermeer by the same script:
+
+| Piece | Painting | Source | License |
+| --- | --- | --- | --- |
+| Town, river, sky, barge, two women, and the picture in the glass ball | *View of Delft* (about 1660–61) | Mauritshuis, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg) | Public domain |
+| Bread basket, rolls, blue jug, pot, blue cloth, plaster of the wall | *The Milkmaid* (about 1660) | [Rijksmuseum, SK-A-2344](https://www.rijksmuseum.nl/en/collection/SK-A-2344) | Public domain |
+| Pitcher, jewelry box, map, carpet, window | *Young Woman with a Water Pitcher* (about 1662) | [The Metropolitan Museum of Art, 89.15.21](https://www.metmuseum.org/art/collection/search/437881) | CC0, open access |
+| White jug, fruit and cloth | *A Maid Asleep* (about 1656–57) | [The Metropolitan Museum of Art, 14.40.611](https://www.metmuseum.org/art/collection/search/437878) | CC0, open access |
+| Curtain, blue ribbon | *Allegory of the Catholic Faith* (about 1670–72) | [The Metropolitan Museum of Art, 32.100.18](https://www.metmuseum.org/art/collection/search/437877) | CC0, open access |
 
 ## Music
 
@@ -47,9 +60,19 @@ Musopen asks to be credited and that its recordings are not sold on their own.
 | *Sakura Sakura*, traditional Japanese song, for shakuhachi and koto, finished painting | Arranged and rendered by `tools/pipeline/build_wave_audio.py` | Public-domain melody, original rendering |
 | Koto pieces for the title and for painting | Written for the game and rendered by the same script | Original |
 
+### Girl with a Pearl Earring
+
+| Track | Source | License |
+| --- | --- | --- |
+| *Doen Daphne d'over schoone maeght*, for lute, title and painting | Themes printed by Jacob van Eyck in *Der Fluyten Lust-hof* (Amsterdam, 1644–1649), arranged and rendered by `tools/pipeline/build_lute_audio.py` | Public-domain melody, original arrangement and rendering |
+| *Wat zal men op den avond doen*, for lute, in the middle of the painting music | The same | The same |
+| *Engels Nachtegaeltje*, for lute, finished painting | The same | The same |
+
+The notes of the three tunes were read from the editions on [flutetunes.com](https://www.flutetunes.com/tunes.php?id=4873). The arrangement and the sound are ours: nothing else of these editions is in the game.
+
 ## Sounds
 
-Every sound effect, the night ambience (wind) and the surf are synthesized by `tools/pipeline/build_audio.py` and `build_wave_audio.py`. No samples are used.
+Every sound effect, the night ambience (wind), the surf and the quiet room are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py` and `build_lute_audio.py`. No samples are used.
 
 ## Fonts
 

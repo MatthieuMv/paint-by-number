@@ -1,5 +1,6 @@
 import type { Language } from "../i18n/language";
 import type { Level, MovementTexts, PaintingCard } from "./level";
+import { girlWithAPearlEarringCard } from "./girl-with-a-pearl-earring/card";
 import { greatWaveCard } from "./great-wave/card";
 import { starryNightCard } from "./starry-night/card";
 
@@ -18,6 +19,19 @@ export interface Movement {
 
 /** Every art movement of the game, in the order of the wall. */
 export const MOVEMENTS: readonly [Movement, ...Movement[]] = [
+  {
+    identifier: "baroque",
+    texts: {
+      en: { name: "Baroque", dates: "1600 – 1750" },
+      fr: { name: "Baroque", dates: "1600 – 1750" },
+    },
+    paintings: [
+      {
+        card: girlWithAPearlEarringCard,
+        loadLevel: async () => (await import("./girl-with-a-pearl-earring/level")).girlWithAPearlEarring,
+      },
+    ],
+  },
   {
     identifier: "post-impressionism",
     texts: {

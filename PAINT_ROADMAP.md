@@ -59,7 +59,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| La Jeune Fille à la perle | Johannes Vermeer | `todo` | Needed before the release: she is the icon of the game |
+| La Jeune Fille à la perle | Johannes Vermeer | `implemented` | She is also the icon of the game |
 | La Laitière | Johannes Vermeer | `todo` | |
 | Le Tricheur à l'as de carreau | Georges de La Tour | `todo` | |
 | Le Triomphe de la Divine Providence | Pierre de Cortone | `license to verify` | Ceiling of the Palazzo Barberini, a public museum in Rome (Italian rule) |

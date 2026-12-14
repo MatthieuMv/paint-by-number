@@ -12,7 +12,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - Caddy already proxies `https://test.moinvaziri.fr` to port 3000, so that host is used for phone tests.
 - Android test builds are made on the VPS and installed with adb through Tailscale (`bun run deploy:android`, see `README.md`). Each phone is paired once; its port changes, so the command scans for it. The Capacitor CLI runs with bun, so Node.js is not needed. Capacitor stays on version 8 like the plugins. The app id is `com.allegory.paintbynumber`; it cannot change once published on Google Play.
 - A painted region first shows its flat palette color, then dries into the real brush strokes of the painting.
-- The scene starts almost empty, and each finished color brings something new into it (play test feedback: one star or one wave per color was repetitive). Both cuts end with the same scene. Its elements are listed in order in `src/levels/<name>/scene.ts` and shared out between the colors by `src/scene/unfolding.ts`, so a smaller palette brings more per color. A unit test checks that no color is left without one.
+- The scene starts almost empty, and each finished color brings something new into it (play test feedback: one star or one wave per color was repetitive). Both cuts end with the same scene. Its elements are listed in order in `src/levels/<name>/elements.ts` and shared out between the colors by `src/scene/unfolding.ts`, so a smaller palette brings more per color. A unit test checks that no color is left without one.
 - No color is selected on a new painting (play test feedback). A tap on the canvas then shows which pot it needs, and the first pot nods when nothing happens.
 - The camera never moves on to the next region by itself (removed on user request). Tapping the selected color again shows one. It does not pull back when a color is finished either (play test feedback): the scene changes without interrupting the player. A round trip (out to the star, then back to the same spot) was play tested too: nice the first times, annoying once repeated. Do not bring it back.
 - Press and hold, then drag, paints every matching region under the finger.
@@ -33,6 +33,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - `AdaptiveResolution` counts slow frames instead of averaging them, so one hiccup no longer lowers the sharpness, and it tries a sharper picture again after a calm moment.
 - A level builds its scene from modules (`src/scene/modules/`, contract in `src/scene/sceneModule.ts`). Modules expose elements: an `Entrance` (from absent to in place) and the point the reward flies to. The stage knows nothing about stars or easels.
 - `bun tests/visual/references.ts save|compare` compares a painting with earlier pictures, pixel by pixel. Run it around every change to a shared module.
+- `bun run check:painting <name>` says yes or no to a painting, and `bun run pictures <name>` puts pictures of it on one sheet. Unit tests read the catalog, so a new painting is tested without changing them.
 - The game opens on a wall of art movements (user request), never directly on a painting. `src/core/exhibition.ts` knows where the player is: the wall, or a painting of a movement. `Game` only knows one painting.
 - Only one painting is alive at a time. Changing it no longer reloads the page, which would break a swipe: each visit has a new canvas, and `Game.dispose` gives the graphics context, the music and the listeners of the old one back. Anything new that listens to the window must use its signal. The painting stays alive, but stops drawing, while the player is at the wall, so coming back to it is instant.
 - A scene starts to load when its page has come to rest, not during the swipe. Until then, the page shows the finished painting exactly where the canvas will be (`src/scene/titleView.ts`), and it dissolves into the canvas.
@@ -48,6 +49,10 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - Flat things in the scene are drawn in the order of their depth (`drawInDepthOrder`): sorting by distance fails when the camera turns.
 - Region maps accept retouches by hand (`retouches` in the painting settings), for what the eye understands and the colors do not say: the wave and the sky of Hokusai are the same bare paper.
 - The koto, the shakuhachi and the surf are synthesized. They were made darker after measuring them: high sounds get tiring.
+- Girl with a Pearl Earring takes place in a closed room that works like a camera obscura: the View of Delft appears upside down on the wall, and the shutters open when the painting is finished. Outside everything moves, inside nothing does, and her face never moves: only her scarf does, and the points of light on the pearl and in the eyes.
+- Her dark background is cut into long folds with colors of their own (`areas` in the painting settings): the real paint is one color full of cracks. The real painting shows once a region is filled.
+- A standing tablet counts as a phone for a tall canvas (`roomPlaces.ts` of this level): things stay above and below it.
+- The lute is computed string by string. Its tunes were printed by Jacob van Eyck in Vermeer's youth.
 
 ## Known issues
 
@@ -56,3 +61,5 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - The sound was checked by measurement (levels, pitch, crossfades), not by ear.
 - The French closing quote (letter 638 to Theo) was not checked word for word against the published transcription.
 - iOS asks for motion permission on the first tap. Refusing it only disables the tilt effect.
+- Girl with a Pearl Earring: the frame rate was not measured on a phone, and nobody has heard the lute yet.
+- The website of the Mauritshuis asks for non-commercial use of its photos. The files of the game come from Wikimedia Commons, which marks them as public domain (see `CREDITS.md`).
