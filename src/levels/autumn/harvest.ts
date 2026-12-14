@@ -53,8 +53,8 @@ export const GIANT: readonly Fruit[] = [
   { element: "crown", picture: "ear_long", phone: { on: [51.5, -0.5, 18], turn: 1.4 }, wide: { on: [51.5, -0.5, 18], turn: 1.4 }, motion: "dart", support: "crown", delay: 0.4 },
   { element: "crown", picture: "ear_high", phone: native, wide: native, motion: "dart", support: "crown", hangs: true, delay: 0.5 },
   { element: "crown", picture: "ear_left", phone: native, wide: native, motion: "dart", support: "crown", hangs: true, delay: 0.6 },
-  { element: "crown", picture: "ear_low", phone: native, wide: native, motion: "dart", support: "crown", delay: 0.7 },
-  { element: "crown", picture: "ear_long", phone: native, wide: native, motion: "dart", support: "crown", hangs: true, delay: 0.8 },
+  { element: "eyebrows", picture: "ear_low", phone: native, wide: native, motion: "dart", support: "crown", delay: 0.7 },
+  { element: "eyebrows", picture: "ear_long", phone: native, wide: native, motion: "dart", support: "crown", hangs: true, delay: 0.8 },
 
   { element: "blackGrapes", picture: "black_grapes", phone: { on: [64.2, 28, 20], turn: 0.5 }, wide: { on: [64.2, 28, 20], turn: 0.5 }, support: "crown" },
   { element: "blackGrapes", picture: "black_grapes", phone: { on: [28.6, 29.5, 16], turn: -0.5 }, wide: { on: [28.6, 29.5, 16], turn: -0.5 }, support: "crown", isMirrored: true, delay: 0.25 },
@@ -107,5 +107,5 @@ export const IN_THE_VAT: readonly Fruit[] = [
 export const OVER_THE_RIM: readonly Fruit[] = [
   { element: "leeks", picture: "leeks", phone: { at: [4.1, -8.17, 2.5], turn: -0.75 }, motion: "float" },
   { element: "leafyGrapes", picture: "leafy_grapes", phone: { at: [-2.6, -7.87, 1.75], turn: 0.1 }, wide: { at: [-14.4, -4.4, 3.6] }, hangs: true },
-  { element: "peppers", picture: "peppers", phone: { at: [2.5, -8.27, 1.05] }, wide: { at: [7.6, -0.4, 1.6] }, hangs: true },
+  { element: "peppers", picture: "peppers", phone: { at: [2.35, -8.45, 1.45] }, wide: { at: [7.6, -0.4, 1.6] }, hangs: true },
 ]; // prettier-ignore
