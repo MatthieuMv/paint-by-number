@@ -62,7 +62,7 @@ A = *Water Lilies*, Chicago 1906; M = *Water Lilies*, Met; B = *Water Lily Pond*
 
 The last one is an old photograph taken over the pond, which shows the shadow of a man with a hat; the art historian Victor Stoichita believes that it is Monet himself (see the Art Institute's catalogue). Write "perhaps".
 
-**The finished painting:** the buds open, all of them, one after the other from the canvas outward, pink, white and red. Water lilies do open in the morning. Rings cross each other, the touches of the whole pond loosen by a finger's width, as if everything took a breath of air, and come together again.
+**The finished painting:** the buds open, all of them, one after the other from the canvas outward, pink, white and red. Water lilies do open in the morning. Rings cross each other, the touches of the whole pond loosen by a finger's width, as if the water had been touched, and come together again.
 
 **What moves, and how:** the current: 0.02 unit, very slow, always to the left, and the rings. When the phone tilts, what floats and what is reflected slide against each other.
 
@@ -72,7 +72,7 @@ Debussy, *Danse sacrée et danse profane* (1904), for **harp** and strings, by t
 
 - **Painting:** *Danse sacrée*, whole, 4:50 (median -31 dB, very soft: raise by 8 dB), then the *Danse profane* from 0:00 to 4:35, before it becomes loud. **Title:** the opening of the *Danse sacrée*, 0:00 to 0:50. **Finale:** *Danse profane*, 4:40 to the end (8 to 10 dB louder: bring it down by 5).
 - **Ambience:** still water: soft low laps, slow and irregular, under 500 Hz; one drop every 15 to 40 s. No frogs, no birds: they would be recognized when they come back.
-- **Chimes:** harp by code, in the mode of the *Danse sacrée* (white keys from D): `D4 A4 D5`, a drop, a slow glide of the whole octave.
+- **Chimes:** harp by code, in the mode of the *Danse sacrée* (white keys from D): `D4 G4 C5`, a drop, a slow glide of the whole octave.
 
 **Closing line:** a sentence by Monet from a dated letter or interview, checked by the builder. Beware of famous false quotes.
 

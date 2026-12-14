@@ -85,7 +85,7 @@
 - **Title:** verses 1 and 2. **Finale:** verses 3 and 6, one octave wider, then a long D major chord.
 - **Rendering:** each note is three strings tuned within 3 cents, saw-like wave of 14 partials falling by 1/n, low-passed at 1.8 kHz (brighter by 30 % at the top of the swell), attack 0.5 s, release 0.9 s, tiny wheel noise (200 to 900 Hz, -38 dB), slow irregular vibration of 0.2 Hz in volume, not in pitch. Room of 3.5 s. Listening fatigue risk: check that nothing is stable for more than 4 s.
 - **Ambience:** a thin stream, far away: filtered noise of 300 to 1200 Hz with random soft bubbles (sine drops of 400 to 900 Hz, 20 ms), -38 dB, with pauses. It must not resemble the surf of The Great Wave nor the tide of the Temeraire: no swell.
-- **Chimes** (D dorian, small wooden and bronze sounds: a workshop): *Color finished:* the first three notes of the riddle, `D4 G4 A4`, on soft mallets over a drop of water. *Awakening:* one notch of a wooden gear, then a trickle. *Painting finished:* twelve notches getting closer, then the seven notes `D G A E F D E` with their mirror, ending on D major, 7 s.
+- **Chimes** (D dorian, small wooden and bronze sounds: a workshop): *Color finished:* the first three notes of the riddle, `D4 G4 A4`, on a plucked gut string over a drop of water (no mallets: wooden bars belong to *Red Balloon*). *Awakening:* one notch of a wooden gear, then a trickle. *Painting finished:* twelve notches getting closer, then the seven notes `D G A E F D E` with their mirror, ending on D major, 7 s.
 
 **Closing line:** to choose in Leonardo's notes on painting or on water, with its folio, in a public-domain edition (Richter, 1883). Nothing from quotation sites: many sentences given to him there are false.
 

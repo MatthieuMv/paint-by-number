@@ -60,13 +60,13 @@ Phone and wide places as `x, y, width`; y is the line where it touches the groun
 
 On a phone, 3, 17, 20 and 23 sit on the slopes above the canvas and 7, 11, 12, 16 below, in front of the great blue back.
 
-**The finished painting:** the horse opens its eye and lifts its head by a hand's width. From behind the yellow hill and the red hill, two more blue heads come up, slowly, on an inhalation, and turn to the same side, as on the canvas. Everything takes one deep breath together. Then they lay their heads down again, and the land goes on breathing, a little slower.
+**The finished painting:** the horse lifts its head by a hand's width, its eye still closed, as one turns over in sleep (the eyes that open belong to *Autumn*). From behind the yellow hill and the red hill, two more blue heads come up, slowly, on an inhalation, and turn to the same side, as on the canvas. Everything takes one deep breath together. Then they lay their heads down again, and the land goes on breathing, a little slower.
 
 **What moves, and how:** one breath every 7 seconds, passing from the canvas to the horizon. Blades and trunks lean with it. Nothing else: no wind, no walking, no clouds.
 
 ## Music and ambience
 
-In the same winter of 1911, Kandinsky, Marc's companion in the Blue Rider, wrote in *Concerning the Spiritual in Art* that a light blue is like a flute, a darker one like a cello, a still darker one like a double bass, and the deepest like an organ. So the music of the blue horses is led by a **cello**. The Russians of Munich (Kandinsky, Jawlensky, Werefkin) grew up with Borodin. Real recordings, Musopen String Quartet.
+At the end of 1911 Kandinsky, Marc's companion in the Blue Rider, published *Concerning the Spiritual in Art*. He writes there (chapter on the language of forms and colors; check the page before showing it) that a light blue is like a flute, a darker one like a cello, a still darker one like a double bass, and the deepest like an organ. So the music of the blue horses is led by a **cello**. Borodin was the Russia of Kandinsky's youth. Real recordings, Musopen String Quartet.
 
 - **Painting:** Borodin, *String Quartet No. 2*, III. Notturno, A major, 9:07. The cello sings first, then the violin answers. Measured: median -23 dB, 80 % within 9 dB. One short rise at 3:15-3:25 and one at 4:40-4:55: 3 dB of slow compression is enough.
 - **Title:** Borodin, *String Quartet No. 1*, II. Andante con moto, 0:00 to 1:02.

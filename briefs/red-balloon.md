@@ -24,7 +24,7 @@
 - **The route** is written in Python as one list of points for each layout: straight parts and Catmull-Rom curves, with the figures as functions that take the pen at one place and give it back at another (`house(pen, width, height) -> pen`). An automatic test checks that the distance between two successive points is never more than 0.05: this is how the promise is kept.
 - **The line itself:** stamp discs of 3 to 6 px every pixel; darkness = pressure x paper noise; 8 % of the length nearly missing; a halo of grain (scattered dots up to 14 px away, density falling fast); smudges 60 to 150 px wide of broken horizontal grain, about fifteen, beside the line and never on the canvas side. Compare with the lithograph *The Tightrope Walker* and with *Twittering Machine* at 100 %.
 - **The sheet:** woven gauze: two sets of threads 3 px apart, uneven, chalk filling the holes, yellowed edges, one fold. Straight from the look of the canvas picture itself.
-- **The pen:** a small black dot with a wet shine (a separate sprite) at the head of the line. Between two colors it waits there, and breathes (size 1 to 1.15, 3 s). It is the only living thing, and one looks for it.
+- **The pen:** a small black dot with a wet shine (a separate sprite) at the head of the line. Between two colors it waits there, and swells a little like a drop of ink (size 1 to 1.15, 3 s). It is the only living thing, and one looks for it.
 
 ## Elements, in the order of the walk
 
@@ -59,7 +59,7 @@ The line goes: lower strip, under the canvas, upper strip, and back, five times.
 | 21 | **A garden:** rows of beds, cross-hatched, each with its plant | moss, rose, ocher | 1.9, -5.7, 0.9 | -8, -4.6, 1.2 |
 | 22 | A cat on the garden wall, seen from behind | none: it stays ink | 3.6, -5.6, 0.8 | -6.3, -4.6, 1.2 |
 | 23 | Lamp post with its circle of light | pale yellow | -2.4, -5.9, 1.6 | -10, 0.4, 3.6 |
-| 24 | **A large fermata**, Klee's favorite sign in music: an arc and a dot | slate blue | 4.9, -8.9, 1 | -10.6, 4.6, 2.2 |
+| 24 | **A large fermata**, the sign of a rest that lasts as long as one likes: an arc and a dot (Klee the violinist used signs of music in his pictures) | slate blue | 4.9, -8.9, 1 | -10.6, 4.6, 2.2 |
 | 25 | Long road: two turns around the whole canvas, very slow, like a hem | dry wash along it | all around | all around |
 | 26 | **A little walker** with a hat, one step in the air; his hand is the end of the line | his coat, slate blue | 0.4, 5.9, 1.4 | 7.4, -3.6, 2.2 |
 
