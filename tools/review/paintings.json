@@ -16,7 +16,7 @@
       "notChecked": [
         "Le son : mesuré, jamais écouté par personne.",
         "La fluidité sur un vrai téléphone.",
-        "Une partie entière jouée à la main, du début à la fin.",
+        "Une partie jouée à la main : un programme a joué tout le tableau jusqu’à la fin, sans erreur, mais personne ne l’a fait au doigt.",
         "Si le balancement donne mal au cœur pendant une longue partie."
       ],
       "rights": "Domaine public.",
@@ -49,7 +49,7 @@
       "notChecked": [
         "Le son : mesuré, jamais écouté par personne.",
         "La fluidité sur un vrai téléphone.",
-        "Une partie entière jouée à la main, du début à la fin."
+        "Une partie jouée à la main : un programme a joué tout le tableau jusqu’à la fin, sans erreur, mais personne ne l’a fait au doigt."
       ],
       "rights": "Domaine public en Europe : Klee est mort en 1940.",
       "scores": {
@@ -81,7 +81,7 @@
       "notChecked": [
         "Le son : mesuré, jamais écouté par personne.",
         "La fluidité sur un vrai téléphone.",
-        "Une partie entière jouée à la main, du début à la fin."
+        "Une partie jouée à la main : un programme a joué tout le tableau jusqu’à la fin, sans erreur, mais personne ne l’a fait au doigt."
       ],
       "rights": "Domaine public. La photo du tableau a été prise par un visiteur ; un voile bleu a été retiré.",
       "scores": {
@@ -113,7 +113,7 @@
       "notChecked": [
         "Le son : mesuré, jamais écouté par personne.",
         "La fluidité sur un vrai téléphone.",
-        "Une partie entière jouée à la main, du début à la fin.",
+        "Une partie jouée à la main : un programme a joué tout le tableau jusqu’à la fin, sans erreur, mais personne ne l’a fait au doigt.",
         "Les feuilles d’or quand on penche le téléphone."
       ],
       "rights": "Domaine public. Le Belvédère a un meilleur fichier, sous licence CC BY-SA : il n’est pas utilisé.",
@@ -145,7 +145,7 @@
       "notChecked": [
         "Le son : mesuré, jamais écouté par personne.",
         "La fluidité sur un vrai téléphone.",
-        "Une partie entière jouée à la main, du début à la fin."
+        "Une partie jouée à la main : un programme a joué tout le tableau jusqu’à la fin, sans erreur, mais personne ne l’a fait au doigt."
       ],
       "rights": "Domaine public. Le Mauritshuis demande un usage non commercial de ses propres photos : ce sont les fichiers de Wikimedia Commons qui sont utilisés.",
       "scores": {
@@ -153,6 +153,40 @@
         "beauty": 9,
         "craft": 8.5,
         "difference": 9.5
+      },
+      "sheets": [
+        "full",
+        "story",
+        "comfort",
+        "detailed",
+        "lying-tablet"
+      ]
+    },
+    {
+      "identifier": "fighting-temeraire",
+      "title": "Le Dernier Voyage du Téméraire",
+      "painter": "J. M. W. Turner, 1839",
+      "idea": "On peint dans la brume de la Tamise pendant que tout un soir passe, et le fleuve rend ses navires, l’un après l’autre.",
+      "lookFirst": "Le soleil : chaque couleur le fait descendre d’un pas et réchauffe tout le décor, jusqu’à ce qu’il touche l’eau. Les navires ne glissent pas dans l’image, la brume les laisse paraître. À la fin, le Téméraire lui-même repart vers le large, fait de lumière.",
+      "listenTo": "Le seul tableau avec un orchestre : Mendelssohn, la Symphonie « écossaise » pendant la peinture, Les Hébrides au titre et à la fin. Les passages forts ont été adoucis : s’entendent-ils encore trop ? La marée contre le bois, et une cloche dans le brouillard.",
+      "doubts": [
+        "À écouter : deux raccords dans l’Adagio, vers 2 min 01 et 3 min 21.",
+        "Sur grand écran, le navire de lumière reste caché derrière la toile pendant les premières secondes de la fin.",
+        "Il reste une tache sombre en haut du ciel du soir.",
+        "10,2 Mo, un peu au-dessus des 10 prévus."
+      ],
+      "notChecked": [
+        "Le son : mesuré, jamais écouté par personne.",
+        "La fluidité sur un vrai téléphone.",
+        "Une partie jouée à la main : un programme a joué tout le tableau jusqu’à la fin, sans erreur, mais personne ne l’a fait au doigt.",
+        "Le départ du navire : vu sur une suite d’images fixes, jamais en mouvement."
+      ],
+      "rights": "Domaine public. La National Gallery réclame des droits sur ses photographies : le droit européen ne les reconnaît pas, à confirmer avant une sortie au Royaume-Uni.",
+      "scores": {
+        "idea": 9.5,
+        "beauty": 9,
+        "craft": 8,
+        "difference": 9
       },
       "sheets": [
         "full",
@@ -177,7 +211,7 @@
       "notChecked": [
         "Le son : mesuré, jamais écouté par personne.",
         "La fluidité sur un vrai téléphone.",
-        "Une partie entière jouée à la main, du début à la fin.",
+        "Une partie jouée à la main : un programme a joué tout le tableau jusqu’à la fin, sans erreur, mais personne ne l’a fait au doigt.",
         "Le mouvement de l’eau : il n’a été vu que sur des images fixes."
       ],
       "rights": "Domaine public.",
@@ -211,47 +245,13 @@
       "notChecked": [
         "Le son : mesuré, jamais écouté par personne.",
         "La fluidité sur un vrai téléphone.",
-        "Une partie entière jouée à la main, du début à la fin."
+        "Une partie jouée à la main : un programme a joué tout le tableau jusqu’à la fin, sans erreur, mais personne ne l’a fait au doigt."
       ],
       "rights": "Domaine public : Franz Marc est mort en 1916.",
       "scores": {
         "idea": 9,
         "beauty": 8.5,
         "craft": 8,
-        "difference": 9
-      },
-      "sheets": [
-        "full",
-        "story",
-        "comfort",
-        "detailed",
-        "lying-tablet"
-      ]
-    },
-    {
-      "identifier": "fighting-temeraire",
-      "title": "Le Dernier Voyage du Téméraire",
-      "painter": "J. M. W. Turner, 1839",
-      "idea": "On peint dans la brume de la Tamise pendant que tout un soir passe, et le fleuve rend ses navires, l’un après l’autre.",
-      "lookFirst": "Le soleil : chaque couleur le fait descendre d’un pas et réchauffe tout le décor, jusqu’à ce qu’il touche l’eau. Les navires ne glissent pas dans l’image, la brume les laisse paraître. À la fin, le Téméraire lui-même repart vers le large, fait de lumière.",
-      "listenTo": "Le seul tableau avec un orchestre : Mendelssohn, la Symphonie « écossaise » pendant la peinture, Les Hébrides au titre et à la fin. Les passages forts ont été adoucis : s’entendent-ils encore trop ? La marée contre le bois, et une cloche dans le brouillard.",
-      "doubts": [
-        "À écouter : deux raccords dans l’Adagio, vers 2 min 01 et 3 min 21.",
-        "Sur grand écran, le navire de lumière reste caché derrière la toile pendant les premières secondes de la fin.",
-        "Il reste une tache sombre en haut du ciel du soir.",
-        "La note de réalisation a été donnée avant la correction du navire : personne d’autre que moi ne l’a rejugé."
-      ],
-      "notChecked": [
-        "Le son : mesuré, jamais écouté par personne.",
-        "La fluidité sur un vrai téléphone.",
-        "Une partie entière jouée à la main, du début à la fin.",
-        "Le navire en mouvement : il n’a été vu que sur des images fixes."
-      ],
-      "rights": "Domaine public. La National Gallery réclame des droits sur ses photographies : le droit européen ne les reconnaît pas, à confirmer avant une sortie au Royaume-Uni.",
-      "scores": {
-        "idea": 9,
-        "beauty": 8.5,
-        "craft": 7.5,
         "difference": 9
       },
       "sheets": [
