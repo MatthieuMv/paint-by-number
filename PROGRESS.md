@@ -1,8 +1,23 @@
 # Progress
 
-The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. Ten paintings are in the game, eight of them wait for the review of the user. The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
+The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. One of the ten playable environments is human reviewed under the shared artwork method. The other nine are marked `to rework` in [the roadmap](PAINT_ROADMAP.md). The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
 
-## Decisions
+## Current art direction
+
+- The user approved [The Cypress and the Wind](briefs/starry-night.md) for The Starry Night and asked for the same [shared artwork method](ART_DIRECTION.md#one-scene-across-screen-sizes) on all other paintings. Treat earlier approvals and studies as design references. The other nine remain playable while they await rework. The user already chose The First Visitor for The Great Wave.
+- The release and preview now use thirteen individual WebP files in `public/paintings/starry-night/scene/`. [Placement](src/levels/starry-night/composition.ts) uses the approved 1280 × 720 composition and a single scale relative to the sheet. Camera depth, cropping and positions change the view. The leg lengths and chair, tree and lantern proportions stay fixed. Avoid generating another version of an object for a second layout.
+- [Play the preview](https://test.moinvaziri.fr/tests/visual/pictures/cypress/index.html?painting=starry-night) or [compare the study](briefs/two-skies/cypress/index.html). Thirty entrances follow 18 Cosy or 30 Detailed colors. The `cypress-study` build isolates saves and enables the whole-color shortcut. Both cuts reached completion in the browser after resuming from two colors. Normal saves, cuts, music and region IDs are unchanged.
+
+## Reworks
+
+Use the [roadmap](PAINT_ROADMAP.md) for selections and [art direction](ART_DIRECTION_V2.md#ten-individual-directions) for composition and sound. Write a new brief for each rework. Each painting has its own environment and music.
+
+- [The First Visitor](briefs/two-skies/visitor/README.md) awaits motion review.
+- The user approved the mobile revision of The Room of Light and the motion studies for The Hanging Meadow and The Loggia of Two Horizons. Keep the brighter pearls and the more even pacing in the Loggia.
+- The [selected easels](briefs/easels/selected.jpg) belong in the original composition. The Last Vintage pilot already includes the revised Old Vine with both feet at equal depth on the tabletop.
+- The `room-study`, `loggia-study`, `meadow-study` and `vintage-study` previews isolate saves and enable the whole-color shortcut. Release builds keep the existing scenes until their replacements are ready.
+
+## Earlier decisions
 
 - The gallery uses 480 px previews and fetches them as frames come into view. The 920 px covers still open each painting. Three.js, gameplay, region decoding and painting assets start together on selection. A muted player can browse without loading the music or ambience.
 - Both cuts use lossless RGB PNGs with the Up filter. All 20 maps decode to the previous bytes, keeping region IDs, borders and existing saves intact. Larger savings from WebP would need another decoder to guarantee exact channel values. Artwork, scene textures and sound recordings keep their original quality.
@@ -10,7 +25,6 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - The game is called "Allegory" in English and "Allégorie" in French (user decision), in the game and in the stores. "Paint by number" is not part of the name. The app id is `com.allegory.paintbynumber`. The keys of the saves and a few names in the code keep the working title, "Painted Atmospheres": renaming the keys would lose the progress of the players.
 - The icon is Vermeer's Girl with a Pearl Earring, fully painted, on a background that is still bare canvas with its numbers (chosen by the user among twelve proposals, "for now"). `tools/pipeline/build_icon.py` builds all its versions. On Android she is a little smaller, so that the numbers stay inside a round icon. The painting is in the game, in the movement Baroque.
 - The paintings to add are listed in `PAINT_ROADMAP.md`, with their status (user's list). They only need to be free of rights in Europe; those that are not free in the United States may be disabled there later (user decision).
-- Quality over quantity: every painting has its own music and its own environment, shared with no other (user decision). AI agents build them in small runs, see `NIGHT_RUN.md`.
 - bun replaces npm and Node.js everywhere (user request). Dev server on port 3000.
 - Caddy already proxies `https://test.moinvaziri.fr` to port 3000, so that host is used for phone tests.
 - Android test builds are made on the VPS and installed with adb through Tailscale (`bun run deploy:android`, see `README.md`). Each phone is paired once; its port changes, so the command scans for it. The Capacitor CLI runs with bun, so Node.js is not needed. Capacitor stays on version 8 like the plugins. The app id is `com.allegory.paintbynumber`; it cannot change once published on Google Play.
@@ -19,7 +33,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - No color is selected on a new painting (play test feedback). A tap on the canvas then shows which pot it needs, and the first pot nods when nothing happens.
 - The camera never moves on to the next region by itself (removed on user request). Tapping the selected color again shows one. It does not pull back when a color is finished either (play test feedback): the scene changes without interrupting the player. A round trip (out to the star, then back to the same spot) was play tested too: nice the first times, annoying once repeated. Do not bring it back.
 - Press and hold, then drag, paints every matching region under the finger.
-- The scenery is painted by code (`tools/pipeline/scenes/starry_night.py`) instead of being cut out of the painting.
+- The historical field generator (`tools/pipeline/scenes/starry_night.py`) now writes only to `tools/pipeline/source/`. It cannot overwrite the approved game art.
 - The region map is decoded by our own small PNG reader: browsers may alter pixel values, which would change region numbers.
 - Glow is drawn with sprites. No bloom pass, to save frame time on phones.
 - Painting a region plays only a quiet, smooth brush stroke at constant volume (6 variants), no note: the player hears it thousands of times (user request).
@@ -32,11 +46,10 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - Settings (sound, language, colorblind mode, number size, reduced motion) open from a button at the top right of every screen, also while painting (user request). There is no separate sound button. Reduced motion follows the device until the player chooses. It only stops the scene from moving with the gyroscope; every animation stays (user decision). Everything that moves by itself reads the scene clock (`sceneTime` in `src/scene/stage.ts`), which the visual tests stop: new scene modules must use it.
 - Number sizes are Normal and Large only (user request). A device that had saved the old third size goes back to Normal.
 - Developer mode (settings panel) adds a button that paints the whole selected color, with the normal reward. It plays on the real save: "Start over" clears it. It also shows a counter: frames per second, slowest frame of the last half second, and the resolution left by `AdaptiveResolution`, which lowers it when frames are slow. Read both: a good frame rate at a low resolution means the phone struggled.
-- Frame rate, measured on a Galaxy A34: 60 fps at ×2.00 from the title to the finale, in both paintings. The whole Starry Night takes about 10 of the 16.7 ms of a frame. The stutters were never the scene itself, but (1) pictures and shaders sent to the graphics card when an element first appeared, (2) the paint pots, whose shadows the browser painted again on every frame of their animations, and (3) the music, unpacked while the camera moved.
+- Earlier environments, measured on a Galaxy A34 before the Cypress redesign: 60 fps at ×2.00 from the title to the finale, in both paintings. The whole Starry Night takes about 10 of the 16.7 ms of a frame. The stutters were never the scene itself, but (1) pictures and shaders sent to the graphics card when an element first appeared, (2) the paint pots, whose shadows the browser painted again on every frame of their animations, and (3) the music, unpacked while the camera moved.
 - `AdaptiveResolution` counts slow frames instead of averaging them, so one hiccup no longer lowers the sharpness, and it tries a sharper picture again after a calm moment.
 - A level builds its scene from modules (`src/scene/modules/`, contract in `src/scene/sceneModule.ts`). Modules expose elements: an `Entrance` (from absent to in place) and the point the reward flies to. The stage knows nothing about stars or easels.
 - `bun tests/visual/references.ts save|compare` compares a painting with earlier pictures, pixel by pixel. Run it around every change to a shared module.
-- `bun run check:painting <name>` says yes or no to a painting, and `bun run pictures <name>` puts pictures of it on one sheet. With pictures, the check also counts the pixels that each finished color changes around the canvas on a phone, and remarks on a reward under 1000 pixels. Unit tests read the catalog, so a new painting is tested without changing them.
 - The game opens on a wall of art movements (user request), never directly on a painting. `src/core/exhibition.ts` knows where the player is: the wall, or a painting of a movement. `Game` only knows one painting.
 - Only one painting is alive at a time. Changing it no longer reloads the page, which would break a swipe: each visit has a new canvas, and `Game.dispose` gives the graphics context, the music and the listeners of the old one back. Anything new that listens to the window must use its signal. The painting stays alive, but stops drawing, while the player is at the wall, so coming back to it is instant.
 - A scene starts to load when its page has come to rest, not during the swipe. Until then, the page shows the finished painting exactly where the canvas will be (`src/scene/titleView.ts`), and it dissolves into the canvas.
@@ -48,50 +61,20 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - The wall needs only the light `card.ts` of each painting. The rest of a level is downloaded when it is chosen.
 - The Great Wave takes place on the balcony of a tea house, where visitors cut out of Hokusai's other prints come to look at the sheet (chosen by the user among three mockups; it replaced a paper theatre). There is one single great wave, on the sheet, and everything at sea runs to the right like on the print (play test feedback: many small waves in both directions looked odd).
 - The Great Wave has no kites and no cranes, and its only birds are plovers that fly far away over the bay: birds that came out of the painting looked strange, and still cranes next to flying birds too (user feedback). Nothing passes in front of the sheet.
-- The title measures the room between its texts (`TitleScreen.arrange`). A canvas that would touch them is moved or seen from further away, and on a standing screen the story button goes beside "Start over" when the room is too small. Paintings that fit keep their usual place. `bun run check:titles` measures all of them. The two validated paintings never move (`keepsTitlePlace` in their cards), not even on very small screens where the texts touch the canvas: remove the line to give them the same care.
+- The title measures the room between its texts. Check all titles with `bun run check:titles`.
 - Around The Great Wave, places are written for a tall phone and for a wide screen. `src/scene/sheetSurroundings.ts` brings everything closer to the sheet on shorter phones, so each color brings something visible while painting.
 - Flat things in the scene are drawn in the order of their depth (`drawInDepthOrder`): sorting by distance fails when the camera turns.
 - Region maps accept retouches by hand (`retouches` in the painting settings), for what the eye understands and the colors do not say: the wave and the sky of Hokusai are the same bare paper.
 - The koto, the shakuhachi and the surf are synthesized. They were made darker after measuring them: high sounds get tiring.
-- Girl with a Pearl Earring takes place in a closed room that works like a camera obscura: the View of Delft appears upside down on the wall, and the shutters open when the painting is finished. Outside everything moves, inside nothing does, and her face never moves: only her scarf does, and the points of light on the pearl and in the eyes.
-- Her dark background is cut into long folds with colors of their own (`areas` in the painting settings): the real paint is one color full of cracks. The real painting shows once a region is filled.
-- What passes in the town outside must be known by its outline, because it is upside down: a boat under sail and a mill. A long barge looked like a rifle.
-- A standing tablet counts as a phone for a tall canvas (`roomPlaces.ts` of this level): things stay above and below it.
-- The lute is computed string by string. Its tunes were printed by Jacob van Eyck in Vermeer's youth.
-- The wall hangs the movements of the West in chronological order, then Ukiyo-e last, because the art of Japan has a history of its own. Post-Impressionism thus stays before Ukiyo-e, as before. The Starry Night stays the first painting of its movement, so it keeps its place on the wall.
-- The Kiss belongs to the movement "Post-Impressionism and Symbolism", renamed for it as in `PAINT_ROADMAP.md`.
-- The scene of The Kiss performs the kiss: his golden tree and hers grow from both sides, and touch only when the painting is finished. The light moves, not the things, and gold is laid leaf by leaf. Nothing moves on the finished canvas: `glow` draws waves on large bright surfaces.
-- The gold background of The Kiss is cut into large calm patches drawn by a rule: the real one is only specks, with no shape to follow.
-- Autumn: a giant puts himself together out of fruits cut from two other heads by Arcimboldo, at the places the painter gave them (`harvest.ts`). He is only a heap until the cheeks and the nose arrive together, and opens his eyes at the end: the signature idea stays hidden after two colors, on purpose. While he sleeps nothing breathes or moves. His half-closed eyes were kept as they are.
-- The photograph of *Autumn* has the reflection of a room on its varnish. `tools/pipeline/veil.py` removes it.
-- The Fighting Temeraire: every color makes the evening later, and the mist lets go of a ship that was already there (`evening.ts`). Sky, water, clouds, sun and far bank are one opaque plane with one shader, so the ships, cut from other pictures by Turner, all share its light.
-- The ghost at the end of The Fighting Temeraire is the ship of the painting itself, without her tug, turned into light: she leaves toward the open sea. The white ship of Turner's *Whalers*, tried first, looked cut out of paper.
-- Mona Lisa: the valley behind her is a dry drawing made of Leonardo's own sheets, with its full plan visible from the start, and each stage of the water wakes up what it passes (`water.ts`). The water is ribbons laid in the drawings, not one picture. Her face never moves.
-- The music of the Mona Lisa is a tune from a riddle by Leonardo, played with its mirror on an instrument that he designed and never built, the viola organista, computed string by string. If it tires, the brief has a plan B: a small reed organ.
-- Renaissance (Mona Lisa, to 1520) and Mannerism (Autumn, 1573) stay two movements, as in `PAINT_ROADMAP.md`: one follows the other, and their styles are far apart.
-- The Swing: the canvas sits on the swing and stays still, so the garden swings around it, 8 seconds for a round (`garden.ts`). The scene goes from closed to open: each color parts the leaves on a secret of the park. The garden rests as soon as the player zooms in.
-- The Swing is an exception to the rule of reduced motion: there the garden stops swinging too, because the body feels it like the gyroscope. The user decided that the setting stops nothing else, so this one is for the user to confirm.
-- The Large Blue Horses: the hills are animals asleep, and one breath of 7 seconds goes through the whole land. Each sleeper, cut from another painting by Marc, takes the colors of the hill it lies in. Blue belongs to the horses only. The deer, the tiger and the flowers of the first plan were left out: cut or pasted on, they looked wrong.
-- The land around The Large Blue Horses keeps its colors a little lower while the player paints (`uAwake`), and gets them back with the last color: otherwise it was stronger than the canvas.
-- Red Balloon: one line, never lifted, draws a whole town around the canvas, and a unit test checks that it never jumps. The line is geometry, not a picture. Nothing around the canvas is red before the balloon, which leaves the town at the end but stays on the sheet.
-- Eight paintings were added by AI agents in the night of 13 to 14 December 2026 (`NIGHT_RUN.md`): Girl with a Pearl Earring, The Kiss, The Fighting Temeraire, Autumn, Mona Lisa, The Swing, The Large Blue Horses, Red Balloon. Each was built by one agent and judged by another on pictures. None is validated by a person. Their differences from the first plans are written in `briefs/`.
-- The Water-Lily Pond by Monet was planned for that night and set aside, because no open picture of the version of the Musée d'Orsay is large enough. The Mona Lisa took its place. The reason and the alternative are in `PAINT_ROADMAP.md`.
-- After that night, The Starry Night and The Great Wave were compared with pictures of the code from before it (`references.ts`, phone and wide, Cosy): nothing changed, except the arrow to The Kiss on the title of The Starry Night.
+- The Swing stops the rocking garden when reduced motion is enabled.
 
 ## Known issues
 
+- The new Starry Night needs fresh phone timing. Its measured package is 11.5 MB including 6.2 MB of sound, above the 10 MB target. The original Galaxy A34 measurements describe the earlier field.
+
 - Only Post-Impressionism and Symbolism has two paintings, so the swipe and the arrows can be seen only there. They were not tested on a real phone.
 - Vibration has not been checked on a real phone. The gyroscope was tested by the user on an Android phone and works.
-- The sound was checked by measurement (levels, pitch, crossfades), not by ear.
 - The French closing quote (letter 638 to Theo) was not checked word for word against the published transcription.
 - iOS asks for motion permission on the first tap. Refusing it only disables the tilt effect.
-- Girl with a Pearl Earring: the frame rate was not measured on a phone, and nobody has heard the lute yet.
-- The website of the Mauritshuis asks for non-commercial use of its photos. The files of the game come from Wikimedia Commons, which marks them as public domain (see `CREDITS.md`).
-- The Kiss: nobody has heard its sounds, and the frame rate and the glints of the gold under a tilted phone were not checked on a phone. It weighs 11.6 MB, over the budget of 10 MB, because its Adagio is played whole (3.7 MB): shortening it is a choice for the user.
-- Autumn: nobody has heard its music, one single tune that comes back about 31 times an hour, and the frame rate was not measured on a phone (about 55 small transparent pieces). The giant could frighten a young player: `PHONE.rise` in `giantPlaces.ts` hides more of him.
-- The Fighting Temeraire: nobody has heard its music (listen to the two joins of the Adagio, at about 2:01 and 3:21), and the frame rate was not measured on a phone. Its river shader fills the whole screen: look there first if the Galaxy A34 is slow.
-- The National Gallery in London claims rights on its photographs. Confirm the one of The Fighting Temeraire before a release in the United Kingdom (see `CREDITS.md`).
-- Mona Lisa: nobody has heard its music, and the frame rate was not measured on a phone. Its textures are heavy, about 145 MB, and up to seven transparent drawings over one another above the canvas of a phone. It weighs 11.4 MB, over the budget of 10.
-- The Swing: nobody has felt the rocking of the garden for long, which could make somebody sick (`LAYERS` in `garden.ts` makes it smaller), nor heard its harpsichord. The frame rate was not measured on a phone: two transparent layers fill the screen, and its textures are heavy, about 161 MB. It weighs 12.2 MB, over the budget of 10.
-- The Large Blue Horses: nobody has felt its rhythm on a phone nor heard its music, and the frame rate was not measured (about 159 MB of textures; if it is slow, look first at the morning light in `landPiece.ts`). It weighs 10.4 MB, over the budget of 10.
-- Red Balloon: nobody has heard its Bach on wooden bars, nor the sound of its pen, which follows the speed of the line. The frame rate was not measured on a phone: watch the many small pieces of the line. On a standing tablet its figures are small until the finished town unfolds.
+- Check sound by ear and profile each rework on the Galaxy A34. Use `bun run check:painting <name>` for the current package size and texture estimates.
+- Review the Mauritshuis and National Gallery image rights before release. See [sources and licenses](CREDITS.md).

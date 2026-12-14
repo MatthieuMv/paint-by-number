@@ -14,5 +14,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "tests", "tools/android", "tools/check", "tools/review", "vite.config.ts", "capacitor.config.ts"]
+  "include": ["src", "tests", "tools/android", "tools/check", "tools/studies", "vite.config.ts", "capacitor.config.ts"]
 }

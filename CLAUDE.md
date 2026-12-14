@@ -4,7 +4,7 @@ A paint-by-number game ("Allégorie" in French): TypeScript, Vite, Three.js, wra
 
 - `PLAN.md`: roadmap, workflow rules, coding conventions, legal rules, performance budget. Read it before changing code.
 - `PROGRESS.md`: decisions already made, known issues. Keep it up to date.
-- `ART_DIRECTION.md`: read it before adding or changing a painting.
+- Before adding or reworking any painting, read [One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes), `ART_DIRECTION_V2.md` and `PAINT_ROADMAP.md`. Follow the human-reviewed [Cypress reference](briefs/starry-night.md). Reuse one set of elements and one scale relative to the canvas across all screens.
 
 Use bun, never npm or Node.js. Check every change with `bun run build` and `bun run test`.
 

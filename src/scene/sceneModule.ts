@@ -29,8 +29,8 @@ export interface SceneElement {
 }
 
 export interface SceneTools {
-  /** Paths are relative to the scene folder of the level. */
-  loadTexture(path: string): Promise<Texture>;
+  /** String paths are relative to the scene folder. URLs refer to bundled textures. */
+  loadTexture(path: string | URL): Promise<Texture>;
   loadData<Data>(path: string): Promise<Data>;
   noise: Texture;
 }

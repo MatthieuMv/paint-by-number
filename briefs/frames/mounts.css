@@ -1,0 +1,12 @@
+.scene canvas.mount {
+  position: absolute;
+  height: auto;
+  left: 50%;
+  top: 46.8056%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(.25cqw .38cqw .45cqw #100701b5);
+  pointer-events: none;
+}
+.phone canvas.mount { top: 47.27%; filter: drop-shadow(.7cqw 1cqw 1cqw #1007019c) }
+[data-mode=empty] canvas.mount, [data-bare] canvas.mount { display: none }
+body:not([data-bare]) .scene img { box-shadow: none; outline: none }

@@ -22,7 +22,7 @@ export const starryNightCard: PaintingCard = {
       closingCredit: "Vincent van Gogh, lettre à son frère Théo, 1888",
     },
   },
-  folder: "/paintings/starry-night",
+  folder: import.meta.env.MODE === "cypress-study" ? import.meta.env.BASE_URL + "paintings/starry-night" : "/paintings/starry-night",
   aspect: 920 / 726,
   keepsTitlePlace: true,
   background: "#0b1230",

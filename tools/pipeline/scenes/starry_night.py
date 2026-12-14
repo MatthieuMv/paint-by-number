@@ -5,15 +5,18 @@
 
 import argparse
 import json
+from pathlib import Path
 
 import cv2
 import numpy as np
 from PIL import Image
 
 from brush import BrushCanvas, gradient_color, smooth_noise
-from scene_files import save_picture, scene_folder
+from scene_files import save_picture
 
-OUTPUT = scene_folder("starry-night")
+# Historical field only. Keep the approved shared artwork in public intact.
+OUTPUT = Path(__file__).resolve().parents[1] / "source" / "starry-night-field"
+OUTPUT.mkdir(parents=True, exist_ok=True)
 
 SKY_TONES = gradient_color([
     (0.0, (9, 18, 48)), (0.22, (15, 36, 84)), (0.42, (24, 62, 124)), (0.6, (44, 96, 156)),

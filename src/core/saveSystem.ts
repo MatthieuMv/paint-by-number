@@ -29,8 +29,11 @@ export function saveNameOf(painting: string, cut: Cut): string {
   return cut === "cosy" ? painting : `${painting}:${cut}`;
 }
 
-/** The working title of the game. Changing it would lose the progress of every player. */
-const KEY_PREFIX = "painted-atmospheres";
+/** Isolate quick whole-color experiments from player progress on the same host. */
+const PREVIEW_NAMES: Record<string, string> = { "cypress-study": "cypress", "vintage-study": "vintage", "meadow-study": "meadow", "loggia-study": "loggia", "room-study": "light" };
+const preview = PREVIEW_NAMES[import.meta.env.MODE];
+/** Keep the working title for all existing saves. */
+const KEY_PREFIX = preview ? `allegory-${preview}-preview` : "painted-atmospheres";
 const DEFAULT_SETTINGS: SavedSettings = { muted: false, cut: "cosy", painting: null, language: null, colorblind: false, numberSize: "normal", reducedMotion: null, developerMode: false };
 
 /** Local progress. Storage can be missing or full (private browsing): the game then simply forgets. */
@@ -80,7 +83,7 @@ export class SaveSystem {
       colorblind: saved.colorblind === true,
       numberSize: NUMBER_SIZES.find((size) => size === saved.numberSize) ?? DEFAULT_SETTINGS.numberSize,
       reducedMotion: typeof saved.reducedMotion === "boolean" ? saved.reducedMotion : DEFAULT_SETTINGS.reducedMotion,
-      developerMode: saved.developerMode === true,
+      developerMode: typeof saved.developerMode === "boolean" ? saved.developerMode : Boolean(preview),
     };
   }
 

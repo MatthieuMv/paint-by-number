@@ -21,18 +21,18 @@ export class SoundEffects {
   private readonly wrongSound = createSound("wrong.wav", EFFECT_VOLUMES.wrong, false);
   private readonly selectSound = createSound("select.wav", EFFECT_VOLUMES.select);
   private readonly whooshSound = createSound("whoosh.wav", EFFECT_VOLUMES.whoosh);
-  private chimes: Record<keyof Level["chimes"], Howl> | null = null;
+  private chimes: Partial<Record<keyof Level["chimes"], Howl>> | null = null;
 
   /** Tunes the rewards to a painting, and forgets those of the one before. */
   useChimes({ colorFinished, awakening, paintingFinished }: Level["chimes"]): void {
     for (const effect of [...this.brushes, this.wrongSound]) {
       if (effect.state() === "unloaded") effect.load();
     }
-    if (this.chimes) for (const chime of Object.values(this.chimes)) chime.unload();
+    if (this.chimes) for (const chime of Object.values(this.chimes)) chime?.unload();
     this.chimes = {
-      colorFinished: new Howl({ src: [colorFinished], volume: EFFECT_VOLUMES.colorFinished }),
-      awakening: new Howl({ src: [awakening], volume: EFFECT_VOLUMES.awakening }),
-      paintingFinished: new Howl({ src: [paintingFinished], volume: EFFECT_VOLUMES.paintingFinished }),
+      colorFinished: colorFinished ? new Howl({ src: [colorFinished], volume: EFFECT_VOLUMES.colorFinished }) : undefined,
+      awakening: awakening ? new Howl({ src: [awakening], volume: EFFECT_VOLUMES.awakening }) : undefined,
+      paintingFinished: paintingFinished ? new Howl({ src: [paintingFinished], volume: EFFECT_VOLUMES.paintingFinished }) : undefined,
     };
   }
 
@@ -61,14 +61,14 @@ export class SoundEffects {
   }
 
   colorFinished(): void {
-    this.chimes?.colorFinished.play();
+    this.chimes?.colorFinished?.play();
   }
 
   awakening(): void {
-    this.chimes?.awakening.play();
+    this.chimes?.awakening?.play();
   }
 
   paintingFinished(): void {
-    this.chimes?.paintingFinished.play();
+    this.chimes?.paintingFinished?.play();
   }
 }

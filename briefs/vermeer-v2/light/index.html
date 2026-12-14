@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Room of Light · Allegory</title>
+<style>
+  * { box-sizing:border-box }
+  :root { color-scheme:dark; --gold:#dfbd82; --line:#47443a; --muted:#c0bbb0 }
+  body { margin:0; color:#f4f0e5; background:#141715; font:15px/1.5 system-ui,sans-serif }
+  main { width:min(92%,1200px); margin:auto; padding:24px 0 }
+  h1,h2 { font:normal clamp(32px,4vw,48px)/1.15 Georgia,serif; margin:4px 0 }
+  h2 { font-size:clamp(21px,2.4vw,29px) }
+  header,nav,footer { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between }
+  header { padding-bottom:14px }
+  small { font-size:11px; letter-spacing:.14em; color:var(--gold); text-transform:uppercase }
+  p, footer { color:var(--muted); margin:0 }
+  nav,footer { border-top:1px solid var(--line); padding:14px 0; font-size:14px }
+  a { color:var(--gold) }
+  select { color:inherit; background:#21251f; font:inherit; padding:8px; border:1px solid #676557; border-radius:5px }
+  input { accent-color:var(--gold); vertical-align:middle }
+  label { padding-block:6px; cursor:pointer }
+  article { border-top:1px solid var(--line); padding:20px 0; display:grid;
+            grid-template-columns:1fr 3.848fr; gap:14px 18px; align-items:center }
+  .caption { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 16px }
+  .caption p { margin-left:auto }
+  .scene { position:relative; isolation:isolate; overflow:hidden; background:#16120f; box-shadow:0 6px 18px #0005; container-type:inline-size }
+  .scene img { position:absolute; width:100%; height:100%; inset:0 }
+  .phone { aspect-ratio:390/844 }
+  .wide { aspect-ratio:16/9 }
+  .scene .canvas { inset:auto; left:50%; transform:translate(-50%,-50%); height:auto;
+    box-shadow:0.1cqw 0.25cqw 0.35cqw #080401a3,0.65cqw 0.75cqw 1.8cqw #1007018f; outline:0.12cqw solid #2a1e12 }
+  .phone .canvas { top:47.27%; width:94% }
+  .wide .canvas { top:46.8%; width:30.78% }
+  .phone .table { top:5.8%; mask-image:linear-gradient(transparent 46%, black 57%) }
+  /* Two-color proof. Borrow just the pane and curved reflection from the quarter study. */
+  .phone .pane { mask-image:radial-gradient(ellipse 18% 22% at 2% 9%, black 55%, transparent) }
+  .wide .pane { mask-image:radial-gradient(ellipse 10% 47% at 2% 20%, black 65%, transparent) }
+  .phone .glaze { top:5.8%; mask-image:radial-gradient(ellipse 12% 6% at 13% 76%, black 23%,transparent) }
+  .wide .glaze { mask-image:radial-gradient(ellipse 7% 13% at 14% 73%, black 23%,transparent) }
+  /* A cooler shadow keeps the final fold of linen below the value of the collar. */
+  [data-colors="18"] .scene::before {
+    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:radial-gradient(ellipse 42% 31% at 15% 96%, #12182755, transparent),
+               radial-gradient(ellipse 40% 69% at 7% 23%, #251d1538, transparent)
+  }
+  .scene .canvas { z-index:2 }
+  @media(max-width:850px) {
+    .caption p { width:100% }
+  }
+  @media(max-width:640px) {
+    article { grid-template-columns:100% }
+    .phone { width:min(100%, 390px, 42vh); margin:auto }
+    nav { gap:8px }
+  }
+  [hidden] { display:none }
+</style>
+<main>
+  <header>
+    <div><small>Allegory &nbsp; / &nbsp; Vermeer</small><h1>The Room of Light</h1></div>
+    <p>Girl with a Pearl Earring &nbsp; · &nbsp; <span id="palette">Cosy · 18 colors</span></p>
+  </header>
+  <nav aria-label="Study controls">
+    <select aria-label="Cut" id="cut">
+      <option value="cosy">Cosy</option>
+      <option value="detailed">Detailed</option>
+    </select>
+    <select aria-label="Canvas" id="mode">
+      <option value="progress">Painting in progress</option>
+      <option value="finished">Hold finished portrait</option>
+      <option value="room">Room only</option>
+    </select>
+    <label><input type="checkbox"> Include the two-color proof</label>
+    <a href="../index.html">Three original concepts</a>
+  </nav>
+  <section aria-label="Phone and wide studies"></section>
+  <footer>
+    <span>Studies in palette order. The two-color proof combines details from the first two studies.</span>
+    <a href="README.md">Production notes</a>
+  </footer>
+</main>
+<script>
+  const stages = [
+    [0, "Opening", "A seam of daylight", "Only the pewter rim gives away the shape of the jug.", "opening"],
+    [2, "Two colors", "A window in miniature", "The first pane appears twice, once in glass and once on the glaze.", "opening"],
+    [5, "About 25%", "Cool porcelain", "A small reflection bends around the jug. The table stays dark.", "quarter"],
+    [11, "About 60%", "Light on linen", "The pane spreads across the plaster. One fold catches the sun.", "middle"],
+    [18, "Finished", "The last white mark", "A strand on the oak echoes the pearl against her neck.", "../light"]
+  ]
+  const portrait = "../../../public/paintings/girl-with-a-pearl-earring/thumbnail.webp"
+  const mode = document.querySelector("#mode")
+  const cut = document.querySelector("#cut")
+  const detailed = {0:0, 2:2, 5:6, 11:14, 18:24}
+  const proof = document.querySelector("input")
+  for (const [colors, label, title, note, plate] of stages) {
+    const row = document.createElement("article")
+    row.dataset.colors = colors
+    row.innerHTML = `<div class="caption"><small>${label} &nbsp; · &nbsp; <span></span></small><h2>${title}</h2><p>${note}</p></div>`
+    for (const layout of ["phone", "wide"]) {
+      const scene = document.createElement("div")
+      scene.className = "scene " + layout
+      scene.setAttribute("role", "img")
+      scene.setAttribute("aria-label", layout + " study, " + label + ". " + note)
+      function layer(name, source) {
+        const image = new Image()
+        image.alt = ""
+        image.src = source
+        image.className = name
+        scene.append(image)
+      }
+      const source = plate + "-" + layout + ".webp"
+      layer("wall", source)
+      if (layout === "phone") layer("table", source)
+      if (colors === 2) {
+        layer("pane", "quarter-" + layout + ".webp")
+        layer("glaze", "quarter-" + layout + ".webp")
+      }
+      layer("canvas", portrait)
+      row.append(scene)
+    }
+    document.querySelector("section").append(row)
+  }
+  function display() {
+    document.querySelector('[data-colors="2"]').hidden = !proof.checked
+    const cosy = cut.value === "cosy"
+    const total = cosy ? 18 : 24
+    document.querySelector("#palette").textContent = cosy ? "Cosy · 18 colors" : "Detailed · 24 colors"
+    for (const row of document.querySelectorAll("article")) {
+      const colors = cosy ? Number(row.dataset.colors) : detailed[row.dataset.colors]
+      row.querySelector("small span").textContent = colors + "/" + total
+      const painting = (cosy ? "../paint-" : "detailed-") + colors + ".webp"
+      for (const image of row.querySelectorAll(".canvas")) {
+        image.hidden = mode.value === "room"
+        image.src = mode.value === "finished" || colors === total ? portrait : painting
+      }
+    }
+  }
+  cut.addEventListener("change", display)
+  mode.addEventListener("change", display)
+  proof.addEventListener("change", display)
+  display()
+</script>
+</html>

@@ -1,0 +1,10 @@
+.scene canvas.easel {
+  position: absolute;
+  inset: 0;
+  transform: none;
+  filter: drop-shadow(.15cqw .19cqw .22cqw #1007018f);
+  pointer-events: none;
+}
+.phone canvas.easel { filter: drop-shadow(.48cqw .6cqw .7cqw #10070199) }
+[data-mode=empty] canvas.easel, [data-bare] canvas.easel { display: none }
+.scene img { outline: none; box-shadow: .1cqw .22cqw .3cqw #080401a3, .55cqw .7cqw 1.6cqw #1007018f }

@@ -81,8 +81,9 @@ export class Stage {
       level.loadScene({
         noise,
         loadTexture: (path) => {
-          const texture = loading.get(path) ?? loadImage(`${folder}/${path}`, signal).then(textureOf);
-          loading.set(path, texture);
+          const url = typeof path === "string" ? `${folder}/${path}` : path.href;
+          const texture = loading.get(url) ?? loadImage(url, signal).then(textureOf);
+          loading.set(url, texture);
           return texture;
         },
         loadData: async (path) => (await fetchChecked(`${folder}/${path}`, signal)).json(),

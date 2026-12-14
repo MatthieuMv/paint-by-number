@@ -10,8 +10,12 @@ export class MusicManager {
   private readonly ambience: LoopingTrack;
   private mood: Mood | null = null;
   private enabled = true;
+  private readonly ambienceAfterColors: number;
+  private ambienceReady: boolean;
 
   constructor(level: Level) {
+    this.ambienceAfterColors = level.ambienceAfterColors ?? 0;
+    this.ambienceReady = this.ambienceAfterColors === 0;
     this.tracks = {
       menu: new LoopingTrack(level.music.menu, AUDIO.musicVolume, AUDIO.loopOverlap),
       painting: new LoopingTrack(level.music.painting, AUDIO.musicVolume, AUDIO.loopOverlap),
@@ -44,7 +48,13 @@ export class MusicManager {
 
   private start(mood: Mood): void {
     this.tracks[mood].start(AUDIO.musicFadeIn);
-    this.ambience.start(AUDIO.musicFadeIn);
+    if (this.ambienceReady) this.ambience.start(AUDIO.musicFadeIn);
+  }
+
+  setFinishedColors(count: number): void {
+    this.ambienceReady = count >= this.ambienceAfterColors;
+    if (!this.ambienceReady) this.ambience.stop(AUDIO.musicFadeOut);
+    else if (this.enabled && this.mood) this.ambience.start(AUDIO.musicFadeIn);
   }
 
   /** Between two paintings. The next `play` starts again from silence. */

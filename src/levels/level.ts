@@ -50,6 +50,8 @@ export interface Level extends PaintingCard {
   loadScene(tools: SceneTools): Promise<SceneBuilder>;
   music: { menu: string; painting: string; completion: string };
   ambience: string;
+  /** Optional point at which the source of the sound appears. */
+  ambienceAfterColors?: number;
   /** Rare sounds, tuned to the key of the music. */
-  chimes: { colorFinished: string; awakening: string; paintingFinished: string };
+  chimes: { colorFinished?: string; awakening?: string; paintingFinished?: string };
 }

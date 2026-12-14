@@ -8,3 +8,13 @@ export const ELEMENT_ORDER = [
 ] as const; // prettier-ignore
 
 export type ElementName = (typeof ELEMENT_ORDER)[number];
+
+/** The 18-color cut shares adjacent gestures. Keep each object after its support. */
+export const LIGHT_ORDER = [
+  "jamb", "glass", "sill", "shutter", "opening", "panes",
+  "oak", "bevel", "linen", "fold", "jug", "handle",
+  "lid", "reflection", "velvet", "gather", "cobalt", "amber",
+  "sun", "thread", "pearls", "clasp", "gleam", "morning",
+] as const; // prettier-ignore
+
+export type LightElementName = (typeof LIGHT_ORDER)[number];
