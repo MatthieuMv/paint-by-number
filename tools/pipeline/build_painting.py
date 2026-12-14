@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy import ndimage
+from threadpoolctl import threadpool_limits
 
 from flow import build_flow
 from regions import Area, Cut, Guidance, border_distance, build_region_map, find_label
@@ -93,7 +94,9 @@ def main() -> None:
     guidance = Guidance(**{name: settings[name] for name in ("retouches", "emphasis", "accents") if name in settings})
     for name, values in settings["cuts"].items():
         if arguments.cut in (None, name):
-            build_cut(pixels, Cut(**values), guidance, areas_of(settings, name), output / name)
+            # On several threads the k-means rounds its sums in another order each time, and two builds may differ a little. One gives the same files every time.
+            with threadpool_limits(settings.get("threads")):
+                build_cut(pixels, Cut(**values), guidance, areas_of(settings, name), output / name)
     if arguments.cut:
         return
 

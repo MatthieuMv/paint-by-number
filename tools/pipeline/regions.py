@@ -91,6 +91,7 @@ class Guidance:
     # {"relief", "chroma", "shadows"}: how much a hazy, brown or dark painting is strengthened before its colors are reduced.
     emphasis: dict | None = None
     # Rare colors that must keep a number of their own: {"color", "reach"}, inside a "shape" or everywhere.
+    # "pot" is the color to show, when the average of the specks is duller than what the eye sees.
     accents: list[dict] = field(default_factory=list)
 
 
@@ -147,6 +148,7 @@ def retouch(image_rgb: np.ndarray, retouches: list[dict]) -> np.ndarray:
     "shift" moves the color of a shape (lightness, green to red, blue to yellow), so it gets its own number.
     "flatten" gives a shape one single color, which removes stains and wear.
     "paper" does the same, only for what is at least this light: bare paper that aged unevenly.
+    "contrast" moves the colors of a shape away from their middle: pale skin gets its shadows back.
     "paint" covers a shape with a given color, for what is too thin or too faint to be found by itself. Points go from 0 to 1.
     """
     lab = cv2.cvtColor(image_rgb.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
@@ -154,6 +156,9 @@ def retouch(image_rgb: np.ndarray, retouches: list[dict]) -> np.ndarray:
         inside = fill_shape(lab.shape[:2], correction["shape"])
         if "paint" in correction:
             lab[inside] = hex_to_lab(correction["paint"])
+        if "contrast" in correction:
+            middle = np.median(lab[inside], axis=0)
+            lab[inside] = np.clip(middle + (lab[inside] - middle) * correction["contrast"], (0, -127, -127), (100, 127, 127))
         if correction.get("flatten"):
             lab[inside] = np.median(lab[inside], axis=0)
         if "paper" in correction:
@@ -221,9 +226,10 @@ def simplify_areas(image_rgb: np.ndarray, cut: Cut, areas: list[tuple[Area, np.n
     return simplified
 
 
-def set_accents_apart(lab: np.ndarray, labels: np.ndarray, centers: np.ndarray, accents: list[dict]) -> tuple[np.ndarray, np.ndarray]:
+def set_accents_apart(lab: np.ndarray, labels: np.ndarray, centers: np.ndarray, accents: list[dict]) -> tuple[np.ndarray, np.ndarray, dict[int, np.ndarray]]:
     """Give every rare color a number of its own: the average of its neighbors would have swallowed it."""
     labels = labels.copy()
+    pots: dict[int, np.ndarray] = {}
     for accent in accents:
         chosen = np.linalg.norm(lab - hex_to_lab(accent["color"]), axis=2) < accent["reach"]
         if "shape" in accent:
@@ -231,10 +237,12 @@ def set_accents_apart(lab: np.ndarray, labels: np.ndarray, centers: np.ndarray, 
         if not chosen.any():
             continue
         labels[chosen] = len(centers)
+        if "pot" in accent:
+            pots[len(centers)] = hex_to_lab(accent["pot"])
         center = lab[chosen].mean(axis=0)
         center[0] = 100 * (center[0] / 100) ** SHADOW_LIFT
         centers = np.vstack([centers, center])
-    return labels, centers
+    return labels, centers, pots
 
 
 def join_twins(labels: np.ndarray, centers: np.ndarray, distinct: float, kept: list[int]) -> np.ndarray:
@@ -442,11 +450,12 @@ def build_region_map(painting_rgb: np.ndarray, cut: Cut, guidance: Guidance, are
     for area, mask in masks:
         smallest[mask] = area.smallest
     labels, palette_lab, exact = reduce_colors(simplify_areas(small, cut, masks), cut, masks)
-    if cut.distinct:
-        labels = join_twins(labels, palette_lab, cut.distinct, exact)
+    pots: dict[int, np.ndarray] = {}
     if guidance.accents:
         # Measured on the painting itself: a speck of red has already faded once the strokes have melted.
-        labels, palette_lab = set_accents_apart(cv2.cvtColor(small.astype(np.float32) / 255, cv2.COLOR_RGB2LAB), labels, palette_lab, guidance.accents)
+        labels, palette_lab, pots = set_accents_apart(cv2.cvtColor(small.astype(np.float32) / 255, cv2.COLOR_RGB2LAB), labels, palette_lab, guidance.accents)
+    if cut.distinct:
+        labels = join_twins(labels, palette_lab, cut.distinct, [*exact, *pots])
     color_count = len(palette_lab)
     labels = smooth_areas(labels, color_count, cut.label_smoothing, masks)
     identifiers, region_colors = connect_regions(labels, color_count)
@@ -466,5 +475,7 @@ def build_region_map(painting_rgb: np.ndarray, cut: Cut, guidance: Guidance, are
     darkness = np.clip(1 - palette[:, 0] / DARK_LIGHTNESS, 0, 1)[:, None]
     palette[:, 1:] *= PALETTE_CHROMA_BOOST + (DARK_CHROMA_BOOST - PALETTE_CHROMA_BOOST) * np.sqrt(darkness)
     palette[:, :1] += DARK_LIFT * darkness
+    for color, number in enumerate(used):
+        palette[color] = pots.get(int(number), palette[color])
     palette_rgb = cv2.cvtColor(palette[order][None], cv2.COLOR_LAB2RGB)[0]
     return RegionMap(enlarge_regions(identifiers, len(region_colors), OUTPUT_WIDTH), region_colors, palette_rgb)
