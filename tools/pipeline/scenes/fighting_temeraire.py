@@ -270,26 +270,6 @@ SHIPS: dict[str, Ship] = {
         ],
         follows_sky=False, feather=4, fades={"bottom": 0.08},
     ),
-    "white-ship": Ship(
-        # Only the sails are solid. What shines between them is mist, and the hull is lost in it.
-        "whalers", (26, 33, 62, 67.7), 1180,
-        solid=[
-            [(39.4, 54), (40, 51.2), (40.6, 49.8), (41.2, 49.2), (43.5, 49.3), (46.1, 49.9), (46.3, 53), (46, 56.6), (45, 58.4), (42, 58.8), (39, 58.4), (38.8, 56)],
-            [(46.8, 50), (47.2, 48.4), (48, 47.4), (50.6, 47.8), (53.6, 48.6), (53.4, 53), (53.3, 56), (52, 57.8), (49.4, 58.6), (47.4, 58.2), (46.6, 54.6)],
-            [(53.7, 53.9), (55.4, 54.1), (57.3, 54.7), (57.1, 57.6), (56.6, 59.2), (55, 58.4), (54, 56.6)],
-            [(31.8, 63.6), (33.8, 61.2), (36.2, 58), (38.7, 54.9), (38.7, 57.6), (37.6, 61), (36.2, 64), (34.8, 65), (33, 64.6)],
-            [(37.2, 68.5), (37.7, 64.6), (38.5, 61.6), (39.5, 60.3), (42.5, 60.5), (45.3, 61), (45.6, 63.4), (46.2, 66), (46, 68.5)],
-        ],
-        veils=[
-            ([(35, 65), (38, 58), (40, 51), (47, 49), (53.6, 50), (56.8, 55.4), (57.6, 61), (58.6, 65), (50, 67.4), (37, 68)], 0.5, 26),
-            ([(36.2, 66.6), (45, 65.8), (52, 64.8), (58.6, 63.4), (58.4, 69), (37.4, 69)], 0.85, 9),
-            ([(43.35, 49.6), (43.9, 40), (44.05, 37), (44.12, 37), (44.05, 42), (43.62, 49.6)], 0.8, 1.1), ([(50.4, 48), (50.95, 39), (51.1, 35), (51.17, 35), (51.12, 41), (50.68, 48)], 0.8, 1.1),
-            ([(55.2, 54.2), (55.5, 47.5), (55.56, 47.5), (55.42, 54.2)], 0.7, 1.1),
-            ([(42, 45.1), (45, 45.45), (45, 45.62), (42, 45.35)], 0.6, 1.2), ([(48.9, 44.2), (52.3, 44.5), (52.3, 44.68), (48.9, 44.45)], 0.6, 1.2),
-            ([(28, 62.5), (32.6, 64.95), (37.4, 67.7), (37.4, 68.1), (32.5, 65.45), (28, 62.75)], 0.85, 1.4),
-        ],
-        follows_sky=False, feather=8, fades={"bottom": 0.07}, mirrored=True, warmth=(1.1, 1.09, 1.06), contrast=1.25,
-    ),
     "hull": Ship(
         "teignmouth", (58, 46.4, 94, 78), 1380,
         solid=[
@@ -431,6 +411,53 @@ def build_bank() -> None:
     tone = 0.42 + (light - blurred(light, 24)) * 1.1
     wash = np.stack([tone * 0.92, tone, tone * 1.16], -1)
     save_picture(FOLDER / "bank.webp", (np.clip(wash, 0, 1) * 255).astype(np.uint8), (np.clip(shape, 0, 1) * 255).astype(np.uint8))
+
+
+GHOST_BOX = (12, 17.5, 33.5, 75.9)
+GHOST_HULL = [(15.4, 61.2), (16.6, 60.6), (20, 60.7), (25, 60.8), (27, 62), (29.2, 61.4), (29.9, 63.4), (30.2, 66.5), (30.6, 69.4), (30.2, 77), (14.7, 77), (15, 70)]
+GHOST_HIDDEN = [(25.6, 78), (26.2, 74.5), (27, 72.4), (28, 71.4), (29, 69.8), (31.5, 68.6), (33, 78)]
+"""Where the paddle box of the tug hides her bow: plain light takes its place."""
+GHOST_SPARS = [
+    [(21.45, 20.4), (21.6, 20.4), (22.1, 40), (22.75, 61.4), (22.2, 61.4), (21.75, 40)],
+    [(23.88, 23.8), (24.05, 23.8), (24.3, 45), (24.75, 61.4), (24.2, 61.4), (23.9, 45)],
+    [(20.24, 32.4), (20.36, 32.4), (20.6, 50), (20.95, 61.4), (20.6, 61.4), (20.3, 50)],
+    [(16, 43.05), (20, 42.9), (25.4, 43.1), (25.4, 43.6), (20, 43.5), (16, 43.3)], [(15.8, 49.3), (25.6, 48.9), (25.6, 49.4), (15.8, 49.6)], [(15.4, 50.05), (20, 50.3), (26.4, 50.9), (26.4, 51.4), (20, 50.9), (15.4, 50.3)],
+    [(20.2, 45.7), (24, 45.2), (24, 45.6), (20.2, 46)], [(21.1, 29.7), (22.5, 29.7), (22.5, 29.95), (21.1, 29.95)], [(23.3, 30.3), (24.9, 30.3), (24.9, 30.55), (23.3, 30.55)],
+]
+GHOST_RIGGING = [(21.5, 28), (24.2, 28), (25.5, 42), (25, 61), (17.5, 61), (19.6, 46), (20.2, 32)]
+
+
+def build_white_ship() -> None:
+    """The Temeraire of the painting itself, without her tug: every touch of her paint becomes light."""
+    with Image.open(SOURCES / "fighting-temeraire.jpg") as image:
+        paint = crop_percent(np.asarray(image.convert("RGB")), GHOST_BOX).astype(np.float32) / 255
+    shape = paint.shape[:2]
+    hidden = blurred(filled(shape, [GHOST_HIDDEN], GHOST_BOX), 10)[..., None]
+    paint = paint * (1 - hidden) + np.array([0.66, 0.58, 0.45], np.float32) * hidden
+    light = paint @ np.array([0.3, 0.55, 0.15], np.float32)
+    fine = light - blurred(light, 22)
+    hull = smoothstep(0.2, 0.95, blurred(filled(shape, [GHOST_HULL], GHOST_BOX), 13))
+    # Where Turner put less paint, the evening shows through.
+    body = hull * np.clip(0.76 + fine * 3 + (blurred(light, 8) - 0.5) * 0.9, 0.3, 0.95)
+    down = np.linspace(GHOST_BOX[1], GHOST_BOX[3], shape[0], dtype=np.float32)[:, None]
+    body *= 1 - 0.75 * smoothstep(70.5, 75.9, down)
+    # His own strokes, warmer or paler than the sky beside them. The outlines only say where to look.
+    warm = paint[..., 0] - paint[..., 2]
+    stroke = np.maximum(smoothstep(0.015, 0.1, blurred(warm - blurred(warm, 16), 0.8)), smoothstep(0.02, 0.1, blurred(light - blurred(light, 16), 0.8)))
+    near_spars = np.clip(np.max([blurred(filled(shape, [spar], GHOST_BOX), 3.5) for spar in GHOST_SPARS], axis=0) * 2.2, 0, 1)
+    along_spars = np.max([blurred(filled(shape, [spar], GHOST_BOX), 2.4) for spar in GHOST_SPARS], axis=0)
+    spars = np.maximum(stroke * near_spars * 0.95, along_spars * 0.3)
+    rigging = smoothstep(0.008, 0.05, blurred(light, 9) - blurred(light, 1.4)) * blurred(filled(shape, [GHOST_RIGGING], GHOST_BOX), 12) * 0.5
+    solid = np.maximum.reduce([body, spars, rigging])
+    halo = np.maximum(blurred(hull, 62) * 0.34, blurred(filled(shape, [GHOST_RIGGING], GHOST_BOX), 60) * 0.2)
+    across = np.linspace(0, 1, shape[1], dtype=np.float32)[None, :]
+    halo *= smoothstep(0, 0.16, across) * smoothstep(0, 0.16, 1 - across) * smoothstep(0, 0.1, (down - GHOST_BOX[1]) / (GHOST_BOX[3] - GHOST_BOX[1]))
+    alpha = solid + halo * (1 - solid)
+    glow = np.array([1, 0.92, 0.74], np.float32)
+    touches = np.clip(0.8 + (light - 0.52) * 0.85 + fine * 1.3, 0.45, 1)[..., None] * (glow * 0.72 + paint / np.maximum(light, 0.1)[..., None] * 0.28)
+    color = touches * solid[..., None] + glow * (1 - solid[..., None])
+    size = (600, round(600 * shape[0] / shape[1]))
+    save_picture(FOLDER / "white-ship.webp", (np.clip(resized(color, *size), 0, 1) * 255).astype(np.uint8), (np.clip(resized(alpha, *size), 0, 1) * 255).astype(np.uint8))
 
 
 def build_gull() -> None:
@@ -646,6 +673,7 @@ PICTURES = {name: (lambda name=name, ship=ship: cut_ship(name, ship)) for name, 
     "mist": build_mist,
     "bank": build_bank,
     "gull": build_gull,
+    "white-ship": build_white_ship,
     "spar-top": lambda: build_spar("spar-top", 5, True),
     "spar-bottom": lambda: build_spar("spar-bottom", 9, False),
     "pile-head": lambda: build_pile("pile-head", 0.86, 1.7, True, 3),

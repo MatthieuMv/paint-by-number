@@ -62,7 +62,7 @@ Phone places as `x, y, height`, y is the foot of the thing. Nothing crosses the 
 
 Draw order follows depth. Where a ship and the forest of masts meet, the mist of each depth keeps them apart.
 
-**The finished painting:** the sun touches the water and spreads along the horizon. Then, far behind the canvas, a white three-master made of nothing but light crosses the river from left to right, all sails set (the white ship of *Whalers*, Met, 34-57 %, 50-72 %). On the canvas she is towed to her end; here she leaves the other way, toward the open sea, alone and without smoke. She takes 40 seconds and thins out in the sun. Eight bells ring once: on a ship, the end of the watch.
+**The finished painting:** the sun touches the water and spreads along the horizon. Then, far behind the canvas, a pale three-master made of nothing but light crosses the river from left to right: the Temeraire herself, cut out of the painting without her tug. On the canvas she is towed to her end; here she leaves the other way, toward the open sea, alone and without smoke. She takes 40 seconds and thins out in the sun. Eight bells ring once: on a ship, the end of the watch.
 
 **What moves, and how:** drift. Everything that floats moves sideways by 0.03 to 0.08, in 9 to 14 seconds, each in its own time, and turns by less than half a degree. Mist slides from right to left, 0.1 unit per second. Smoke leans with it. Still: canvas, piles, hull, bank, mud.
 
@@ -120,7 +120,7 @@ The order of the elements and their places are in `elements.ts` and `fleet.ts`: 
 - **18, 23, 25 are gone:** baskets, keelmen and anchor were small and scattered. 24 elements remain, one for each color of Detailed.
 - **The near water obeys one large thing (10):** the hull, seen close, cut by the left edge of the screen. The men on her mud, in the boat and on the raft are all about 0.4 to 0.9 units tall. The boat ends at its keel and gets the reflection of the game.
 - **Near things hang from the lower spar**, so a tablet shrinks them together and the spar never cuts them.
-- **The finale:** the mist takes the far ships back, then the white ship sails in front of where they were, whole and large for two thirds of 44 s. On a phone she crosses above the canvas. On a wide screen she comes out from behind the canvas itself, as if she left the painting.
+- **The finale:** the mist takes the far ships back, then the Temeraire of the canvas itself, free of her tug, passes in front of where they were, whole for two thirds of 44 s. Her masts and yards are Turner's own strokes turned into light. The sails of *Whalers*, tried first, looked cut out of paper. On a phone she crosses above the canvas. On a wide screen she comes out from behind the canvas itself, as if she left the painting.
 - **Bells:** one octave higher than planned (A4 and E5), so the small speaker of a phone can play them.
 - **The far bank** is the skyline of Dordrecht in one wash, not Rotherhithe.
 - **Music:** the Adagio is three parts joined on A major chords, 5 min 36 s. `flow` has no glow: it drew rings in the pale sky of the finished painting.

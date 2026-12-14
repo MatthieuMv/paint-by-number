@@ -65,11 +65,11 @@ export function spotOnRiver(home: HomeView, { portrait, landscape, holdsToEdge =
     ? { x: (portrait.x * home.width) / TALL_PHONE.width, y: portraitY, height: portrait.height * fit ** SIZE_POWER }
     : { x: nearX, y: portraitY, height: portrait.height * fit };
   const room = Math.max((home.width / 2 - HALF_CANVAS.width) / (WIDE_SCREEN.width / 2 - HALF_CANVAS.width), 0);
-  const wide = {
-    x: Math.sign(landscape.x) * (HALF_CANVAS.width + (Math.abs(landscape.x) - HALF_CANVAS.width) * room),
-    y: landscape.y,
-    height: landscape.height * Math.min(Math.max(room, SMALLEST_FIT), 1.15),
-  };
+  const wideFit = Math.min(Math.max(room, SMALLEST_FIT), 1.15);
+  const wideReach = holdsToEdge
+    ? home.width / 2 - (WIDE_SCREEN.width / 2 - Math.abs(landscape.x)) * wideFit
+    : HALF_CANVAS.width + (Math.abs(landscape.x) - HALF_CANVAS.width) * room;
+  const wide = { x: Math.sign(landscape.x) * wideReach, y: landscape.y, height: landscape.height * wideFit };
   const share = sideShare(home);
   return { x: mix(phone.x, wide.x, share), y: mix(phone.y, wide.y, share), height: mix(phone.height, wide.height, share) };
 }

@@ -15,13 +15,13 @@ interface Step extends Spots {
 }
 
 /**
- * On the canvas she is towed to her end. Here she leaves the other way, all sails set, and thins out in the sun.
+ * On the canvas she is towed to her end. Here she leaves the other way, alone, and thins out in the sun.
  * On a phone she crosses the whole river above the canvas. On a wide screen she comes out from behind the canvas itself, and stays large beside it.
  */
 const COURSE: readonly Step[] = [
-  { at: 0, portrait: { x: -2.9, y: 4.5, height: 5.1 }, landscape: { x: 3.4, y: -0.3, height: 4.5 } },
-  { at: 0.3, portrait: { x: -1.5, y: 4.5, height: 5.1 }, landscape: { x: 8.2, y: -0.3, height: 4.5 } },
-  { at: 0.76, portrait: { x: 1.3, y: 4.6, height: 4.7 }, landscape: { x: 8.6, y: -0.1, height: 4.3 } },
+  { at: 0, portrait: { x: -2.9, y: 4.5, height: 4.4 }, landscape: { x: 3.4, y: -0.3, height: 4.3 } },
+  { at: 0.3, portrait: { x: -1.5, y: 4.5, height: 4.4 }, landscape: { x: 8.1, y: -0.3, height: 4.3 } },
+  { at: 0.76, portrait: { x: 1.3, y: 4.6, height: 4.1 }, landscape: { x: 8.5, y: -0.1, height: 4 } },
   { at: 1, portrait: { x: 2.35, y: 4.9, height: 2 }, landscape: { x: 7.5, y: 0.7, height: 2 } },
 ];
 /** In front of every ship, and behind what floats near the viewer. */
@@ -36,7 +36,7 @@ const smooth = (from: number, to: number, value: number): number => {
   return share * share * (3 - 2 * share);
 };
 
-/** A three-master made of nothing but light, from the Whalers of Turner. Only a finished painting brings her. */
+/** The Temeraire of the canvas, free of her tug and made of nothing but light. Only a finished painting brings her. */
 export class GhostShip implements SceneModule, SceneElement {
   readonly entrance = new Entrance(CROSSING_SECONDS, "none");
   readonly objects: Object3D[];
@@ -48,7 +48,7 @@ export class GhostShip implements SceneModule, SceneElement {
     picture: Texture,
     private readonly evening: Evening,
   ) {
-    this.piece = new FloatingPiece(picture, evening, { veil: 0.05, brightness: 1.75, isNear: true });
+    this.piece = new FloatingPiece(picture, evening, { veil: 0.05, brightness: 1.25, isNear: true });
     this.objects = [this.piece.mesh];
   }
 
