@@ -4,22 +4,35 @@ import type { HomeView } from "../../scene/cameraRig";
 import type { SceneElement, SceneModule, SceneMoment } from "../../scene/sceneModule";
 import type { RoomLight } from "./roomLight";
 import { RoomPiece } from "./roomPiece";
-import { spotOnTable, spotOnWall, type Spots } from "./roomPlaces";
+import { spotOnTable, spotOnWall, tableEdges, type Spots, type TableSpots } from "./roomPlaces";
 
-export interface Thing extends Spots {
+interface AnyThing {
   texture: string;
   /** Distance behind the canvas. What stands in front of it has a negative one. */
   depth: number;
   seconds: number;
-  /** Follows the top of the screen instead of the table. */
-  hangs?: boolean;
-  /** Leaves the screen by its side: never smaller on a short screen. */
-  keepsSize?: boolean;
   /** A ribbon may be longer than the painted one. */
   stretch?: number;
   /** Arrives together with another thing. */
   arrivesWith?: string;
 }
+
+/** Follows the top of the screen. */
+export interface HangingThing extends AnyThing, Spots {
+  hangs: true;
+  /** Leaves the screen by its side: never smaller on a short screen. */
+  keepsSize?: boolean;
+}
+
+export interface StandingThing extends AnyThing, TableSpots {
+  hangs?: false;
+  /** Lies in front of the others, and never goes behind the palette. */
+  isSmall?: boolean;
+  /** A cloth that falls over the near edge of the table: the part of its picture that still lies on it. */
+  lyingShare?: number;
+}
+
+export type Thing = HangingThing | StandingThing;
 
 interface Placed {
   thing: Thing;
@@ -56,9 +69,15 @@ export class StillLife<Name extends string> implements SceneModule {
   }
 
   layout(home: HomeView): void {
+    const halfCanvas = this.paintingHeight / 2;
     for (const { thing, piece } of this.placed) {
-      const halfCanvas = this.paintingHeight / 2;
-      piece.place(home, thing.hangs ? spotOnWall(home, thing, halfCanvas, thing.keepsSize) : spotOnTable(home, thing, -halfCanvas));
+      if (thing.hangs) {
+        piece.place(home, spotOnWall(home, thing, halfCanvas, thing.keepsSize));
+        continue;
+      }
+      const spot = spotOnTable(home, thing, -halfCanvas, thing.isSmall);
+      if (thing.lyingShare !== undefined) spot.y = tableEdges(home, -halfCanvas).front - piece.footBelow(spot.width, thing.lyingShare);
+      piece.place(home, spot);
     }
   }
 

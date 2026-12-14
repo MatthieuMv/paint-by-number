@@ -13,6 +13,7 @@ import cv2
 import numpy as np
 from PIL import Image
 from scipy import ndimage
+from scipy.interpolate import CubicSpline
 
 from build_painting import PIPELINE_FOLDER
 from scene_files import save_picture, scene_folder
@@ -44,6 +45,10 @@ class Thing:
     saturation: float = 1.0
     # White marks to fill with what is around them: a stream of milk, a hand.
     erased: list[list[Point]] = field(default_factory=list)
+    # An opening to look through, as between a jug and its handle.
+    hole: list[Point] = field(default_factory=list)
+    # Takes the corners off the drawn shape, in pixels of the final picture.
+    roundness: float = 0
     is_mirrored: bool = False
     # Shadow on the carpet, under the thing and to its right.
     shadow: float = 0
@@ -51,11 +56,12 @@ class Thing:
 
 THINGS = {
     "bread": Thing("milkmaid", [(.063, .685), (.075, .66), (.09, .64), (.10, .632), (.12, .643), (.145, .655), (.155, .648), (.185, .642), (.21, .643), (.225, .637), (.25, .634), (.27, .638), (.282, .65), (.295, .66), (.315, .664), (.327, .67), (.325, .69), (.315, .705), (.318, .72), (.30, .745), (.27, .765), (.22, .775), (.15, .772), (.11, .76), (.085, .735), (.08, .705), (.07, .70)], 760, shadow=0.75),
-    "jug": Thing("milkmaid", [(.180, .561), (.192, .561), (.20, .570), (.235, .570), (.243, .578), (.244, .600), (.258, .615), (.268, .630), (.270, .655), (.162, .655), (.160, .63), (.162, .605), (.170, .592), (.180, .585)], 420),
-    "pot": Thing("milkmaid", [(.267, .628), (.272, .612), (.285, .606), (.32, .602), (.38, .603), (.41, .606), (.42, .600), (.43, .603), (.438, .615), (.435, .63), (.425, .64), (.42, .672), (.38, .680), (.33, .675), (.30, .668), (.285, .655), (.272, .645)], 620, erased=[[(.3345, .598), (.3425, .598), (.3425, .6235), (.3345, .6235)]]),
+    "jug": Thing("milkmaid", [(0.1811, 0.5645), (0.1834, 0.5625), (0.1911, 0.5621), (0.1950, 0.5645), (0.1965, 0.5708), (0.2058, 0.5694), (0.2193, 0.5697), (0.2328, 0.5708), (0.2405, 0.5735), (0.2443, 0.5863), (0.2474, 0.5985), (0.2482, 0.6116), (0.2582, 0.6192), (0.2651, 0.6268), (0.2690, 0.6358), (0.2690, 0.6442), (0.2628, 0.6511), (0.2482, 0.6552), (0.2135, 0.6566), (0.1865, 0.6556), (0.1691, 0.6525), (0.1626, 0.6455), (0.1618, 0.6365), (0.1657, 0.6289), (0.1742, 0.6217), (0.1672, 0.6199), (0.1634, 0.6158), (0.1626, 0.6071), (0.1664, 0.5978), (0.1734, 0.5915), (0.1811, 0.5891), (0.1796, 0.5794), (0.1796, 0.5708)], 420, hole=[(0.1722, 0.6047), (0.1772, 0.5995), (0.1819, 0.5992), (0.1834, 0.6054), (0.1811, 0.6158), (0.1765, 0.6206), (0.1703, 0.6178), (0.1691, 0.6106)], search=0, roundness=3, shadow=0.75),  # prettier-ignore
+    "pot": Thing("milkmaid", [(0.2701, 0.6210), (0.2759, 0.6123), (0.2867, 0.6095), (0.3060, 0.6061), (0.3484, 0.6040), (0.3947, 0.6047), (0.4120, 0.6071), (0.4216, 0.6016), (0.4313, 0.6023), (0.4371, 0.6140), (0.4363, 0.6255), (0.4286, 0.6341), (0.4232, 0.6435), (0.4147, 0.6538), (0.4004, 0.6628), (0.3792, 0.6691), (0.3484, 0.6712), (0.3214, 0.6684), (0.3021, 0.6601), (0.2887, 0.6487), (0.2782, 0.6383), (0.2713, 0.6296)], 620, erased=[[(.3345, .598), (.3425, .598), (.3425, .6235), (.3345, .6235)]], search=0, roundness=5, shadow=0.75),  # prettier-ignore
     "rolls": Thing("milkmaid", [(.318, .70), (.325, .68), (.335, .67), (.355, .672), (.37, .663), (.385, .658), (.395, .662), (.412, .655), (.415, .643), (.428, .640), (.445, .652), (.462, .647), (.472, .650), (.473, .668), (.49, .672), (.505, .680), (.508, .690), (.50, .704), (.48, .706), (.455, .715), (.42, .723), (.385, .718), (.345, .718), (.322, .718)], 620, shadow=0.75),
-    "cloth": Thing("milkmaid", [(.315, .735), (.335, .721), (.35, .717), (.40, .722), (.43, .724), (.437, .732), (.445, .75), (.455, .78), (.465, .80), (.48, .82), (.478, .86), (.475, .90), (.478, .95), (.48, .985), (.345, .985), (.338, .92), (.332, .86), (.325, .80), (.315, .78)], 520, gamma=0.9),
-    "pitcher": Thing("water-pitcher", [(.473, .714), (.49, .7095), (.53, .7068), (.604, .7075), (.606, .69), (.606, .64), (.602, .622), (.592, .60), (.600, .5985), (.613, .603), (.625, .611), (.66, .613), (.668, .606), (.680, .602), (.684, .610), (.687, .618), (.686, .64), (.685, .70), (.687, .711), (.73, .711), (.775, .718), (.802, .7245), (.79, .731), (.765, .736), (.755, .758), (.74, .768), (.68, .774), (.60, .773), (.54, .764), (.515, .752), (.505, .732), (.48, .721)], 760, gamma=0.8, brightness=1.38, saturation=0.85, shadow=0.75),
+    "cloth": Thing("milkmaid", [(0.2964, 0.7577), (0.3041, 0.7387), (0.3233, 0.7248), (0.3445, 0.7168), (0.3754, 0.7189), (0.4101, 0.7245), (0.4294, 0.7245), (0.4378, 0.7307), (0.4448, 0.7508), (0.4544, 0.7715), (0.4641, 0.7923), (0.4710, 0.8165), (0.4748, 0.8442), (0.4764, 0.8962), (0.4795, 0.9827), (0.3465, 0.9827), (0.3407, 0.9135), (0.3349, 0.8442), (0.3311, 0.7992), (0.3245, 0.7767), (0.3099, 0.7688)], 520, gamma=0.85, brightness=1.1, search=0, shadow=0),  # prettier-ignore
+    # Its handle and its lid are in the hand of the woman: both are painted again, see build_pitcher.
+    "pitcher": Thing("water-pitcher", [(0.4720, 0.7141), (0.4829, 0.7093), (0.5375, 0.7075), (0.6058, 0.7082), (0.6061, 0.6663), (0.6042, 0.6317), (0.5991, 0.6126), (0.5901, 0.5987), (0.5952, 0.5991), (0.6077, 0.6102), (0.6331, 0.6140), (0.6662, 0.6130), (0.6838, 0.6130), (0.6849, 0.6386), (0.6845, 0.6940), (0.6795, 0.7079), (0.6763, 0.7138), (0.7130, 0.7138), (0.7520, 0.7176), (0.8008, 0.7252), (0.7852, 0.7297), (0.7656, 0.7356), (0.7578, 0.7536), (0.7364, 0.7644), (0.6896, 0.7720), (0.6272, 0.7727), (0.5687, 0.7685), (0.5336, 0.7571), (0.5141, 0.7418), (0.5063, 0.7269), (0.4829, 0.7207)], 760, gamma=0.8, brightness=1.38, saturation=0.85, search=0, shadow=0.75),  # prettier-ignore
     "box": Thing("water-pitcher", [(.8005, .72), (.803, .716), (.812, .709), (.85, .7095), (.895, .711), (.898, .704), (.91, .7015), (.926, .703), (.935, .711), (.95, .714), (.958, .716), (.958, .787), (.93, .787), (.87, .783), (.80, .779)], 420, gamma=0.9, brightness=1.6, saturation=1.15, shadow=0.75),
     "fruit": Thing("maid-asleep", [(.018, .665), (.028, .645), (.05, .632), (.085, .626), (.13, .624), (.18, .6245), (.22, .632), (.25, .645), (.268, .658), (.30, .665), (.33, .678), (.352, .70), (.357, .72), (.34, .745), (.31, .765), (.28, .79), (.25, .81), (.228, .82), (.21, .805), (.19, .808), (.14, .812), (.10, .818), (.05, .815), (.03, .79), (.013, .755), (.016, .725), (.032, .712), (.022, .69)], 760, gamma=0.75, brightness=1.15, search=0.01, softness=3, shadow=0.75),
     "curtain": Thing("allegory-of-faith", [(.40, .012), (.387, .10), (.372, .2), (.347, .3), (.312, .42), (.283, .5), (.252, .58), (.217, .68), (.19, .75), (.185, .775), (.014, .775), (.014, .015)], 860, gamma=0.72, brightness=1.1, search=0.0, softness=3, is_mirrored=True),
@@ -112,6 +118,10 @@ def cut_out(thing: Thing) -> tuple[np.ndarray, np.ndarray]:
     scale = thing.width / crop.shape[1]
     small = cv2.resize(crop, size, interpolation=cv2.INTER_AREA)
     inside = polygon([((x - box[0]) * scale, (y - box[1]) * scale) for x, y in shape], (size[1], size[0]))
+    if thing.hole:
+        inside = inside * (1 - polygon([((x * width - box[0]) * scale, (y * height - box[1]) * scale) for x, y in thing.hole], (size[1], size[0])))
+    if thing.roundness:
+        inside = (cv2.GaussianBlur(inside.astype(np.float32), (0, 0), thing.roundness) > 0.5).astype(np.uint8)
     reach = round(thing.search * thing.width)
     if reach:
         kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * reach + 1,) * 2)
@@ -163,6 +173,14 @@ def save(name: str, colors: np.ndarray, alpha: np.ndarray | None = None) -> None
 
 def build_thing(name: str) -> None:
     colors, alpha = cut_out(THINGS[name])
+    if name in ("pot", "jug"):
+        # The crusts of bread that stand in front of them in the painting: the dark side of the clay goes on there.
+        height = len(alpha)
+        soft = cv2.GaussianBlur(colors, (0, 0), 1.5)
+        is_crust = smooth(0.20, 0.30, soft.mean(axis=-1)) if name == "pot" else smooth(0.02, 0.08, soft[..., 0] - soft[..., 2])
+        crust = is_crust * smooth(0.50, 0.58, np.arange(height) / height)[:, None]
+        crust = cv2.dilate(crust.astype(np.float32), np.ones((7, 7), np.uint8))
+        colors = spread_colors(colors, alpha * (1 - crust))
     if THINGS[name].shadow:
         colors, alpha = with_shadow(colors, alpha, THINGS[name].shadow)
     if name == "cloth":
@@ -190,6 +208,8 @@ def smooth(start: float, end: float, value: np.ndarray) -> np.ndarray:
     return share * share * (3 - 2 * share)
 
 
+# Width of the View of Delft, compared to its height.
+SOURCE_ASPECT = 6000 / 5002
 # The town starts at this height of the View of Delft. Above it there is only sky.
 TOWN_TOP = 0.5
 TOWN_WIDTH = 2048
@@ -201,15 +221,13 @@ WOMEN = [(0.2685, 0.879), (0.271, 0.872), (0.273, 0.858), (0.279, 0.851), (0.285
 
 
 def build_town() -> None:
-    """The View of Delft without its sky, and without the barge and the two women, who arrive by themselves."""
+    """The View of Delft without its sky, and without the moored barge and the people on the bank: upside down, such small figures cannot be recognised."""
     whole = crop("view-of-delft", (0, TOWN_TOP, 1, 1), TOWN_WIDTH, has_cracks=False)
     height, width = whole.shape[:2]
 
     def pixels(shape: list[Point]) -> list[Point]:
         return [(x * width, (y - TOWN_TOP) / (1 - TOWN_TOP) * height) for x, y in shape]
 
-    for name, shape, wide in (("barge", BARGE, 512), ("women", WOMEN, 160)):
-        build_thing_of_town(name, shape, wide)
     rows = np.linspace(TOWN_TOP, 1, height)[:, None]
     columns = np.linspace(0, 1, width)
     bank = np.interp(columns, *zip(*BANK))
@@ -252,9 +270,146 @@ def build_town() -> None:
     save("town-light", cv2.resize(masks.astype(np.float32), (TOWN_WIDTH // 2, height // 2), interpolation=cv2.INTER_AREA))
 
 
-def build_thing_of_town(name: str, shape: list[Point], width: int) -> None:
-    colors, alpha = cut_out(Thing("view-of-delft", shape, width, search=0.03 if name == "women" else 0, softness=1.2))
-    save(name, colors, alpha)
+# Where the mill stands behind the roofs of the View of Delft: its middle, its foot, and its width with the gallery. Same values as in the game.
+MILL = {"across": 0.272, "ground": 0.632, "width": 0.06}
+
+
+def build_mill() -> None:
+    """A mill on the ramparts of Delft, painted here: the town had several. The roofs of Vermeer hide its foot. Its sails turn by themselves."""
+    inner = 300
+    margin = MARGIN * inner
+    width, height = round(inner + 2 * margin), 520
+    rows, columns = np.mgrid[0:height, 0:width].astype(np.float32)
+    foot, middle = height - margin, width / 2
+    colors, alpha = np.zeros((height, width, 3), np.float32), np.zeros((height, width), np.float32)
+    grain = noise((height, width), (3, 3), 50) * 0.03 + noise((height, width), (14, 5), 51) * 0.03
+
+    def lay(points: list[Point], color: tuple[float, float, float], round_: float = 0) -> None:
+        """A shape, lighter on its left. Points are counted from the middle of the foot."""
+        nonlocal colors, alpha
+        mask = cv2.GaussianBlur(polygon([(middle + x, foot - y) for x, y in points], (height, width)).astype(np.float32), (0, 0), 1.6)
+        light = 1.22 - 0.62 * smooth(-70, 60, columns - middle) * round_ + grain
+        colors = colors * (1 - mask[..., None]) + light[..., None] * np.array(color) * mask[..., None]
+        alpha = alpha + (1 - alpha) * mask
+
+    lay([(-86, 0), (-76, 150), (76, 150), (86, 0)], (0.50, 0.33, 0.25), 1)
+    lay([(-70, 160), (-40, 388), (40, 388), (70, 160)], (0.42, 0.34, 0.27), 1)
+    lay([(-112, 146), (-112, 156), (112, 156), (112, 146)], (0.24, 0.19, 0.15))
+    for post in range(-108, 109, 24):
+        lay([(post - 2, 154), (post - 2, 180), (post + 2, 180), (post + 2, 154)], (0.26, 0.20, 0.16))
+    lay([(-112, 178), (-112, 182), (112, 182), (112, 178)], (0.26, 0.20, 0.16))
+    lay([(-50, 384), (-50, 408), (-34, 440), (4, 456), (38, 440), (50, 408), (50, 384)], (0.36, 0.27, 0.20), 1)
+    for x, y in ((-16, 240), (8, 320)):
+        lay([(x, y), (x, y + 30), (x + 16, y + 30), (x + 16, y)], (0.15, 0.12, 0.11))
+    # The roofs in front of it.
+    town = np.asarray(Image.open(FOLDER / "town.webp"))[..., 3].astype(np.float32) / 255
+    unit = MILL["width"] / inner
+    across = MILL["across"] + (columns - middle) * unit
+    down = MILL["ground"] + (rows - foot) * unit * SOURCE_ASPECT
+    roofs = cv2.remap(town, across * town.shape[1], (down - TOWN_TOP) / (1 - TOWN_TOP) * town.shape[0], cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    save("mill", spread_colors(colors / np.maximum(alpha, 0.02)[..., None], alpha, PAINTED), alpha * (1 - roofs))
+
+    # Four sails: a pole, the lattice on one side of it, and the cloth that catches the light.
+    size = 384
+    scale = 2
+    grid = (np.arange(size * scale) + 0.5) / scale - size / 2
+    x, y = np.meshgrid(grid, grid)
+    colors, alpha = np.zeros((size * scale, size * scale, 3), np.float32), np.zeros((size * scale, size * scale), np.float32)
+
+    def cover(mask: np.ndarray, color: np.ndarray) -> None:
+        nonlocal colors, alpha
+        colors = colors * (1 - mask[..., None]) + color * mask[..., None]
+        alpha = alpha + (1 - alpha) * mask
+
+    def bar(value: np.ndarray, start: float, end: float) -> np.ndarray:
+        return smooth(start - 0.7, start + 0.7, value) * smooth(end + 0.7, end - 0.7, value)
+
+    for turn in range(4):
+        angle = turn * np.pi / 2
+        out, side = x * np.cos(angle) + y * np.sin(angle), -x * np.sin(angle) + y * np.cos(angle)
+        cloth = bar(out, 38, 164) * bar(side, 2, 33)
+        shade = 0.86 + 0.10 * np.sin(side / 5) - 0.12 * turn / 3
+        cover(cloth, shade[..., None] * np.array([0.90, 0.80, 0.64]))
+        lattice = np.maximum.reduce([bar(side, line - 1, line + 1) * bar(out, 36, 166) for line in (18, 34)] + [bar(out, line - 1, line + 1) * bar(side, -10, 35) for line in range(38, 167, 16)])
+        cover(lattice * 0.85, np.array([0.27, 0.19, 0.14]))
+        cover(bar(out, 0, 168) * bar(side, -3.2, 3.2), np.array([0.24, 0.16, 0.11]))
+    cover(smooth(10, 8, np.hypot(x, y)), np.array([0.2, 0.14, 0.1]))
+    colors, alpha = (cv2.resize(picture.astype(np.float32), (size, size), interpolation=cv2.INTER_AREA) for picture in (colors, alpha))
+    save("mill-sails", spread_colors(colors / np.maximum(alpha, 0.02)[..., None], alpha, PAINTED), alpha)
+
+
+HULL = [(0.8114, 0.7303), (0.815, 0.7275), (0.8267, 0.7282), (0.8354, 0.7397), (0.8512, 0.7421), (0.8844, 0.7362), (0.9133, 0.723), (0.9206, 0.7154), (0.9263, 0.7154), (0.9278, 0.724), (0.9263, 0.7518), (0.9237, 0.7788), (0.9018, 0.7778), (0.87, 0.7754), (0.8353, 0.7709), (0.8238, 0.7674), (0.8157, 0.7605), (0.8116, 0.7483)]  # prettier-ignore
+
+
+def build_boat() -> None:
+    """One of the herring boats moored on the right of the View of Delft, under sail: known by its outline, even upside down."""
+    width, height, water = 720, 1000, 800
+    colors, alpha = np.zeros((height, width, 3), np.float32), np.zeros((height, width), np.float32)
+    rows, columns = np.mgrid[0:height, 0:width].astype(np.float32)
+    weave = noise((height, width), (4, 7), 30) * 0.010 + noise((height, width), (40, 40), 31) * 0.03
+
+    def shape(points: list[Point], softness: float = 1.2) -> np.ndarray:
+        return cv2.GaussianBlur(polygon(points, (height, width)).astype(np.float32), (0, 0), softness)
+
+    def lay(mask: np.ndarray, color: np.ndarray) -> None:
+        nonlocal colors, alpha
+        colors = colors * (1 - mask[..., None]) + color * mask[..., None]
+        alpha = alpha + (1 - alpha) * mask
+
+    def rope(start: Point, end: Point, thickness: float, color: tuple[float, float, float]) -> None:
+        across = np.array([end[1] - start[1], start[0] - end[0]]) / np.hypot(end[0] - start[0], end[1] - start[1]) * thickness / 2
+        lay(shape([(start[0] + across[0], start[1] + across[1]), (end[0] + across[0], end[1] + across[1]), (end[0] - across[0], end[1] - across[1]), (start[0] - across[0], start[1] - across[1])], 0.9), np.array(color))
+
+    def curved(corners: list[Point], bellies: list[float]) -> list[Point]:
+        """Edges of a sail that the wind fills: each one leaves its straight line by this much."""
+        points: list[Point] = []
+        for (start, end, belly) in zip(corners, [*corners[1:], corners[0]], bellies):
+            steps = np.linspace(0, 1, 16)[:-1]
+            normal = (end[1] - start[1], start[0] - end[0])
+            points += [(start[0] + (end[0] - start[0]) * t + normal[0] * belly * np.sin(np.pi * t), start[1] + (end[1] - start[1]) * t + normal[1] * belly * np.sin(np.pi * t)) for t in steps]
+        return points
+
+    canvas = np.array([0.86, 0.74, 0.54])
+    mast = 400
+    # The spritsail behind the mast, the foresail in front of it.
+    main = shape(curved([(mast - 6, 250), (mast - 6, 640), (116, 618), (150, 130)], [0, 0.05, -0.04, 0.05]))
+    light = 0.80 + 0.26 * np.sin((columns - 100) / 300 * np.pi * 0.9) + 0.10 * np.sin((columns + rows * 0.25) / 23) * smooth(330, 640, rows) + weave
+    lay(main, light[..., None] * canvas)
+    fore = shape(curved([(mast + 8, 235), (668, 640), (mast + 26, 640)], [0.03, 0.04, 0.05]))
+    light = 0.64 + 0.30 * smooth(mast, 640, columns) + weave
+    lay(fore, light[..., None] * canvas * np.array([0.96, 0.97, 1.0]))
+    for row in (548, 590):
+        lay(main * np.exp(-(((rows - row - (columns - 260) * 0.03) / 2.4) ** 2)) * 0.45, np.array([0.35, 0.26, 0.17]))
+    rope((mast - 4, 560), (152, 128), 7, (0.24, 0.16, 0.10))
+    rope((mast, 150), (mast, 700), 13, (0.26, 0.17, 0.11))
+    rope((mast + 2, 160), (676, 648), 3, (0.2, 0.15, 0.11))
+    # The streamer at the top of the mast.
+    lay(shape(curved([(mast, 152), (mast, 178), (250, 190)], [0, 0.1, -0.1])), np.array([0.62, 0.16, 0.10]))
+    hull, cover = cut_out(Thing("view-of-delft", HULL, 720, softness=1.4, search=0, gamma=0.85))
+    foot = np.nonzero(cover.max(axis=1) > 0.5)[0].max()
+    # The lowest part of the hull is under water: the line of the water is straight.
+    top = water - foot + 30
+    strip = slice(top, min(top + len(cover), height))
+    shown = np.zeros_like(alpha)
+    shown[strip] = cover[: strip.stop - top]
+    painted = np.zeros_like(colors)
+    painted[strip] = hull[: strip.stop - top]
+    lay(shown * smooth(water + 2, water - 4, rows), painted)
+
+    # Its reflection: lower, softer, and broken by the waves.
+    under = np.arange(height - water)
+    source = np.clip(water - 1 - under / 0.62, 0, height - 1).astype(np.float32)
+    sway = 7 * noise((height - water, 1), (3, 0), 32)[:, 0] * smooth(0, 60, under)
+    at_x = np.arange(width, dtype=np.float32)[None, :] + sway[:, None].astype(np.float32)
+    at_y = np.repeat(source[:, None], width, axis=1)
+    clean = colors / np.maximum(alpha, 0.02)[..., None]
+    mirrored, mirrored_alpha = (cv2.remap(picture.astype(np.float32), at_x, at_y, cv2.INTER_LINEAR) for picture in (clean, alpha))
+    mirrored_alpha = cv2.GaussianBlur(mirrored_alpha, (0, 0), sigmaX=7, sigmaY=2) * (smooth(190, 10, under) * 0.62)[:, None]
+    colors[water:] = colors[water:] + (1 - alpha[water:, :, None]) * mirrored * 0.62 * mirrored_alpha[..., None]
+    alpha[water:] = alpha[water:] + (1 - alpha[water:]) * mirrored_alpha
+    size = (360, 500)
+    colors, alpha = (cv2.resize(cv2.GaussianBlur(picture, (0, 0), 1.2), size, interpolation=cv2.INTER_AREA) for picture in (colors, alpha))
+    save("boat", spread_colors(colors / np.maximum(alpha, 0.02)[..., None], alpha, PAINTED), alpha)
 
 
 def build_sky() -> None:
@@ -280,7 +435,8 @@ def build_plaster() -> None:
 def build_map() -> None:
     source = read("water-pitcher")
     height, width = source.shape[:2]
-    corners = np.array([[0.6605, 0.022], [0.962, 0.022], [0.962, 0.3675], [0.6605, 0.3625]], np.float32) * [width, height]
+    # Without the rod at its foot: on the wall it would be a blue bar across the town.
+    corners = np.array([[0.6605, 0.022], [0.962, 0.022], [0.962, 0.3560], [0.6605, 0.3512]], np.float32) * [width, height]
     size = (1000, 1276)
     target = np.array([[0, 0], [size[0], 0], [size[0], size[1]], [0, size[1]]], np.float32)
     sheet = cv2.warpPerspective(source, cv2.getPerspectiveTransform(corners.astype(np.float32), target), size, flags=cv2.INTER_AREA)
@@ -344,14 +500,16 @@ def build_pearls() -> None:
         colors = colors * (1 - shape[..., None]) + color * shape[..., None]
         alpha = alpha + (1 - alpha) * shape
 
-    turns = np.linspace(0, 1, 400)
-    curve = np.stack([120 + 560 * turns + 46 * np.sin(turns * 8.5), 150 + 58 * np.sin(turns * 7.4 + 0.9) * (1 - 0.35 * turns)], axis=1)
+    # A loop, seen from low: wide and flat.
+    turns = np.linspace(0, 1, 600)
+    angle = 0.35 - 1.72 * np.pi * turns
+    curve = np.stack([325 + 232 * np.cos(angle) + 250 * smooth(0.62, 1, turns), 140 + 84 * np.sin(angle) + 26 * smooth(0.62, 1, turns)], axis=1)
     distance = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(curve, axis=0).T))])
-    step = 25.5
+    step = 35
     centers = [np.array([np.interp(d, distance, curve[:, axis]) for axis in (0, 1)]) for d in np.arange(0, distance[-1], step)]
     shadow = np.zeros_like(alpha)
     for x, y in centers:
-        shadow = np.maximum(shadow, np.exp(-(((columns - x - 7) / 18) ** 2 + ((rows - y - 10) / 11) ** 2) ** 1.4))
+        shadow = np.maximum(shadow, np.exp(-(((columns - x - 10) / 25) ** 2 + ((rows - y - 14) / 14) ** 2) ** 1.4))
     lay(shadow * 0.62, np.array([0.05, 0.02, 0.03]))
     # The ribbon that ties the necklace.
     end = centers[-1]
@@ -364,7 +522,7 @@ def build_pearls() -> None:
         tone = np.array([0.42, 0.33, 0.12]) * (1 - fold[..., None]) + np.array([0.98, 0.86, 0.48]) * fold[..., None]
         lay(ribbon, tone)
     for x, y in centers:
-        size = 14.2 * random.uniform(0.94, 1.05)
+        size = 19.5 * random.uniform(0.93, 1.05)
         across, down = (columns - x) / size, (rows - y) / size
         radius = np.hypot(across, down)
         disc = smooth(1.06, 0.94, radius)
@@ -396,22 +554,23 @@ def build_letter() -> None:
         colors = colors * (1 - mask[..., None]) + color * mask[..., None]
         alpha = alpha + (1 - alpha) * mask
 
-    lay(shape([(70, 190), (250, 285), (520, 215), (330, 120)], 9) * 0.6, np.array([0.05, 0.02, 0.03]))
+    # The window is on the left: the shadow falls to the right, where the far fold lifts the paper.
+    lay(shape([(176, 92), (394, 56), (446, 100), (528, 206), (258, 266)], 7) * 0.62, np.array([0.05, 0.02, 0.03]))
     # From the far fold to the near one: each panel catches the light in its own way.
     panels = [
-        ([(168, 78), (372, 42), (412, 98), (196, 138)], 0.70, (0.06, -0.1)),
-        ([(196, 138), (412, 98), (476, 168), (226, 214)], 0.90, (0.05, 0.05)),
-        ([(226, 214), (476, 168), (500, 206), (238, 258)], 0.60, (0.02, -0.2)),
+        ([(168, 78), (372, 42), (412, 98), (196, 138)], 0.76, (0.05, -0.05)),
+        ([(196, 138), (412, 98), (476, 168), (226, 214)], 0.92, (0.04, 0.03)),
+        ([(226, 214), (476, 168), (500, 206), (238, 258)], 0.84, (0.03, -0.04)),
     ]
     for points, light, (across_light, down_light) in panels:
         mask = shape(points, 0.8)
         top, bottom = points[0][1], points[2][1]
-        tone = light + across_light * (columns - 330) / 130 + down_light * (rows - (top + bottom) / 2) / (bottom - top) + grain
+        tone = light - across_light * (columns - 330) / 130 + down_light * (rows - (top + bottom) / 2) / (bottom - top) + grain
         lay(mask, np.clip(tone, 0, 1)[..., None] * np.array([1.0, 0.95, 0.84]))
     # Lines of writing, lighter and darker as the ink runs out.
     random = np.random.default_rng(SEED + 5)
     ink = np.zeros(size, np.uint8)
-    for (points, _, _), count in zip(panels[:2], (3, 5)):
+    for (points, _, _), count in zip(panels[:2], (4, 6)):
         corners = np.array(points, np.float32)
         for line in range(count):
             down = (line + 0.8) / (count + 0.6)
@@ -420,10 +579,10 @@ def build_letter() -> None:
             while x < 0.88:
                 word = random.uniform(0.035, 0.11)
                 steps = np.linspace(x, min(x + word, 0.9), 14)
-                path = start + (end - start) * steps[:, None] + np.stack([np.zeros(14), random.normal(0, 1.9, 14)], axis=1)
-                cv2.polylines(ink, [np.round(path * scale * 16).astype(np.int32)], False, int(random.uniform(120, 220)), 2, cv2.LINE_AA, 4)
+                path = start + (end - start) * steps[:, None] + np.stack([np.zeros(14), random.normal(0, 1.15, 14)], axis=1)
+                cv2.polylines(ink, [np.round(path * scale * 16).astype(np.int32)], False, int(random.uniform(90, 190)), 1, cv2.LINE_AA, 4)
                 x += word + 0.022
-    lay(cv2.GaussianBlur(ink.astype(np.float32) / 255, (0, 0), 1.0) * 0.75, np.array([0.22, 0.15, 0.12]))
+    lay(cv2.GaussianBlur(ink.astype(np.float32) / 255, (0, 0), 0.9) * 0.9, np.array([0.36, 0.26, 0.19]))
     # Red wax, with one drop of light.
     radius = np.hypot((columns - 372) / 17, (rows - 205) / 11) * (1 + 0.09 * np.sin(np.arctan2(rows - 205, columns - 372) * 5 + 1))
     wax = smooth(1.06, 0.92, radius)
@@ -433,6 +592,77 @@ def build_letter() -> None:
     final = (width, height)
     colors, alpha = (cv2.resize(picture, final, interpolation=cv2.INTER_AREA) for picture in (colors, alpha))
     save("letter", spread_colors(colors / np.maximum(alpha, 0.02)[..., None], alpha, PAINTED), alpha)
+
+
+def build_pitcher() -> None:
+    """The silver pitcher and its basin. A hand holds its handle in the painting, and its open lid: both are painted here, closed and free."""
+    thing = THINGS["pitcher"]
+    colors, alpha = cut_out(thing)
+    height, width = alpha.shape
+    rows, columns = np.mgrid[0:height, 0:width].astype(np.float32)
+    left, right = (choose(x for x, _ in thing.shape) for choose in (min, max))
+    top = min(y for _, y in thing.shape)
+    source_width, source_height = Image.open(PIPELINE_FOLDER / "source" / f"vermeer-{thing.source}.jpg").size
+    scale = width / ((right - left) * (1 + 2 * MARGIN) * source_width)
+    margin = MARGIN * (right - left) * source_width
+
+    def at(x: float, y: float) -> Point:
+        """From the drawing that the shape of the pitcher was measured on."""
+        return (((0.44 + x / 1000 * 0.39 - left) * source_width + margin) * scale, ((0.5 + y / 837 * 0.29 - top) * source_height + margin) * scale)
+
+    def lay(mask: np.ndarray, color: np.ndarray) -> None:
+        nonlocal colors, alpha
+        colors = colors * (1 - mask[..., None]) + color * mask[..., None]
+        alpha = alpha + (1 - alpha) * mask
+
+    def shape(points: list[Point], softness: float = 1.0) -> np.ndarray:
+        return cv2.GaussianBlur(polygon(points, (height, width)).astype(np.float32), (0, 0), softness)
+
+    def along(points: list[Point], steps: int = 80) -> np.ndarray:
+        """Smooth line through these points."""
+        knots = np.array([at(*point) for point in points])
+        distance = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(knots, axis=0).T))])
+        return CubicSpline(distance, knots)(np.linspace(0, distance[-1], steps))
+
+    dark, middle, bright = np.array([0.15, 0.13, 0.10]), np.array([0.44, 0.40, 0.31]), np.array([1.0, 0.93, 0.78])
+    grain = (noise((height, width), (5, 2), 40) * 0.02)[..., None]
+    # The handle: a band of silver, dark inside its bend, with one line of light.
+    band = along([(612, 338), (650, 312), (694, 335), (708, 392), (684, 462), (648, 515), (627, 560)])
+    reach = np.full((height, width), 1e6, np.float32)
+    side = np.zeros((height, width), np.float32)
+    for (x, y), (next_x, next_y) in zip(band, band[1:]):
+        length = np.hypot(next_x - x, next_y - y)
+        share = np.clip(((columns - x) * (next_x - x) + (rows - y) * (next_y - y)) / length**2, 0, 1)
+        away = np.hypot(columns - x - share * (next_x - x), rows - y - share * (next_y - y))
+        offset = ((columns - x) * (next_y - y) - (rows - y) * (next_x - x)) / length
+        side = np.where(away < reach, offset, side)
+        reach = np.minimum(reach, away)
+    half = 8.5
+    tone = side / half
+    silver = middle + (dark - middle) * smooth(0.1, -0.9, tone)[..., None] + (bright - middle) * np.exp(-(((tone - 0.42) / 0.22) ** 2))[..., None] * (0.45 + 0.55 * smooth(0.65, 0.2, rows / height))[..., None]
+    handle = smooth(half + 1, half - 1, reach)
+    behind = handle * (1 - alpha)
+    lay(behind, silver + grain)
+    # The lid: a low dome over the rim, with the same dark room and the same window in it as the body.
+    rim = [at(x, y) for x, y in ((430, 327), (520, 337), (628, 327))]
+    dome = [at(x, y) for x, y in ((634, 322), (626, 306), (600, 286), (566, 272), (528, 267), (490, 272), (456, 288), (434, 308), (426, 324))]
+    lid = shape([*rim, *dome])
+    (start, _), (end, low), (_, high) = at(426, 0), at(634, 332), at(0, 267)
+    across, up = (columns - start) / (end - start), (low - rows) / (low - high)
+    tone = 0.30 + 0.22 * np.sin(across * 7.5 + 0.6) + 0.15 * up
+    metal = dark + (np.array([0.62, 0.56, 0.43]) - dark) * np.clip(tone, 0, 1)[..., None]
+    blue = np.exp(-(((across - 0.86) / 0.06) ** 2)) * smooth(1, 0.2, up)
+    metal = metal * (1 - 0.6 * blue[..., None]) + np.array([0.10, 0.30, 0.48]) * 0.6 * blue[..., None]
+    shine = np.exp(-(((across - 0.30 - 0.12 * up) / 0.055) ** 2 + ((up - 0.55) / 0.30) ** 2)) + 0.8 * np.exp(-(((up - 0.10) / 0.06) ** 2)) * smooth(0.9, 0.2, across)
+    lay(lid, np.clip(metal + shine[..., None] * 0.6 * bright + grain, 0, 1))
+    # The thumb piece, where the lid turns.
+    for x, y, wide, tall in ((614, 296, 13, 20), (606, 272, 11, 11)):
+        middle_x, middle_y = at(x, y)
+        wide, tall = wide * width / 1000 * 1.1, tall * width / 1000 * 1.1
+        ball = np.hypot((columns - middle_x) / wide, (rows - middle_y) / tall)
+        spot = np.exp(-(((columns - middle_x + wide * 0.35) / (wide * 0.4)) ** 2 + ((rows - middle_y + tall * 0.35) / (tall * 0.35)) ** 2))
+        lay(smooth(1.12, 0.92, ball), np.clip(dark * 1.4 + (middle - dark) * (1 - ball)[..., None] + spot[..., None] * bright * 0.9, 0, 1))
+    save("pitcher", *with_shadow(spread_colors(np.clip(colors, 0, 1).astype(np.float32), alpha.astype(np.float32)), alpha, thing.shadow))
 
 
 def build_window() -> None:
@@ -464,7 +694,7 @@ def build_window() -> None:
     save("cracks", np.dstack([cracks] * 3).astype(np.float32))
 
 
-PICTURES = {"town": build_town, "sky": build_sky, "plaster": build_plaster, "map": build_map, "carpet": build_carpet, "globe": build_globe, "ribbon": build_ribbon, "pearls": build_pearls, "letter": build_letter, "window": build_window}
+PICTURES = {"town": build_town, "boat": build_boat, "mill": build_mill, "sky": build_sky, "plaster": build_plaster, "map": build_map, "carpet": build_carpet, "globe": build_globe, "ribbon": build_ribbon, "pearls": build_pearls, "letter": build_letter, "pitcher": build_pitcher, "window": build_window}
 
 
 if __name__ == "__main__":
