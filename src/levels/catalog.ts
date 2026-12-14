@@ -1,5 +1,6 @@
 import type { Language } from "../i18n/language";
 import type { Level, MovementTexts, PaintingCard } from "./level";
+import { autumnCard } from "./autumn/card";
 import { girlWithAPearlEarringCard } from "./girl-with-a-pearl-earring/card";
 import { greatWaveCard } from "./great-wave/card";
 import { starryNightCard } from "./starry-night/card";
@@ -19,6 +20,14 @@ export interface Movement {
 
 /** Every art movement of the game, in the order of the wall. */
 export const MOVEMENTS: readonly [Movement, ...Movement[]] = [
+  {
+    identifier: "mannerism",
+    texts: {
+      en: { name: "Mannerism", dates: "1520 – 1600" },
+      fr: { name: "Maniérisme", dates: "1520 – 1600" },
+    },
+    paintings: [{ card: autumnCard, loadLevel: async () => (await import("./autumn/level")).autumn }],
+  },
   {
     identifier: "baroque",
     texts: {

@@ -9,14 +9,17 @@ Source and license of every asset in the game.
 | Vincent van Gogh, *The Starry Night* (June 1889) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_Starry_Night.jpg) | Public domain (the artist died in 1890) |
 | Katsushika Hokusai, *Under the Wave off Kanagawa*, known as *The Great Wave* (about 1830–32) | [The Metropolitan Museum of Art, JP1847](https://www.metmuseum.org/art/collection/search/45434), through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg) | Public domain (the artist died in 1849), open access |
 | Johannes Vermeer, *Girl with a Pearl Earring* (about 1665) | Mauritshuis, The Hague, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg) (`1665_Girl_with_a_Pearl_Earring.jpg`) | Public domain (the artist died in 1675) |
+| Giuseppe Arcimboldo, *Autumn*, from *The Four Seasons* (1573) | Musée du Louvre, Paris, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Arcimboldo_-_Les_saisons_-_L%27automne.jpg) (`3840px-Arcimboldo_-_Les_saisons_-_L'automne.jpg`) | Public domain (the artist died in 1593) |
 
 The icon of the game is made from *Girl with a Pearl Earring* by `tools/pipeline/build_icon.py`.
 
 The website of the Mauritshuis asks for non-commercial use of the photos that it offers for download. The files here come from Wikimedia Commons, which marks them as public domain: a faithful photo of a painting in the public domain gets no new right in the European Union (directive 2019/790, article 14).
 
+The picture of *Autumn* was photographed at Louvre-Lens by the Commons user JackyM59 after the restoration of 2024. The reflection of the room on its varnish was removed by `tools/pipeline/veil.py`.
+
 The `cosy` and `detailed` folders (`regions.png`, `regions.json`, `palette.json`), `flow.png`, `thumbnail.webp` and `painting.webp` are computed from these images by `tools/pipeline/build_painting.py`.
 
-The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain). The one of *Girl with a Pearl Earring* is from Marcel Proust's letter to Jean-Louis Vaudoyer, May 1921 (the author died in 1922, public domain), as transcribed in the [catalog of the sale of the letter](https://www.aguttes.com/en/lot/102888/12607518-proust-marcel-1871-1922-lettre-autographe-signee-adressee-a).
+The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain). The one of *Girl with a Pearl Earring* is from Marcel Proust's letter to Jean-Louis Vaudoyer, May 1921 (the author died in 1922, public domain), as transcribed in the [catalog of the sale of the letter](https://www.aguttes.com/en/lot/102888/12607518-proust-marcel-1871-1922-lettre-autographe-signee-adressee-a). The one of *Autumn* is translated from Gregorio Comanini's poem about Arcimboldo's *Vertumnus*, in *Il Figino* (Mantua, 1591, public domain).
 
 ## Scenery
 
@@ -40,6 +43,13 @@ Around *Girl with a Pearl Earring*, the dark room, its light, the shutters, the 
 | Pitcher, jewelry box, map, carpet, window | *Young Woman with a Water Pitcher* (about 1662) | [The Metropolitan Museum of Art, 89.15.21](https://www.metmuseum.org/art/collection/search/437881) | CC0, open access |
 | White jug, fruit and cloth | *A Maid Asleep* (about 1656–57) | [The Metropolitan Museum of Art, 14.40.611](https://www.metmuseum.org/art/collection/search/437878) | CC0, open access |
 | Curtain, blue ribbon | *Allegory of the Catholic Faith* (about 1670–72) | [The Metropolitan Museum of Art, 32.100.18](https://www.metmuseum.org/art/collection/search/437877) | CC0, open access |
+
+Around *Autumn*, the cellar, the vat, its shadows and all the motion are original, made by code in `src/levels/autumn/` and `tools/pipeline/scenes/autumn_vat.py`; only the grain of the wood is sampled from the barrel in the painting itself. Every fruit, leaf and ear of wheat is cut out of two other heads by Giuseppe Arcimboldo by `tools/pipeline/scenes/autumn.py`:
+
+| Piece | Painting | Source | License |
+| --- | --- | --- | --- |
+| The face and its body: melon, cheeks, nose, mouth, beard, pods, maize, cabbages, squash, leeks, artichoke, peppers, and most of the crown | *Vertumnus* (1591) | Skokloster Castle, Sweden, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vertumnus_%C3%A5rstidernas_gud_m%C3%A5lad_av_Giuseppe_Arcimboldo_1591_-_Skoklosters_slott_-_91503.jpg) | Public domain |
+| Sheaves of wheat, apples, ivy, the black grapes and the bunch with its leaves | *Four Seasons in One Head* (about 1590) | [National Gallery of Art, Washington](https://commons.wikimedia.org/wiki/File:Giuseppe_Arcimboldo,_Four_Seasons_in_One_Head,_c._1590,_NGA_142008.jpg), through Wikimedia Commons | CC0 |
 
 ## Music
 
@@ -70,9 +80,18 @@ Musopen asks to be credited and that its recordings are not sold on their own.
 
 The notes of the three tunes were read from the editions on [flutetunes.com](https://www.flutetunes.com/tunes.php?id=4873). The arrangement and the sound are ours: nothing else of these editions is in the game.
 
+### Autumn
+
+| Track | Source | License |
+| --- | --- | --- |
+| Heinrich Isaac, *Innsbruck, ich muss dich lassen* (about 1495), for hammered dulcimer, harp and bass, title and painting | The four voices of the score, arranged and rendered by `tools/pipeline/build_dulcimer_audio.py` | Public-domain work, original arrangement and rendering |
+| The same song turned into a dance in three beats, finished painting | The same | The same |
+
+The notes were read from the score on [Wikipedia](https://en.wikipedia.org/wiki/Innsbruck,_ich_muss_dich_lassen). The arrangement and the sound are ours.
+
 ## Sounds
 
-Every sound effect, the night ambience (wind), the surf and the quiet room are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py` and `build_lute_audio.py`. No samples are used.
+Every sound effect, the night ambience (wind), the surf, the quiet room and the wine cellar are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py`, `build_lute_audio.py` and `build_dulcimer_audio.py`. No samples are used.
 
 ## Fonts
 
