@@ -4,6 +4,7 @@ import { autumnCard } from "./autumn/card";
 import { fightingTemeraireCard } from "./fighting-temeraire/card";
 import { girlWithAPearlEarringCard } from "./girl-with-a-pearl-earring/card";
 import { greatWaveCard } from "./great-wave/card";
+import { monaLisaCard } from "./mona-lisa/card";
 import { starryNightCard } from "./starry-night/card";
 import { theKissCard } from "./the-kiss/card";
 
@@ -22,6 +23,14 @@ export interface Movement {
 
 /** Every art movement of the game, in the order of the wall: the West from the oldest to the latest, then Ukiyo-e, which has a history of its own. */
 export const MOVEMENTS: readonly [Movement, ...Movement[]] = [
+  {
+    identifier: "renaissance",
+    texts: {
+      en: { name: "Renaissance", dates: "1400 – 1520" },
+      fr: { name: "Renaissance", dates: "1400 – 1520" },
+    },
+    paintings: [{ card: monaLisaCard, loadLevel: async () => (await import("./mona-lisa/level")).monaLisa }],
+  },
   {
     identifier: "mannerism",
     texts: {

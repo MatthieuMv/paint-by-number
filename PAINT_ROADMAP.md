@@ -26,7 +26,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 ## Paintings
 
-74 paintings: 2 human validated, 4 implemented, 56 todo, 9 license to verify, 3 not found.
+74 paintings: 2 human validated, 5 implemented, 55 todo, 9 license to verify, 3 not found.
 
 ### Before the Renaissance (prehistory to 1400)
 
@@ -42,7 +42,7 @@ When a painting has several versions, the best known is used. The notes say whic
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | La Naissance de Vénus | Sandro Botticelli | `license to verify` | About 1485, Uffizi, Florence (Italian rule) |
-| La Joconde | Léonard de Vinci | `todo` | |
+| La Joconde | Léonard de Vinci | `implemented` | `src/levels/mona-lisa`. 11.4 MB, over the budget of 10 |
 | La Création d'Adam | Michel-Ange | `todo` | |
 | Le Jardin des délices | Jérôme Bosch | `todo` | Triptych, very dense: use the central panel |
 

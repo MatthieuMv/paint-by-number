@@ -1,4 +1,5 @@
 import type { PaintingCard } from "../level";
+import "./theme.css";
 
 export const monaLisaCard: PaintingCard = {
   identifier: "mona-lisa",
@@ -24,5 +25,5 @@ export const monaLisaCard: PaintingCard = {
   },
   folder: "/paintings/mona-lisa",
   aspect: 920 / 1387,
-  background: "#1f2a22",
+  background: "#6b3526",
 };

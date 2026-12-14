@@ -10,6 +10,7 @@ Source and license of every asset in the game.
 | Katsushika Hokusai, *Under the Wave off Kanagawa*, known as *The Great Wave* (about 1830–32) | [The Metropolitan Museum of Art, JP1847](https://www.metmuseum.org/art/collection/search/45434), through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg) | Public domain (the artist died in 1849), open access |
 | Johannes Vermeer, *Girl with a Pearl Earring* (about 1665) | Mauritshuis, The Hague, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg) (`1665_Girl_with_a_Pearl_Earring.jpg`) | Public domain (the artist died in 1675) |
 | J. M. W. Turner, *The Fighting Temeraire tugged to her last Berth to be broken up, 1838* (1839) | National Gallery, London, NG524, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Turner,_J._M._W._-_The_Fighting_T%C3%A9m%C3%A9raire_tugged_to_her_last_Berth_to_be_broken.jpg) (its copy 3840 pixels wide, `3840px-Turner,_J._M._W._-_The_Fighting_Téméraire_tugged_to_her_last_Berth_to_be_broken.jpg`) | Public domain (the artist died in 1851) |
+| Leonardo da Vinci, *Mona Lisa* (from about 1503) | Musée du Louvre, scanned by the C2RMF, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg) (`3840px-Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg`) | Public domain (the artist died in 1519) |
 | Gustav Klimt, *The Kiss* (1907–08) | Belvedere, Vienna, scanned for the Google Cultural Institute, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg) (`3840px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg`) | Public domain (the artist died in 1918) |
 | Giuseppe Arcimboldo, *Autumn*, from *The Four Seasons* (1573) | Musée du Louvre, Paris, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Arcimboldo_-_Les_saisons_-_L%27automne.jpg) (`3840px-Arcimboldo_-_Les_saisons_-_L'automne.jpg`) | Public domain (the artist died in 1593) |
 
@@ -23,7 +24,7 @@ The picture of *Autumn* was photographed at Louvre-Lens by the Commons user Jack
 
 The `cosy` and `detailed` folders (`regions.png`, `regions.json`, `palette.json`), `flow.png`, `thumbnail.webp` and `painting.webp` are computed from these images by `tools/pipeline/build_painting.py`.
 
-The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain). The one of *Girl with a Pearl Earring* is from Marcel Proust's letter to Jean-Louis Vaudoyer, May 1921 (the author died in 1922, public domain), as transcribed in the [catalog of the sale of the letter](https://www.aguttes.com/en/lot/102888/12607518-proust-marcel-1871-1922-lettre-autographe-signee-adressee-a). The one of *The Fighting Temeraire* is from the draft of a letter in a sketchbook of Turner (about 1845, British Museum), as printed in the catalog of the National Gallery by Judy Egerton (2000). Turner writes "consid[eratio]ns". The one of *The Kiss* is shortened and translated from an undated typescript by Klimt kept at the Wienbibliothek im Rathaus (AT-WBR-113407; the author died in 1918, public domain). The one of *Autumn* is translated from Gregorio Comanini's poem about Arcimboldo's *Vertumnus*, in *Il Figino* (Mantua, 1591, public domain).
+The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain). The one of *Girl with a Pearl Earring* is from Marcel Proust's letter to Jean-Louis Vaudoyer, May 1921 (the author died in 1922, public domain), as transcribed in the [catalog of the sale of the letter](https://www.aguttes.com/en/lot/102888/12607518-proust-marcel-1871-1922-lettre-autographe-signee-adressee-a). The one of *The Fighting Temeraire* is from the draft of a letter in a sketchbook of Turner (about 1845, British Museum), as printed in the catalog of the National Gallery by Judy Egerton (2000). Turner writes "consid[eratio]ns". The one of *The Kiss* is shortened and translated from an undated typescript by Klimt kept at the Wienbibliothek im Rathaus (AT-WBR-113407; the author died in 1918, public domain). The one of *Autumn* is translated from Gregorio Comanini's poem about Arcimboldo's *Vertumnus*, in *Il Figino* (Mantua, 1591, public domain). The one of the *Mona Lisa* is translated from Giorgio Vasari's life of Leonardo, in the edition of 1568 (public domain).
 
 ## Scenery
 
@@ -59,6 +60,24 @@ Around *The Fighting Temeraire*, the canvas, spars, ropes and piles, the mist, t
 | Afternoon sky | *Whalers* (about 1845) | The Metropolitan Museum of Art, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Whalers_MET_DP169567.jpg) | CC0, open access |
 | Golden sky | *The Approach to Venice* (1844) | National Gallery of Art, Washington, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner,_Approach_to_Venice,_1844,_NGA_117.jpg) | CC0, open access |
 | Evening sky | *Off the Nore* | Yale Center for British Art, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_-_Off_the_Nore_-_Google_Art_Project.jpg) | Public domain |
+
+Around the *Mona Lisa*, the landscape, the plants, the cat and the writing are the strokes of Leonardo da Vinci himself, taken from his sheets in the Royal Collection, Windsor, by `tools/pipeline/scenes/mona_lisa.py`. The scans come from Wikimedia Commons, which marks them as public domain (the artist died in 1519). The colors are ours. The water, the machine, the bridge, the boat, the cage and the birds are original, made by code in `src/levels/mona-lisa/` and `tools/pipeline/scenes/leonardo_machine.py`.
+
+| Piece | Sheet | Scan |
+| --- | --- | --- |
+| Blue range, and the grain of the red paper | *The Alps seen from Milan* (about 1510–12) | [RCIN 912410](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912410%2C_The_Alps_seen_from_Milan_c.1510-12.jpg) |
+| Rocky mountains | *A mountainous landscape* (about 1506–10) | [RCIN 912406](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912406%2C_A_mountainous_landscape_c.1506-10.jpg) |
+| Crag | *A mountain landscape* (about 1505–10) | [RCIN 912405](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912405%2C_A_mountain_landscape_c.1505-10.jpg) |
+| Valley | *A view of the Adda river valley* (about 1511–13) | [RCIN 912398](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912398%2C_A_view_of_the_Adda_river_valley_c.1511-13.jpg) |
+| Ferry | *A river landscape* (about 1511–13) | [RCIN 912400](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912400%2C_A_river_landscape_c.1511-13.jpg) |
+| Layers of rock with the fall | *A hillside with an outcrop of stratified rock* (about 1510–13) | [RCIN 912394](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912394%2C_A_hillside_with_an_outcrop_of_stratified_rock_c.1510-13.jpg) |
+| Willows | *Two willow trees (Salix sp.)* (about 1511–13) | [RCIN 912402](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912402%2C_Two_willow_trees_%28Salix_sp.%29_c.1511-13.jpg) |
+| Oak with acorns | *Sprigs of oak and dyer's greenweed* (about 1506–12) | [RCIN 912422](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912422%2C_Sprigs_of_oak_and_dyer%27s_greenweed_c.1506-12.jpg) |
+| Bramble | *A branch of blackberry* (about 1506–12) | [RCIN 912419](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912419%2C_A_branch_of_blackberry_c.1506-12.jpg) |
+| Marsh marigold | *Marsh marigold (Caltha palustris) and wood anemone (Anemone nemorosa)* (about 1505–10) | [RCIN 912423](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912423%2C_Marsh_marigold_%28Caltha_palustris%29_and_wood_anemone_%28Anemone_nemorosa%29_c.1505-10.jpg) |
+| Sedge | *Studies of two sedges* (about 1510–15) | [RCIN 912427](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912427%2C_Studies_of_two_sedges_c.1510-15.jpg) |
+| The cat | *Cats, lions, and a dragon* (about 1517–18) | [RCIN 912363](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912363%2C_Cats%2C_lions%2C_and_a_dragon_c.1517-18.jpg) |
+| Writing | *A note on the sky* (about 1503–4) | [RCIN 912327](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912327%2C_Verso_A_note_on_the_sky_c.1503-4.jpg) |
 
 Around *The Kiss*, the two trees, their gold leaf, the band of hammered brass, the dust and the loose leaves are original, made by code in `src/levels/the-kiss/`. The dark wall and the meadow are sewn together from small pieces of the painting itself, and the ornaments are cut out of five working drawings by Gustav Klimt for the dining room of the Stoclet Palace in Brussels (about 1910–11), by `tools/pipeline/scenes/the_kiss.py`. The drawings belong to the MAK – Museum of Applied Arts, Vienna, and were scanned for Google Arts & Culture. All are in the public domain:
 
@@ -115,6 +134,14 @@ The notes of the three tunes were read from the editions on [flutetunes.com](htt
 
 Cut, joined and evened out by `tools/pipeline/build_turner_audio.py`. The same request of Musopen applies.
 
+### Mona Lisa
+
+| Track | Source | License |
+| --- | --- | --- |
+| The musical riddle of Leonardo da Vinci, for a viola organista, title, painting and finished painting | The notes D G A E F D E and A G E F G, which Leonardo wrote in a picture riddle (about 1490, Windsor, folio 12697), with their mirror and with voices of our own, rendered by `tools/pipeline/build_riddle_audio.py` | Public-domain melody, original arrangement and rendering |
+
+The notes were read in Charles Nicholl, *Leonardo da Vinci: The Flights of the Mind*, and the folio in the work of Plinio Innocenzi. The viola organista is an instrument that Leonardo designed and never built: a wheel rubs strings that the keys press against it. Its sound is computed string by string in `viola_organista.py`.
+
 ### The Kiss
 
 Johannes Brahms, *Clarinet Trio in A minor*, op. 114 (1891), played by Paul Pitman (piano), Bang-Eun Lee (cello) and Michael Arnold (clarinet):
@@ -136,7 +163,7 @@ The notes were read from the score on [Wikipedia](https://en.wikipedia.org/wiki/
 
 ## Sounds
 
-Every sound effect, the night ambience (wind), the surf, the quiet room, the gold room, the tide and bells of the Temeraire, and the wine cellar are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py`, `build_lute_audio.py`, `build_glass_audio.py`, `build_turner_audio.py` and `build_dulcimer_audio.py`. No samples are used.
+Every sound effect, the night ambience (wind), the surf, the quiet room, the gold room, the tide and bells of the Temeraire, the wine cellar and the thin stream are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py`, `build_lute_audio.py`, `build_glass_audio.py`, `build_turner_audio.py`, `build_dulcimer_audio.py` and `build_riddle_audio.py`. No samples are used.
 
 ## Fonts
 
