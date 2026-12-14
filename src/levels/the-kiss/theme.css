@@ -1,0 +1,7 @@
+/* Bronze instead of night blue, and gold leaf for the one main button. */
+[data-painting="the-kiss"] {
+  --gold: #e9bd5c;
+  --shade: 26 16 7;
+  --button: linear-gradient(176deg, #f0cf7a, #cf9a34);
+  --button-text: #2a1a08;
+}

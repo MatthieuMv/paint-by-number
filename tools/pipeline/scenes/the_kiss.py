@@ -58,10 +58,11 @@ def cheapest_cut(difference: np.ndarray) -> np.ndarray:
     return shows
 
 
-def quilt(source: np.ndarray, usable: np.ndarray, size: tuple[int, int], piece: int, overlap: int, seed: int, keeps_row: float = 0) -> np.ndarray:
+def quilt(source: np.ndarray, usable: np.ndarray, size: tuple[int, int], piece: int, overlap: int, seed: int, is_mirrored: bool = False) -> np.ndarray:
     """
     A picture of this height and width, sewn from pieces of the source that fit their neighbors. Pieces come only from where the source is usable.
-    With `keeps_row`, pieces prefer the height they had in the source: 1 means not further than one piece away.
+    With `is_mirrored`, the right half of the source is the mirror image of the left one. Each row of pieces keeps to one half:
+    a piece next to its own reflection would look like a mask.
     """
     random = np.random.default_rng(seed)
     step = piece - overlap
@@ -72,6 +73,11 @@ def quilt(source: np.ndarray, usable: np.ndarray, size: tuple[int, int], piece: 
     allowed = cv2.erode(usable.astype(np.uint8), np.ones((piece, piece), np.uint8), anchor=(0, 0), borderValue=0)[: source.shape[0] - piece + 1, : source.shape[1] - piece + 1]
     used = np.zeros(allowed.shape, np.float32)
     for row in range(rows):
+        here = allowed.copy()
+        if is_mirrored:
+            half = source.shape[1] // 2
+            here[:, half:] = here[:, half:] * (row % 2)
+            here[:, :half] = here[:, :half] * (1 - row % 2)
         for column in range(columns):
             top, left = row * step, column * step
             mask = np.zeros((piece, piece), np.float32)
@@ -85,16 +91,12 @@ def quilt(source: np.ndarray, usable: np.ndarray, size: tuple[int, int], piece: 
             else:
                 cost = random.random(allowed.shape).astype(np.float32)
             cost = cost + used
-            if keeps_row:
-                wanted = top / max(result.shape[0] - piece, 1) * (allowed.shape[0] - 1)
-                away = np.abs(np.arange(allowed.shape[0]) - wanted)[:, None] / (piece * keeps_row)
-                cost = cost + np.maximum(away - 1, 0) * 4000
-            cost[allowed == 0] = np.inf
-            best = np.partition(cost[allowed > 0].ravel(), 12)[12]
+            cost[here == 0] = np.inf
+            best = np.partition(cost[here > 0].ravel(), 12)[12]
             choices = np.argwhere(cost <= best)
             y, x = choices[random.integers(len(choices))]
             # The same flower twice side by side would show the trick.
-            cv2.circle(used, (int(x), int(y)), piece // 2, float(np.median(cost[allowed > 0])) * 2, -1)
+            cv2.circle(used, (int(x), int(y)), piece // 2, float(np.median(cost[here > 0])) * 2, -1)
             new = source[y : y + piece, x : x + piece]
             difference = ((new - old) ** 2).sum(-1)
             shows = np.ones((piece, piece), np.float32)
@@ -153,10 +155,9 @@ def build_meadow() -> None:
     cv2.fillPoly(usable, [np.array([(1780, 0), (1780, 170), (1860, 260), (1900, 874), (2010, 874), (2010, 0)])], 0)
     part, usable = (cv2.resize(picture, None, fx=MEADOW_SCALE, fy=MEADOW_SCALE, interpolation=cv2.INTER_AREA) for picture in (part, usable))
     # With its mirror image, twice as many flowers to choose from.
-    # No piece may lie across the fold: it would look like a mask.
     usable[:, -2:] = 0
     part, usable = np.concatenate([part, part[:, ::-1]], axis=1), np.concatenate([usable, usable[:, ::-1]], axis=1)
-    meadow = quilt(part, usable > 0, (MEADOW_SIZE[0], MEADOW_SIZE[1] + MEADOW_SEAM), 170, 60, SEED + 1)
+    meadow = quilt(part, usable > 0, (MEADOW_SIZE[0], MEADOW_SIZE[1] + MEADOW_SEAM), 170, 60, SEED + 1, is_mirrored=True)
     meadow = joined(meadow, MEADOW_SEAM)
     save("meadow", meadow / 255)
 
@@ -243,6 +244,7 @@ EMPTY_BORDER = 10
 Point = tuple[float, float]
 PAPER = (224, 190, 145)
 BRONZE = (168, 128, 72)
+GILDED = (0.62, 0.45, 0.19)
 
 
 @dataclass
@@ -262,6 +264,8 @@ class Ornament:
     has_paper: bool = False
     # Removes crumbs of this background along the border.
     ground: tuple[int, int, int] | None = None
+    # Black things get a line of gold instead of brown, or the void would swallow them.
+    line: tuple[float, float, float] | None = None
 
 
 def triangle(*corners: Point) -> dict:
@@ -286,7 +290,7 @@ ORNAMENTS = {
     "seal": Ornament("knight", (.2965, .8115, .6995, .9965), 400),
     "moonBlack": Ornament("knight", (.1185, .2225, .1785, .2475), 110, "oval"),
     "moonWhite": Ornament("knight", (.1278, .3135, .1695, .3335), 100, "oval"),
-    "falcon": Ornament("tree-of-life", (.738, .4395, .836, .598), 300, [(.757, .4485), (.763, .4455), (.777, .4428), (.805, .4432), (.822, .449), (.826, .460), (.822, .472), (.8225, .49), (.825, .51), (.827, .54), (.8305, .5735), (.812, .5755), (.800, .580), (.796, .5885), (.787, .5955), (.770, .5915), (.756, .587), (.751, .574), (.752, .563), (.758, .5555), (.7595, .54), (.759, .52), (.756, .498), (.751, .483), (.747, .470), (.748, .4605), (.755, .455), (.768, .4535)], search=0.02, ground=PAPER),
+    "falcon": Ornament("tree-of-life", (.738, .4395, .836, .598), 300, [(.757, .4485), (.763, .4455), (.777, .4428), (.805, .4432), (.822, .449), (.826, .460), (.822, .472), (.8225, .49), (.825, .51), (.827, .54), (.8305, .5735), (.812, .5755), (.800, .580), (.796, .5885), (.787, .5955), (.770, .5915), (.756, .587), (.751, .574), (.752, .563), (.758, .5555), (.7595, .54), (.759, .52), (.756, .498), (.751, .483), (.747, .470), (.748, .4605), (.755, .455), (.768, .4535)], search=0.02, ground=PAPER, line=GILDED),
     "eye": Ornament("tree-of-life", (.877, .679, .978, .7175), 190, [(.8805, .7168), (.8800, .7005), (.8850, .6925), (.8960, .6850), (.9120, .6813), (.9290, .6805), (.9460, .6820), (.9600, .6862), (.9710, .6935), (.9755, .7015), (.9755, .7168), (.928, .7165)]),
     # Hers: rings, flowers and eyes.
     "ring1": Ornament("fulfilment", (.5830, .5560, .6135, .5765), 90, "oval"),
@@ -314,7 +318,7 @@ ORNAMENTS = {
     "butterflyRed": Ornament("rosebush", (.718, .132, .794, .184), 190, has_paper=True),
     "butterflyEyes": Ornament("rosebush", (.664, .0475, .7135, .0675), 150, has_paper=True),
     "butterflyBlue": Ornament("rosebush", (.052, .3165, .1195, .3575), 190, has_paper=True),
-    "butterflyBlack": Ornament("rosebush", (.6465, .0805, .7445, .1225), 200, has_paper=True),
+    "butterflyBlack": Ornament("rosebush", (.6465, .0805, .7445, .1225), 200, has_paper=True, line=GILDED),
     # The meadow.
     "bell1": Ornament("tree-of-life", (.0500, .8765, .0900, .9055), 130, [(.0525, .903), (.056, .897), (.0565, .885), (.061, .879), (.0675, .8775), (.0745, .879), (.0785, .885), (.0795, .897), (.0865, .9015), (.083, .9045), (.076, .9025), (.072, .904), (.067, .901), (.062, .904), (.057, .902)], search=.05),
     "bell2": Ornament("tree-of-life", (.0165, .8905, .0595, .9200), 130, [(.0165, .9175), (.0225, .913), (.0215, .902), (.0245, .8945), (.033, .8915), (.042, .8935), (.0465, .900), (.0495, .912), (.056, .913), (.0555, .917), (.048, .917), (.0415, .9155), (.036, .9185), (.029, .916), (.022, .919)], search=.05),
@@ -417,7 +421,7 @@ def cut_out(ornament: Ornament) -> tuple[np.ndarray, np.ndarray]:
     outside = cv2.distanceTransform((inside < 0.5).astype(np.uint8), cv2.DIST_L2, 5)
     alpha = np.clip(LINE + 0.5 - outside, 0, 1)
     paint = cv2.GaussianBlur(np.clip(inside, 0, 1), (0, 0), 0.6)[..., None]
-    return colors * paint + LINE_COLOR * (1 - paint), alpha
+    return colors * paint + np.float32(ornament.line or LINE_COLOR) * (1 - paint), alpha
 
 
 def painted_stem() -> tuple[np.ndarray, np.ndarray]:

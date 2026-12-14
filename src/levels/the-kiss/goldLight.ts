@@ -113,7 +113,7 @@ export const GOLD_LIGHT = /* glsl */ `
     float sheen = exp(-square / 0.085);
     float glint = exp(-square / 0.0045);
     float light = 0.13 + 0.16 * leaf.x + 0.34 * crease.b * (0.4 + sheen) + 0.40 * sheen + 0.62 * glint;
-    light += uFeast * (0.10 + 0.16 * leaf.y);
+    light += uFeast * (0.02 + 0.16 * leaf.y * crease.b);
     light += (extra + waveAt(place)) * (0.35 + 0.75 * crease.b);
     // Leaves are never from the same book: redder, or greener.
     return goldRamp(light) * mix(vec3(1.03, 0.94, 0.84), vec3(0.95, 1.0, 0.92), leaf.y);

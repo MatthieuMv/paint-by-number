@@ -71,7 +71,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     // Evening on the meadow: the canvas keeps the brightest greens. Deeper in the grass it is darker.
     float deep = clamp((line - vPlace.y) / 3.2, 0.0, 1.0);
     vec3 dusk = mix(vec3(0.70, 0.68, 0.58), vec3(0.30, 0.28, 0.26), deep);
-    color *= mix(dusk * 0.74, dusk * 1.15, bloom);
+    color *= mix(dusk * 0.84, dusk * 1.1, bloom);
     // A dark line of soil along the cliff, and the edge of the grass against the void.
     color *= mix(0.45, 1.0, smoothstep(0.0, 0.12, inside));
     gl_FragColor = vec4(color, shape);

@@ -77,7 +77,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     float red = (paint.r - paint.g) / strongest;
     float metal = smoothstep(0.13, 0.24, yellow) * smoothstep(-0.06, 0.0, red) * (1.0 - smoothstep(0.30, 0.40, red)) * smoothstep(0.22, 0.36, light);
     float flash = 1.3 * exp(-since * 5.0) * step(uPresence, 0.999);
-    vec3 gold = goldLeaf(vPlace, hash2(floor(vPlace / 0.31) + vMoment.y * 37.0), flash) * (0.42 + 0.95 * light);
+    vec3 gold = goldLeaf(vPlace, mix(vec2(0.5), hash2(floor(vPlace / 0.31) + vMoment.y * 37.0), 0.55), flash) * (0.42 + 0.95 * light);
 
     // Enamel, seen at night: deep colors, and whites that stay below the paper of the canvas.
     vec3 enamel = pow(paint, vec3(1.22)) * vec3(0.80, 0.74, 0.69);

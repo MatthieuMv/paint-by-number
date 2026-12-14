@@ -27,6 +27,19 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform sampler2D uVoid;
   uniform float uSpray;
   ${GOLD_LIGHT}
+  /** Drops of gold from a stiff brush: at most one in each small square, of any size, at any place in it. */
+  vec3 grains(vec2 place, float square, float crowd) {
+    vec2 cell = floor(place / square);
+    vec2 dice = hash2(cell + square * 100.0);
+    vec2 more = hash2(cell + 57.0);
+    float radius = 0.12 + 0.30 * dice.x * dice.x;
+    float reach = length(fract(place / square) - radius - dice * (1.0 - 2.0 * radius));
+    float soft = fwidth(place.x) / square;
+    float drop = (1.0 - smoothstep(radius - soft, radius + soft, reach)) * step(more.x, crowd) * min(radius / soft, 1.0);
+    vec2 away = (more - 0.5) * 0.9 - shiningSlope(place);
+    return drop * vec3(0.62, 0.45, 0.17) * (0.38 + 0.5 * more.y + 0.9 * exp(-dot(away, away) / 0.02));
+  }
+
   void main() {
     vec3 paint = texture2D(uVoid, vPlace / PICTURE_SIZE + vec2(0.31, 0.12)).rgb;
     float light = dot(paint, vec3(0.35, 0.5, 0.15));
@@ -41,13 +54,8 @@ const FRAGMENT_SHADER = /* glsl */ `
     // The spray of gold around the canvas, like the one around the lovers. It comes from the canvas outward.
     vec2 beyond = max(abs(vPlace * (uEye.z / (uEye.z + FAR)) + vec2(0.0, uEye.y * FAR / (uEye.z + FAR))) - vec2(5.1, 5.2), 0.0);
     float reach = length(beyond);
-    vec3 near = texture2D(uVoid, vPlace.yx / PICTURE_SIZE * 1.7 + 0.57).rgb;
-    vec3 far = texture2D(uVoid, vPlace / PICTURE_SIZE * 0.7 + 0.2).rgb;
-    float thick = exp(-reach * 0.72) * smoothstep(0.0, 0.5, uSpray * 5.5 - reach);
-    float sprayed = smoothstep(0.60 - 0.17 * thick, 0.74 - 0.17 * thick, near.r * 0.8 + far.r * 0.35) * thick;
-    vec2 fine = texture2D(uLeaf, vPlace * 1.9).rg - 0.5;
-    vec2 off = fine * 1.3 - shiningSlope(vPlace);
-    color += sprayed * vec3(0.60, 0.43, 0.15) * (0.42 + 0.9 * exp(-dot(off, off) / 0.03));
+    float thick = exp(-reach * 0.62) * smoothstep(0.0, 0.5, uSpray * 5.5 - reach);
+    if (thick > 0.02) color += thick * (grains(vPlace, 0.17, 0.75 * thick) + grains(vPlace + 3.7, 0.085, 0.9 * thick) * 0.8);
     // Darkest far from the canvas, above all below, under the meadow.
     vec2 fromMiddle = vPlace * vec2(0.052, 0.062);
     color *= 1.12 - 0.62 * smoothstep(0.15, 1.15, length(fromMiddle));

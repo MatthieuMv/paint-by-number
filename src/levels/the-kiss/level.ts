@@ -1,3 +1,4 @@
+import "./theme.css";
 import type { Level } from "../level";
 import { theKissCard } from "./card";
 import { loadGoldenTrees } from "./scene";
@@ -10,14 +11,14 @@ export const theKiss: Level = {
   },
   loadScene: loadGoldenTrees,
   music: {
-    menu: "/audio/music/gymnopedie-3.mp3",
-    painting: "/audio/music/gymnopedie-1.mp3",
-    completion: "/audio/music/gymnopedie-3.mp3",
+    menu: "/audio/music/brahms-trio-allegro.mp3",
+    painting: "/audio/music/brahms-trio-adagio.mp3",
+    completion: "/audio/music/brahms-trio-andantino.mp3",
   },
-  ambience: "/audio/ambience/quiet-room.mp3",
+  ambience: "/audio/ambience/gold-room.mp3",
   chimes: {
-    colorFinished: "/audio/effects/lute-color-finished.mp3",
-    awakening: "/audio/effects/star.mp3",
-    paintingFinished: "/audio/effects/lute-painting-finished.mp3",
+    colorFinished: "/audio/effects/glass-color-finished.mp3",
+    awakening: "/audio/effects/gold-leaf.mp3",
+    paintingFinished: "/audio/effects/glass-painting-finished.mp3",
   },
 };

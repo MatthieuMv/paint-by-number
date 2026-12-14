@@ -54,9 +54,12 @@ const FRAGMENT_SHADER = /* glsl */ `
       // Then the leaves, cut to fit: one row in a thin branch, several in a trunk.
       float rows = max(floor(vHalfWidth * 2.0 / LEAF + 0.45), 1.0);
       float up = (across * 0.5 + 0.5) * rows;
+      if (rows > 1.5) up = clamp(up + 0.24 * sin(vRibbon.x * 1.7 + vSeed * 2.0) + 0.14 * sin(vRibbon.x * 4.3 + vSeed), 0.0, rows - 0.001);
       float row = floor(up);
       vec2 rowDice = hash2(vec2(row + 3.0, vSeed));
-      float along = vRibbon.x / (LEAF * (0.85 + 0.4 * rowDice.x)) + rowDice.y + (fract(up) - 0.5) * 0.18;
+      float even = vRibbon.x / (LEAF * (0.85 + 0.5 * rowDice.x)) + rowDice.y * 7.0 + (fract(up) - 0.5) * (rowDice.y - 0.5) * 0.9;
+      // No two leaves are cut to the same length.
+      float along = even + 0.26 * sin(even * 2.17 + row * 3.0) + 0.17 * sin(even * 3.71 + vSeed);
       float column = floor(along);
       vec2 leaf = hash2(vec2(column, row + vSeed * 17.0));
       float laying = (uPresence - 0.16) / 0.84 * 1.16;
@@ -71,7 +74,7 @@ const FRAGMENT_SHADER = /* glsl */ `
       if (rows < 1.5) toJoint.y = 1.0;
       float joint = min(toJoint.x, toJoint.y);
       float worn = texture2D(uLeaf, vPlace * 0.21).b;
-      color *= mix(0.52, 1.0, smoothstep(0.0, 0.022, joint));
+      color *= mix(0.45 + 0.5 * hash2(vec2(column, row + 5.0)).y, 1.0, smoothstep(0.0, 0.022, joint));
       float bare = (1.0 - smoothstep(0.0, 0.07 * worn, joint)) * step(0.62, hash2(vec2(column + 9.0, row)).x);
       color = mix(color, vec3(0.23, 0.085, 0.035), bare * 0.62);
       // Rounded a little where it meets the contour, like gold over raised plaster.
