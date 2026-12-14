@@ -24,7 +24,8 @@ What was built. The first plan of the art director is in the history of this fil
 - **The void and the meadow** are sewn from the paint of the canvas itself, piece by piece, along the line where two pieces agree (image quilting, `scenes/the_kiss.py`). The meadow is drawn as two sheets, behind and in front of the trunks, and its flowers open color family by color family.
 - **Gold** (`goldLight.ts`): each leaf has its own slope and a crumpled surface. It shines when its slope meets the angle between the eye and the lamp. The eye is the camera, so the tilt of the phone moves the glints. The lamp also swings by itself, very slowly (26 and 37 s), so the glints live without a gyroscope and with reduced motion.
 - **Branches** (`tendril.ts`, `goldRibbon.ts`): ribbons of leaf with a dark contour. All contours are drawn before all the gold, so two branches join like one drawing.
-- **Ornaments:** 59 pieces of enamel and gold cut out of five working drawings, on one picture. They are set in a branch, sit on it, hang from it or stand in the grass. Only the butterflies fly.
+- **Canvas:** he and she are two areas with their own golds, and nothing moves on the finished canvas: `glow` draws waves on large bright surfaces.
+- **Ornaments:** 57 pieces of enamel and gold cut out of five working drawings, on one picture. They are set in a branch, sit on it, hang from it or stand in the grass. Only the butterflies fly.
 
 ## Elements
 
@@ -34,26 +35,27 @@ He = left, she = right. Each color brings one or two.
 | --- | --- | --- | --- |
 | 1, 2 | he, she | First great branch, with one large spiral | both sides of the canvas, then above it |
 | 3 | | The meadow, only grass | from the left edge to the cliff |
-| 4, 5 | he, she | Black, white and silver blocks; rings | set in the trunks |
+| 4 | he | Black, white and silver blocks, two eyes, and the seal of nested triangles | set in his trunk |
+| 5 | she | Rings, and the red disc | set in her trunk |
 | 6 | | Blue flowers open in the meadow | |
-| 7, 9 | he, she | Second branches, with small spirals | outside of the first |
-| 8 | he | The black falcon | on his branch |
+| 7, 9 | he, she | Second branches, with small spirals | outside of the first; on a phone, above the canvas |
+| 8 | he | The black falcon | on top of his great spiral, the only thing that sits on a branch |
 | 10 | | Blue and violet bellflowers | at the foot of his tree |
-| 11, 12 | he, she | Seal of nested triangles; red disc | set in the feet of the trunks |
-| 13 | | Yellow, white and red flowers open | |
-| 14, 15 | he, she | The thin arms that reach over the canvas. The gap stays between them | above the canvas |
-| 16 | she | Butterflies, red, blue, and black with a gold line | around her tree |
-| 17 | | Gold dust that sinks in the void | |
-| 18 | | Violet flowers open | |
-| 19, 20 | he, she | Half-moon eyes on his branches; a golden eye in the heart of each of her spirals | |
-| 21 | | Daisies and roses on stems | at the foot of her tree |
-| 22, 23 | he, she | Moons, half black and half white, along his arm; garland of green triangles and white roses under hers | above the canvas |
-| 24 | | Star flowers | in the grass |
-| 25 | | Golden ivy on threads | over the edge of the cliff |
-| 26, 27 | | Bush of violet buds; bush of roses | in the grass |
-| 28 | | The aureole: gold splashed from a brush, denser near the canvas | behind the canvas |
+| 11 | | Yellow, white and red flowers open | |
+| 12, 13 | he, she | The thin arms that reach over the canvas. The gap stays between them | above the canvas |
+| 14 | she | Butterflies, blue and red | around her tree |
+| 15 | she | A golden eye in the heart of each of her spirals | |
+| 16 | | Violet flowers open | |
+| 17 | | Daisies and roses on stems | at the foot of her tree |
+| 18, 20 | he, she | Moons, half black and half white, along his arm; green leaves along hers, with white roses set in it | above the canvas |
+| 19, 23 | | Bush of roses; bush of violet buds | in front of the meadow |
+| 21 | | Star flowers | in the grass |
+| 22 | | Golden ivy on threads | over the edge of the cliff |
+| 24 | | The aureole: gold splashed from a brush, denser near the canvas, and the dust that floats off it | behind the canvas |
 
-Dropped from the first plan, because they floated or crowded the strip above the canvas: the colored bars, the squares with a fish and a bird, the hanging banner, the row of triangles and the claws of the setting.
+A test keeps every ornament after the branch that carries it. Each color changes at least about a thousand pixels on a phone of 390 x 844.
+
+Dropped from the first plan, because they floated or crowded the strip above the canvas: the colored bars, the squares with a fish and a bird, the hanging banner, the row of triangles and the claws of the setting. Dropped after the first review, because nobody could tell what they were: the black butterfly, and the eyes that sat on the branches.
 
 **The finished painting:** the two thin arms grow the last 0.7 unit and wind around each other in one double spiral, as one ribbon of gold. From that point a slow wave of light runs down both trees to the meadow (5 s), leaf after leaf. Then single squares of gold come loose and fall in front of the void, turning, never in front of the canvas, for as long as the player looks.
 
@@ -103,7 +105,9 @@ Built from the scenery to the music. `bun run check:painting the-kiss --pictures
 
 1. **Listen.** Nobody has heard these sounds: they were only measured (loudness, highs, seams of the loops, clicks). First the rustle of gold leaf in the ambience, then the glass chime that ends each color.
 2. **Hold it on the Galaxy A34.** Frame rate, and how the glints answer a real hand. They are tuned on pictures taken at fixed angles.
-3. **Weight:** 14.2 MB, over the 10 MB of the budget. The canvas alone is 4.1 MB, because the grain of the gold does not compress at the fixed quality of `build_painting.py`.
+3. **Weight:** 11.6 MB, over the 10 MB of the budget. The whole Adagio is 3.7 MB of it: cutting it is a choice for the user.
+
+Corrected after the first review (`reviews/the-kiss/round-1.md`): the canvas is still and sharp, he and she have their own golds (no region above 8.2 % of the canvas, none of the robes above 4.9 %), the gold behind them is cut into large calm patches, every ornament comes after its branch, every color can be seen on a phone, the music starts at once.
 
 ## Review checklist
 
@@ -113,7 +117,7 @@ Answered by the builder, from pictures and measurements. A box stays open where 
 - [x] The signature idea is clear after two colors: two golden spirals face each other over the canvas. That they will *touch* becomes clear later, with the two thin arms.
 - [x] Side by side, nobody would guess a shared toolkit. The gold, the ribbons and the meadow exist only here.
 - [x] Phone, wide, lying phone and tablet. On a phone the trunks show at full width only in the finished scene.
-- [x] Numbers are easy to read in both cuts: 11.4 px in Cosy and 9.6 px in Detailed for the smallest, at the closest zoom.
+- [x] Numbers are easy to read in both cuts: 11.0 px in Cosy and 9.6 px in Detailed for the smallest, at the closest zoom.
 - [x] Colorblind mode, the largest numbers and reduced motion.
 - [ ] Frame rate on a mid-range phone: not measured. There are few large transparent layers: the two sheets of the meadow and the finished scene are the ones to watch.
 - [ ] Sounds that can be heard a hundred times: nobody has heard them, only measured them.
