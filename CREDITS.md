@@ -84,6 +84,8 @@ Around *The Fighting Temeraire*, the canvas, spars, ropes and piles, the mist, t
 | Golden sky | *The Approach to Venice* (1844) | National Gallery of Art, Washington, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner,_Approach_to_Venice,_1844,_NGA_117.jpg) | CC0, open access |
 | Evening sky | *Off the Nore* | Yale Center for British Art, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_-_Off_the_Nore_-_Google_Art_Project.jpg) | Public domain |
 
+**The Loggia of Two Horizons** is the development pilot for *Mona Lisa*. OpenAI image generation supplied the original [phone](briefs/mona-lisa-v2/loggia-phone.webp) and [wide](briefs/mona-lisa-v2/loggia-wide.webp) paintings and the four mist and valley studies in [the pilot brief](briefs/mona-lisa-v2/loggia/README.md). The masks, animation and reflected arch are original work for Allegory. These studies are for development and preview only, pending the release art review. The pilot uses the existing viola organista recordings and thin stream.
+
 Around the *Mona Lisa*, the landscape, the plants, the cat and the writing are the strokes of Leonardo da Vinci himself, taken from his sheets in the Royal Collection, Windsor, by `tools/pipeline/scenes/mona_lisa.py`. The scans come from Wikimedia Commons, which marks them as public domain (the artist died in 1519). The colors are ours. The water, the machine, the bridge, the boat, the cage and the birds are original, made by code in `src/levels/mona-lisa/` and `tools/pipeline/scenes/leonardo_machine.py`.
 
 | Piece | Sheet | Scan |

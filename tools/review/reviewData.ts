@@ -75,7 +75,7 @@ async function soundsOf(identifier: string): Promise<Sound[]> {
     { name: "Carillon : une couleur terminée", file: chimes.colorFinished, volume: EFFECT_VOLUMES.colorFinished },
     { name: "Carillon : un élément s’éveille", file: chimes.awakening, volume: EFFECT_VOLUMES.awakening },
     { name: "Carillon : le tableau terminé", file: chimes.paintingFinished, volume: EFFECT_VOLUMES.paintingFinished },
-  ];
+  ].filter((sound): sound is Sound => sound.file !== undefined);
 }
 
 async function readCard(shots: string, entry: ReviewEntry): Promise<ReviewCard> {

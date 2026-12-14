@@ -121,6 +121,7 @@ export class Game {
     const colors = this.stage.data.palette.map((_, color) => color);
     this.stage.surface.restore(this.state.filledRegions());
     this.celebrations.cancelRewards();
+    this.music.setFinishedColors(this.state.finishedColorCount);
     this.stage.unfolding.restore(this.state.finishedColorCount, colors.length);
     this.palette.reset(colors.map((color) => this.state.colorProgress(color)));
     this.corners.setProgress(this.state.progress);
@@ -432,6 +433,7 @@ export class Game {
     this.save();
 
     if (result.colorFinished) {
+      this.music.setFinishedColors(this.state.finishedColorCount);
       const pot = this.palette.finish(result.color);
       this.celebrations.colorFinished(result.color, this.state.finishedColorCount, pot.x, pot.y);
       if (!result.paintingFinished) this.presentNextColor();

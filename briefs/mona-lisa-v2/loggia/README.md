@@ -2,11 +2,19 @@
 
 *Mona Lisa* · Leonardo da Vinci · [Concepts](../README.md) · [Current game](../../mona-lisa.md)
 
-**Selected for the motion study.** [Play the sequence](index.html) in a browser or [see four moments together](study.jpg). The game still uses the dry valley.
+**Playable pilot.** The user approved the rebalanced motion study. [Play the sequence](index.html) in a browser or [see four moments together](study.jpg). The standard release still uses the dry valley.
 
 An ochre road on the left answers a pale river on the right. Each disappears behind the portrait at a different height. The last arch appears twice, once in stone and once in broken strokes of reflected light.
 
-## How to review
+## Play the pilot
+
+Run `bun run dev --mode loggia-study` in this worktree and open [Mona Lisa](http://localhost:3000/?painting=mona-lisa). Use the port printed by Vite if it differs. This mode keeps its own saves and enables **»** to complete a color. Ordinary development also shows the loggia, with the usual saves and controls.
+
+Choose any pot and paint it or use **»**. Leave after a few colors and reopen the same cut. The earned objects should be in place immediately. Compare the crags, right column and bridge at the end in both cuts. The score continues under the brush. The stream enters after two colors. The pilot omits the three reward chimes, including the two mechanical effects.
+
+The [scene](../../../src/levels/mona-lisa/loggia.ts) reads the [entrance order](../../../src/levels/mona-lisa/elements.ts) through the game's normal color and save logic. The shader blends three paintings using a small tile per step, with a separate timing channel for the path of the stroke. If the study changes, run `bun tools/review/loggiaMasks.ts` to rebuild both mask sheets from the drawing on solid colors. The phone and wide layouts keep their own reward destinations. The panel and the closing quotation are unchanged.
+
+## Review the standalone study
 
 Press **Play** for the complete sequence. The arrows move one color at a time. **2 colors** checks the first reward pair. **Portrait** holds the finished face throughout. **Scene only** exposes the parts that disappear behind the panel. **Show control positions** approximates the space taken by the buttons and palette during play. **Sound** adds the existing music and stream.
 
@@ -46,4 +54,4 @@ The study uses the same rounded boundaries as [Unfolding](../../../src/scene/unf
 
 The two [phone](../loggia-phone.webp) and [wide](../loggia-wide.webp) paintings supply the finished surfaces. Four OpenAI image generation edits supply the mist and open valley behind them. The 41 numbered panels are game captures in palette order with the current pot highlight turned off. The finished panel uses the [existing portrait](../../../public/paintings/mona-lisa/thumbnail.webp). See [Credits](../../../CREDITS.md) for portrait and music sources.
 
-This standalone review uses Canvas 2D and the current audio files. The buttons and pots drawn inside each composition are placement guides. Brush input, game camera, save handling, reward particles and sound effects belong to a future playable pilot. Review production sources and measure on the Galaxy A34 before release.
+This standalone review uses Canvas 2D and the current audio files. The buttons and pots drawn inside each composition are placement guides. The pilot adds brush input, the game camera, save handling and reward particles. Review production sources and measure on the Galaxy A34 before release.

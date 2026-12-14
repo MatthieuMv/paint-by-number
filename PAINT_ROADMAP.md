@@ -42,7 +42,7 @@ When a painting has several versions, the best known is used. The notes say whic
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | La Naissance de Vénus | Sandro Botticelli | `license to verify` | About 1485, Uffizi, Florence (Italian rule) |
-| La Joconde | Léonard de Vinci | `implemented` | `src/levels/mona-lisa`. 11.4 MB, over the budget of 10 |
+| La Joconde | Léonard de Vinci | `implemented` | [Loggia pilot](briefs/mona-lisa-v2/loggia/README.md) ready for play review. Dry valley release at 11.4 MB, over the budget of 10 |
 | La Création d'Adam | Michel-Ange | `todo` | |
 | Le Jardin des délices | Jérôme Bosch | `todo` | Triptych, very dense: use the central panel |
 

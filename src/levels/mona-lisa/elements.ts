@@ -8,3 +8,12 @@ export const ELEMENT_ORDER = [
 ] as const; // prettier-ignore
 
 export type ElementName = (typeof ELEMENT_ORDER)[number];
+
+/** In the order of the approved loggia study. Adjacent pairs share a pot in Cosy. */
+export const LOGGIA_ORDER = [
+  "ridge", "spring", "pool", "bluff", "fields", "highRoad", "cypresses", "lowerRoad", "bank", "bend",
+  "woods", "grove", "slope", "leftBase", "leftColumn", "stem", "needles", "crags", "eastBank",
+  "rightColumn", "piers", "flowers", "bridge",
+] as const; // prettier-ignore
+
+export type LoggiaElement = (typeof LOGGIA_ORDER)[number];
