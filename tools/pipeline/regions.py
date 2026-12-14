@@ -1,6 +1,6 @@
 """Turn a painting into numbered regions: color reduction, region clean-up, label positions."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 
 import cv2
 import numpy as np
@@ -33,6 +33,9 @@ FOLD_NEIGHBORS = 6
 FOLD_ROUNDNESS = 0.14
 # No number can be read in a smaller region, even at the closest zoom.
 READABLE_RADIUS = 2.4
+# What counts as the surroundings of a pixel when the relief is raised, in pixels of the small copy.
+RELIEF_SIGMA = 60.0
+SHORTEST_STROKE_REACH = 4
 
 
 @dataclass
@@ -69,6 +72,19 @@ class Area:
     folds: tuple[float, float, float] = (0.05, 0.25, 20.0)
     # Regions may be this much smaller here.
     smallest: float = 1.0
+    # Brush strokes melt this many times less here, so thin drawn lines survive: masts, fingers, jewels.
+    sharpness: float = 1.0
+
+
+@dataclass
+class Guidance:
+    """What a human eye adds to the whole painting, the same for both cuts. Everything is optional."""
+
+    retouches: list[dict] = field(default_factory=list)
+    # {"relief", "chroma"}: how much a hazy or brown painting is strengthened before its colors are reduced.
+    emphasis: dict | None = None
+    # Rare colors that must keep a number of their own: {"color", "reach"}, inside a "shape" or everywhere.
+    accents: list[dict] = field(default_factory=list)
 
 
 @dataclass
@@ -83,19 +99,42 @@ def resize_to_width(image: np.ndarray, width: int, interpolation: int) -> np.nda
     return cv2.resize(image, (width, height), interpolation=interpolation)
 
 
+def emphasize(image_rgb: np.ndarray, relief: float = 1, chroma: float = 1) -> np.ndarray:
+    """Move every color away from its surroundings, so a soft painting gives clear shapes and a palette without mud."""
+    lab = cv2.cvtColor(image_rgb.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
+    surroundings = cv2.GaussianBlur(lab, (0, 0), RELIEF_SIGMA)
+    lab = surroundings + (lab - surroundings) * relief
+    lab[..., 0] = np.clip(lab[..., 0], 0, 100)
+    lab[..., 1:] *= chroma
+    return (np.clip(cv2.cvtColor(lab, cv2.COLOR_LAB2RGB), 0, 1) * 255).round().astype(np.uint8)
+
+
+def hex_to_lab(color: str) -> np.ndarray:
+    rgb = np.array([[[int(color[start : start + 2], 16) for start in (1, 3, 5)]]], np.float32) / 255
+    return cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB)[0, 0]
+
+
+def fill_shape(size: tuple[int, int], points: list) -> np.ndarray:
+    """Every pixel inside a polygon. Its points go from 0 to 1."""
+    height, width = size
+    mask = np.zeros(size, np.uint8)
+    cv2.fillPoly(mask, [np.array([[x * width, y * height] for x, y in points], np.int32)], 1)
+    return mask.astype(bool)
+
+
 def retouch(image_rgb: np.ndarray, retouches: list[dict]) -> np.ndarray:
     """Corrections drawn by hand, for what the eye understands and the colors do not say.
 
     "shift" moves the color of a shape (lightness, green to red, blue to yellow), so it gets its own number.
     "flatten" gives a shape one single color, which removes stains and wear.
-    "paper" does the same, only for what is at least this light: bare paper that aged unevenly. Points go from 0 to 1.
+    "paper" does the same, only for what is at least this light: bare paper that aged unevenly.
+    "paint" covers a shape with a given color, for what is too thin or too faint to be found by itself. Points go from 0 to 1.
     """
-    height, width = image_rgb.shape[:2]
     lab = cv2.cvtColor(image_rgb.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
     for correction in retouches:
-        mask = np.zeros((height, width), np.uint8)
-        cv2.fillPoly(mask, [np.array([[x * width, y * height] for x, y in correction["shape"]], np.int32)], 1)
-        inside = mask.astype(bool)
+        inside = fill_shape(lab.shape[:2], correction["shape"])
+        if "paint" in correction:
+            lab[inside] = hex_to_lab(correction["paint"])
         if correction.get("flatten"):
             lab[inside] = np.median(lab[inside], axis=0)
         if "paper" in correction:
@@ -150,6 +189,33 @@ def simplify_painting(image_rgb: np.ndarray, cut: Cut) -> np.ndarray:
     """Melt single brush strokes together while keeping the large shapes."""
     simplified = cv2.medianBlur(image_rgb, cut.median)
     return cv2.pyrMeanShiftFiltering(simplified, sp=cut.stroke_reach, sr=cut.stroke_contrast)
+
+
+def simplify_areas(image_rgb: np.ndarray, cut: Cut, areas: list[tuple[Area, np.ndarray]]) -> np.ndarray:
+    """The same, with strokes that melt less in the sharp areas."""
+    simplified = simplify_painting(image_rgb, cut)
+    for area, mask in areas:
+        if area.sharpness != 1:
+            reach = max(round(cut.stroke_reach / area.sharpness), SHORTEST_STROKE_REACH)
+            sharper = simplify_painting(image_rgb, replace(cut, median=3, stroke_reach=reach, stroke_contrast=round(cut.stroke_contrast / area.sharpness)))
+            simplified = np.where(mask[..., None], sharper, simplified)
+    return simplified
+
+
+def set_accents_apart(lab: np.ndarray, labels: np.ndarray, centers: np.ndarray, accents: list[dict]) -> tuple[np.ndarray, np.ndarray]:
+    """Give every rare color a number of its own: the average of its neighbors would have swallowed it."""
+    labels = labels.copy()
+    for accent in accents:
+        chosen = np.linalg.norm(lab - hex_to_lab(accent["color"]), axis=2) < accent["reach"]
+        if "shape" in accent:
+            chosen &= fill_shape(labels.shape, accent["shape"])
+        if not chosen.any():
+            continue
+        labels[chosen] = len(centers)
+        center = lab[chosen].mean(axis=0)
+        center[0] = 100 * (center[0] / 100) ** SHADOW_LIFT
+        centers = np.vstack([centers, center])
+    return labels, centers
 
 
 def split_into_shades(pixels: np.ndarray, labels: np.ndarray, centers: np.ndarray, shade_count: int) -> tuple[np.ndarray, np.ndarray]:
@@ -227,6 +293,14 @@ def reduce_part(image_rgb: np.ndarray, cut: Cut, part: np.ndarray | None) -> tup
 def smooth_labels(labels: np.ndarray, label_count: int, sigma: float) -> np.ndarray:
     votes = [ndimage.gaussian_filter((labels == label).astype(np.float32), sigma) for label in range(label_count)]
     return np.argmax(votes, axis=0)
+
+
+def smooth_areas(labels: np.ndarray, label_count: int, sigma: float, areas: list[tuple[Area, np.ndarray]]) -> np.ndarray:
+    smooth = smooth_labels(labels, label_count, sigma)
+    for area, mask in areas:
+        if area.sharpness != 1:
+            smooth = np.where(mask, smooth_labels(labels, label_count, sigma / area.sharpness), smooth)
+    return smooth
 
 
 def connect_regions(labels: np.ndarray, label_count: int) -> tuple[np.ndarray, np.ndarray]:
@@ -317,17 +391,22 @@ def border_distance(identifiers: np.ndarray) -> np.ndarray:
     return cv2.distanceTransform((~border).astype(np.uint8), cv2.DIST_L2, 5)
 
 
-def build_region_map(painting_rgb: np.ndarray, cut: Cut, retouches: list[dict], areas: list[Area] = []) -> RegionMap:
+def build_region_map(painting_rgb: np.ndarray, cut: Cut, guidance: Guidance, areas: list[Area] = []) -> RegionMap:
     small = resize_to_width(painting_rgb, WORKING_WIDTH, cv2.INTER_AREA)
-    if retouches:
-        small = retouch(small, retouches)
+    if guidance.emphasis:
+        small = emphasize(small, **guidance.emphasis)
+    if guidance.retouches:
+        small = retouch(small, guidance.retouches)
     masks = [(area, area_mask(small, area)) for area in areas]
     smallest = np.ones(small.shape[:2], np.float32) if areas else None
     for area, mask in masks:
         smallest[mask] = area.smallest
-    labels, palette_lab, exact = reduce_colors(simplify_painting(small, cut), cut, masks)
+    labels, palette_lab, exact = reduce_colors(simplify_areas(small, cut, masks), cut, masks)
+    if guidance.accents:
+        # Measured on the painting itself: a speck of red has already faded once the strokes have melted.
+        labels, palette_lab = set_accents_apart(cv2.cvtColor(small.astype(np.float32) / 255, cv2.COLOR_RGB2LAB), labels, palette_lab, guidance.accents)
     color_count = len(palette_lab)
-    labels = smooth_labels(labels, color_count, cut.label_smoothing)
+    labels = smooth_areas(labels, color_count, cut.label_smoothing, masks)
     identifiers, region_colors = connect_regions(labels, color_count)
     identifiers, region_colors = merge_small_regions(identifiers, region_colors, palette_lab, cut.min_region_area, cut.min_region_radius, smallest)
     used = np.unique(region_colors)

@@ -14,7 +14,7 @@ from PIL import Image
 from scipy import ndimage
 
 from flow import build_flow
-from regions import Area, Cut, border_distance, build_region_map, find_label
+from regions import Area, Cut, Guidance, border_distance, build_region_map, find_label
 
 PIPELINE_FOLDER = Path(__file__).parent
 OUTPUT_FOLDER = PIPELINE_FOLDER.parent.parent / "public" / "paintings"
@@ -39,8 +39,8 @@ def load_source(settings: dict) -> Image.Image:
     return Image.open(path).convert("RGB").crop((crop["left"], crop["top"], crop["right"], crop["bottom"]))
 
 
-def build_cut(pixels: np.ndarray, cut: Cut, retouches: list[dict], areas: list[Area], output: Path) -> None:
-    region_map = build_region_map(pixels, cut, retouches, areas)
+def build_cut(pixels: np.ndarray, cut: Cut, guidance: Guidance, areas: list[Area], output: Path) -> None:
+    region_map = build_region_map(pixels, cut, guidance, areas)
     identifiers = region_map.identifiers
     height, width = identifiers.shape
 
@@ -90,9 +90,10 @@ def main() -> None:
     pixels = np.asarray(painting)
     output = OUTPUT_FOLDER / settings["identifier"]
 
+    guidance = Guidance(**{name: settings[name] for name in ("retouches", "emphasis", "accents") if name in settings})
     for name, values in settings["cuts"].items():
         if arguments.cut in (None, name):
-            build_cut(pixels, Cut(**values), settings.get("retouches", []), areas_of(settings, name), output / name)
+            build_cut(pixels, Cut(**values), guidance, areas_of(settings, name), output / name)
     if arguments.cut:
         return
 
