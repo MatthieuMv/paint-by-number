@@ -217,9 +217,9 @@ def save(sound: np.ndarray, name: str, filters: str, bitrate: str) -> None:
     encode(source, OUTPUT / f"{name}.mp3", filters, bitrate)
 
 
-def finish_music(consort: Consort, end: float, name: str, tail: float = 3.0, bitrate: str = "80k") -> None:
+def finish_music(consort: Consort, end: float, name: str, tail: float = 3.0) -> None:
     sound = cellar(consort.sound)[: int((end + tail) * RATE)]
-    save(fade_edges(sound, 0.01, tail), name, f"loudnorm=I={MUSIC_LOUDNESS}:TP=-3:LRA=11", bitrate)
+    save(fade_edges(sound, 0.01, tail), name, f"loudnorm=I={MUSIC_LOUDNESS}:TP=-3:LRA=11", "64k")
 
 
 # Where the last phrase starts, in half notes: "wo ich im Elend bin".
@@ -244,7 +244,7 @@ def build_painting() -> None:
     end = verse(consort, end + pause, half, {"upper": tune, "bass": deep, "alto": alto, "tenor": tenor})
     end = verse(consort, end + pause, half * 1.03, {"alto": ("dulcimer", 1.8, 0), "tenor": ("harp", 2.4, 0), "bass": ("deep_wire", 2, 0)})
     end = verse(consort, end + pause, half, {"upper": ("dulcimer", 2.1, 0), "bass": deep}, tune=divided(VOICES["upper"]))
-    finish_music(consort, end + 1, "music/dulcimer-innsbruck", bitrate="64k")
+    finish_music(consort, end + 1, "music/dulcimer-innsbruck")
 
 
 def in_three(position: float) -> float:
@@ -309,7 +309,7 @@ def build_ambience() -> None:
         echo = cellar(knock, 0.7, 1.8)
         start = int(moment * RATE)
         sound[start : start + len(echo)] += echo[: count - start]
-    save(fade_edges(sound, 0.3, 0.3), "ambience/wine-cellar", "loudnorm=I=-37:TP=-9:LRA=12", "64k")
+    save(fade_edges(sound, 0.3, 0.3), "ambience/wine-cellar", "loudnorm=I=-37:TP=-9:LRA=12", "48k")
 
 
 def build_chimes() -> None:

@@ -85,3 +85,25 @@ Heinrich Isaac, *Innsbruck, ich muss dich lassen*, about 1495, the farewell song
 | *Four Seasons in One Head*, about 1590, National Gallery of Art, Washington | `File:Giuseppe Arcimboldo, Four Seasons in One Head, c. 1590, NGA 142008.jpg`, 2904 x 4000 | CC0 |
 
 No work from an Italian museum. Copies 1280 wide are in `~/paint-by-number-night/notes/briefs-work/img/`.
+
+## Review checklist
+
+Answered by the builder from pictures and measures. Nobody has played it on a real phone, and nobody has heard it.
+
+- [x] Recognizable without its title: the giant is made of Arcimboldo's own fruits, at the places he gave them.
+- [ ] The signature idea is clear after two finished colors: **no, on purpose.** Two colors show that fruits roll and fall into a heap. The face comes with the cheeks and the nose (color 8 of 18, 11 of 23), the whole of it only at the end.
+- [x] Side by side with the other paintings, nobody would guess they share a toolkit.
+- [x] Looks right on a phone, a wide screen, a phone lying down and a standing tablet. On the tablet and on short phones the top of the crown is out of the screen.
+- [x] Numbers are easy to read in Cosy. In Detailed the smallest ones need the zoom, like in the other paintings.
+- [x] Works with colorblind mode, the largest numbers and reduced motion (pictures).
+- [ ] Holds the frame rate on a mid-range phone: **not measured.** About 55 small transparent pieces from two pictures, and one large opaque ground.
+- [ ] Every sound can be heard a hundred times: **not heard**, only measured (loudness, peaks, high sounds, seams).
+- [x] Texts read well in French and in English.
+- [x] Every source and license is in `CREDITS.md`.
+- [ ] Play tested to the end: by the picture tool in both cuts, not by a person.
+
+## State and next step
+
+Finished by the builder, not validated by a person. Next: listen to the seven sounds, then play it on both test phones and look at the frame rate when several fruits land together.
+
+Doubts: the giant could frighten a young player (then hide more of him, `PHONE.rise` in `giantPlaces.ts`); the dulcimer is computed and may sound thin on a small speaker; the peppers have lost their stalk.
