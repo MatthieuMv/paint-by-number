@@ -42,7 +42,7 @@ Around *Girl with a Pearl Earring*, the dark room, its light, the shutters, the 
 | White jug, fruit and cloth | *A Maid Asleep* (about 1656–57) | [The Metropolitan Museum of Art, 14.40.611](https://www.metmuseum.org/art/collection/search/437878) | CC0, open access |
 | Curtain, blue ribbon | *Allegory of the Catholic Faith* (about 1670–72) | [The Metropolitan Museum of Art, 32.100.18](https://www.metmuseum.org/art/collection/search/437877) | CC0, open access |
 
-Around *The Swing*, the ropes, the ribbon, the velvet seat and its fringe, the beam of light and the petals are original, made by code in `src/levels/the-swing/` and `tools/pipeline/scenes/the_swing.py`. The slipper is cut out of the painting itself, and so are many leaves. Everything else is cut out of other paintings by Jean-Honoré Fragonard by the same script:
+Around *The Swing*, the ropes, the ribbon, the velvet seat and its fringe, the slipper, the beam of light and the petals are original, made by code in `src/levels/the-swing/` and `tools/pipeline/scenes/the_swing.py`. Many leaves are cut out of the painting itself. Everything else is cut out of other paintings by Jean-Honoré Fragonard by the same script:
 
 | Piece | Painting | Source | License |
 | --- | --- | --- | --- |
