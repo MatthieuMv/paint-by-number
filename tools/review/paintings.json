@@ -1,0 +1,162 @@
+{
+  "paintings": [
+    {
+      "identifier": "girl-with-a-pearl-earring",
+      "title": "La Jeune Fille à la perle",
+      "painter": "Johannes Vermeer, vers 1665",
+      "idea": "On la peint dans une pièce fermée et sombre, où la ville du dehors apparaît à l’envers sur le mur ; à la toute fin, les volets s’ouvrent.",
+      "lookFirst": "Les trois premières couleurs : un trou s’ouvre dans le volet, et Delft apparaît sur le mur, la tête en bas, d’abord floue, puis nette. À la fin, la lumière du jour efface la ville et se pose en dernier sur la perle.",
+      "listenTo": "Un luth seul, calculé par le programme, avec trois airs que Jacob van Eyck a publiés à Amsterdam quand Vermeer était enfant. Sonne-t-il comme un vrai luth ? L’ambiance : le silence d’une pièce fermée, et l’eau d’un quai, très loin.",
+      "doubts": [],
+      "notChecked": [],
+      "rights": "",
+      "scores": null,
+      "sheets": [
+        "full",
+        "story",
+        "comfort",
+        "detailed",
+        "lying-tablet"
+      ]
+    },
+    {
+      "identifier": "fighting-temeraire",
+      "title": "Le Dernier Voyage du Téméraire",
+      "painter": "J. M. W. Turner, 1839",
+      "idea": "On peint dans la brume de la Tamise pendant que tout un soir passe, et le fleuve rend ses navires, l’un après l’autre.",
+      "lookFirst": "Le soleil : chaque couleur le fait descendre d’un pas et réchauffe tout le décor, jusqu’à ce qu’il touche l’eau. Les navires ne glissent pas dans l’image, la brume les laisse paraître. À la fin, un trois-mâts fait de lumière repart vers le large.",
+      "listenTo": "Le seul tableau avec un orchestre : Mendelssohn, la Symphonie « écossaise » pendant la peinture, Les Hébrides au titre et à la fin. Les passages forts ont été adoucis : s’entendent-ils encore trop ? La marée contre le bois, et une cloche dans le brouillard.",
+      "doubts": [],
+      "notChecked": [],
+      "rights": "",
+      "scores": null,
+      "sheets": [
+        "full",
+        "story",
+        "comfort",
+        "detailed",
+        "lying-tablet"
+      ]
+    },
+    {
+      "identifier": "the-kiss",
+      "title": "Le Baiser",
+      "painter": "Gustav Klimt, 1907-1908",
+      "idea": "Au-dessus de la toile, dans le noir, deux arbres d’or poussent l’un vers l’autre, et c’est vous qui les réunissez.",
+      "lookFirst": "Les deux premières couleurs : une branche d’or à gauche, une autre à droite. Le vide entre elles doit tenir jusqu’à la dernière couleur. Penchez aussi le téléphone : les feuilles d’or prennent la lumière l’une après l’autre.",
+      "listenTo": "Une clarinette et un violoncelle qui se répondent puis se rejoignent : le Trio opus 114 de Brahms. Les carillons sont en verre frotté : deux notes qui se rencontrent. Sont-ils doux, ou trop aigus ?",
+      "doubts": [],
+      "notChecked": [],
+      "rights": "",
+      "scores": null,
+      "sheets": [
+        "full",
+        "story",
+        "comfort",
+        "detailed",
+        "lying-tablet"
+      ]
+    },
+    {
+      "identifier": "mona-lisa",
+      "title": "La Joconde",
+      "painter": "Léonard de Vinci, à partir de 1503 environ",
+      "idea": "Derrière elle, une vallée rouge et sèche n’existe qu’en dessin ; à chaque couleur, l’eau descend des montagnes et lui donne vie.",
+      "lookFirst": "Le chemin de l’eau : elle naît dans les montagnes bleues, remplit un lac, réveille un saule, une barque, un cheval, et arrive à la dernière couleur jusqu’à la roue, sous la toile. À la fin, la machine tourne et les oiseaux quittent leur cage.",
+      "listenTo": "Un instrument dessiné par Léonard, la viola organista : des cordes frottées par des roues. L’air est de lui aussi, tiré d’un de ses rébus, puis joué avec son reflet. Est-ce beau longtemps, ou fatigant ?",
+      "doubts": [],
+      "notChecked": [],
+      "rights": "",
+      "scores": null,
+      "sheets": [
+        "full",
+        "story",
+        "comfort",
+        "detailed",
+        "lying-tablet"
+      ]
+    },
+    {
+      "identifier": "autumn",
+      "title": "Les Quatre Saisons : Automne",
+      "painter": "Giuseppe Arcimboldo, 1573",
+      "idea": "Un géant se compose tout seul avec la récolte, un fruit à la fois, autour du tableau qu’il tient, et il ouvre les yeux quand c’est fini.",
+      "lookFirst": "Le moment où les fruits deviennent un visage : un melon pour le front, une poire pour le nez, deux pêches pour les joues. Chaque fruit tombe avec son poids. À la fin, les cosses de pois se lèvent : ce sont ses paupières.",
+      "listenTo": "Un tympanon, calculé par le programme, qui joue Innsbruck, ich muss dich lassen, de Heinrich Isaac (vers 1495). La musique se compose comme le géant : la mélodie, puis la basse, puis les autres voix. L’ambiance : une cave, où un tonneau craque parfois.",
+      "doubts": [],
+      "notChecked": [],
+      "rights": "",
+      "scores": null,
+      "sheets": [
+        "full",
+        "story",
+        "comfort",
+        "detailed",
+        "lying-tablet"
+      ]
+    },
+    {
+      "identifier": "the-swing",
+      "title": "Les Hasards heureux de l’escarpolette",
+      "painter": "Jean-Honoré Fragonard, vers 1767",
+      "idea": "La toile est assise sur la balançoire, tout le jardin se balance autour d’elle, et chaque couleur écarte les feuilles sur ce qu’il ne fallait pas voir.",
+      "lookFirst": "Le jardin, fermé au début : des feuilles presque noires, puis un trou de ciel, puis un Cupidon dans un autre trou. Le balancement est-il agréable, ou donne-t-il mal au cœur ? À la fin, toutes les feuilles s’ouvrent en trois temps.",
+      "listenTo": "Un vrai clavecin, le seul du jeu : les préludes de François Couperin, libres, comme improvisés dans la pièce voisine. Ses aigus ont été adoucis : est-il assez doux au casque ? Le bruit des feuilles suit la balançoire.",
+      "doubts": [],
+      "notChecked": [],
+      "rights": "",
+      "scores": null,
+      "sheets": [
+        "full",
+        "story",
+        "comfort",
+        "detailed",
+        "lying-tablet"
+      ]
+    },
+    {
+      "identifier": "large-blue-horses",
+      "title": "Les Grands Chevaux bleus",
+      "painter": "Franz Marc, 1911",
+      "idea": "Les collines autour de la toile respirent, et l’on comprend peu à peu que ce sont des animaux endormis.",
+      "lookFirst": "La respiration : un seul souffle, toutes les sept secondes, qui va de la toile jusqu’à l’horizon. Puis les collines qui se révèlent être des bêtes. À la fin, le grand cheval bleu lève un peu la tête, les yeux toujours fermés.",
+      "listenTo": "Un violoncelle : le Notturno du deuxième quatuor de Borodine, par de vrais musiciens. L’ambiance : l’air de la montagne, qui suit la respiration, et une cloche très loin.",
+      "doubts": [],
+      "notChecked": [],
+      "rights": "",
+      "scores": null,
+      "sheets": [
+        "full",
+        "story",
+        "comfort",
+        "detailed",
+        "lying-tablet"
+      ]
+    },
+    {
+      "identifier": "red-balloon",
+      "title": "Ballon rouge",
+      "painter": "Paul Klee, 1922",
+      "idea": "Une seule ligne part en promenade et dessine toute une ville autour de la toile, sans jamais lever le crayon.",
+      "lookFirst": "Le point noir du début : à chaque couleur, la ligne repart exactement de là où elle s’était arrêtée. Elle passe sous la toile et ressort de l’autre côté. Aucun rouge autour de la toile avant la toute dernière seconde.",
+      "listenTo": "Des lames de bois, calculées par le programme : les Inventions à deux voix de Bach, deux lignes qui se promènent l’une derrière l’autre. On entend aussi la pointe sur le papier pendant que la ligne se dessine. Chaque couleur terminée joue les notes suivantes du morceau.",
+      "doubts": [],
+      "notChecked": [],
+      "rights": "",
+      "scores": null,
+      "sheets": [
+        "full",
+        "story",
+        "comfort",
+        "detailed",
+        "lying-tablet"
+      ]
+    }
+  ],
+  "setAside": [
+    {
+      "title": "Le Bassin aux nymphéas, Claude Monet",
+      "reason": "Aucune image libre de la version du musée d’Orsay n’atteint 2000 pixels de large. La Joconde le remplace. La National Gallery de Londres a une version de la même année, libre et très grande (6000 pixels) : la voulez-vous pour la prochaine nuit ?"
+    }
+  ]
+}

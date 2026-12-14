@@ -470,6 +470,20 @@ button:focus-visible {
   transition: color 0.2s;
 }
 
+/* A tall canvas leaves no room under the artist: the story waits beside "Start over". */
+.title-last-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+}
+
+.title-last-row > * { padding-inline: 12px; white-space: nowrap; }
+.title-last-row > .story-button { margin-top: 0; }
+.title-last-row > .quiet-button[hidden] { display: none; }
+.title-last-row > .quiet-button.is-asking + .story-button { display: none; }
+
 /* Keeps its place, so the mood choice does not move when one painting is started and the other is not. */
 .quiet-button[hidden] {
   display: block;

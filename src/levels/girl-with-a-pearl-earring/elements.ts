@@ -3,8 +3,8 @@
  * The town outside, which moves upside down on the wall, and the still things of the room take turns.
  */
 export const ELEMENT_ORDER = [
-  "sky", "carpet", "town", "fruit", "river", "pearls", "sunlight", "curtain", "barge", "pitcher", "dust", "bread",
-  "map", "jug", "women", "globe", "cloth", "shutters", "letter", "cloudShadows", "rolls", "swifts", "box", "pot",
+  "sky", "town", "carpet", "fruit", "river", "pearls", "sunlight", "curtain", "boat", "pitcher", "dust", "bread",
+  "map", "jug", "mill", "cloth", "shutters", "letter", "cloudShadows", "rolls", "pot", "swifts", "box", "globe",
 ] as const; // prettier-ignore
 
 export type ElementName = (typeof ELEMENT_ORDER)[number];
