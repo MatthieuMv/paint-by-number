@@ -61,6 +61,8 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - The gold background of The Kiss is cut into large calm patches drawn by a rule: the real one is only specks, with no shape to follow.
 - Autumn: a giant puts himself together out of fruits cut from two other heads by Arcimboldo, at the places the painter gave them (`harvest.ts`). He is only a heap until the cheeks and the nose arrive together, and opens his eyes at the end: the signature idea stays hidden after two colors, on purpose. While he sleeps nothing breathes or moves. His half-closed eyes were kept as they are.
 - The photograph of *Autumn* has the reflection of a room on its varnish. `tools/pipeline/veil.py` removes it.
+- The Fighting Temeraire: every color makes the evening later, and the mist lets go of a ship that was already there (`evening.ts`). Sky, water, clouds, sun and far bank are one opaque plane with one shader, so the ships, cut from other pictures by Turner, all share its light.
+- The ghost at the end of The Fighting Temeraire is the ship of the painting itself, without her tug, turned into light: she leaves toward the open sea. The white ship of Turner's *Whalers*, tried first, looked cut out of paper.
 
 ## Known issues
 
@@ -73,3 +75,5 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - The website of the Mauritshuis asks for non-commercial use of its photos. The files of the game come from Wikimedia Commons, which marks them as public domain (see `CREDITS.md`).
 - The Kiss: nobody has heard its sounds, and the frame rate and the glints of the gold under a tilted phone were not checked on a phone. It weighs 11.6 MB, over the budget of 10 MB, because its Adagio is played whole (3.7 MB): shortening it is a choice for the user.
 - Autumn: nobody has heard its music, one single tune that comes back about 31 times an hour, and the frame rate was not measured on a phone (about 55 small transparent pieces). The giant could frighten a young player: `PHONE.rise` in `giantPlaces.ts` hides more of him.
+- The Fighting Temeraire: nobody has heard its music (listen to the two joins of the Adagio, at about 2:01 and 3:21), and the frame rate was not measured on a phone. Its river shader fills the whole screen: look there first if the Galaxy A34 is slow.
+- The National Gallery in London claims rights on its photographs. Confirm the one of The Fighting Temeraire before a release in the United Kingdom (see `CREDITS.md`).

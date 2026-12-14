@@ -26,7 +26,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 ## Paintings
 
-74 paintings: 2 human validated, 3 implemented, 57 todo, 9 license to verify, 3 not found.
+74 paintings: 2 human validated, 4 implemented, 56 todo, 9 license to verify, 3 not found.
 
 ### Before the Renaissance (prehistory to 1400)
 
@@ -104,7 +104,7 @@ When a painting has several versions, the best known is used. The notes say whic
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Le Désespéré | Gustave Courbet | `todo` | |
-| Le Dernier Voyage du Téméraire | J.M.W. Turner | `todo` | |
+| Le Dernier Voyage du Téméraire | J.M.W. Turner | `implemented` | `src/levels/fighting-temeraire`. 10.2 MB, over the budget of 10 |
 | La Liberté guidant le peuple | Eugène Delacroix | `todo` | |
 | Ophélie | John Everett Millais | `todo` | 1851–52, Pre-Raphaelite, a late branch of Romanticism |
 
