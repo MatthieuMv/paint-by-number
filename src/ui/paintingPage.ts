@@ -1,7 +1,8 @@
 import gsap from "gsap";
 import { VISIT } from "../config/interfaceConfig";
+import { whenTranslated } from "../i18n/language";
 import type { CatalogEntry } from "../levels/catalog";
-import { titlePicture } from "../scene/titleView";
+import { titlePicture, type Placed } from "../scene/titleView";
 import { createElement } from "./elements";
 import type { TitleScreen } from "./titleScreen";
 
@@ -30,6 +31,8 @@ export class PaintingPage {
     this.cover.append(this.backdrop, this.picture);
     this.element.append(this.cover, title.element, this.shade);
     this.element.hidden = true;
+    // The title writes its own texts first.
+    whenTranslated(() => this.layout());
   }
 
   /** A canvas whose graphics context was given back cannot be used again: each visit has a new one. */
@@ -46,8 +49,19 @@ export class PaintingPage {
   }
 
   layout(): void {
-    const { left, top, width, height } = titlePicture(window.innerWidth, window.innerHeight, this.entry.card.aspect);
+    // A page beside the screen is measured too.
+    const { hidden } = this.element;
+    this.element.hidden = false;
+    this.title.arrange();
+    this.element.hidden = hidden;
+    // The first measure asks for the fonts. They change the height of the title.
+    if (document.fonts.status === "loading") void document.fonts.ready.then(() => this.layout());
+    const { left, top, width, height } = this.home;
     Object.assign(this.picture.style, { left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px` });
+  }
+
+  private get home(): Placed {
+    return titlePicture(window.innerWidth, window.innerHeight, this.entry.card.aspect, this.title.pose);
   }
 
   /** Distance from the middle of the screen, in pages. Pages that were turned stay below the others. */
@@ -100,7 +114,7 @@ export class PaintingPage {
 
   /** The move that puts the picture over a frame. Pictures keep their shape: the frame may belong to another painting. */
   private placeOn(frame: DOMRect): { x: number; y: number; scale: number } {
-    const home = titlePicture(window.innerWidth, window.innerHeight, this.entry.card.aspect);
+    const { home } = this;
     const scale = Math.min(frame.width / home.width, frame.height / home.height);
     return {
       x: frame.left + frame.width / 2 - (home.left + home.width / 2),

@@ -13,6 +13,18 @@ export interface Spots {
   landscape: Spot;
 }
 
+/** A place on the table: the middle of the foot, from 0 at its far edge to 1 at its near edge. Further is over the edge. */
+export interface TableSpot {
+  x: number;
+  forward: number;
+  width: number;
+}
+
+export interface TableSpots {
+  portrait: TableSpot;
+  landscape: TableSpot;
+}
+
 /** The phone that portrait places are written for: 390 by 844. */
 const TALL_PHONE = { width: 10.64, paletteTop: -9.05, top: 10.9 };
 /** The palette is this many times higher than what it moves the middle of the view by. */
@@ -24,6 +36,14 @@ const SIDE_ROOM = { none: 13.5, full: 22 };
 /** The wide screen that landscape places are written for: 1280 by 720. */
 const WIDE_SCREEN = { width: 32.4 };
 const HALF_CANVAS = 5;
+/** Height of the far edge of the table, hidden by the canvas. */
+const TABLE_BACK = { portrait: -5.45, landscape: -3.9 };
+/** The near edge, above the palette. */
+const FRONT_ABOVE_PALETTE = { portrait: 0.35, landscape: 0.2 };
+/** Below the canvas on a tall phone. */
+const TABLE_FRONT_BELOW_CANVAS = 2.77;
+/** Small things stay this far above the palette on every screen. */
+const ABOVE_PALETTE = 0.12;
 
 /** 0 while the canvas fills the width of the screen, 1 when there is room on both sides. */
 export function sideShare({ width }: HomeView): number {
@@ -39,12 +59,27 @@ export function paletteTopOf(home: HomeView): number {
   return -(home.height / 2 + home.centerY * (PALETTE_SHARE - 1));
 }
 
-/** Where something stands on this screen: below the canvas on a phone, beside it on a wide screen. */
-export function spotOnTable(home: HomeView, { portrait, landscape }: Spots, canvasBottom: number): Spot {
+/** How much of the size it has on a tall phone a thing below the canvas can keep. */
+function fitBelow(home: HomeView, canvasBottom: number): number {
+  return Math.min(Math.max((canvasBottom - paletteTopOf(home)) / (canvasBottom - TALL_PHONE.paletteTop), SMALLEST_FIT), 1);
+}
+
+/** Heights of the far and near edges of the table. */
+export function tableEdges(home: HomeView, canvasBottom: number): { back: number; front: number } {
   const share = sideShare(home);
-  const fit = Math.min(Math.max((canvasBottom - paletteTopOf(home)) / (canvasBottom - TALL_PHONE.paletteTop), SMALLEST_FIT), 1);
-  const phone = { x: (portrait.x * home.width) / TALL_PHONE.width, y: canvasBottom + (portrait.y - canvasBottom) * fit, width: portrait.width * fit };
-  return blend(phone, beside(home, landscape), share);
+  const palette = paletteTopOf(home);
+  const belowCanvas = Math.min(palette + FRONT_ABOVE_PALETTE.portrait, canvasBottom - TABLE_FRONT_BELOW_CANVAS * fitBelow(home, canvasBottom));
+  return { back: mix(TABLE_BACK.portrait, TABLE_BACK.landscape, share), front: mix(belowCanvas, palette + FRONT_ABOVE_PALETTE.landscape, share) };
+}
+
+/** Where something stands on this screen: below the canvas on a phone, beside it on a wide screen. What is small stays in front, above the palette. */
+export function spotOnTable(home: HomeView, { portrait, landscape }: TableSpots, canvasBottom: number, isSmall = false): Spot {
+  const share = sideShare(home);
+  const fit = fitBelow(home, canvasBottom);
+  const { back, front } = tableEdges(home, canvasBottom);
+  const phone = { x: (portrait.x * home.width) / TALL_PHONE.width, y: mix(back, front, portrait.forward), width: portrait.width * fit };
+  const spot = blend(phone, beside(home, { ...landscape, y: mix(back, front, landscape.forward) }), share);
+  return isSmall ? { ...spot, y: Math.max(spot.y, paletteTopOf(home) + ABOVE_PALETTE) } : spot;
 }
 
 /** Things around the top of the canvas follow the upper edge of the screen. The ones that leave the screen by its sides keep their size. */

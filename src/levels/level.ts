@@ -33,6 +33,8 @@ export interface PaintingCard {
   folder: string;
   /** Width divided by height. */
   aspect: number;
+  /** Its title was validated by the user as it is: the canvas stays there even on small screens where the texts touch it. */
+  keepsTitlePlace?: true;
   /** Behind everything, and on screen while the scene loads. */
   background: string;
 }

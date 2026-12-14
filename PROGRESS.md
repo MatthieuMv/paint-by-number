@@ -45,12 +45,14 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - The wall needs only the light `card.ts` of each painting. The rest of a level is downloaded when it is chosen.
 - The Great Wave takes place on the balcony of a tea house, where visitors cut out of Hokusai's other prints come to look at the sheet (chosen by the user among three mockups; it replaced a paper theatre). There is one single great wave, on the sheet, and everything at sea runs to the right like on the print (play test feedback: many small waves in both directions looked odd).
 - The Great Wave has no kites and no cranes, and its only birds are plovers that fly far away over the bay: birds that came out of the painting looked strange, and still cranes next to flying birds too (user feedback). Nothing passes in front of the sheet.
+- The title measures the room between its texts (`TitleScreen.arrange`). A canvas that would touch them is moved or seen from further away, and on a standing screen the story button goes beside "Start over" when the room is too small. Paintings that fit keep their usual place. `bun run check:titles` measures all of them. The two validated paintings never move (`keepsTitlePlace` in their cards), not even on very small screens where the texts touch the canvas: remove the line to give them the same care.
 - Around The Great Wave, places are written for a tall phone and for a wide screen. `src/scene/sheetSurroundings.ts` brings everything closer to the sheet on shorter phones, so each color brings something visible while painting.
 - Flat things in the scene are drawn in the order of their depth (`drawInDepthOrder`): sorting by distance fails when the camera turns.
 - Region maps accept retouches by hand (`retouches` in the painting settings), for what the eye understands and the colors do not say: the wave and the sky of Hokusai are the same bare paper.
 - The koto, the shakuhachi and the surf are synthesized. They were made darker after measuring them: high sounds get tiring.
 - Girl with a Pearl Earring takes place in a closed room that works like a camera obscura: the View of Delft appears upside down on the wall, and the shutters open when the painting is finished. Outside everything moves, inside nothing does, and her face never moves: only her scarf does, and the points of light on the pearl and in the eyes.
 - Her dark background is cut into long folds with colors of their own (`areas` in the painting settings): the real paint is one color full of cracks. The real painting shows once a region is filled.
+- What passes in the town outside must be known by its outline, because it is upside down: a boat under sail and a mill. A long barge looked like a rifle.
 - A standing tablet counts as a phone for a tall canvas (`roomPlaces.ts` of this level): things stay above and below it.
 - The lute is computed string by string. Its tunes were printed by Jacob van Eyck in Vermeer's youth.
 

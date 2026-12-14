@@ -1,0 +1,577 @@
+@import "@fontsource-variable/figtree";
+@import "@fontsource/cormorant/latin-500-italic.css";
+
+:root {
+  color-scheme: dark;
+  /* Without any tint, so that it changes no color of the paintings. */
+  --wall: #171717;
+  --raised: #242424;
+  --line: #363636;
+  --text: #ececec;
+  --quiet: #a8a8a8;
+  --validated: #9cc9a3;
+  --redo: #e2bd74;
+  --remove: #e2a093;
+  --edge: max(16px, env(safe-area-inset-left));
+  --bar: 64px;
+  --display: "Cormorant", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--wall);
+  scroll-padding-top: calc(var(--bar) + 20px);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  color: var(--text);
+  font: 16px/1.55 "Figtree Variable", system-ui, sans-serif;
+  padding-bottom: 64px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+a {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+h2,
+h3 {
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: 14px;
+  color: var(--quiet);
+}
+
+/* The bar: how many are left, and one mark for each painting. */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  min-height: var(--bar);
+  padding: calc(env(safe-area-inset-top) + 10px) var(--edge) 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  background: var(--wall);
+  border-bottom: 1px solid var(--line);
+}
+
+.count {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.saving {
+  font-size: 14px;
+  color: var(--quiet);
+}
+
+.saving.is-offline {
+  color: var(--redo);
+}
+
+.steps {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 4px;
+}
+
+/* A mark is thin, but easy to touch. */
+.steps a {
+  flex: 1;
+  padding: 10px 0 14px;
+}
+
+.steps a::before {
+  content: "";
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.steps .is-validated::before {
+  background: var(--validated);
+}
+
+.steps .is-redo::before {
+  background: var(--redo);
+}
+
+.steps .is-remove::before {
+  background: var(--remove);
+}
+
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px var(--edge) 0;
+}
+
+.advice {
+  max-width: 62ch;
+  color: var(--quiet);
+  font-size: 15px;
+}
+
+.card {
+  padding: 56px 0 64px;
+  border-bottom: 1px solid var(--line);
+}
+
+.heading {
+  display: grid;
+  justify-items: start;
+}
+
+h2 {
+  font: italic 500 clamp(36px, 6vw, 60px) / 1.05 var(--display);
+}
+
+.painter {
+  margin-top: 8px;
+  color: var(--quiet);
+}
+
+.idea {
+  margin-top: 16px;
+  max-width: 54ch;
+  font-size: 18px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.play {
+  margin-top: 20px;
+  padding: 12px 32px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--wall);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.play.is-missing {
+  background: none;
+  padding: 0;
+  color: var(--redo);
+}
+
+/* Pictures. */
+
+.picture {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--raised);
+}
+
+.finished {
+  margin-top: 32px;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.finished .is-phone {
+  width: min(100%, 300px);
+}
+
+.story {
+  list-style: none;
+  margin: 24px calc(-1 * var(--edge)) 0;
+  padding: 0 var(--edge);
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.story li {
+  flex: 1 0 104px;
+}
+
+.story span {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+
+.sheet-buttons {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sheet-buttons h3 {
+  width: 100%;
+}
+
+.sheet-button,
+.retry {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  font-size: 15px;
+}
+
+/* Texts. */
+
+.notes {
+  margin-top: 40px;
+  display: grid;
+  gap: 28px;
+}
+
+.notes > div {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+  min-width: 0;
+}
+
+.note {
+  max-width: 62ch;
+}
+
+.note > :not(h3) {
+  margin-top: 6px;
+}
+
+.note ul:not(.sounds) {
+  padding-left: 18px;
+}
+
+.note li + li {
+  margin-top: 6px;
+}
+
+.is-empty {
+  color: var(--quiet);
+}
+
+.finished .is-empty {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+
+.scores dt {
+  font-size: 14px;
+  color: var(--quiet);
+}
+
+.scores dd {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sounds. */
+
+.note .sounds {
+  margin-top: 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.note .sound {
+  margin: 0;
+  padding: 10px 0;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.sound-button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--raised);
+  display: grid;
+  place-items: center;
+}
+
+.sound-button::before {
+  content: "";
+  width: 14px;
+  height: 16px;
+  margin-left: 3px;
+  background: currentcolor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.is-playing .sound-button::before {
+  margin-left: 0;
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.sound-texts {
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.sound-name,
+.sound-file {
+  display: block;
+}
+
+.sound-file,
+.sound-time {
+  font-size: 13px;
+  color: var(--quiet);
+  font-variant-numeric: tabular-nums;
+}
+
+.sound-position {
+  grid-column: 2 / -1;
+  width: 100%;
+  height: 24px;
+  accent-color: var(--text);
+}
+
+.sound-position:disabled {
+  display: none;
+}
+
+/* The answer. */
+
+.answer {
+  margin-top: 40px;
+  display: grid;
+  gap: 12px;
+  max-width: 640px;
+}
+
+.verdicts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.verdict {
+  min-height: 52px;
+  padding: 0 6px;
+  border: 1px solid var(--tone);
+  border-radius: 10px;
+  background: none;
+  color: var(--tone);
+  font-weight: 600;
+}
+
+.verdict.is-validated {
+  --tone: var(--validated);
+}
+
+.verdict.is-redo {
+  --tone: var(--redo);
+}
+
+.verdict.is-remove {
+  --tone: var(--remove);
+}
+
+.verdict[aria-pressed="true"] {
+  background: var(--tone);
+  color: var(--wall);
+}
+
+.comment {
+  width: 100%;
+  min-height: 72px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--raised);
+  field-sizing: content;
+  resize: vertical;
+}
+
+.comment::placeholder {
+  color: var(--quiet);
+}
+
+/* What did not make it. */
+
+.set-aside {
+  padding: 56px 0;
+  max-width: 62ch;
+}
+
+.set-aside h2 {
+  font-size: 32px;
+}
+
+.set-aside dt {
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+.set-aside dd {
+  color: var(--quiet);
+}
+
+.failure {
+  margin: 40px 0 16px;
+}
+
+/* One picture, at full size. */
+
+.viewer {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--wall);
+  color: var(--text);
+}
+
+.viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(env(safe-area-inset-top) + 8px) var(--edge) 8px;
+}
+
+.viewer-bar a {
+  color: var(--quiet);
+  padding: 8px 0;
+}
+
+.viewer-bar button {
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--raised);
+}
+
+.viewer-sheet {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* Automatic margins centre a small picture, and let a large one scroll from its first corner. */
+.viewer-sheet img {
+  display: block;
+  flex: none;
+  margin: auto;
+  cursor: zoom-out;
+}
+
+.viewer-sheet.is-whole img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  cursor: zoom-in;
+}
+
+@media (min-width: 860px) {
+  .bar {
+    grid-template-columns: auto 1fr auto;
+    gap: 32px;
+    padding-top: env(safe-area-inset-top);
+    padding-inline: max(32px, calc((100vw - 1180px) / 2));
+  }
+
+  .steps {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .steps a {
+    padding: 22px 0;
+  }
+
+  main {
+    max-width: 1244px;
+    padding-inline: 32px;
+  }
+
+  .card {
+    padding: 88px 0 96px;
+  }
+
+  /* Both pictures get the same height: their widths follow their shapes, 390 x 844 and 1280 x 720. */
+  .finished {
+    grid-template-columns: 0.462fr 1.778fr;
+    gap: 20px;
+  }
+
+  .finished .picture {
+    width: 100%;
+  }
+
+  .finished .is-wide {
+    grid-column: 2;
+  }
+
+  .story {
+    margin-inline: 0;
+    padding-inline: 0;
+    gap: 20px;
+  }
+
+  .notes {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+  }
+}
