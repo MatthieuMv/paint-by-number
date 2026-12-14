@@ -77,10 +77,20 @@ The only one that edits shared files: `catalog.ts`, `CREDITS.md`, `PAINT_ROADMAP
 ## Through the night
 
 - Work happens on the branch `night-run`. `master` stays as it was until the human has reviewed.
-- The state of each painting is on disk (its commit, and its line in the roadmap). If the session stops or reaches a usage limit, the run starts again from there.
+- The state of each painting is on disk: the builder commits in its worktree after every step that works, and writes the next step in `briefs/<name>.md`. Any agent can take over from there.
 - The same failure on two paintings stops the builders: the tool is fixed first.
 - The last scene starts 2 hours before the review. Then: full build, full set of pictures, phones, summary.
 - No push, no store, no purchase, no message to anyone.
+
+## Usage limits
+
+Nobody has to restart the run by hand:
+
+1. **Claude Code waits by itself.** When a limit of the plan stops the work, the open session waits and continues after the reset (setting `autoContinueAtUsageLimit`, on by default). It does so three times in a row at most, which covers one night. The session stays open in `tmux`, and nobody presses Esc during the wait.
+2. **A reminder every hour** in the same session reads the state on disk, and starts again any painting whose agent has stopped. It is the safety net for agents that fail at the limit instead of waiting.
+3. **Less to spend:** 3 builders, quick sets of pictures, and one painting finished before the next one starts, so that a stop never leaves eight halves.
+
+It does not cover the **weekly limit**, when its reset is more than 24 hours away. Check it with `/usage` before launching. Only usage credits, with a monthly cap chosen by the user, go past it.
 
 ## The review
 
@@ -93,6 +103,8 @@ The comments become the first work of the next night, before any new painting. T
 ## Before launching
 
 - [ ] The pictures need the missing browser libraries. Until `sudo bunx playwright install --with-deps chromium` is run by the user, a copy in `~/.cache/pw-libs` works
+- [ ] `/usage`: enough left for the week
+- [ ] `/config`: "Continue automatically at usage limit" is on
 - [ ] The two phones are charged, with Wi-Fi, Tailscale and Wireless debugging on, for the morning
 
 Later, before the stores: a painting with its own music weighs about 10 MB, so the whole roadmap would reach about 600 MB. Paintings will have to be downloaded when needed instead of shipped inside the app.
