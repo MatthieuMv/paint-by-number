@@ -309,6 +309,7 @@ def cage(width: int, height: int, seed: int) -> Pen:
     spring, foot = height * 0.42, height * 0.90
     dome = lambda share: np.sqrt(max(1 - share * share, 0))
     outline = [(center - half, foot), *[(center + half * np.cos(angle), spring - (spring - height * 0.14) * np.sin(angle)) for angle in np.linspace(np.pi, 0, 30)], (center + half, foot)]
+    pen.body(outline)
     pen.arc((center, height * 0.085), height * 0.04, 0, 6.3, 2.6)
     pen.line([(center, height * 0.12), (center, height * 0.15)], 3.2)
     for share in np.linspace(-0.94, 0.94, 15):
@@ -332,10 +333,21 @@ def cage(width: int, height: int, seed: int) -> Pen:
 BIRD_FRAMES = 5
 
 
+def rounded(points: list[tuple[float, float]], times: int = 2) -> list[tuple[float, float]]:
+    """Cuts the corners of a closed shape, twice."""
+    for _ in range(times):
+        points = [
+            (here[0] * keep + there[0] * (1 - keep), here[1] * keep + there[1] * (1 - keep))
+            for here, there in zip(points, [*points[1:], points[0]])
+            for keep in (0.8, 0.2)
+        ]
+    return points
+
+
 def birds(size: int, seed: int) -> Pen:
     """A finch: perched, then four moments of one beat of its wings. Side by side, each in a square."""
     pen = Pen(size * BIRD_FRAMES, size, seed)
-    at = lambda frame, points: [((frame + x) * size, y * size) for x, y in points]
+    at = lambda frame, points: [((frame + x) * size, y * size) for x, y in (rounded(points) if len(points) > 2 else points)]
     # Perched, seen from the side, looking left.
     body = at(0, [(.30, .30), (.36, .24), (.44, .23), (.51, .28), (.60, .40), (.67, .54), (.72, .64), (.84, .80), (.80, .82), (.66, .72), (.56, .74), (.45, .70), (.38, .60), (.35, .48), (.34, .38), (.24, .345)])
     pen.body(body)

@@ -55,6 +55,7 @@ ACORN = Wash((206, 160, 92), (158, 102, 52), (78, 44, 26))
 BERRY = Wash((150, 84, 82), (98, 44, 54), (46, 24, 36))
 PETAL = Wash((232, 200, 98), (200, 148, 56), (112, 74, 32))
 REED = Wash((204, 186, 112), (146, 128, 66), (68, 58, 34))
+WICKER = Wash((214, 190, 146), (150, 112, 72), (92, 56, 36))
 FEATHER = Wash((226, 204, 164), (170, 128, 84), (80, 52, 38))
 STONE = Wash((208, 186, 150), (150, 124, 96), (70, 52, 44))
 FUR = Wash((196, 160, 116), (140, 100, 66), (64, 42, 32))
@@ -253,6 +254,8 @@ class OwnWork:
     white: float = 0.5
     # Size of the strokes and stains of the wash.
     scale: float = 0.6
+    # Below 1, what is behind shines through.
+    cover: float = 1
 
 
 OWN_WORKS: dict[str, OwnWork] = {
@@ -265,13 +268,14 @@ OWN_WORKS: dict[str, OwnWork] = {
     "gate-board": OwnWork(lambda: machine.gate_board(260, 420, 17), WOOD),
     "bridge": OwnWork(lambda: machine.bridge(1300, 300, 18), STONE),
     "birds": OwnWork(lambda: machine.birds(220, 20), FEATHER),
-    "cage": OwnWork(lambda: machine.cage(420, 560, 19), WOOD),
+    "cage": OwnWork(lambda: machine.cage(420, 560, 19), WICKER, cover=0.62),
 }
 
 
 def build_own_work(name: str) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     work = OWN_WORKS[name]
     dark, body = work.draw().result()
+    body = body * np.where(dark > 0.4, 1, work.cover).astype(np.float32)
     shape = dark.shape
     shade = blur(dark, 14 * work.scale)
     reach = round(18 * work.scale)
@@ -310,7 +314,7 @@ def save_paper() -> None:
     part = cv2.resize(part, None, fx=PAPER_SIZE / part.shape[0] * 0.5, fy=PAPER_SIZE / part.shape[0] * 0.5, interpolation=cv2.INTER_CUBIC)
     part = np.tile(np.concatenate([part, part[::-1]]), (1, 2))[:PAPER_SIZE, :PAPER_SIZE]
     fine = (part - blur(part, 40)) / part.std() * 0.05
-    rubbed = noise(PAPER_SIZE, PAPER_SIZE, (2.2, 46), 61) * 0.035 + noise(PAPER_SIZE, PAPER_SIZE, (30, 60), 62) * 0.05 + noise(PAPER_SIZE, PAPER_SIZE, (0.8, 0.8), 63) * 0.05
+    rubbed = noise(PAPER_SIZE, PAPER_SIZE, (2.2, 46), 61) * 0.012 + noise(PAPER_SIZE, PAPER_SIZE, (30, 60), 62) * 0.05 + noise(PAPER_SIZE, PAPER_SIZE, (0.8, 0.8), 63) * 0.05
     gray = np.clip(0.5 + fine * 0.8 + rubbed, 0, 1)
     save_picture(FOLDER / "paper.webp", np.repeat((gray[..., None] * 255).round().astype(np.uint8), 3, axis=2))
 

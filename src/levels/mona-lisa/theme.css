@@ -1,0 +1,13 @@
+/* Red chalk, and the blue of his maps for the one main button. */
+[data-painting="mona-lisa"] {
+  --gold: #f1d9a8;
+  --shade: 58 22 14;
+  --depth: 34 12 8;
+  --heading: #fbf1de;
+  --heading-quiet: rgb(251 241 222 / 0.88);
+  --heading-shadow: 0 1px 14px rgb(58 20 12 / 0.7);
+  --title-veil: radial-gradient(95% 30% at 50% 12%, rgb(74 26 16 / 0.66), transparent), linear-gradient(to top, rgb(48 18 11 / 0.82), transparent 32%);
+  --button: #2b6f9e;
+  --button-text: #fdf6e8;
+  --button-shadow: 0 8px 26px rgb(30 12 8 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.28);
+}

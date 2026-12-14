@@ -1,0 +1,234 @@
+import { BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, Mesh, ShaderMaterial, Vector3, type Object3D } from "three";
+import { drawInDepthOrder } from "../../scene/cutout";
+import { Entrance } from "../../scene/entrance";
+import { heightAtDepth, mix, scaleAtDepth } from "../../scene/placement";
+import type { HomeView } from "../../scene/cameraRig";
+import type { SceneElement, SceneModule, SceneMoment } from "../../scene/sceneModule";
+import type { Drawing } from "./drawing";
+import type { Frame } from "./frame";
+import { RED_PAPER, type RedPaper } from "./redPaper";
+
+/** Across, down, and half the width of the bed. */
+export type BedPoint = [across: number, down: number, halfWidth: number];
+
+/** One stretch of the river, between two bends where something hides it. */
+export interface Reach {
+  /** Where it lies along the whole river: 0 at the spring, 1 under the wheel. */
+  course: [start: number, end: number];
+  depth: number;
+  /** Follows a drawing: places from 0 to 1 across it and down, widths as a share of its width. */
+  on?: Drawing;
+  points?: BedPoint[];
+  /** Or stands in the land by itself, in painting units. */
+  portrait?: BedPoint[];
+  landscape?: BedPoint[];
+  /** From 0, a lake, to 1, a fall. */
+  rush?: number;
+  far?: number;
+}
+
+export interface Stage {
+  /** The river is filled up to here. */
+  until: number;
+  /** The reach that the reward flies to. */
+  reach: number;
+}
+
+const STAGE_SECONDS = 4.5;
+const SAMPLES = 56;
+/** The ribbon is wider than the bed: its banks wander. */
+const SPREAD = 1.45;
+
+const VERTEX_SHADER = /* glsl */ `
+  attribute float aCourse;
+  attribute float aAcross;
+  attribute float aAlong;
+  attribute float aHalf;
+  attribute vec2 aPlace;
+  varying float vCourse;
+  varying float vAcross;
+  varying float vAlong;
+  varying float vHalf;
+  varying vec2 vPlace;
+  void main() {
+    vCourse = aCourse;
+    vAcross = aAcross;
+    vAlong = aAlong;
+    vHalf = aHalf;
+    vPlace = aPlace;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const FRAGMENT_SHADER = /* glsl */ `
+  precision highp float;
+  varying float vCourse;
+  varying float vAcross;
+  varying float vAlong;
+  varying float vHalf;
+  varying vec2 vPlace;
+  uniform vec3 uInk;
+  uniform vec3 uWhite;
+  uniform vec3 uDeep;
+  uniform vec3 uPale;
+  uniform float uLevel;
+  uniform float uRush;
+  uniform float uFar;
+  uniform float uTime;
+  ${RED_PAPER}
+
+  float soft(vec2 place) {
+    return texture2D(uPaper, place).r - 0.5;
+  }
+
+  void main() {
+    float grain = grainAt(vPlace);
+    // Distance to the bank, in painting units. Wide water has calm banks, a brook has nervous ones.
+    float wander = soft(vPlace * 0.019) * 1.2 + soft(vPlace * 0.047 + 0.4) * 0.22;
+    float bank = (1.0 - abs(vAcross)) * vHalf + wander * min(vHalf * 1.1, 0.55);
+    float ends = smoothstep(0.0, 0.05, vCourse) * 1.0;
+    float shape = smoothstep(0.0, 0.035, bank);
+    float reached = smoothstep(0.0, 0.016, uLevel - vCourse + soft(vPlace * 0.05) * 0.03);
+    float water = shape * reached;
+
+    // The empty bed, as he drew it: two thin lines.
+    float line = (1.0 - smoothstep(0.012, 0.04, abs(bank - 0.02))) * (0.65 + grain * 2.0);
+    float bed = line * mix(0.34, 0.75, reached) * (1.0 - uFar * 0.5);
+
+    // Azurite settles in clouds, and is thicker along the banks.
+    float cloud = soft(vPlace * vec2(0.017, 0.05) + 0.7) * 1.4 + grain * 0.7;
+    float shore = exp(-max(bank, 0.0) * 5.0);
+    vec3 color = mix(uPale, uDeep, clamp(0.5 + cloud + shore * 0.45, 0.0, 1.0));
+    color = mix(color, uAirColor, uFar * 0.5);
+
+    // Thin white lines that slide along the current, like hair. They part and join, and never cross.
+    float speed = mix(0.14, 0.85, uRush);
+    float flow = vAlong - uTime * speed;
+    float count = clamp(vHalf * 7.0, 2.0, 9.0);
+    float lane = vAcross * count + soft(vec2(flow * 0.030, vAcross * 0.11 + 0.3)) * 5.0;
+    float name = floor(lane);
+    float thread = abs(fract(lane) - 0.5) * 2.0;
+    float width = fwidth(lane) * 1.5 + 0.10;
+    float dash = smoothstep(mix(0.06, -0.06, uRush), 0.2, soft(vec2(flow * 0.055 + name * 0.37, name * 0.173)) + soft(vec2(flow * 0.021, name * 0.61)) * 0.8);
+    float threads = (1.0 - smoothstep(width * 0.4, width, thread)) * dash;
+    // Behind a fall, foam.
+    float foam = uRush * smoothstep(0.02, 0.22, soft(vec2(vAcross * 0.32, flow * 0.045)) + soft(vec2(vAcross * 0.9, flow * 0.11)) * 0.7);
+    color = mix(color, uWhite, clamp(threads * 0.62 + foam * 0.7, 0.0, 0.85) * (1.0 - uFar * 0.5));
+    color *= 1.0 + grain * 0.7;
+    // His own lines of the current, in red chalk under the blue.
+    float second = vAcross * count * 0.8 + soft(vec2(flow * 0.024 + 0.5, vAcross * 0.13)) * 6.0;
+    float secondName = floor(second);
+    float secondWidth = fwidth(second) * 1.3 + 0.07;
+    float chalk = 1.0 - smoothstep(secondWidth * 0.4, secondWidth, abs(fract(second) - 0.5) * 2.0);
+    chalk *= smoothstep(0.02, 0.2, soft(vec2(flow * 0.04 + secondName * 0.29, secondName * 0.41)));
+    color = mix(color, uInk, chalk * 0.4 * (1.0 - uFar));
+
+    // The wet front runs ahead on the dry paper.
+    float front = reached * (1.0 - reached) * 4.0 * shape;
+    float alpha = max(water * 0.95, max(bed, front * 0.5));
+    if (alpha < 0.004) discard;
+    gl_FragColor = vec4(mix(uInk, color, clamp(water * 1.1 - bed * 0.6, 0.0, 1.0)), alpha);
+  }
+`;
+
+/** The water that Leonardo would follow from its spring: every stage fills the next stretch of the dry bed. */
+export class Water implements SceneModule {
+  readonly objects: Object3D[];
+  readonly stages: SceneElement[];
+  private readonly meshes: Mesh<BufferGeometry, ShaderMaterial>[];
+  private readonly level = { value: 0 };
+  private readonly centers: Vector3[];
+
+  constructor(
+    paper: RedPaper,
+    private readonly reaches: readonly Reach[],
+    private readonly steps: readonly Stage[],
+    private readonly frame: () => Frame,
+  ) {
+    const deep = new Color().setStyle("#2a5c7c", "srgb-linear");
+    const pale = new Color().setStyle("#86adb0", "srgb-linear");
+    this.centers = reaches.map(() => new Vector3());
+    this.meshes = reaches.map(({ depth, rush = 0, far = 0 }) => {
+      const geometry = new BufferGeometry();
+      const count = (SAMPLES + 1) * 2;
+      for (const [name, size] of Object.entries({ position: 3, aPlace: 2, aCourse: 1, aAcross: 1, aAlong: 1, aHalf: 1 })) {
+        geometry.setAttribute(name, new BufferAttribute(new Float32Array(count * size), size));
+      }
+      geometry.setIndex(Array.from({ length: SAMPLES }, (_, index) => [0, 1, 2, 1, 3, 2].map((corner) => index * 2 + corner)).flat());
+      const material = new ShaderMaterial({
+        vertexShader: VERTEX_SHADER,
+        fragmentShader: FRAGMENT_SHADER,
+        uniforms: { ...paper.uniforms, uDeep: { value: deep }, uPale: { value: pale }, uLevel: this.level, uRush: { value: rush }, uFar: { value: far } },
+        transparent: true,
+        depthWrite: false,
+        side: 2,
+      });
+      const mesh = new Mesh(geometry, material);
+      mesh.frustumCulled = false;
+      mesh.position.z = -depth;
+      drawInDepthOrder(mesh);
+      return mesh;
+    });
+    this.objects = this.meshes;
+    this.stages = steps.map(({ reach }) => ({ entrance: new Entrance(STAGE_SECONDS, "power1.inOut"), destination: () => this.centers[reach]! }));
+  }
+
+  /** From 0, dry, to 1. */
+  get share(): number {
+    return this.level.value;
+  }
+
+  layout(home: HomeView): void {
+    const frame = this.frame();
+    this.reaches.forEach((reach, index) => {
+      const points = this.bedOf(reach, frame);
+      const curve = new CatmullRomCurve3(points.map(({ x, y, half }) => new Vector3(x, y, half)), false, "centripetal");
+      const { geometry } = this.meshes[index]!;
+      const write = (name: string): BufferAttribute => geometry.getAttribute(name) as BufferAttribute;
+      const scale = scaleAtDepth(home, reach.depth);
+      const [start, end] = reach.course;
+      const places = curve.getPoints(SAMPLES);
+      let along = index * 7;
+      places.forEach((place, sample) => {
+        const before = places[Math.max(sample - 1, 0)]!;
+        const after = places[Math.min(sample + 1, SAMPLES)]!;
+        const [acrossX, acrossY] = [before.y - after.y, after.x - before.x];
+        const length = Math.hypot(acrossX, acrossY) || 1;
+        along += Math.hypot(place.x - before.x, place.y - before.y);
+        [-SPREAD, SPREAD].forEach((side, edge) => {
+          const vertex = sample * 2 + edge;
+          const x = place.x + (acrossX / length) * place.z * side;
+          const y = place.y + (acrossY / length) * place.z * side;
+          write("aPlace").setXY(vertex, x, y);
+          write("position").setXYZ(vertex, x * scale, heightAtDepth(home, reach.depth, y), 0);
+          write("aCourse").setX(vertex, mix(start, end, sample / SAMPLES));
+          write("aAcross").setX(vertex, side);
+          write("aAlong").setX(vertex, along);
+          write("aHalf").setX(vertex, place.z);
+        });
+      });
+      for (const attribute of Object.values(geometry.attributes)) (attribute as BufferAttribute).needsUpdate = true;
+      const middle = places[SAMPLES / 2]!;
+      this.centers[index]!.set(middle.x * scale, heightAtDepth(home, reach.depth, middle.y), -reach.depth);
+    });
+  }
+
+  private bedOf({ on, points = [], portrait = [], landscape = [] }: Reach, frame: Frame): { x: number; y: number; half: number }[] {
+    if (on) return points.map(([across, down, half]) => ({ ...on.pointAt(across, down), half: half * on.spot.width }));
+    return portrait.map(([x, y, half], index) => {
+      const [wideX, wideY, wideHalf] = landscape[index]!;
+      return { ...frame.point({ x, y }, { x: wideX, y: wideY }), half: mix(half, wideHalf, frame.sideShare) };
+    });
+  }
+
+  update(_moment: SceneMoment): void {
+    let filled = 0;
+    let before = 0;
+    this.stages.forEach(({ entrance }, index) => {
+      const { until } = this.steps[index]!;
+      filled += (until - before) * entrance.presence;
+      before = until;
+    });
+    this.level.value = filled > 0 ? filled + 0.02 : 0;
+  }
+}
