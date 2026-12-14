@@ -9,7 +9,7 @@ Source and license of every asset in the game.
 | Vincent van Gogh, *The Starry Night* (June 1889) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_Starry_Night.jpg) | Public domain (the artist died in 1890) |
 | Katsushika Hokusai, *Under the Wave off Kanagawa*, known as *The Great Wave* (about 1830–32) | [The Metropolitan Museum of Art, JP1847](https://www.metmuseum.org/art/collection/search/45434), through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg) | Public domain (the artist died in 1849), open access |
 | Johannes Vermeer, *Girl with a Pearl Earring* (about 1665) | Mauritshuis, The Hague, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg) (`1665_Girl_with_a_Pearl_Earring.jpg`) | Public domain (the artist died in 1675) |
-| Jean-Honoré Fragonard, *The Swing* (*Les Hasards heureux de l'escarpolette*, about 1767) | The Wallace Collection, London, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fragonard,_The_Swing.jpg) | Public domain (the artist died in 1806) |
+| Jean-Honoré Fragonard, *The Swing* (*Les Hasards heureux de l'escarpolette*, about 1767) | The Wallace Collection, London, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fragonard,_The_Swing.jpg) (`3840px-Fragonard,_The_Swing.jpg`) | Public domain (the artist died in 1806) |
 
 The icon of the game is made from *Girl with a Pearl Earring* by `tools/pipeline/build_icon.py`.
 
