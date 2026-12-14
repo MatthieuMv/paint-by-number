@@ -35,11 +35,18 @@ const native = "native";
 export const GIANT: readonly Fruit[] = [
   { element: "ivy", picture: "ivy", phone: { on: [58, 2.5, 25], turn: -0.5 }, wide: { on: [57, 2, 24], turn: -0.5 }, motion: "float", support: "crown" },
   { element: "sheaf", picture: "small_sheaf", phone: { on: [24, 2, 17], turn: -2.5 }, motion: "float", support: "crown" },
+  { element: "sheaf", picture: "ear_long", wide: { at: [7.2, 0.15, 3.5], turn: 2.25 }, motion: "float", support: "body", delay: 0.1 },
+  { element: "sheaf", picture: "ear_long", wide: { at: [7.95, 0.5, 3.7], turn: 1.85 }, motion: "float", support: "body", delay: 0.1 },
+  { element: "sheaf", picture: "ear_long", wide: { at: [8.75, 0.55, 3.8], turn: 1.45 }, motion: "float", support: "body", delay: 0.1 },
+  { element: "sheaf", picture: "ear_long", wide: { at: [9.5, 0.2, 3.6], turn: 1.05 }, motion: "float", support: "body", delay: 0.1 },
+  { element: "sheaf", picture: "ear_long", wide: { at: [10, -0.45, 3.3], turn: 0.65 }, motion: "float", support: "body", delay: 0.1 },
   { element: "sheaf", picture: "sheaf", wide: { at: [10.1, -6.6, 11.8], turn: 0.28 }, support: "body" },
+  { element: "sheaf", picture: "ear_long", wide: { at: [7.6, -4.3, 3.2], turn: 1.75 }, motion: "float", support: "body", delay: 0.25 },
+  { element: "sheaf", picture: "ear_long", wide: { at: [9.6, -4.2, 3.2], turn: 2.05 }, motion: "float", support: "body", delay: 0.3 },
   { element: "savoy", picture: "great_leaf", wide: { on: [23, 89, 34], turn: -0.05 }, motion: "float", delay: 0.25, support: "body", isMirrored: true },
-  { element: "savoy", picture: "pale_cabbage", wide: { on: [25, 111, 40], turn: 0.05 }, delay: 0.5, support: "body", isMirrored: true },
+  { element: "savoy", picture: "pale_cabbage", wide: { on: [22, 104, 46], turn: 0.05 }, delay: 0.5, support: "body", isMirrored: true },
   { element: "melon", picture: "chest", wide: { on: native }, support: "body" },
-  { element: "leeks", picture: "leeks", wide: { on: native }, support: "body" },
+  { element: "leeks", picture: "leeks", wide: { on: [74.5, 69.5, 19] }, support: "body" },
   { element: "squash", picture: "black_grapes", wide: { on: [47.5, 68, 24], turn: -0.6 }, support: "body" },
   { element: "squash", picture: "celery", wide: { on: native }, support: "body", delay: 0.18 },
   { element: "squash", picture: "squash", wide: { on: native }, support: "body" },
@@ -99,7 +106,7 @@ export const IN_THE_VAT: readonly Fruit[] = [
   { element: "savoy", picture: "savoy", wide: { at: [15.4, -11.9, 7.4], turn: -0.08 }, delay: 0.5, isMirrored: true },
   { element: "artichoke", picture: "artichoke", phone: { at: [2.95, -7.42, 1.9], turn: -0.1 }, wide: { at: [14.6, -6.9, 4.8], turn: -0.15 } },
   { element: "squash", picture: "squash", phone: { at: [4.55, -7.12, 1.75], turn: -1.05 }, motion: "rollFromRight" },
-  { element: "squash", picture: "turnip", phone: { at: [1.75, -6.97, 1.25] }, delay: 0.3 },
+  { element: "squash", picture: "turnip", phone: { at: [1.75, -7.3, 1.25] }, delay: 0.3 },
   { element: "savoy", picture: "savoy", phone: { at: [-4.0, -7.47, 2.7] }, wide: { at: [-7.7, -11, 7.2] } },
   { element: "onions", picture: "onions", phone: { at: [1.45, -7.27, 2.1] }, motion: "rollFromRight" },
   { element: "apples", picture: "red_apple", phone: { at: [0.1, -7.07, 1.62] }, wide: { at: [12.3, -8.3, 3.8] }, delay: 0.3 },
@@ -107,7 +114,11 @@ export const IN_THE_VAT: readonly Fruit[] = [
 ]; // prettier-ignore
 
 export const OVER_THE_RIM: readonly Fruit[] = [
-  { element: "leeks", picture: "leeks", phone: { at: [4.1, -8.17, 2.5], turn: -0.75 }, motion: "float" },
+  { element: "sheaf", picture: "ear_long", phone: { at: [2.9, -6.85, 3], turn: 0.1 }, motion: "float" },
+  { element: "sheaf", picture: "ear_long", phone: { at: [2.7, -7.1, 3.1], turn: -0.08 }, motion: "float", delay: 0.12 },
+  { element: "sheaf", picture: "ear_long", phone: { at: [2.9, -7.4, 2.9], turn: -0.28 }, motion: "float", delay: 0.24 },
+  { element: "ivy", picture: "ivy", phone: { at: [-4.25, -7.95, 2.3], turn: 2.5 }, motion: "float", delay: 0.3 },
+  { element: "leeks", picture: "black_grapes", phone: { at: [4.4, -7.95, 1.75], turn: -0.15 }, hangs: true },
   { element: "leafyGrapes", picture: "leafy_grapes", phone: { at: [-2.6, -7.87, 1.75], turn: 0.1 }, wide: { at: [-14.4, -4.4, 3.6] }, hangs: true },
-  { element: "peppers", picture: "peppers", phone: { at: [2.35, -8.45, 1.45] }, wide: { at: [7.6, -0.4, 1.6] }, hangs: true },
+  { element: "peppers", picture: "peppers", phone: { at: [0.65, -7.9, 1.4] }, wide: { at: [4.5, -7.75, 2] }, hangs: true },
 ]; // prettier-ignore

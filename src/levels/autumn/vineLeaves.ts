@@ -10,9 +10,9 @@ const SPEED = 0.42;
 const SWING = { width: 0.8, angle: 0.55, speed: 0.75 };
 /** Where each one falls, as a share of the width of the screen, and how far it is behind the first one, as a share of its way. */
 const LEAVES = [
-  { across: -0.44, behind: 0.1, width: 1.25, picture: "green_leaf", isMirrored: false },
+  { across: -0.44, behind: 0.1, width: 1.5, picture: "brown_leaf", isMirrored: true },
   { across: 0.41, behind: 0.42, width: 1.35, picture: "brown_leaf", isMirrored: false },
-  { across: 0.27, behind: 0.8, width: 1, picture: "green_leaf", isMirrored: true },
+  { across: 0.27, behind: 0.8, width: 1, picture: "brown_leaf", isMirrored: true },
   { across: -0.3, behind: 0.6, width: 1.1, picture: "brown_leaf", isMirrored: true },
 ]; // prettier-ignore
 const MARGIN = 3;

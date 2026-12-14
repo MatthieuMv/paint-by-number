@@ -49,7 +49,7 @@ Around *Autumn*, the cellar, the vat, its shadows and all the motion are origina
 | Piece | Painting | Source | License |
 | --- | --- | --- | --- |
 | The face and its body: melon, cheeks, nose, mouth, beard, pods, maize, cabbages, squash, leeks, artichoke, peppers, and most of the crown | *Vertumnus* (1591) | Skokloster Castle, Sweden, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vertumnus_%C3%A5rstidernas_gud_m%C3%A5lad_av_Giuseppe_Arcimboldo_1591_-_Skoklosters_slott_-_91503.jpg) | Public domain |
-| Sheaves of wheat, apples, ivy, the black grapes and the bunch with its leaves | *Four Seasons in One Head* (about 1590) | [National Gallery of Art, Washington](https://commons.wikimedia.org/wiki/File:Giuseppe_Arcimboldo,_Four_Seasons_in_One_Head,_c._1590,_NGA_142008.jpg), through Wikimedia Commons | CC0 |
+| Sheaves of wheat, apples, ivy, the black grapes (recolored from the white ones) and the bunch with its leaves | *Four Seasons in One Head* (about 1590) | [National Gallery of Art, Washington](https://commons.wikimedia.org/wiki/File:Giuseppe_Arcimboldo,_Four_Seasons_in_One_Head,_c._1590,_NGA_142008.jpg), through Wikimedia Commons | CC0 |
 
 ## Music
 

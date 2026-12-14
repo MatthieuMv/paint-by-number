@@ -22,7 +22,7 @@ It is the god Vertumnus, as Arcimboldo painted him in 1591 with the features of 
 **The head** is the geometry of *Vertumnus* itself: every piece keeps the place Arcimboldo gave it, in hundredths of the width of that portrait, and the whole portrait is placed on the screen. The face is his, and it was composed whole on both screens before it was cut into elements. Tables of every piece and its place: `src/levels/autumn/harvest.ts`. Outlines of the cuts: `tools/pipeline/scenes/autumn_shapes.py`.
 
 - **Phone:** he is behind the canvas and looks over its upper edge, 12.1 wide. While painting one sees the crown, the brow, the closed eyes and the top of the nose. At the end he **rises by 2.35**, and the nose, the moustache and the mouth come out: the player sees the whole face only then.
-- **Wide screen:** he is a bust at the left of the canvas, leaning from behind it, face to face with the profile of Autumn. The chest is a gourd, the shoulders are cabbage leaves, the neck is made of squash and celery. At the right, a great sheaf of wheat, two apples and an artichoke balance him. (First plan: a body 20 wide with the canvas on its chest. The head was too small and hidden: refused.)
+- **Wide screen:** he is a bust at the left of the canvas, leaning from behind it, face to face with the profile of Autumn. The chest is a gourd, the shoulders are cabbage leaves, the neck is made of squash and celery. At the right, a great sheaf of wheat, two apples and an artichoke on a bed of cabbages balance him. Until the neck and the cheeks come together, he is only a low heap. (First plan: a body 20 wide with the canvas on its chest. The head was too small and hidden: refused.)
 - **A pile obeys weight.** While the cheeks, the beard or the neck are missing, what lies on them lies lower. When they slip in, the head is pushed up.
 - **Holes:** what is behind a piece is painted with `cv2.inpaint` and its own colors spread under the edge. Each piece carries its contact shadow in its own picture.
 - **Background:** one opaque plane, lees of wine, with the weave of an old canvas. No wall, no shelf, no window.
@@ -37,26 +37,26 @@ In this order (24, the detailed cut has 23 colors). One color brings one or two 
 | 2 | Two apples | | in the vat | at the foot of the sheaf |
 | 3 | Savoy cabbage | shoulder | in the vat | great leaf, pale cabbage, savoy; two more carry the fruits at the right |
 | 4 | **Black grapes**, two bunches | hair on both temples | head | head |
-| 5 | Squash, celery, turnip, pale onion | neck | in the vat | neck |
+| 5 | Two onions | shoulder | in the vat | shoulder |
 | 6 | **Golden millet** | hair on the brow | head | head |
 | 7 | Pomegranate, green pears | side of the hat | head | head |
-| 8 | Artichoke, and the husk of a chestnut | chin | in the vat | by the sheaf, and the chin |
-| 9 | Green grapes | side of the hat | head | head |
-| 10 | Two onions | shoulder | in the vat | shoulder |
+| 8 | Green grapes | side of the hat | head | head |
+| 9 | Artichoke, and the husk of a chestnut | chin | in the vat | on the cabbages, and the chin |
+| 10 | Squash, celery, turnip, pale onion | neck: only now, or he would stand there too early on a wide screen | in the vat | neck |
 | 11 | **Two peaches and a pear** | cheeks and nose: somebody is there | head | head |
-| 12 | **Sheaf of wheat** | | on his hat | the whole right side |
+| 12 | **Sheaf of wheat** | | on his hat, and three ears on the rim | the whole right side |
 | 13 | Maize | ear | head | head |
 | 14 | Bunch of grapes with its leaves | | over the rim | shoulder |
 | 15 | White grapes, plums | top of the hat | head | head |
-| 16 | Leeks | collar | over the rim | collar |
+| 16 | Black grapes, or leeks | collar | grapes over the rim | leeks, collar |
 | 17 | **Pea pods** | eyelids, closed: he sleeps | head | head |
 | 18 | Olives, yellow grapes | side of the hair | head | head |
 | 19 | Ears of wheat, like arrows | rays of his crown | head | head |
-| 20 | Peppers, and two roots | moustache | peppers on the rim | peppers on the sheaf, moustache |
+| 20 | Peppers, and two roots | moustache | peppers on the rim | peppers on the rim, moustache |
 | 21 | Ears of wheat | eyebrows, last rays | head | head |
 | 22 | Cherries, rowan | mouth, jewels | head | head |
 | 23 | Fig, rosehips | earring | head | head |
-| 24 | Ivy | feather of the hat | head | head |
+| 24 | Ivy | feather of the hat | head, and over the rim | head |
 
 **The finished painting:** he raises his head, and the light reaches him a little better. The pea pods lift. Under them are two black cherries with a wet light on them: he looks at the painting, then at the player, and the peaches and the moustache rise, which is a smile. Then a few vine leaves come down, one by one, very slowly, behind everything. He blinks once in a while. He says nothing, and he does not come nearer.
 
@@ -71,7 +71,7 @@ Heinrich Isaac, *Innsbruck, ich muss dich lassen*, about 1495, the farewell song
 - **Title:** verse 1 and the last phrase of verse 3. **Finale:** the same tune turned into a dance in three beats, with a small drum and all instruments: German musicians of the time often did this with a dance, and called the second part *Proporz*.
 - **Rendering the dulcimer:** a sum of harmonics (`tools/pipeline/build_dulcimer_audio.py`), two strings per note 1.4 cents apart (more, and they cancel each other), struck by a soft leather hammer, long ring (5 to 6 s), gentle double stroke on long notes (the second at 60 %). Soft low-pass at 5.6 kHz. It must be darker and rounder than the koto, with no bending of notes and no empty silences.
 - **Ambience:** the cellar. Deep room tone under 180 Hz, and casks that settle: one soft wooden knock (90 to 160 Hz, 80 ms) every 12 to 35 s, with a short echo. No dripping, no crackling fire.
-- **Chimes**, in E flat: *Color finished:* a soft thud, then `Eb4 G4 Bb4` on the dulcimer. *Awakening:* three apples rolling on wood. *Painting finished:* a run up the dulcimer from Eb3 to Eb5, a chord, and a small drum roll that ends on one stroke.
+- **Chimes**, in E flat: *Color finished:* a soft thud, then `Eb3 G3 Bb3` on the dulcimer. *Awakening:* three apples rolling on wood. *Painting finished:* a run up the dulcimer from Eb3 to Eb5, a chord, and a small drum roll that ends on one stroke.
 
 **Closing line:** Gregorio Comanini, *Il Figino*, Mantua 1591, where the painted god himself speaks: "Vario son da me stesso, / E pur, sì vario, un solo / Sono". Read in the transcription of the Fondazione Memofonte. The poem is about the *Vertumnus*, so the credit says "another of these heads". Our translation.
 
@@ -104,6 +104,8 @@ Answered by the builder from pictures and measures. Nobody has played it on a re
 
 ## State and next step
 
+Round 1 of the review is applied, except its point 7 (eyes wider open and bags that rise less on a phone): the coordinator asked to leave the face and the awakening as they are. It is the user's choice.
+
 Finished by the builder, not validated by a person. Next: listen to the seven sounds, then play it on both test phones and look at the frame rate when several fruits land together.
 
-Doubts: the giant could frighten a young player (then hide more of him, `PHONE.rise` in `giantPlaces.ts`); the dulcimer is computed and may sound thin on a small speaker; the peppers have lost their stalk.
+Doubts: the giant could frighten a young player (then hide more of him, `PHONE.rise` in `giantPlaces.ts`); the dulcimer is computed and may sound thin on a small speaker.

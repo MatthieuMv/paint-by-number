@@ -15,7 +15,7 @@ import { GIANT, IN_THE_VAT, OVER_THE_RIM, type Fruit, type Place, type Support }
 const LIFTS: { element: ElementName; raises: Support[]; beside: number; above: number }[] = [
   { element: "cheeks", raises: ["crown"], beside: 11, above: 8 },
   { element: "artichoke", raises: ["crown", "face"], beside: 13, above: 0 },
-  { element: "squash", raises: ["crown", "face", "beard"], beside: 17, above: 0 },
+  { element: "squash", raises: ["crown", "face", "beard"], beside: 21, above: 0 },
 ];
 /** Distance behind the canvas of the first piece of each layer. The next ones come a little nearer. */
 const LAYERS = [
@@ -58,6 +58,7 @@ export class Giant implements SceneModule {
   private readonly things: Thing[];
   private readonly hanging: Thing[];
   private frame: GiantFrame;
+  private chin = { x: 0, y: 0 };
   private home: HomeView | null = null;
   private readonly moving: PiecePlace = { x: 0, y: 0, width: 1, turn: 0 };
 
@@ -92,6 +93,7 @@ export class Giant implements SceneModule {
   layout(home: HomeView): void {
     this.home = home;
     this.frame = giantFrame(home, this.paintingHeight);
+    this.chin = this.onPortrait(CHIN.x, CHIN.y);
     const top = home.centerY + home.height / 2;
     for (const thing of this.things) {
       const { fruit, piece } = thing;
@@ -123,14 +125,17 @@ export class Giant implements SceneModule {
     const { fruit, motion, piece } = thing;
     const place = thing.place!;
     const moving = this.moving;
-    const radius = (Math.min(1, piece.slope) * place.width) / 2;
-    const displacement = displacementOf(motion, since, thing.fallHeight, thing.rollDistance, radius, this.arrowAxis(thing));
     Object.assign(moving, place);
     this.moveFace(moving, fruit, piece, face);
     if (fruit.support && fruit.support !== "body") this.followHead(moving, fruit.support, face);
-    moving.x += displacement.x;
-    moving.y += displacement.y;
-    moving.turn += displacement.turn;
+    // Nearly always everything is at rest.
+    if (since < MOTION_TIMING[motion].flight + MOTION_TIMING[motion].rest) {
+      const radius = (Math.min(1, piece.slope) * place.width) / 2;
+      const displacement = displacementOf(motion, since, thing.fallHeight, thing.rollDistance, radius, this.arrowAxis(thing));
+      moving.x += displacement.x;
+      moving.y += displacement.y;
+      moving.turn += displacement.turn;
+    }
     for (const harvest of landings) {
       const clock = harvest.entrance.presence * harvest.seconds;
       for (const other of harvest.things) {
@@ -184,8 +189,9 @@ export class Giant implements SceneModule {
     moving.y -= Math.cos(tilt) * down;
     const angle = nod * (1 - rise);
     if (angle !== 0) {
-      const chin = this.onPortrait(CHIN.x, CHIN.y);
-      const [x, y] = [moving.x - chin.x, moving.y - chin.y];
+      const { chin } = this;
+      const x = moving.x - chin.x;
+      const y = moving.y - chin.y;
       moving.x = chin.x + x * Math.cos(angle) - y * Math.sin(angle);
       moving.y = chin.y + x * Math.sin(angle) + y * Math.cos(angle);
       moving.turn += angle;

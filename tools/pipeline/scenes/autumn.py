@@ -164,9 +164,33 @@ def shade_below(rgb: np.ndarray, alpha: np.ndarray, start: int) -> np.ndarray:
     above = (alpha > 200) & (np.arange(len(rgb))[:, None] < start)
     foot = np.where(alpha > 200)[0].max()
     share = np.clip((np.arange(len(rgb)) - start) / (foot - start), 0, 1)[:, None, None]
-    shaded = np.median(rgb[above], axis=0) * (0.72 - 0.5 * share) * (0.75 + 0.25 * rgb.mean(2, keepdims=True) / 60).clip(0.8, 1.15)
+    # The ribs go on in the shade, down to the foot.
+    light = rgb.mean(2, keepdims=True)
+    marks = (light / np.maximum(cv2.GaussianBlur(light, (0, 0), 25)[..., None], 4)).clip(0.45, 1.7)
+    shaded = np.median(rgb[above], axis=0) * (0.72 - 0.5 * share) * marks
     blend = np.clip(share * 5, 0, 1)
     return rgb * (1 - blend) + shaded * blend
+
+
+def fray(alpha: np.ndarray, share: float, generator: np.random.Generator) -> np.ndarray:
+    """Straws of different lengths at the foot of a sheaf."""
+    rows = np.where(alpha.max(1) > 8)[0]
+    depth = (rows.max() - rows.min()) * share
+    lengths = cv2.GaussianBlur(generator.uniform(0, 1, (1, alpha.shape[1])).astype(np.float32), (0, 0), 1.6)
+    lengths = (lengths - lengths.min()) / (lengths.max() - lengths.min())
+    ends = rows.max() - depth * lengths
+    return (alpha * np.clip((ends - np.arange(len(alpha))[:, None]) / 6, 0, 1)).astype(np.uint8)
+
+
+def paint_stalk(rgb: np.ndarray, alpha: np.ndarray, points: np.ndarray, width: float) -> tuple[np.ndarray, np.ndarray]:
+    """Thicker at its end, dark on the right, with the light of the upper left."""
+    for color, size, shift in (((58, 62, 26), 1.0, 0.0), ((112, 112, 50), 0.6, -0.16), ((164, 158, 88), 0.2, -0.28)):
+        layer = np.zeros(alpha.shape, np.uint8)
+        outline = cv2.polylines(layer, [np.round((points + shift * width) * 16).astype(np.int32)], False, 255, max(round(size * width), 1), cv2.LINE_AA, 4)
+        stalk = cv2.GaussianBlur(outline, (0, 0), 0.7)[..., None].astype(np.float32) / 255
+        rgb = rgb * (1 - stalk) + np.array(color, np.float32) * stalk
+        alpha = np.maximum(alpha, (stalk[..., 0] * 255).astype(np.uint8))
+    return rgb, alpha
 
 
 def spread_colors(rgb: np.ndarray, alpha: np.ndarray) -> np.ndarray:
@@ -211,7 +235,7 @@ def mask_of(piece: Piece, box: tuple[int, int, int, int]) -> np.ndarray:
 def cut_out(piece: Piece, pieces: dict[str, Piece]) -> Cut:
     source = SOURCES[piece.source]
     height, width = source.picture.shape[:2]
-    points = np.array([point for shape in [piece.shape, *piece.more] for point in shape]) * [width / 100, height / 100]
+    points = np.array([point for shape in [piece.shape, *piece.more, piece.stalk] for point in shape]) * [width / 100, height / 100]
     margin = round(MARGIN * width)
     left, top = np.maximum(np.floor(points.min(0)).astype(int) - margin, 0)
     right, bottom = np.minimum(np.ceil(points.max(0)).astype(int) + margin, [width, height])
@@ -235,7 +259,12 @@ def cut_out(piece: Piece, pieces: dict[str, Piece]) -> Cut:
             rgb = turn_ribs(rgb, own, np.where(wide > 8, 0, alpha).astype(np.uint8), middle)
     if piece.shade_from:
         rgb = shade_below(rgb, alpha, round(piece.shade_from * height / 100) - top)
+    if piece.frayed:
+        alpha = fray(alpha, piece.frayed, generator)
     rgb = spread_colors(rgb, alpha)
+    if piece.stalk:
+        stalk = np.array(piece.stalk) * [width / 100, height / 100] - [left, top]
+        rgb, alpha = paint_stalk(rgb, alpha, stalk, 0.0085 * width)
     rgb = 255 * (np.clip(rgb, 0, 255) / 255) ** (1 / piece.gamma) * np.array(piece.tint, np.float32)
     gray = rgb.mean(2, keepdims=True)
     rgb = gray + (rgb - gray) * piece.saturation

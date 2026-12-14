@@ -169,6 +169,9 @@ def cellar(signal: np.ndarray, amount: float = 0.32, length: float = 2.3) -> np.
 
 # Music.
 
+# Seconds. Small running notes are damped with the hand, or three neighbors would always sound together.
+RUNNING_RING = 1.4
+
 
 def breathing(position: float) -> float:
     """Each phrase leans on its middle: a player does not count like a clock. In half notes."""
@@ -179,8 +182,11 @@ def divided(notes: list[Note]) -> list[Note]:
     """The long notes of the tune broken into small running ones, as players did when a tune came back."""
     scale = sorted(midi(f"{name}{octave}") + FROM_F for name in ("C", "D", "E", "F", "G", "A", "Bb") for octave in range(2, 7))
     result = []
-    for (start, length, pitch), following in zip(notes, [*notes[1:], None]):
-        if length < 1 or following is None or following[0] - start - length > 0.1:
+    for index, ((start, length, pitch), before, following) in enumerate(zip(notes, [None, *notes], [*notes[1:], None])):
+        starts_phrase = before is None or start - before[0] - before[1] > 0.1
+        ends_phrase = following is None or following[0] - start - length > 0.1
+        # A player lets some long notes sing, or it would be a machine.
+        if length < 1 or starts_phrase or ends_phrase or index % 4 == 2:
             result.append((start, length, pitch))
             continue
         place, aim = scale.index(pitch), scale.index(following[2]) if following[2] in scale else scale.index(pitch)
@@ -189,6 +195,9 @@ def divided(notes: list[Note]) -> list[Note]:
         around = [0, 1, 0, -1] if aim <= place else [0, -1, 0, 1]
         path = [place + (around[index % 4] if index < steps - 2 or steps < 3 else int(np.sign(aim - place)) * (index - steps + 2)) for index in range(steps)]
         path[0] = place
+        if steps >= 2 and path[-1] == aim:
+            # Comes to the next note from the other side, and never strikes it twice.
+            path[-1] = 2 * aim - path[-2] if path[-2] != aim else aim + (1 if aim <= place else -1)
         result += [(start + index * 0.5, 0.5, scale[int(np.clip(step, 0, len(scale) - 1))]) for index, step in enumerate(path)]
     return result
 
@@ -203,7 +212,7 @@ def verse(consort: Consort, start: float, half: float, parts: dict[str, tuple[st
             moment = start + breathing(position - first) * half
             # The line swells in the middle of the phrases, and the long notes carry it.
             swell = 0.6 * np.sin(np.pi * ((position % 12) / 12)) + (0.4 if length >= 2 else 0) - (0.7 if length < 1 else 0)
-            ring = None if instrument == "dulcimer" else length * half + (0.5 if instrument == "harp" else 0.7)
+            ring = (RUNNING_RING if tune and voice == "upper" else None) if instrument == "dulcimer" else length * half + (0.5 if instrument == "harp" else 0.7)
             consort.play(instrument, moment, pitch + 12 * octaves, strength + swell, ring)
             if instrument == "dulcimer" and length >= 2 and octaves == 0 and tune is None:
                 # The second hammer takes the long note again, softer.
