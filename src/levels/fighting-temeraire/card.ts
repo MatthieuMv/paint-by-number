@@ -1,4 +1,6 @@
 import type { PaintingCard } from "../level";
+// With the card, so the colors are there as soon as the painting can be opened.
+import "./theme.css";
 
 export const fightingTemeraireCard: PaintingCard = {
   identifier: "fighting-temeraire",
@@ -19,7 +21,7 @@ export const fightingTemeraireCard: PaintingCard = {
       story:
         "Le Téméraire a combattu à Trafalgar en 1805, tout près du navire de Nelson. En septembre 1838, on le remorque sur la Tamise jusqu’au chantier où son bois sera récupéré. Turner a soixante-trois ans et, très probablement, ne l’a pas vu passer\u00a0: il imagine la scène. Il lui rend ses mâts, déjà démontés, et place le soleil là où il ne pouvait pas être. Devant le géant pâle, le petit remorqueur à vapeur, tout sombre, appartient déjà à une autre époque. Turner a gardé le tableau jusqu’à sa mort.",
       closingLine: "«\u00a0Ni argent ni faveur ne me feront prêter de nouveau ma bien-aimée.\u00a0»",
-      closingCredit: "Turner à propos de ce tableau, brouillon de lettre, vers 1845",
+      closingCredit: "Turner à propos de ce tableau, brouillon de lettre, vers\u00a01845",
     },
   },
   folder: "/paintings/fighting-temeraire",
