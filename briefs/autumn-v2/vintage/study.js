@@ -20,9 +20,9 @@ const study = {
   async prepare(scene, format, load) {
     const art = await load("../vine-" + format + ".webp")
     scene.paint = vineyard(scene.querySelector("canvas"), format, art)
-    makeMount(scene, "oak")
+    placeEasel(scene, "box")
   },
 }
-document.getElementById("frame-toggle").onchange = event => {
+document.getElementById("easel-toggle").onchange = event => {
   document.body.toggleAttribute("data-bare", !event.target.checked)
 }

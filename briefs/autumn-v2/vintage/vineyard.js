@@ -80,6 +80,20 @@ function vineyard(canvas, format, art) {
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path")
   const wallSample = phone ? [230, 521, 505, 632] : [660, 152, 404, 627]
   wall.drawImage(art, ...wallSample, 0, 0, width, height)
+  // The box stands on the near stone from the outset. The two later
+  // strokes extend the sill towards the basket and the copper jug.
+  const ledge = surface()
+  const edge = phone ? 1705 : 854
+  const spread = phone ? 395 : 355
+  const fade = ledge.createLinearGradient(width / 2 - spread, 0, width / 2 + spread, 0)
+  for (const [stop, color] of [[0,"transparent"], [.22,"black"], [.78,"black"], [1,"transparent"]]) {
+    fade.addColorStop(stop, color)
+  }
+  ledge.fillStyle = fade
+  ledge.fillRect(0, edge, width, height - edge)
+  ledge.globalCompositeOperation = "source-in"
+  ledge.drawImage(art, 0, 0)
+  wall.drawImage(ledge.canvas, 0, 0)
   const bird = phone ? [619, 198, 29, 23] : [1453, 306, 21, 21]
   const jug = new Path2D(phone
     ? "M560 1547 Q562 1471 623 1424 Q644 1320 566 1270 L612 1263 L651 1301 L627 1250 L664 1198 L691 1171 L746 1226 C848 1186 864 1316 802 1412 Q886 1557 794 1632 L804 1677 L602 1686 Z"

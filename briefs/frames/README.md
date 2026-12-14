@@ -1,6 +1,6 @@
 # Four frames
 
-[Compare the frames](index.html) · [See the sheet](comparison.jpg) · [Try the oak frame in motion](../autumn-v2/vintage/index.html)
+[Compare the frames](index.html) · [See the sheet](comparison.jpg) · Superseded by [four working easels](../easels/README.md)
 
 Use **Frames on** to take the frame away and bring it back. Compare the finished painting, the numbered paper and the half-painted panel. Choose **Wide** for a closer look at joinery. The controls keep the panel at exactly the same position and size.
 

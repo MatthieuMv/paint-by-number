@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>At the easel · Allegory</title>
+<link rel="stylesheet" href="../motion/player.css">
+<link rel="stylesheet" href="easels.css">
+<style>
+  body { background:#151613 }
+  main { max-width:1420px }
+  nav { position:sticky; top:0; z-index:2; background:#151613fa; display:flex; flex-wrap:wrap; gap:7px; padding:14px 0 }
+  h2 { margin: 22px 0 5px }
+  article { padding-bottom:24px; border-bottom:1px solid #554737 }
+  p { color:#cbbda4; line-height:1.45 }
+  .pair { display:flex; gap:1.4%; margin-top:14px; justify-content:center }
+  .scene { background-size:100% 100% }
+  #box .scene::before { content:""; position:absolute; inset:0; background:#0005 }
+  footer { margin:18px 0; width:100% }
+  a { color:#edc789 }
+  #easel { width:95px }
+  #lift { width:132px }
+  [data-lifted] .scene img { visibility:hidden }
+  [data-layout=wide] .wide { width:100%; max-width:1320px }
+  [data-layout=phone] .pair { align-items:flex-start }
+  [data-layout=phone] .phone { width:min(100%,390px) }
+  [data-layout=phone] article { max-width:430px; margin:auto }
+  @media(max-width:670px) {
+    main { padding-top:18px }
+    nav { gap:5px; padding:6px 0 }
+    #easel, #lift { flex:1 1 43%; width:auto }
+    nav select { min-width:0; flex:1 1 28%; padding:0 3px }
+    .pair { flex-direction:column; align-items:center; gap:10px }
+    [data-layout=both] .phone, [data-layout=phone] .phone { width:min(100%,390px,max(260px,(100svh - 104px) * .462)) }
+    [data-layout=both] .wide { width:100% }
+  }
+</style>
+<main data-layout="both">
+  <small>Allegory &nbsp; / &nbsp; Studio studies</small>
+  <h1>At the easel</h1>
+  <nav aria-label="Compare the easels">
+    <button id="easel" aria-pressed="true">Easel on</button>
+    <button id="lift" aria-pressed="false">Lift canvas</button>
+    <select id="panel" aria-label="Painting progress">
+      <option value="partial">In progress</option>
+      <option value="opening">Numbered</option>
+      <option value="finished">Finished</option>
+    </select>
+    <select id="layout" aria-label="Layout">
+      <option value="both">Both</option>
+      <option value="wide">Wide</option>
+      <option value="phone">Phone</option>
+    </select>
+    <select id="setting" aria-label="Setting"><option value="all">All four</option></select>
+  </nav>
+  <p>Lift the canvas to see how each easel works. Switch the easel off to compare the same view with the painting alone.</p>
+  <div id="collection"></div>
+  <footer>
+    <span>Four proposals · The rooms stay complete as you change the panel.</span>
+    <a href="../autumn-v2/vintage/index.html">Play The Last Vintage</a>
+  </footer>
+</main>
+<script src="materials.js"></script>
+<script src="easels.js"></script>
+<script>
+  const selector = document.querySelector("#setting")
+  const main = document.querySelector("main")
+  const panel = document.querySelector("#panel")
+  const layout = document.querySelector("#layout")
+  const toggle = document.querySelector("#easel")
+  const lift = document.querySelector("#lift")
+  const proposals = [
+    {
+      design: "studio", painter: "Vermeer", title: "The table easel",
+      caption: "A brass thumbscrew fixes the height. A fine brush lies in the window light just above the pearls.",
+      painting: "girl-with-a-pearl-earring", source: "../vermeer-v2/paint-", count: 11,
+    },
+    {
+      design: "tripod", painter: "Leonardo", title: "The studio tripod",
+      caption: "Three walnut legs spread across the stone floor. A small winding wheel lifts the shelf.",
+      painting: "mona-lisa", source: "../mona-lisa-v2/loggia/panels/cosy-", count: 11,
+    },
+    {
+      design: "suspended", painter: "Klimt", title: "The hanging cradle",
+      caption: "Two olive branches carry a brass cradle. Crossed stays behind the canvas keep the shelf square.",
+      painting: "the-kiss", source: "../the-kiss-v2/meadow/panels/cosy-", count: 13,
+    },
+    {
+      design: "box", painter: "Arcimboldo", title: "The folding paint box",
+      caption: "The lid folds up to support the panel. Pigments and brushes sit within reach on the stone ledge.",
+      painting: "autumn", source: "../autumn-v2/vintage/panels/cosy-", count: 11,
+    },
+  ]
+  for (const {design, painter, title, caption} of proposals) {
+    selector.add(new Option(painter, design))
+    const row = document.createElement("article")
+    row.id = design
+    row.style.setProperty("--wide-panel", easels[design].width + "%")
+    row.innerHTML = '<h2>' + painter + ' · ' + title + '</h2><p>' + caption + '</p><div class="pair"></div>'
+    for (const format of ["phone", "wide"]) {
+      const scene = document.createElement("div")
+      scene.className = "scene " + format
+      scene.setAttribute("role", "img")
+      scene.setAttribute("aria-label", painter + ", " + title + ", " + format)
+      scene.style.backgroundImage = 'url(' + (design === "box" ? "../autumn-v2/vine" : design) + '-' + format + '.webp)'
+      const image = new Image()
+      image.alt = ""
+      scene.append(image)
+      placeEasel(scene, design)
+      row.lastChild.append(scene)
+    }
+    document.querySelector("#collection").append(row)
+  }
+  function show() {
+    main.dataset.layout = layout.value
+    for (const {design, painting, source, count} of proposals) {
+      const row = document.getElementById(design)
+      row.hidden = selector.value !== "all" && selector.value !== design
+      const src = panel.value === "finished" ? "../../public/paintings/" + painting + "/thumbnail.webp" :
+        source + (panel.value === "opening" ? 0 : count) + ".webp"
+      for (const image of row.querySelectorAll("img")) image.src = src
+    }
+  }
+  function compare(bare, lifted) {
+    main.toggleAttribute("data-bare", bare)
+    main.toggleAttribute("data-lifted", lifted)
+    toggle.setAttribute("aria-pressed", String(!bare))
+    toggle.textContent = bare ? "Easel off" : "Easel on"
+    lift.setAttribute("aria-pressed", String(lifted))
+    lift.textContent = lifted ? "Set canvas back" : "Lift canvas"
+  }
+  toggle.onclick = () => compare(!main.hasAttribute("data-bare"), false)
+  lift.onclick = () => compare(false, !main.hasAttribute("data-lifted"))
+  panel.onchange = () => {
+    if (main.hasAttribute("data-lifted")) compare(false, false)
+    show()
+  }
+  layout.onchange = show
+  selector.onchange = () => {
+    show()
+    window.scrollTo(0, 0)
+  }
+  show()
+</script>
+</html>
