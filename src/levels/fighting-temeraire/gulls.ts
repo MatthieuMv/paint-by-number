@@ -38,9 +38,9 @@ interface Gull extends Spots {
 
 /** Low over the water, all on the wind. */
 const GULLS: readonly Gull[] = [
-  { portrait: { x: 1.5, y: -5.35, height: 1.15 }, landscape: { x: 8.9, y: -2.05, height: 1.05 }, isMirrored: false, seconds: 11 },
-  { portrait: { x: 3, y: -5.1, height: 0.75 }, landscape: { x: 9.9, y: -1.75, height: 0.7 }, isMirrored: false, seconds: 9 },
-  { portrait: { x: 0.75, y: -6.35, height: 0.6 }, landscape: { x: 9.3, y: -2.75, height: 0.5 }, isMirrored: true, seconds: 13 },
+  { portrait: { x: 0.95, y: -5.5, height: 1.1 }, landscape: { x: 8.9, y: -2.05, height: 1.05 }, isMirrored: false, seconds: 11 },
+  { portrait: { x: 2.35, y: -4.95, height: 0.65 }, landscape: { x: 9.9, y: -1.75, height: 0.7 }, isMirrored: false, seconds: 9 },
+  { portrait: { x: 1.3, y: -6.75, height: 0.5 }, landscape: { x: 9.3, y: -2.75, height: 0.5 }, isMirrored: true, seconds: 13 },
 ];
 
 /** Three gulls, each one three touches of white that Turner scraped and dabbed in front of Staffa. */

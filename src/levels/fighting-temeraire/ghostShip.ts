@@ -22,14 +22,14 @@ const COURSE: readonly Step[] = [
   { at: 0, portrait: { x: -2.9, y: 4.5, height: 5.1 }, landscape: { x: 3.4, y: -0.3, height: 4.5 } },
   { at: 0.3, portrait: { x: -1.5, y: 4.5, height: 5.1 }, landscape: { x: 8.2, y: -0.3, height: 4.5 } },
   { at: 0.76, portrait: { x: 1.3, y: 4.6, height: 4.7 }, landscape: { x: 8.6, y: -0.1, height: 4.3 } },
-  { at: 1, portrait: { x: 2.35, y: 4.9, height: 1.7 }, landscape: { x: 7.5, y: 0.7, height: 1.7 } },
+  { at: 1, portrait: { x: 2.35, y: 4.9, height: 2 }, landscape: { x: 7.5, y: 0.7, height: 2 } },
 ];
 /** In front of every ship, and behind what floats near the viewer. */
 const DEPTH = 2.4;
 /** Shares of the crossing: the mist takes the others back first, and lets them go again when she is gone. */
-const RETREAT = { done: 0.1, over: 0.86 };
+const RETREAT = { done: 0.1, over: 0.92 };
 const APPEARING = { from: 0.03, to: 0.16 };
-const THINNING = 0.78;
+const THINNING = 0.86;
 
 const smooth = (from: number, to: number, value: number): number => {
   const share = Math.min(Math.max((value - from) / (to - from), 0), 1);

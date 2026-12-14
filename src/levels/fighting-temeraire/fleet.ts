@@ -24,11 +24,11 @@ export const SHIPS: Record<ShipName, Ship> = {
   masts: { texture: "masts", veil: 0.34, portrait: { x: 4.75, y: 4.6, height: 4.4 }, landscape: { x: 10.9, y: 0.42, height: 4.1 } },
   brownSail: { texture: "brown-sail", veil: 0.22, portrait: { x: -1.05, y: 4.4, height: 1.6 }, landscape: { x: -5.9, y: 0, height: 2 }, drift: { reach: 0.05, seconds: 10.6 } },
   barge: { texture: "barge", veil: 0.16, portrait: { x: -3.2, y: 4.3, height: 4.1 }, landscape: { x: -7.9, y: -0.6, height: 4.4 }, drift: { reach: 0.04, seconds: 12.8 } },
-  smack: { texture: "smack", veil: 0.12, portrait: { x: 3.2, y: 4.5, height: 1.5 }, landscape: { x: 9.6, y: -0.8, height: 1.5 }, drift: { reach: 0.06, seconds: 9.4 } },
+  smack: { texture: "smack", veil: 0.12, portrait: { x: 3.5, y: 4.5, height: 1.45 }, landscape: { x: 9.6, y: -0.8, height: 1.5 }, drift: { reach: 0.06, seconds: 9.4 } },
 
   // One large thing, cut by the edge of the screen, and small ones that obey its size: a man is as tall on her mud as in the boat.
   hull: { texture: "hull", veil: 0.24, isMirrored: true, portrait: { x: -2.3, y: -9.25, height: 5.75 }, landscape: { x: -8.05, y: -5.3, height: 5.2 }, hasOwnWater: true, waterline: 0.235, isNear: true },
-  buoy: { texture: "buoy", veil: 0.1, portrait: { x: 2.6, y: -7.35, height: 2.4 }, landscape: { x: 6.15, y: -3, height: 2.3 }, hasOwnWater: true, isNear: true, drift: { reach: 0.05, seconds: 9 } },
+  buoy: { texture: "buoy", veil: 0.1, portrait: { x: 2.85, y: -7.75, height: 2.4 }, landscape: { x: 6.15, y: -3, height: 2.3 }, hasOwnWater: true, isNear: true, drift: { reach: 0.05, seconds: 9 } },
   raft: { texture: "raft", veil: 0.08, portrait: { x: -2.9, y: -9, height: 1.8 }, landscape: { x: -7.3, y: -5.75, height: 1.7 }, hasOwnWater: true, isNear: true, drift: { reach: 0.07, seconds: 13.6 } },
   loading: { texture: "loading", veil: 0.08, portrait: { x: 3.1, y: -8.5, height: 1.15 }, landscape: { x: 9.4, y: -3.7, height: 1.15 }, isNear: true, drift: { reach: 0.03, seconds: 12 } },
 }; // prettier-ignore
