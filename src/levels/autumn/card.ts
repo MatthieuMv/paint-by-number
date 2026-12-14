@@ -24,5 +24,5 @@ export const autumnCard: PaintingCard = {
   },
   folder: "/paintings/autumn",
   aspect: 920 / 1125,
-  background: "#10142a",
+  background: "#17110d",
 };
