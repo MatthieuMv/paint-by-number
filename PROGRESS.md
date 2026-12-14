@@ -59,6 +59,15 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - The Kiss belongs to the movement "Post-Impressionism and Symbolism", renamed for it as in `PAINT_ROADMAP.md`.
 - The scene of The Kiss performs the kiss: his golden tree and hers grow from both sides, and touch only when the painting is finished. The light moves, not the things, and gold is laid leaf by leaf. Nothing moves on the finished canvas: `glow` draws waves on large bright surfaces.
 - The gold background of The Kiss is cut into large calm patches drawn by a rule: the real one is only specks, with no shape to follow.
+- Autumn: a giant puts himself together out of fruits cut from two other heads by Arcimboldo, at the places the painter gave them (`harvest.ts`). He is only a heap until the cheeks and the nose arrive together, and opens his eyes at the end: the signature idea stays hidden after two colors, on purpose. While he sleeps nothing breathes or moves. His half-closed eyes were kept as they are.
+- The photograph of *Autumn* has the reflection of a room on its varnish. `tools/pipeline/veil.py` removes it.
+- The Fighting Temeraire: every color makes the evening later, and the mist lets go of a ship that was already there (`evening.ts`). Sky, water, clouds, sun and far bank are one opaque plane with one shader, so the ships, cut from other pictures by Turner, all share its light.
+- The ghost at the end of The Fighting Temeraire is the ship of the painting itself, without her tug, turned into light: she leaves toward the open sea. The white ship of Turner's *Whalers*, tried first, looked cut out of paper.
+- Mona Lisa: the valley behind her is a dry drawing made of Leonardo's own sheets, with its full plan visible from the start, and each stage of the water wakes up what it passes (`water.ts`). The water is ribbons laid in the drawings, not one picture. Her face never moves.
+- The music of the Mona Lisa is a tune from a riddle by Leonardo, played with its mirror on an instrument that he designed and never built, the viola organista, computed string by string. If it tires, the brief has a plan B: a small reed organ.
+- Renaissance (Mona Lisa, to 1520) and Mannerism (Autumn, 1573) stay two movements, as in `PAINT_ROADMAP.md`: one follows the other, and their styles are far apart.
+- The Swing: the canvas sits on the swing and stays still, so the garden swings around it, 8 seconds for a round (`garden.ts`). The scene goes from closed to open: each color parts the leaves on a secret of the park. The garden rests as soon as the player zooms in.
+- The Swing is an exception to the rule of reduced motion: there the garden stops swinging too, because the body feels it like the gyroscope. The user decided that the setting stops nothing else, so this one is for the user to confirm.
 
 ## Known issues
 
@@ -70,3 +79,8 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - Girl with a Pearl Earring: the frame rate was not measured on a phone, and nobody has heard the lute yet.
 - The website of the Mauritshuis asks for non-commercial use of its photos. The files of the game come from Wikimedia Commons, which marks them as public domain (see `CREDITS.md`).
 - The Kiss: nobody has heard its sounds, and the frame rate and the glints of the gold under a tilted phone were not checked on a phone. It weighs 11.6 MB, over the budget of 10 MB, because its Adagio is played whole (3.7 MB): shortening it is a choice for the user.
+- Autumn: nobody has heard its music, one single tune that comes back about 31 times an hour, and the frame rate was not measured on a phone (about 55 small transparent pieces). The giant could frighten a young player: `PHONE.rise` in `giantPlaces.ts` hides more of him.
+- The Fighting Temeraire: nobody has heard its music (listen to the two joins of the Adagio, at about 2:01 and 3:21), and the frame rate was not measured on a phone. Its river shader fills the whole screen: look there first if the Galaxy A34 is slow.
+- The National Gallery in London claims rights on its photographs. Confirm the one of The Fighting Temeraire before a release in the United Kingdom (see `CREDITS.md`).
+- Mona Lisa: nobody has heard its music, and the frame rate was not measured on a phone. Its textures are heavy, about 145 MB, and up to seven transparent drawings over one another above the canvas of a phone. It weighs 11.4 MB, over the budget of 10.
+- The Swing: nobody has felt the rocking of the garden for long, which could make somebody sick (`LAYERS` in `garden.ts` makes it smaller), nor heard its harpsichord. The frame rate was not measured on a phone: two transparent layers fill the screen, and it has the heaviest textures of the game, about 161 MB. It weighs 12.2 MB, over the budget of 10.

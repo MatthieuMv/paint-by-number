@@ -26,7 +26,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 ## Paintings
 
-74 paintings: 2 human validated, 2 implemented, 58 todo, 9 license to verify, 3 not found.
+74 paintings: 2 human validated, 6 implemented, 54 todo, 9 license to verify, 3 not found.
 
 ### Before the Renaissance (prehistory to 1400)
 
@@ -42,7 +42,7 @@ When a painting has several versions, the best known is used. The notes say whic
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | La Naissance de Vénus | Sandro Botticelli | `license to verify` | About 1485, Uffizi, Florence (Italian rule) |
-| La Joconde | Léonard de Vinci | `todo` | |
+| La Joconde | Léonard de Vinci | `implemented` | `src/levels/mona-lisa`. 11.4 MB, over the budget of 10 |
 | La Création d'Adam | Michel-Ange | `todo` | |
 | Le Jardin des délices | Jérôme Bosch | `todo` | Triptych, very dense: use the central panel |
 
@@ -50,7 +50,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Les Quatre Saisons : Automne | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
+| Les Quatre Saisons : Automne | Giuseppe Arcimboldo | `implemented` | `src/levels/autumn`. 1573, Louvre: the only complete set. 10.5 MB, over the budget of 10 |
 | Les Quatre Saisons : Hiver | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
 | Les Quatre Saisons : Printemps | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
 | Les Quatre Saisons : Été | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
@@ -77,7 +77,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Les Hasards heureux de l'escarpolette | Jean-Honoré Fragonard | `todo` | |
+| Les Hasards heureux de l'escarpolette | Jean-Honoré Fragonard | `implemented` | `src/levels/the-swing`. 12.2 MB, over the budget of 10 |
 | Les Bulles de savon | Jean Siméon Chardin | `todo` | About 1733–34, The Metropolitan Museum of Art: the oldest known version |
 | Le Jardin chinois | François Boucher | `todo` | |
 | Bouquet de fleurs dans un verre d'eau | Anne Vallayer-Coster | `not found` | |
@@ -104,7 +104,7 @@ When a painting has several versions, the best known is used. The notes say whic
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Le Désespéré | Gustave Courbet | `todo` | |
-| Le Dernier Voyage du Téméraire | J.M.W. Turner | `todo` | |
+| Le Dernier Voyage du Téméraire | J.M.W. Turner | `implemented` | `src/levels/fighting-temeraire`. 10.2 MB, over the budget of 10 |
 | La Liberté guidant le peuple | Eugène Delacroix | `todo` | |
 | Ophélie | John Everett Millais | `todo` | 1851–52, Pre-Raphaelite, a late branch of Romanticism |
 

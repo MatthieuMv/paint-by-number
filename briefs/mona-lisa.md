@@ -126,3 +126,44 @@ The riddle: Charles Nicholl, *Leonardo da Vinci: The Flights of the Mind* ([chap
 - **Too little to see on a phone.** Test elements 1, 2, 5 and 24 first, at 390 x 844. If the lower strip is too thin, hang near plants (3, 13, 20) higher on both edges of the beam, never in front of the canvas.
 - **Terracotta too strong beside her dark greens.** Lower its saturation by a quarter before touching anything else; the paper of the canvas must stay the brightest large area.
 - **Sustained strings that sound like a synthesizer.** Plan B: the same verses on a small reed organ (a regal, low-passed at 2 kHz), with the viola organista only under the finale. Not on a plucked string: the lute of *Girl with a Pearl Earring* is too near.
+
+## What was built, and where it differs
+
+- **Distance:** the blue range is the chalk of RCIN 912410, not paint from the *Virgin and Child with Saint Anne*. Everything around her is now a drawing, and no copy of a second portrait by him is near hers.
+- **Pictures:** each piece is one file with the strokes above (gray: darker is red chalk, lighter is white chalk) and the glaze below. The game shows the dry drawing first, then lets the color flow over it from the side of the water. A dry hill is made of the same paper as the sky.
+- **Water:** not one big picture per layout, but ribbons of triangles laid in the drawings (`places.ts`, `water.ts`). They follow the land on every screen, weigh nothing, and the empty bed is visible from the start: the player sees where the water will come.
+- **No horse:** RCIN 912310 and 912317 show only parts of horses. One cat of RCIN 912363 took its place. It sits on top of the canvas and looks at the birds in their cage.
+- **Wheel:** the water comes over it on a wooden channel and falls on its boards. Under a phone canvas the top of the wheel is the part that can be seen.
+- **Left out:** the star-of-Bethlehem (the scan is too faint), the storm (this side of the sheet is empty on the scan), the map, the road and its walkers, the rope, and since the first review the sleeping cat, which looked like a stone. Twenty-three elements remain, as many as the larger palette has colors.
+- **The end of a drawing:** near drawings stop in loose strokes of hatching, like an unfinished sheet (`looseStrokes` in `drawing.ts`). Far ones melt in the air. Beside a canvas the range, the hills and the meadow go on past the edge of the view, also when the camera steps back. They are second copies of the same pictures, mirrored.
+- **Water as a glaze:** a transparent wash over chalk and paper, thick under the bank that throws its shade, paler with distance. Rivers and falls carry three strands that pass over and under each other, lakes have flat lines (`water.ts`).
+- **Under a phone canvas** the valley river leaves on the left, before the wheels: only the last water touches them.
+
+## Elements as built
+
+In `src/levels/mona-lisa/elements.ts`, in order: range, *spring*, crag, *high lake* (on a phone with its meadow), valley, mountains, layered rock, oak, *fall* (beside a canvas with the meadow under the rock), willows, writing, *lake behind her*, *valley river*, marsh marigolds, *broad water*, bridge, boat, *canal*, bramble, cat, cage with its birds, sedge, *water on the wheel*. In italics: the water goes further. Finale: the wheels turn, and the birds leave for the mountains.
+
+## Checklist of `ART_DIRECTION.md`
+
+- **Recognizable without its title:** she is on the canvas, and the red chalk, the mirror writing and the wooden wheels say Leonardo. Judged on pictures by the builder only.
+- **Signature idea clear after two finished colors:** yes on a phone and on a standing tablet (blue range, a stream, the first water of the lake). On a phone lying down the water is hardly seen before the fall, at about the fifth color.
+- **Unlike the other paintings:** yes. The only landscape drawn on colored paper, the only one that starts with its full plan visible and dry.
+- **Phone and wide, standing and lying:** seen in pictures on the four screens. A standing tablet keeps plain red paper on both sides of the canvas, between the land above and the land below. Bramble and oak hang from the screen edge on a phone, and their cut stems are outside the view there.
+- **Numbers easy to read:** the check gives 11.8 pixels in Cosy and 11.0 in Detailed at the closest zoom. Some face regions are very small.
+- **Colorblind mode, large numbers, reduced motion:** seen in pictures on a phone. Reduced motion only stops the lean of the camera: the water, the wheels and the birds keep their slow movement.
+- **Frame rate on a mid-range phone:** not measured. About 145 MB of textures, and on a phone up to seven transparent drawings lie over one another in the upper strip. To profile on the Galaxy A34.
+- **Sounds a hundred times without fatigue:** not heard by anyone. Measured: level, peaks, highs, loops, pitch of the strings.
+- **Texts in French and English:** present and checked by the tool; they were written with the canvas.
+- **Sources and licenses:** every sheet is in `CREDITS.md` with its number.
+- **Play tested to the end:** only by the automatic pictures, never by hand.
+
+## State and next step
+
+Complete and playable: canvas, scenery, water, machine, birds, finale, title colors, music, stream, three chimes, credits, catalog entry ("Renaissance", first movement on the wall). `bun run build` and `bun run test` pass.
+
+- **Weight:** 11.5 MB with 4.7 MB of sound, above the goal of 10. The canvas files alone are 5 MB. Rendering the music at 56k would save 0.6 MB (`build_riddle_audio.py`, `finish_music`).
+- **Textures:** about 145 MB on the graphics card (200 before the first review). Each picture is as wide as a phone of 1080 or a screen of 2560 pixels needs, a third more near the canvas.
+- **Music:** plan A, the viola organista, computed string by string (`viola_organista.py`, with its loop in `rub_strings.ts`). Compared by measure with recordings of bowed strings: the fall of the harmonics is near, the sound is a little darker above 4 kHz, without vibrato. Since the first review the wheels are rougher and less even, one hand on the crank sways every string, and in the finale voices rest and come back (loudness range 10.8 LU, 3.2 before). Nobody has heard it. If it tires or sounds like an organ, take plan B.
+- **To look at on a real phone:** frame rate in the last third, when every drawing is there, and the thin lines in the water at 120 Hz.
+- **To build again:** `python -m scenes.mona_lisa` in `tools/pipeline` (about 3 minutes), `python build_riddle_audio.py` (about 20 minutes on a busy machine). Sources: `leonardo-*.jpg` in `tools/pipeline/source`, addresses in `CREDITS.md`.
+- **If there is time for more:** a door that opens on the cage (the birds now leave through its bars), and oxen on the ferry.

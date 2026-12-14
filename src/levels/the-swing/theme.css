@@ -1,0 +1,13 @@
+/* Shade under the trees behind the words, old gold of a frame, and the pink of the dress for the one main button. */
+[data-painting="the-swing"] {
+  --gold: #e9c987;
+  --shade: 18 34 28;
+  --depth: 10 20 17;
+  --heading: #fbf0dc;
+  --heading-quiet: rgb(251 240 220 / 0.9);
+  --heading-shadow: 0 1px 3px rgb(8 18 14 / 0.7), 0 2px 26px rgb(8 18 14 / 0.8);
+  --title-veil: radial-gradient(105% 34% at 50% 11%, rgb(10 22 18 / 0.82), rgb(10 22 18 / 0.5) 45%, transparent), linear-gradient(to top, rgb(8 18 14 / 0.82), transparent 34%);
+  --button: #e39a8a;
+  --button-text: #3a1512;
+  --button-shadow: 0 10px 30px rgb(120 48 40 / 0.35), inset 0 2px 0 rgb(255 255 255 / 0.4), inset 0 -3px 0 rgb(140 62 52 / 0.35);
+}

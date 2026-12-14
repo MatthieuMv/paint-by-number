@@ -62,7 +62,7 @@ Phone places as `x, y, height`, y is the foot of the thing. Nothing crosses the 
 
 Draw order follows depth. Where a ship and the forest of masts meet, the mist of each depth keeps them apart.
 
-**The finished painting:** the sun touches the water and spreads along the horizon. Then, far behind the canvas, a pale three-master made of nothing but light crosses the river from left to right: the Temeraire herself, cut out of the painting without her tug. On the canvas she is towed to her end; here she leaves the other way, toward the open sea, alone and without smoke. She takes 40 seconds and thins out in the sun. Eight bells ring once: on a ship, the end of the watch.
+**The finished painting:** the sun touches the water and spreads along the horizon. Then the mist takes the other ships back, and behind the canvas a pale three-master made of nothing but light moves down the river from left to right: the Temeraire herself, cut out of the painting without her tug. On the canvas she is towed to her end; here she leaves the other way, toward the open sea, alone and without smoke. She takes 44 seconds and thins out in the sun. Eight bells ring once: on a ship, the end of the watch.
 
 **What moves, and how:** drift. Everything that floats moves sideways by 0.03 to 0.08, in 9 to 14 seconds, each in its own time, and turns by less than half a degree. Mist slides from right to left, 0.1 unit per second. Smoke leans with it. Still: canvas, piles, hull, bank, mud.
 
@@ -76,7 +76,7 @@ One family: what Mendelssohn brought back from his journey to Britain in 1829. H
 - **Dynamics:** an hour with headphones needs an even level. Bring the loud passages down before `loudnorm` (slow compressor: threshold about 6 dB above the median, ratio 3, attack 400 ms, release 3 s), low-pass at 6 kHz.
 - **Measured on the Adagio** (5 s windows, against the median of -28 dB): calm song almost everywhere, but three march passages rise by 10 to 13 dB, at 2:25-3:05, 4:00-4:25 and 6:22-7:05. They are too dramatic here. Keep 0:00-2:22, 4:27-6:20 and 7:07-9:32, joined in the quiet moments with crossfades of 3 s: about 6:35 of music. Compare the pitch on both sides of each join (chroma of 2 s before and after): if two keys clash, keep the first and the last part only.
 - **Ambience:** tide against wood. Low-passed noise under 500 Hz in slow unequal swells of 5 to 11 s, with rare soft drops on the piles (a 300 to 600 Hz blip, falling, at most 4 per minute, never at regular moments). No gulls, no creaking rope, no horn: anything recognizable gets tiring. It must not resemble the surf of The Great Wave: no breaking, no foam, no long silence.
-- **Chimes:** all made of one bronze bell, muffled, as if heard through fog (partials 0.5, 1, 1.2, 1.5, 2, low-passed at 1.8 kHz), tuned to A. *Color finished:* two strokes, A3 and E4, over a breath of steam. *Awakening:* the breath of steam alone, 1.6 s. *Painting finished:* eight bells, in four pairs, 7 s, with a soft A major chord of strings under the last pair.
+- **Chimes:** all made of one bronze bell, muffled, as if heard through fog (partials 0.5, 1, 1.2, 1.5, 2, low-passed at 1.8 kHz), tuned to A. *Color finished:* two strokes, A3 and E4, over a breath of steam. *Awakening:* the breath of steam alone, 1.6 s. *Painting finished:* eight bells, in four pairs, 13 s, with a soft A major chord of strings under the last pair.
 
 **Closing line:** see the card. It is Turner's own sentence about this painting, from the draft of a letter (about 1845), and not the verses of 1839 that were planned here.
 
@@ -141,6 +141,6 @@ The order of the elements and their places are in `elements.ts` and `fleet.ts`: 
 
 ## State and next step
 
-Built and complete on the branch `night/fighting-temeraire`. Next: a person plays it on the phone, listens to it, and measures `bun run profile:android`.
+Built and complete. Next: a person plays it on the phone, listens to it, and measures `bun run profile:android`.
 
 Known limits: on a wide screen the great ship is cut by the left edge while painting, and is whole only in the last view. Weight: 10.2 MB, with 5.1 MB of sound.
