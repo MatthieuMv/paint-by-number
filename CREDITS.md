@@ -27,7 +27,7 @@ The picture of *Autumn* was photographed at Louvre-Lens by the Commons user Jack
 
 The six [Autumn concept paintings](briefs/autumn-v2/README.md) were created for the project using the built-in OpenAI image generator. The [prompts](briefs/autumn-v2/prompts.md) identify each image. These comparison studies remain outside the game.
 
-The [painted easel studies](briefs/easels/README.md) were made using the built-in OpenAI image generator with the existing pilot scenes and Autumn vineyard studies as references. The game panels are separate. The first easel designs, [earlier frames](briefs/frames/README.md) and animated swallow in [The Last Vintage](briefs/autumn-v2/vintage/README.md) are original drawings made in code. The motion study reuses the dulcimer and the garden leaf ambience.
+The [painted easel studies](briefs/easels/README.md) were made using the built-in OpenAI image generator with the existing pilot scenes and Autumn vineyard studies as references. The game panels are separate. The first easel designs, [earlier frames](briefs/frames/README.md) and animated swallow in [The Last Vintage](briefs/autumn-v2/vintage/README.md) are original drawings made in code. The motion study and playable pilot use the front-facing Old Vine compositions, the dulcimer arrangements and the garden leaf ambience. The generated images remain under review for release.
 
 The `cosy` and `detailed` folders (`regions.png`, `regions.json`, `palette.json`), `flow.png`, `thumbnail.webp` and `painting.webp` are computed from these images by `tools/pipeline/build_painting.py`.
 

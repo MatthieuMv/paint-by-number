@@ -2,7 +2,7 @@ import { withBrowser } from "../../tests/visual/gameBrowser";
 
 /** Run with Bun after editing the motion study. Replay its drawing on solid
  * primaries to measure coverage independently of the color of the artwork. */
-export async function buildMasks(directory: string, subject: "landscape" | "meadow", steps: number) {
+export async function buildMasks(directory: string, subject: "landscape" | "meadow" | "vineyard", steps: number) {
   await withBrowser(async (browser) => {
     const page = await browser.newPage();
     await page.addScriptTag({ path: `${directory}/${subject}.js` });
@@ -19,11 +19,14 @@ export async function buildMasks(directory: string, subject: "landscape" | "mead
           return image;
         };
         const studies = window as unknown as {
+          vineyard: (canvas: HTMLCanvasElement, format: string, art: HTMLImageElement, undercoat: HTMLImageElement, compiling: boolean) => (progress: number) => void;
           meadow: (canvas: HTMLCanvasElement, format: string, art: HTMLImageElement, sky: HTMLImageElement) => (progress: number) => void;
           landscape: (canvas: HTMLCanvasElement, format: string, ...images: HTMLImageElement[]) => (progress: number) => void;
         };
         const canvas = document.createElement("canvas");
-        const draw = subject === "landscape"
+        const draw = subject === "vineyard"
+          ? studies.vineyard(canvas, format, await primary("red"), await primary("lime"), true)
+          : subject === "landscape"
           ? studies.landscape(canvas, format, await primary("black"), await primary("red"), await primary("lime"))
           : studies.meadow(canvas, format, await primary("red"), await primary("black"));
         const sample = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
@@ -39,6 +42,7 @@ export async function buildMasks(directory: string, subject: "landscape" | "mead
           return sample.getImageData(0, 0, tileWidth, tileHeight);
         }
         let previous = coverage(0);
+        if (subject === "vineyard") atlas.putImageData(previous, 0, 0);
         for (let step = 1; step <= steps; step++) {
           const samples = Array.from({ length: 5 }, (_, index) => coverage(step - 1 + (index + 1) / 6).data);
           const current = coverage(step);

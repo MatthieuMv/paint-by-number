@@ -6,7 +6,7 @@ import { scaleAtDepth } from "./placement";
 const DEPTH = 1.2;
 const OVERSCAN = 2.4;
 
-/** The two study paintings share a 5 × 5 atlas layout and panel shadow.
+/** The study paintings share a 5 × 5 atlas layout and panel shadow.
  * The shader and the flight destinations use the same three vertical bands. */
 export const PAINTED_BACKDROP = `
   uniform sampler2D steps;
@@ -50,6 +50,7 @@ export function paintedBackdrop(
   stepsPhone: Texture,
   fragmentShader: string,
   layers: Record<string, { value: unknown }>,
+  depth = DEPTH,
 ) {
   // Avoid blending neighbouring steps when the camera pulls back.
   for (const atlas of [stepsPhone, stepsWide]) {
@@ -78,9 +79,9 @@ export function paintedBackdrop(
   const mesh = new Mesh(new PlaneGeometry(OVERSCAN, OVERSCAN), new ShaderMaterial({ uniforms, vertexShader, fragmentShader }));
 
   function layout(home: HomeView, paintingHeight: number, composition: { phone: boolean; width: number; borders: number[] }) {
-    const scale = scaleAtDepth(home, DEPTH);
+    const scale = scaleAtDepth(home, depth);
     mesh.scale.set(home.width * scale, home.height * scale, 1);
-    mesh.position.set(0, home.centerY, -DEPTH);
+    mesh.position.set(0, home.centerY, -depth);
     uniforms.steps.value = composition.phone ? stepsPhone : stepsWide;
     uniforms.homeDistance.value = home.distance;
     uniforms.studyWidth.value = composition.width;

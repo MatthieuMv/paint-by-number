@@ -1,8 +1,10 @@
 # Autumn, from The Four Seasons, Giuseppe Arcimboldo, 1573
 
-[Selected motion study · The Last Vintage](autumn-v2/vintage/README.md) · [Three settings for the second pass](autumn-v2/README.md) · [Compare the canvases](autumn-v2/index.html)
+[Playable pilot · The Last Vintage](autumn-v2/vintage/README.md) · [Three settings for the second pass](autumn-v2/README.md) · [Compare the canvases](autumn-v2/index.html)
 
-## Current game
+Development and the [preview](https://test.moinvaziri.fr/tests/visual/pictures/vintage/index.html?painting=autumn) use The Last Vintage with the front-facing vine easel. The game keeps both original region maps.
+
+## Standard release
 
 **In one sentence:** a giant puts himself together out of the harvest, one fruit at a time, around the painting he is holding, and opens his eyes when it is finished.
 

@@ -1,9 +1,9 @@
 const names = [
-  "The shadowed loggia", "The old vine", "A leaf unfurls", "A fork in the vine",
-  "The stone sill", "An opening to the sky", "Woven willow", "Grape leaves",
+  "The old vine easel", "The climbing vine", "A leaf unfurls", "A fork in the vine",
+  "The stone sill", "An opening to the sky", "The harvest ledge", "Grape leaves",
   "A handful of grapes", "The far ridge", "A hanging bunch", "The eastern sill",
   "A fallen leaf", "A climbing tendril", "Russet leaves", "The mist lifts",
-  "The high grapes", "The basket fills", "The vineyard rows", "Evening clouds",
+  "The high grapes", "The harvest gathers", "The vineyard rows", "Evening clouds",
   "The copper ewer", "Spilled grapes", "The last bunch", "The passing swallow",
 ]
 const colors = {
@@ -20,19 +20,23 @@ const study = {
   async prepare(scene, format, load) {
     const [ground, painted] = await Promise.all([
       load("../vine-" + format + ".webp"),
-      load("../../easels/painted/box-" + format + ".webp"),
+      load("../../easels/painted/box-c-front-" + format + ".webp"),
     ])
     const canvas = scene.querySelector("canvas")
-    let render, showingBox
+    const scenery = document.createElement("canvas")
+    scenery.width = painted.naturalWidth
+    scenery.height = painted.naturalHeight
+    scenery.getContext("2d").drawImage(ground, 0, 0, scenery.width, scenery.height)
+    let render, showingStand
     scene.paint = position => {
-      const withBox = boxToggle.checked && scene.parentElement.dataset.mode !== "empty"
-      if (showingBox !== withBox) {
-        showingBox = withBox
-        render = vineyard(canvas, format, ground, withBox ? painted : null)
+      const withStand = standToggle.checked && scene.parentElement.dataset.mode !== "empty"
+      if (showingStand !== withStand) {
+        showingStand = withStand
+        render = vineyard(canvas, format, withStand ? painted : scenery, painted)
       }
       render(position)
     }
   },
 }
-const boxToggle = document.getElementById("easel-toggle")
-boxToggle.onchange = () => show(+step.value)
+const standToggle = document.getElementById("easel-toggle")
+standToggle.onchange = () => show(+step.value)

@@ -2,7 +2,7 @@
 
 **The first question at a review is where your eye goes.** Look at the empty setting, the numbered canvas, a half-painted canvas and the finished work. Each view needs a reason to linger. While painting, the eye should return easily to the next small patch of paper.
 
-[Motion study · The Last Vintage](briefs/autumn-v2/vintage/README.md) · [Play the sequence](briefs/autumn-v2/vintage/index.html) · [Three settings for Autumn](briefs/autumn-v2/README.md)
+[Playable pilot · The Last Vintage](briefs/autumn-v2/vintage/README.md) · [Play the sequence](briefs/autumn-v2/vintage/index.html) · [Three settings for Autumn](briefs/autumn-v2/README.md)
 
 [Three easels for each painting](briefs/easels/README.md) · [Compare A, B and C](briefs/easels/choose.html) · [See A and the first draft](briefs/easels/index.html)
 
@@ -24,7 +24,7 @@ This is the working direction for the next round of concepts. [Art direction](AR
 
 ## What holds the picture
 
-[Selected easels on both screens](briefs/easels/selected.jpg) · Vermeer A, the oak stand · Leonardo B, the screw lift · Klimt A, the hanging meadow. The [Autumn easel](briefs/easels/choose.html#box) remains open.
+[Selected easels on both screens](briefs/easels/selected.jpg) · Vermeer A, the oak stand · Leonardo B, the screw lift · Klimt A, the hanging meadow · [Arcimboldo C, the old vine](briefs/easels/choose.html#box-c).
 
 Give the player a place to work before the first color. Imagine pressing the brush against a corner of the paper. Show what takes that pressure, where the canvas rests and what carries its weight down to the table or floor, or up into the branches. Give the easel one detail a painter could use, such as a sliding clamp or a wet brush on the ledge. Keep the panel steady and leave its entire surface open.
 
@@ -53,7 +53,7 @@ These are proposals to explore. The order lets the first three studies test diff
 | Girl with a Pearl Earring | **The Room of Light**. A window high on the left shares the light on her face. Repeat one pane on the glazed jug and let its edges dissolve on the plaster. | Plucked lute and room air. Reserve the high harmonics for one discovery. |
 | Mona Lisa | A stone loggia opens to a winding river. Lose the edges of successive ridges in blue air until the view seems to continue behind her shoulders. Keep her face still. | Let the mirrored melody answer from farther away. Leave the mechanical clicks out of the loggia study. |
 | The Kiss | A mosaic meadow hangs in teal darkness. Threads and wisteria fall below the lovers as olive boughs grow above. Echo the final crescent in a hanging chain. | Let the glass voices meet as the crescent forms. Preserve the long Brahms movement while painting. |
-| Autumn | A knotted vine climbs past the open paint box. The hills open up behind the harvest basket. Save the copper ewer, the last grapes and a passing swallow for the close. | A leaf stirs under the dulcimer. The dance begins as the swallow crosses. |
+| Autumn | Two lengths of vine lashed together hold the panel above the stone sill. The hills open up behind the harvest basket. Save the copper ewer, the last grapes and a passing swallow for the close. | A leaf stirs under the dulcimer. The dance begins as the swallow crosses. |
 | The Swing | An oval of pale atmosphere opens through cool foliage. A pink slipper crosses that opening. The ropes and seat anchor the view. | Keep the harpsichord light. Let the leaves settle with the garden at close zoom and under reduced motion. |
 | The Large Blue Horses | End one arc as a hill and begin the same arc as a sleeping animal. Reveal this by the second color. Hold the strongest blue for the horses. | One long breath passes through several slopes. Keep the quartet free of that pulse. |
 | The Fighting Temeraire | Consolidate the fleet into mist and silhouettes around a clear path of reflected light. Preserve the solitary ship’s departure. | Leave space under the eight bells for the quiet beginning of the orchestra. |

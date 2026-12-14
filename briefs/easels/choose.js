@@ -25,7 +25,7 @@ const paintings = {
 }
 
 const key = "allegory.easel-studies"
-const selections = { studio: "A", tripod: "B", suspended: "A" }
+const selections = { studio: "A", tripod: "B", suspended: "A", box: "C" }
 const favorites = { ...selections }
 try {
   const saved = JSON.parse(localStorage.getItem(key))

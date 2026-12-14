@@ -1,24 +1,28 @@
 # Autumn · The Last Vintage
 
-[Play the motion study](index.html) · [Four moments](study.jpg) · [Compare the easels](../../easels/index.html) · [Three original settings](../index.html)
+[Play Autumn](https://test.moinvaziri.fr/tests/visual/pictures/vintage/index.html?painting=autumn) · [Watch the motion study](index.html) · [Four moments](study.jpg) · [Compare the easels](../../easels/choose.html#box-c) · [Three original settings](../index.html)
 
-The user chose C. A vine opens a view of the hillside where the fruit grew. An open paint box supports the work on the near edge of the stone sill. The raised lid braces the panel. Two brushes rest on the lip and the catch picks up the copper of the ewer. Switch **Box easel** off to see the original vineyard study.
+The player works at a stone table overlooking the vineyard. Two lengths of raw vine meet above the portrait, lashed together with twine. Both feet stand at the same depth behind the straight table edge. The shelf holds the panel from the opening through the final pullback.
 
-Choose **Sound** and **Play** to follow a whole cut. Step forward with the right arrow. **Controls** marks the buttons and palette. **Scene only** shows where the setting continues behind the panel. **Finished** holds the portrait in place as the garden grows.
+In the playable preview, select a pot and use **»** to finish its color. The preview keeps separate saves. Development and the `vintage-study` build use the [playable scene](../../../src/levels/autumn/lastVintage.ts). The standard release keeps the harvest giant pending play review, art clearance and phone measurements.
+
+In the study, choose **Sound** and **Play** to follow a whole cut. Step forward with the right arrow. **Controls** marks the buttons and palette. Switch **Vine easel** off to see the earlier vineyard. **Scene only** shows where the setting continues behind the panel. **Finished** holds the portrait in place as the garden grows.
 
 | Moment | Cosy | Detailed | Look for |
 | --- | ---: | ---: | --- |
-| Opening | 0/18 | 0/23 | The open box stands on the near stone against the dark wall. |
+| Opening | 0/18 | 0/23 | The knot, shelf, feet and their shadows on the stone. |
 | First leaf | 2/18 | 2/23 | The vine twists up from the left. A leaf opens and Cosy adds a fork. |
-| Quarter | 5/18 | 6/23 | A view opens above the sill and the first wickerwork appears. |
-| Three fifths | 11/18 | 14/23 | Russet leaves cross the upper edge. Keep space for the hills, jug and fruit still to come. |
-| Just before the end | 17/18 | 22/23 | Grapes spill onto the ledge. The last bunch hangs from the vine. |
-| Finish | 18/18 | 23/23 | A swallow sweeps across the warm sky and settles into the painting. |
+| Quarter | 5/18 | 6/23 | A sliver of sky above the hills. The first wickerwork appears in the wide view. |
+| Three fifths | 11/18 | 14/23 | A russet leaf touches the twine. The ewer and loose grapes are still to come. |
+| Just before the end | 17/18 | 22/23 | Grapes spill between the feet. The last bunch hangs from the vine. |
+| Finish | 18/18 | 23/23 | A swallow sweeps across the warm sky. |
 
 ## Drawing and sound
 
-The [sequence](study.js) groups 23 arrivals by completed color. The [drawing](vineyard.js) follows the vine, leaves and sill on each canvas. The upright view concentrates the distant hills above the panel and the basket and ewer below. In the wide view the landscape continues behind the larger objects before they appear. The bird flies in opposite directions in the two layouts to meet its place in each painting. Reduced motion goes straight to the settled image.
+The [sequence](study.js) groups 23 arrivals by completed color. The [drawing](vineyard.js) follows the vine, leaves and sill on each canvas. The upright view brings the knot and the landscape above the panel closer. The wide view opens out to the basket and copper ewer. The bird flies in opposite directions in the two layouts. Reduced motion goes straight to the settled image.
 
-The study keeps the existing dulcimer arrangement of *Innsbruck, ich muss dich lassen*. With the first leaf, quiet rustling replaces the old cellar ambience. The dance begins as the swallow crosses. The bird has no sound effect.
+After editing the strokes in `vineyard.js`, run `bun tools/review/vineyardMasks.ts` at the repository root. This records the opening and every color in the two PNGs used by the game. Keep the [reward positions](../../../src/levels/autumn/vintageLayout.ts) and [painted details](../../../src/levels/autumn/vintageShader.ts) aligned with the study.
 
-The 41 numbered panels are game captures in palette order. The completed panel is the existing [portrait](../../../public/paintings/autumn/thumbnail.webp). The new [phone](../../easels/painted/box-phone.webp) and [wide](../../easels/painted/box-wide.webp) compositions include the box in the still life. **Scene only** uses the original [phone](../vine-phone.webp) and [wide](../vine-wide.webp) paintings from concept C. See the [credits](../../../CREDITS.md) for sources. The scene and easel are under review outside the game. The playable level still uses the harvest giant.
+The pilot keeps the existing dulcimer arrangement of *Innsbruck, ich muss dich lassen*. With the first leaf, quiet rustling replaces the old cellar ambience. The dance begins as the swallow crosses. The bird has no sound effect.
+
+The 41 numbered panels are game captures in palette order. The completed panel is the existing [portrait](../../../public/paintings/autumn/thumbnail.webp). The [phone](../../easels/painted/box-c-front-phone.webp) and [wide](../../easels/painted/box-c-front-wide.webp) compositions include the revised easel in the still life. **Scene only** uses the original [phone](../vine-phone.webp) and [wide](../vine-wide.webp) paintings from concept C. See the [credits](../../../CREDITS.md) for sources.
