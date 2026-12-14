@@ -9,6 +9,7 @@ Source and license of every asset in the game.
 | Vincent van Gogh, *The Starry Night* (June 1889) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_Starry_Night.jpg) | Public domain (the artist died in 1890) |
 | Katsushika Hokusai, *Under the Wave off Kanagawa*, known as *The Great Wave* (about 1830–32) | [The Metropolitan Museum of Art, JP1847](https://www.metmuseum.org/art/collection/search/45434), through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg) | Public domain (the artist died in 1849), open access |
 | Johannes Vermeer, *Girl with a Pearl Earring* (about 1665) | Mauritshuis, The Hague, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg) (`1665_Girl_with_a_Pearl_Earring.jpg`) | Public domain (the artist died in 1675) |
+| Paul Klee, *Red Balloon* (*Roter Ballon*, 1922, 179) | Solomon R. Guggenheim Museum, New York, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paul_Klee,_1922,_Red_Balloon,_oil_on_chalk-primed_gauze,_mounted_on_board,_31.7_x_31.1_cm,_Solomon_R._Guggenheim_Museum.jpg) (`Paul_Klee,_1922,_Red_Balloon,_oil_on_chalk-primed_gauze,_mounted_on_board,_31.7_x_31.1_cm,_Solomon_R._Guggenheim_Museum.jpg`, in its 3840-pixel version, `3840px-Paul_Klee,_1922,_Red_Balloon,_oil_on_chalk-primed_gauze,_mounted_on_board,_31.7_x_31.1_cm,_Solomon_R._Guggenheim_Museum.jpg`) | Public domain in Europe (the artist died in 1940), and in the United States according to the notice of Commons |
 
 The icon of the game is made from *Girl with a Pearl Earring* by `tools/pipeline/build_icon.py`.
 
@@ -17,6 +18,8 @@ The website of the Mauritshuis asks for non-commercial use of the photos that it
 The `cosy` and `detailed` folders (`regions.png`, `regions.json`, `palette.json`), `flow.png`, `thumbnail.webp` and `painting.webp` are computed from these images by `tools/pipeline/build_painting.py`.
 
 The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain). The one of *Girl with a Pearl Earring* is from Marcel Proust's letter to Jean-Louis Vaudoyer, May 1921 (the author died in 1922, public domain), as transcribed in the [catalog of the sale of the letter](https://www.aguttes.com/en/lot/102888/12607518-proust-marcel-1871-1922-lettre-autographe-signee-adressee-a).
+
+The one of *Red Balloon* opens Paul Klee's *Pädagogisches Skizzenbuch* (Bauhaus book no. 2, Munich, 1925, page 6; public domain in Europe): "Eine aktive Linie, die sich frei ergeht, ein Spaziergang um seiner selbst willen, ohne Ziel." Read on a [scan of the first edition](https://luc.devroye.org/Bauhaus/PaulKlee-PaedagogischesSkizzenbuch-195.pdf), our own translations.
 
 ## Scenery
 
@@ -30,6 +33,8 @@ Around The Great Wave, the sky, the water, the floor, the rail, the roof, the cl
 | Waitress, resting ladies, curtain, sign | *Yoshida on the Tōkaidō* | DP141007 |
 | Mount Fuji, shore, rowing boat, waves at the balcony | *Tago Bay near Ejiri on the Tōkaidō* | DP141037 |
 | Cargo ship | *At Sea off Kazusa* | DP141056 |
+
+Around *Red Balloon*, everything is original: the sheet of gauze, the line, its figures and their colors are made by code in `src/levels/red-balloon/` and `tools/pipeline/scenes/red_balloon.py`. Nothing is cut out of a picture by Klee. *The Tightrope Walker* (1923) and *Twittering Machine* (1922) were looked at for the line, the smudges and the sprayed ink, and the bird on its crank is a nod to the second one, not a copy.
 
 Around *Girl with a Pearl Earring*, the dark room, its light, the shutters, the pearls, the letter, the glass ball, the beam of light, the dust, the mill, the sails of the boat, the lid and the handle of the pitcher, and the swifts are original, made by code in `src/levels/girl-with-a-pearl-earring/` and `tools/pipeline/scenes/girl_with_a_pearl_earring.py`. Everything else is cut out of five other paintings by Johannes Vermeer by the same script:
 
@@ -70,9 +75,16 @@ Musopen asks to be credited and that its recordings are not sold on their own.
 
 The notes of the three tunes were read from the editions on [flutetunes.com](https://www.flutetunes.com/tunes.php?id=4873). The arrangement and the sound are ours: nothing else of these editions is in the game.
 
+### Red Balloon
+
+| Track | Source | License |
+| --- | --- | --- |
+| Johann Sebastian Bach, two-part *Invention No. 8* (BWV 779), for wooden bars, title and finished painting | Notes typed by Allen Garvin from the edition of the Bach-Gesellschaft, [Mutopia](https://www.mutopiaproject.org/ftp/BachJS/BWV779/bach-invention-08/), rendered by `tools/pipeline/build_bars_audio.py` | Public-domain score, notes given to the public domain, original rendering |
+| *Inventions No. 14, 11, 5 and 2* (BWV 785, 782, 776, 773), for wooden bars, while painting | The same, [Mutopia](https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS) | The same |
+
 ## Sounds
 
-Every sound effect, the night ambience (wind), the surf and the quiet room are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py` and `build_lute_audio.py`. No samples are used.
+Every sound effect, the night ambience (wind), the surf and the quiet room are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py`, `build_lute_audio.py` and `build_bars_audio.py`. No samples are used.
 
 ## Fonts
 
