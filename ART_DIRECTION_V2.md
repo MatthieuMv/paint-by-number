@@ -12,15 +12,15 @@
 
 [Playable pilot · The Loggia of Two Horizons](briefs/mona-lisa-v2/loggia/README.md) · [Play the selected motion study](briefs/mona-lisa-v2/loggia/index.html)
 
-[Human validated · The Room of Light](briefs/vermeer-v2/light/README.md) · [Open the stages locally](briefs/vermeer-v2/light/index.html) · [Three original concepts](briefs/vermeer-v2/README.md)
+[Earlier approval · The Room of Light](briefs/vermeer-v2/light/README.md) · [Open the stages locally](briefs/vermeer-v2/light/index.html) · [Three original concepts](briefs/vermeer-v2/README.md)
 
-This is the working direction for the next round of concepts. [Art direction](ART_DIRECTION.md) still describes the production brief and play checks. The current levels remain the references until a replacement earns its place.
+[One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) is the required method. The Cypress and the Wind is human reviewed. The [nine other playable environments](PAINT_ROADMAP.md) need rework. Treat earlier pilots, easel selections and paired concept images as art references.
 
 ## How to compose a room
 
 1. **Start with the painter’s decisions.** Pick one relationship visible in the work, such as a cool half-tone next to a warm shadow. Make that relationship do something outside the canvas. Write down what to leave out. If a level needs a paragraph of history to explain its first gesture, simplify the gesture.
 2. **Paint the whole field.** Sketch the finished environment alone in three values. A dark mass, a middle tone and a restricted light should carry the composition at thumbnail size. Set the painting back in. Check first with the white paper, then with the finished picture. Break any line that appears to grow out of a face, a hand or a corner of the canvas.
-3. **Design the phone and the wide view together.** Put the indispensable action in the bands above and below the phone canvas. Use the sides to deepen the story on wide screens. Give each format its own positions, scale and overlaps. Leave room for controls, the palette and the final words. Keep the existing painting size and touch area.
+3. **Design the phone and the wide view together.** Put the indispensable action in the bands above and below the phone canvas. Use the sides to deepen the story on wide screens. Keep a common scale relative to the canvas. Adjust positions, overlaps and cropping continuously. Leave room for controls, the palette and the final words. Keep the existing painting size and touch area.
 4. **Choose an edge and a material.** Decide where a contour vanishes, where it stays hard and which surface earns the sharpest touch. One little white mark on a pot can say more about a window than another window. Keep large gestures readable at arm’s length.
 5. **Leave space for time.** Use one dominant rhythm. Let a player see the result of a missed entrance when they next zoom out. Keep the camera under the player’s control and the picture steady during work. Test movement both close up and with the whole painting visible.
 
@@ -30,7 +30,7 @@ This is the working direction for the next round of concepts. [Art direction](AR
 
 Give the player a place to work before the first color. Imagine pressing the brush against a corner of the paper. Show what takes that pressure, where the canvas rests and what carries its weight down to the table or floor, or up into the branches. Give the easel one detail a painter could use, such as a sliding clamp or a wet brush on the ledge. Keep the panel steady and leave its entire surface open.
 
-[Compare the easels](briefs/easels/choose.html) on both screens. Paint the support in the same pass as the room. Carry its shadow across the surface it stands on. Let a nearby object overlap one edge and soften the contours that turn away from the light. Check the smallest numbers and the last objects to arrive. In play, the parts of the room carrying the easel need to be there at the opening.
+[Compare the easels](briefs/easels/choose.html) on both screens. Design the support with the room and export it as a shared, independent element. Carry its shadow across the surface it stands on. Let a nearby object overlap one edge and soften the contours that turn away from the light. Check the smallest numbers and the last objects to arrive. In play, the parts of the room carrying the easel need to be there at the opening.
 
 ## A score for the player's progress
 
@@ -66,7 +66,7 @@ These are proposals to explore. The order lets the first three studies test diff
 ## From study to game
 
 - **Choose the concept.** Compare two or three distinct paintings of the setting with the same canvas. Name the strongest image, the weakest moment and one thing to remove. A concept choice and human validation of a playable level are separate decisions.
-- **Prepare the selected study.** Paint the four stages for both layouts. Specify support, depth, occlusion, lighting, entrances, motion and sound in the level brief. Resolve the first two rewards and the last transition before building. Keep concept images outside the app. Document production sources and rights in [Credits](CREDITS.md).
+- **Prepare the selected study.** Render the stages from one set of elements at all widths. Specify support, depth, occlusion, lighting, entrances, motion and sound in the level brief. Resolve the first two rewards and the last transition before building. Keep concept images outside the app. Document production sources and rights in [Credits](CREDITS.md).
 - **Build one pilot at a time.** Make independent layers for moving elements. Check saved progress and nonsequential color choices. Respect the current region IDs while testing scenery. Treat any recut as a separate save-compatibility decision. Update both languages if the setting changes the story.
 - **Review in play.** Compare the old and new versions at the same progress, including a busy unfinished passage. Check phone, sideways phone, tablet and wide, both cuts, Large numbers, colorblind contrast and reduced motion. Test a quick run of colors, the quote, re-entry and a full audio loop. Measure frame rate during reveals on the Galaxy A34 against [the project budget](PLAN.md#performance-budget).
 - **Review the collection.** Lay out ten openings together, then ten endings. Listen to transitions between adjacent gallery entries. If two paintings share the same reveal, rhythm or silhouette, keep it where it means more. Keep the approved versions as references for comparison.

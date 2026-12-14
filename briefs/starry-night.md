@@ -1,29 +1,30 @@
-# The Starry Night, Vincent van Gogh, 1889
+# The Starry Night · The Cypress and the Wind
 
-[Selected concept · The Cypress and the Wind](two-skies/index.html#night-d) · [Compare three new blue skies](two-skies/index.html#night-blue) · [Earlier studies](two-skies/index.html#night-early) · [Second pass notes](two-skies/README.md#the-starry-night)
+**Human reviewed.** The user approved the responsive scene and its proportions. This is the reference for the [shared artwork method](../ART_DIRECTION.md#one-scene-across-screen-sizes).
 
-## Validated game
+[Play in the browser](https://test.moinvaziri.fr/tests/visual/pictures/cypress/index.html?painting=starry-night) · [Resize and inspect the layers](two-skies/cypress/index.html) · [Approved study](two-skies/cypress/comparison.jpg) · [Prompts](two-skies/cypress/prompts.md) · [Original alternatives](two-skies/index.html#night-blue)
 
-**In one sentence:** alone in a field at night, you paint the sky you are standing under, and it answers.
+## At the easel
 
-**Mood and time of day:** deep night, warm and safe. Awe, not sadness.
+Alone in a field at night, you paint the sky you stand under. The lantern brings amber light to the brush, shelf and left foot. The spiral in the sky curves around a dark cypress. Keep the two yellows distinct, warm glass at hand and cool stars high above. The field begins with blue hills, the easel and a single lantern.
 
-**Light:** one lantern hanging from the easel, warm, at the level of the hands. It touches the grass and the wood. Everything else is moonlight, blue.
+The paper sets the scale. In the approved 1280 × 720 composition the sheet measures about 591 × 466 pixels. The cypress reaches 538 pixels, the chair 187 and the lantern 100. The top clamp and shelf stay attached to the sheet. All painting regions remain accessible.
 
-**Drawing language:** thick parallel strokes that follow the shape of things and turn around the lights. The whole scenery is painted by a stroke renderer, never by photographs or smooth gradients.
+## Arrange the thirteen images
 
-**Palette:** ultramarine, Prussian blue, dark green. The accent is the yellow of the stars, kept for what the player earns.
+- The sky, moon and stars share the same brush direction. Extend the wind past the frame when the camera retreats.
+- The hills and grass form one field. Plant the village, lit steeple and haystack on its ridge. The tall layout brings the ridge into the strip above the canvas. A square screen can hide part of it.
+- The cypress cuts into the left curl. Place the hat and chair beside the right foot of the stand. On a tall screen expose the feet and carry the shadows across the grass.
+- Keep the stand and lantern rigid. Irises, wheat and poppies soften the edges. Crop the outer flowers when the sides close in.
 
-**Depth layers:** sky, pale band of dawn, mountains, hills, olive trees, sleeping village, mist, wheat, cypress, meadow, easel, grass close to the eye. On a phone the sky sits above the canvas. On a wide screen it opens on both sides, with the cypress on the left and the village on the right.
+## Unfolding
 
-**What holds the painting:** a field easel, as Van Gogh used outdoors.
+[Thirty entrances](../src/levels/starry-night/elements.ts) use the same order for 18 Cosy and 30 Detailed colors. The first gestures bring irises and wheat. Alternate sky and meadow, then grow the cypress in four stages. Reserve the chair and bright steeple for the last stretch. The crescent comes just before the final moonlight. A shower of meteors accompanies the living painting.
 
-**Signature idea:** you start with an easel, a lantern and an empty field under a dark sky. Each finished color paints a piece of the world around you, patch after patch, until you stand inside the painting: dawn behind the mountains, wheat, the village, the cypress, stars, the great swirl. Things he loved and painted the same years join in: irises, olive trees, haystacks, his yellow chair with the straw hat. The moon is always last.
+Keep the Satie piano, night wind, chimes and final strings. [Credits](../CREDITS.md#the-starry-night) identify the recordings. Leave enough silence for a long painting session.
 
-**The finished painting:** the strokes drift along their own direction, the stars turn, the church lights up, and shooting stars cross the sky.
+## Implementation and review
 
-**What moves, and how:** slowly, like breathing. The sky flows, the stars turn, the grass bends, the flame flickers. The canvas stays still while the player paints.
+The [level](../src/levels/starry-night/scene.ts) uses the [same WebP layers](../public/paintings/starry-night/scene/) in the regular build and the preview. [Placement](../src/levels/starry-night/composition.ts) uses one scale and corrects for perspective at each depth. [Landscape shaders](../src/levels/starry-night/landscape.ts) carry the sky and field beyond the visible view. The camera reserves space for the actual controls.
 
-**Music and ambience:** Erik Satie, Gymnopédies (1888). Solo piano while painting, strings at the end. Night wind, nothing recognizable in it: crickets were tried and became tiring.
-
-**What to avoid:** glitter, fast twinkling, a camera that leaves the canvas to show the sky.
+Use the preview's **»** button to complete a color. Preview saves are isolated. In the regular game the existing identifier, cuts, region data and save keys are unchanged. Run [the proportion tests](../tests/unit/cypress.test.ts) and `bun run check:painting starry-night` after changes. Physical phone performance for the new environment is still unmeasured.

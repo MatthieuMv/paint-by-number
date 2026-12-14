@@ -25,7 +25,7 @@ The National Gallery claims rights on its photographs. Wikimedia Commons marks t
 
 The picture of *Autumn* was photographed at Louvre-Lens by the Commons user JackyM59 after the restoration of 2024. The reflection of the room on its varnish was removed by `tools/pipeline/veil.py`.
 
-The [responsive study of The Cypress and the Wind](briefs/two-skies/cypress/README.md) uses thirteen shared WebP layers made with the built-in OpenAI image generator. The selected wide concept supplied the reference for the objects and terrain. The game’s wide sky supplied the reference for one repainted sky. See the [prompts and exports](briefs/two-skies/cypress/prompts.md). The numbered canvases, finished painting, piano and ambience come from the game. This study remains outside the release.
+The [Starry Night level](briefs/starry-night.md) and its [responsive study](briefs/two-skies/cypress/README.md) share thirteen WebP layers made with the built-in OpenAI image generator. The selected wide concept supplied the reference for the objects and terrain. The game’s wide sky supplied the reference for one repainted sky. See the [prompts and exports](briefs/two-skies/cypress/prompts.md). The numbered canvases, finished painting, piano and ambience come from the game. The release includes only the individual scenery assets. Study captures and concept sheets stay outside the app.
 
 The nine [Two skies concepts](briefs/two-skies/README.md) were made with the built-in OpenAI image generator using [layout guides and prompts](briefs/two-skies/prompts.md). The three blue sky studies use a capture of the validated field as their reference. The First Visitor motion study uses the selected veranda art and the original koto, surf and Sakura recordings. The game supplied the original scene captures, numbered panels and finished paintings. The new studies remain outside the game pending selection and source review.
 
@@ -41,7 +41,7 @@ The one of *Red Balloon* opens Paul Klee's *Pädagogisches Skizzenbuch* (Bauhaus
 
 ## Scenery
 
-Everything around The Starry Night is original, painted by code in `tools/pipeline/scenes/starry_night.py`. The irises, the chair, the wheat and the olive trees are nods to other paintings by Van Gogh, not copies.
+The original Starry Night field and sky were painted by code in `tools/pipeline/scenes/starry_night.py`. Its [wide sky](briefs/two-skies/cypress/sky-reference.webp) served as the reference for the current sky. The historical script now writes under `tools/pipeline/source/` to protect the release artwork.
 
 Around The Great Wave, the sky, the water, the floor, the rail, the roof, the clothes-pegs and the small birds are original, drawn by code in `src/scene/modules/` and `tools/pipeline/scenes/great_wave.py`. Everything else is cut out of prints of the same series, *Thirty-six Views of Mount Fuji* (about 1830–32), by `tools/pipeline/scenes/hokusai_views.py` and `cargo_ship.py`. The prints were scanned by the Metropolitan Museum of Art and published on Wikimedia Commons under CC0:
 

@@ -1,9 +1,10 @@
-/**
- * What each color brings, in this order. Both cuts end with the same scene, and the larger palette has 30 colors.
- * Land, sky and close things take turns, so no two colors in a row feel the same.
- */
+/** Cut-independent entrances of The Cypress and the Wind, in the approved order. */
 export const ELEMENT_ORDER = [
-  "dawn", "mountains", "morningStar", "wheat", "village", "dust", "cypress", "windows", "firstStars", "irises", "hills",
-  "fireflies", "church", "swirl", "haystacks", "secondStars", "poppies", "grove", "moreWindows", "chair", "thirdStars",
-  "smoke", "foreground", "fourthStars", "smallCypress", "mist", "shootingStar", "smallSwirl", "lastStars", "moon",
-] as const; // prettier-ignore
+  "irises", "wheat", "eveningStar", "gold", "poppies", "wind", "westStar",
+  "village", "blue", "hay", "sapling", "eastWheat", "eastStar", "branches",
+  "constellation", "crown", "tip", "path", "spiral", "violets", "highStar",
+  "litWheat", "chair", "steeple", "straw", "redFlowers", "lastStar",
+  "gust", "moon", "moonlight",
+] as const;
+
+export type Reward = (typeof ELEMENT_ORDER)[number];

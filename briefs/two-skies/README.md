@@ -2,7 +2,7 @@
 
 [Compare Van Gogh](index.html#night) · [Compare Hokusai](index.html#wave) · [Original field](../starry-night.md) · [Original tea house](../great-wave.md)
 
-Both validated levels remain in the game. Compare the completed settings here, [resize The Starry Night](cypress/index.html) and [play the selected motion study for The Great Wave](visitor/index.html).
+The Cypress and the Wind is now [the human-reviewed Starry Night level](../starry-night.md). The Great Wave awaits the same process. Compare the completed settings here, [resize The Starry Night](cypress/index.html) and [play the selected motion study for The Great Wave](visitor/index.html).
 
 Select **Original** to see a finished game capture. Compare the three options in each set at the same size, first with a blank support and then with the numbered paper. Check the phone again with **Controls** on. The stars remember one favorite for each work in this browser.
 
@@ -12,7 +12,7 @@ The user asked for the intensity of the original sky on `master`. These studies 
 
 ![Three new paintings of the sky at phone and wide sizes](blue.jpg)
 
-### D · The Cypress and the Wind · Selected
+### D · The Cypress and the Wind · Human reviewed
 
 [Try the shared layers](cypress/index.html) · [Layout and timing](cypress/README.md) · [View the selected composition](index.html#night-d) · [Phone](art/night-cypress-phone.webp) · [Wide](art/night-cypress-wide.webp)
 
@@ -91,6 +91,6 @@ The broad sweep of sail makes this the quietest phone setting. The two empty fla
 
 The numbered panels are [game captures](panels/) in palette order. Van Gogh has 18 Cosy and 30 Detailed colors. Hokusai has 12 and 20. Both cuts show the start, two colors, a quarter and three fifths, rounded to the closest whole color. Finished panels use the existing thumbnails. The controls approximate the space needed by the buttons and pots. The music buttons play the existing tracks and ambience directly. They do not simulate game crossfades or chimes.
 
-Van Gogh needs 30 entrances. The Hokusai study groups 20 entrances. Verify both with [shareOut](../../src/scene/unfolding.ts). Review the first two and last three rewards in both cuts before building a pilot. Keep the player’s canvas, region IDs and validation records intact.
+Van Gogh has 30 entrances. The Hokusai study groups 20 entrances. Verify both with [shareOut](../../src/scene/unfolding.ts). Review the first two and last three rewards in both cuts before building a pilot. Keep the player’s canvas, region IDs and validation records intact.
 
 [Art prompts and layouts](prompts.md) · [Sources](../../CREDITS.md) · [Art direction](../../ART_DIRECTION_V2.md)

@@ -1,5 +1,7 @@
 # Night run
 
+> This records the original batch. For current work, use the [roadmap](PAINT_ROADMAP.md) and [shared artwork method](ART_DIRECTION.md#one-scene-across-screen-sizes). The Cypress and the Wind is the human-reviewed reference. Historical validation counts and the original pair of reference scenes below describe that earlier run.
+
 How AI agents build paintings of `PAINT_ROADMAP.md` in one night, for a human review the next afternoon.
 
 ## Goal

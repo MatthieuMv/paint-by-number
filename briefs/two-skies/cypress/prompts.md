@@ -26,10 +26,10 @@ The built-in OpenAI image generator made six source images. The [approved wide p
 
 ## Sky · sky.webp
 
-The first test used the game's [wide sky](../../../public/paintings/starry-night/scene/sky-landscape.webp). The regular marks stood out next to the newly painted cypress. This edit used that same wide texture as the reference.
+The first test used the game's [wide sky](sky-reference.webp). The regular marks stood out next to the newly painted cypress. This edit used that same wide texture as the reference.
 
 > Repaint this blue texture in the same proportions and preserve its beautiful ultramarine and cobalt palette. This is a painted blue background for a landscape. Keep the four spinning whorls. Use a much more organic freehand oil painting technique with real thick paint, jagged strokes that taper and break at their ends, and richly textured ridges. Add bold sweeping pale-blue and ivory curling brushwork within the big whirl at the left, and a long lighter streak of blue that dips and rises along the lower third. Little yellow flecks of paint. Keep it deep blue. Unbroken wind across every edge, just as in the source.
 
 ## Export
 
-The [thirteen WebP files](art/) keep one copy per element. A browser canvas separated the sprite sheets, trimmed margins and encoded WebP at quality 0.93. All views use these exports. The numbered panels come from the game.
+The [thirteen WebP files](../../../public/paintings/starry-night/scene/) keep one copy per element. A browser canvas separated the sprite sheets, trimmed margins and encoded WebP at quality 0.93. The field was packaged from its source at 2046 × 682 for the 2048-pixel texture limit. The study and playable level now share the same thirteen files. The numbered panels come from the game.

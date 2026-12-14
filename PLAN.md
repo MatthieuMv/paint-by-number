@@ -64,6 +64,10 @@ star-filled night sky, with music of the same era).
     └── pipeline/          # Python scripts that turn a painting into game data
 ```
 
+## Environment production
+
+Use [One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) for new paintings and the nine environments marked `to rework` in [the roadmap](PAINT_ROADMAP.md). The [Cypress level](briefs/starry-night.md) sets the reference. Keep one asset per element, one scale relative to the playable canvas and the same progression in every layout.
+
 ## Content pipeline (tools/pipeline)
 
 Input: a high-resolution public-domain image. Output, per painting:
