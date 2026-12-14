@@ -29,7 +29,8 @@ export async function loadRoomOfLight(tools: SceneTools): Promise<SceneBuilder> 
       return piece;
     };
     const shadow = paint({
-      source: [800, 230, 980, 380], depth: 0.4,
+      // Behind the pearls and their thread, even where the panel overlaps the oak.
+      source: [800, 230, 980, 380], depth: 1,
       paint: `
         vec2 outside = max(abs(at-.5) - .425, 0.);
         float distanceToPanel = length(outside);

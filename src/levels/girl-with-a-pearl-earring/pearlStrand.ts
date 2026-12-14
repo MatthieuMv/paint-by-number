@@ -47,14 +47,16 @@ export class PearlStrand {
         uniform float daylight;
         void main() {
           vec3 surface = normalize(vNormal);
-          float lamp = max(0.,dot(surface, normalize(vec3(-.6,.68,.45))));
+          // Soft skylight wraps around each pearl even before the room opens fully.
+          float lamp = max(0., .20 + .80 * dot(surface, normalize(vec3(-.6,.68,.45))));
           float window = max(0.,dot(surface, normalize(vec3(-.36,.51,.78))));
-          vec3 nacre = mix(vec3(.23,.18,.16), vec3(.91,.83,.68), lamp);
-          nacre += vec3(.24,.17,.1) * pow(max(0.,-surface.y), 4.);
+          vec3 nacre = mix(vec3(.44,.42,.41), vec3(.95,.91,.82), lamp);
+          nacre += vec3(.20,.13,.06) * pow(max(0.,-surface.y), 4.);
           if (vAlong > .99) nacre *= vec3(1.,.71,.32);
           float catchLight = exp(-85. * pow(abs(vAlong-gleam),2.));
-          nacre += (.31 + .28 * gleam + .76 * catchLight) * pow(window, 33.);
-          gl_FragColor = vec4(nacre * (.69 + .19 * daylight),1.);
+          nacre *= .90 + .10 * daylight;
+          nacre += (.21 + .12 * gleam + .55 * catchLight) * pow(window, 25.);
+          gl_FragColor = vec4(nacre,1.);
         }
       `,
     }), COUNT + 1);
