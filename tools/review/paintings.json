@@ -1,6 +1,104 @@
 {
   "paintings": [
     {
+      "identifier": "the-swing",
+      "title": "Les Hasards heureux de l’escarpolette",
+      "painter": "Jean-Honoré Fragonard, vers 1767",
+      "idea": "La toile est assise sur la balançoire, tout le jardin se balance autour d’elle, et chaque couleur écarte les feuilles sur ce qu’il ne fallait pas voir.",
+      "lookFirst": "Le jardin, fermé au début : des feuilles presque noires, puis un trou de ciel, puis un Cupidon dans un autre trou. Le balancement est-il agréable, ou donne-t-il mal au cœur ? À la fin, toutes les feuilles s’ouvrent en trois temps.",
+      "listenTo": "Un vrai clavecin, le seul du jeu : les préludes de François Couperin, libres, comme improvisés dans la pièce voisine. Ses aigus ont été adoucis : est-il assez doux au casque ? Le bruit des feuilles suit la balançoire.",
+      "doubts": [
+        "Sur grand écran, au titre, le bouton « Peindre » cache la moitié du siège de velours. La mise en page est commune à tous les tableaux : à vous de choisir.",
+        "« Réduire les mouvements » arrête aussi la balançoire, alors que vous vouliez que ce réglage n’arrête que l’effet du gyroscope : à garder ?",
+        "12,2 Mo, au-dessus des 10 prévus.",
+        "La photo date d’avant le nettoyage du tableau, terminé en 2021 : les couleurs sont plus sombres qu’au musée aujourd’hui."
+      ],
+      "notChecked": [
+        "Le son : mesuré, jamais écouté par personne.",
+        "La fluidité sur un vrai téléphone.",
+        "Une partie entière jouée à la main, du début à la fin.",
+        "Si le balancement donne mal au cœur pendant une longue partie."
+      ],
+      "rights": "Domaine public.",
+      "scores": {
+        "idea": 9.5,
+        "beauty": 9.5,
+        "craft": 9,
+        "difference": 10
+      },
+      "sheets": [
+        "full",
+        "story",
+        "comfort",
+        "detailed",
+        "lying-tablet"
+      ]
+    },
+    {
+      "identifier": "red-balloon",
+      "title": "Ballon rouge",
+      "painter": "Paul Klee, 1922",
+      "idea": "Une seule ligne part en promenade et dessine toute une ville autour de la toile, sans jamais lever le crayon.",
+      "lookFirst": "Le point noir du début : à chaque couleur, la ligne repart exactement de là où elle s’était arrêtée. Elle passe sous la toile et ressort de l’autre côté. Aucun rouge autour de la toile avant la toute dernière seconde.",
+      "listenTo": "Des lames de bois, calculées par le programme : les Inventions à deux voix de Bach, deux lignes qui se promènent l’une derrière l’autre. On entend aussi la pointe sur le papier pendant que la ligne se dessine. Chaque couleur terminée joue les notes suivantes du morceau.",
+      "doubts": [
+        "À écouter d’abord sur le haut-parleur du téléphone : les lames ont été renforcées. Une lame grave sonne-t-elle comme deux notes ?",
+        "10,7 Mo, un peu au-dessus des 10 prévus.",
+        "Aux États-Unis, la situation du tableau (1922) repose sur la notice de Wikimedia Commons."
+      ],
+      "notChecked": [
+        "Le son : mesuré, jamais écouté par personne.",
+        "La fluidité sur un vrai téléphone.",
+        "Une partie entière jouée à la main, du début à la fin."
+      ],
+      "rights": "Domaine public en Europe : Klee est mort en 1940.",
+      "scores": {
+        "idea": 9.5,
+        "beauty": 9,
+        "craft": 9,
+        "difference": 10
+      },
+      "sheets": [
+        "full",
+        "story",
+        "comfort",
+        "detailed",
+        "lying-tablet"
+      ]
+    },
+    {
+      "identifier": "autumn",
+      "title": "Les Quatre Saisons : Automne",
+      "painter": "Giuseppe Arcimboldo, 1573",
+      "idea": "Un géant se compose tout seul avec la récolte, un fruit à la fois, autour du tableau qu’il tient, et il ouvre les yeux quand c’est fini.",
+      "lookFirst": "Le moment où les fruits deviennent un visage : un melon pour le front, une poire pour le nez, deux pêches pour les joues. Chaque fruit tombe avec son poids. À la fin, les cosses de pois se lèvent : ce sont ses paupières.",
+      "listenTo": "Un tympanon, calculé par le programme, qui joue Innsbruck, ich muss dich lassen, de Heinrich Isaac (vers 1495). La musique se compose comme le géant : la mélodie, puis la basse, puis les autres voix. L’ambiance : une cave, où un tonneau craque parfois.",
+      "doubts": [
+        "Il a un air un peu sévère et ironique : est-ce le sourire que vous voulez ? Il pourrait aussi impressionner un petit enfant.",
+        "Un seul air pour toute la partie : est-ce assez ?",
+        "10,5 Mo, un peu au-dessus des 10 prévus."
+      ],
+      "notChecked": [
+        "Le son : mesuré, jamais écouté par personne.",
+        "La fluidité sur un vrai téléphone.",
+        "Une partie entière jouée à la main, du début à la fin."
+      ],
+      "rights": "Domaine public. La photo du tableau a été prise par un visiteur ; un voile bleu a été retiré.",
+      "scores": {
+        "idea": 9.5,
+        "beauty": 9,
+        "craft": 9,
+        "difference": 9.5
+      },
+      "sheets": [
+        "full",
+        "story",
+        "comfort",
+        "detailed",
+        "lying-tablet"
+      ]
+    },
+    {
       "identifier": "the-kiss",
       "title": "Le Baiser",
       "painter": "Gustav Klimt, 1907-1908",
@@ -65,91 +163,29 @@
       ]
     },
     {
-      "identifier": "autumn",
-      "title": "Les Quatre Saisons : Automne",
-      "painter": "Giuseppe Arcimboldo, 1573",
-      "idea": "Un géant se compose tout seul avec la récolte, un fruit à la fois, autour du tableau qu’il tient, et il ouvre les yeux quand c’est fini.",
-      "lookFirst": "Le moment où les fruits deviennent un visage : un melon pour le front, une poire pour le nez, deux pêches pour les joues. Chaque fruit tombe avec son poids. À la fin, les cosses de pois se lèvent : ce sont ses paupières.",
-      "listenTo": "Un tympanon, calculé par le programme, qui joue Innsbruck, ich muss dich lassen, de Heinrich Isaac (vers 1495). La musique se compose comme le géant : la mélodie, puis la basse, puis les autres voix. L’ambiance : une cave, où un tonneau craque parfois.",
+      "identifier": "mona-lisa",
+      "title": "La Joconde",
+      "painter": "Léonard de Vinci, à partir de 1503 environ",
+      "idea": "Derrière elle, une vallée rouge et sèche n’existe qu’en dessin ; à chaque couleur, l’eau descend des montagnes et lui donne vie.",
+      "lookFirst": "Le chemin de l’eau : elle naît dans les montagnes bleues, remplit un lac, fait verdir des saules, porte une barque, et arrive à la dernière couleur jusqu’à la roue, sous la toile. À la fin, la machine tourne et les oiseaux quittent leur cage.",
+      "listenTo": "Un instrument dessiné par Léonard, la viola organista : des cordes frottées par des roues. L’air est de lui aussi, tiré d’un de ses rébus, puis joué avec son reflet. Est-ce beau longtemps, ou fatigant ?",
       "doubts": [
-        "Il a un air un peu sévère et ironique : est-ce le sourire que vous voulez ? Il pourrait aussi impressionner un petit enfant.",
-        "Un seul air pour toute la partie : est-ce assez ?",
-        "10,5 Mo, un peu au-dessus des 10 prévus."
-      ],
-      "notChecked": [
-        "Le son : mesuré, jamais écouté par personne.",
-        "La fluidité sur un vrai téléphone.",
-        "Une partie entière jouée à la main, du début à la fin."
-      ],
-      "rights": "Domaine public. La photo du tableau a été prise par un visiteur ; un voile bleu a été retiré.",
-      "scores": {
-        "idea": 9.5,
-        "beauty": 9,
-        "craft": 9,
-        "difference": 9.5
-      },
-      "sheets": [
-        "full",
-        "story",
-        "comfort",
-        "detailed",
-        "lying-tablet"
-      ]
-    },
-    {
-      "identifier": "the-swing",
-      "title": "Les Hasards heureux de l’escarpolette",
-      "painter": "Jean-Honoré Fragonard, vers 1767",
-      "idea": "La toile est assise sur la balançoire, tout le jardin se balance autour d’elle, et chaque couleur écarte les feuilles sur ce qu’il ne fallait pas voir.",
-      "lookFirst": "Le jardin, fermé au début : des feuilles presque noires, puis un trou de ciel, puis un Cupidon dans un autre trou. Le balancement est-il agréable, ou donne-t-il mal au cœur ? À la fin, toutes les feuilles s’ouvrent en trois temps.",
-      "listenTo": "Un vrai clavecin, le seul du jeu : les préludes de François Couperin, libres, comme improvisés dans la pièce voisine. Ses aigus ont été adoucis : est-il assez doux au casque ? Le bruit des feuilles suit la balançoire.",
-      "doubts": [
-        "Sur grand écran, au titre, le bouton « Peindre » cache la moitié du siège de velours. La mise en page est commune à tous les tableaux : à vous de choisir.",
-        "12,2 Mo, au-dessus des 10 prévus.",
-        "La photo date d’avant le nettoyage du tableau, terminé en 2021 : les couleurs sont plus sombres qu’au musée aujourd’hui."
+        "La viola organista est calculée : elle peut ressembler à un orgue.",
+        "11,4 Mo, et le tableau le plus lourd en mémoire (environ 145 Mo de textures).",
+        "Sur une tablette debout, il reste du papier rouge nu à côté de la toile."
       ],
       "notChecked": [
         "Le son : mesuré, jamais écouté par personne.",
         "La fluidité sur un vrai téléphone.",
         "Une partie entière jouée à la main, du début à la fin.",
-        "Si le balancement donne mal au cœur pendant une longue partie."
+        "Le mouvement de l’eau : il n’a été vu que sur des images fixes."
       ],
       "rights": "Domaine public.",
       "scores": {
-        "idea": 9.5,
-        "beauty": 9.5,
-        "craft": 9,
-        "difference": 10
-      },
-      "sheets": [
-        "full",
-        "story",
-        "comfort",
-        "detailed",
-        "lying-tablet"
-      ]
-    },
-    {
-      "identifier": "red-balloon",
-      "title": "Ballon rouge",
-      "painter": "Paul Klee, 1922",
-      "idea": "Une seule ligne part en promenade et dessine toute une ville autour de la toile, sans jamais lever le crayon.",
-      "lookFirst": "Le point noir du début : à chaque couleur, la ligne repart exactement de là où elle s’était arrêtée. Elle passe sous la toile et ressort de l’autre côté. Aucun rouge autour de la toile avant la toute dernière seconde.",
-      "listenTo": "Des lames de bois, calculées par le programme : les Inventions à deux voix de Bach, deux lignes qui se promènent l’une derrière l’autre. On entend aussi la pointe sur le papier pendant que la ligne se dessine. Chaque couleur terminée joue les notes suivantes du morceau.",
-      "doubts": [
-        "Aux États-Unis, la situation du tableau (1922) repose sur la notice de Wikimedia Commons."
-      ],
-      "notChecked": [
-        "Le son : mesuré, jamais écouté par personne.",
-        "La fluidité sur un vrai téléphone.",
-        "Une partie entière jouée à la main, du début à la fin."
-      ],
-      "rights": "Domaine public en Europe : Klee est mort en 1940.",
-      "scores": {
-        "idea": 9.5,
-        "beauty": 9,
-        "craft": 8,
-        "difference": 10
+        "idea": 9,
+        "beauty": 8.5,
+        "craft": 8.5,
+        "difference": 9
       },
       "sheets": [
         "full",
@@ -216,39 +252,6 @@
         "idea": 9,
         "beauty": 8.5,
         "craft": 7.5,
-        "difference": 9
-      },
-      "sheets": [
-        "full",
-        "story",
-        "comfort",
-        "detailed",
-        "lying-tablet"
-      ]
-    },
-    {
-      "identifier": "mona-lisa",
-      "title": "La Joconde",
-      "painter": "Léonard de Vinci, à partir de 1503 environ",
-      "idea": "Derrière elle, une vallée rouge et sèche n’existe qu’en dessin ; à chaque couleur, l’eau descend des montagnes et lui donne vie.",
-      "lookFirst": "Le chemin de l’eau : elle naît dans les montagnes bleues, remplit un lac, fait verdir des saules, porte une barque, et arrive à la dernière couleur jusqu’à la roue, sous la toile. À la fin, la machine tourne et les oiseaux quittent leur cage.",
-      "listenTo": "Un instrument dessiné par Léonard, la viola organista : des cordes frottées par des roues. L’air est de lui aussi, tiré d’un de ses rébus, puis joué avec son reflet. Est-ce beau longtemps, ou fatigant ?",
-      "doubts": [
-        "La viola organista est calculée : elle peut ressembler à un orgue.",
-        "11,4 Mo, et le tableau le plus lourd en mémoire (environ 145 Mo de textures).",
-        "Sur une tablette debout, il reste du papier rouge nu à côté de la toile."
-      ],
-      "notChecked": [
-        "Le son : mesuré, jamais écouté par personne.",
-        "La fluidité sur un vrai téléphone.",
-        "Une partie entière jouée à la main, du début à la fin.",
-        "Le mouvement de l’eau : il n’a été vu que sur des images fixes."
-      ],
-      "rights": "Domaine public.",
-      "scores": {
-        "idea": 9,
-        "beauty": 8.5,
-        "craft": 8.5,
         "difference": 9
       },
       "sheets": [
