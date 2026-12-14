@@ -21,11 +21,11 @@ FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 MUSIC_LOUDNESS = -23
 AMBIENCE_LOUDNESS = -34
 HIGHEST_PEAK = 0.84
-# The quills of the harpsichord are sharp after an hour: a gentle slope above this, and a little less of what the ear hears best.
-MUSIC_BRIGHTNESS = 5000
+# The quills of the harpsichord are sharp after an hour: a gentle slope above this, a little less of what the ear hears best.
+MUSIC_BRIGHTNESS = 2900
 HARSH = {"center": 2500, "width": 1.1, "cut": 2.5}
-# The player raised the bass of his recording by 11 dB: half of that is taken back below this.
-BOOM = {"below": 130, "cut": 5}
+# The player raised the bass of his recording by 11 dB: a little of that is taken back below this.
+BOOM = {"below": 130, "cut": 3}
 # The first pieces were recorded more quietly than the next ones. Each one moves this share of the way to the same level.
 EVENNESS = 0.7
 # Silences of the recording, in seconds: the pieces start and end there.
@@ -129,7 +129,7 @@ def damped_string(note: str, strength: float = 1.0, ring: float = 0.4) -> np.nda
         tone += level * np.sin(2 * np.pi * stretched * time + generator.uniform(-0.3, 0.3)) * 0.5 ** (time / half_life)
     quill = filtered(generator.normal(size=len(time)), (900, 2800), "bandpass") * np.exp(-time * 210) * 0.22
     wood = np.sin(2 * np.pi * 182 * time) * np.exp(-time * 55) * 0.16
-    sound = filtered((tone + quill + wood) * np.clip(time / 0.0025, 0, 1), 3400, "lowpass", 1)
+    sound = filtered((tone + quill + wood) * np.clip(time / 0.0025, 0, 1), 2600, "lowpass", 2)
     return fade_edges(sound, 0.0005, ring) * strength
 
 
@@ -158,8 +158,8 @@ def build_chimes() -> None:
     # The pieces are in D minor, C, D minor, G minor and F: a bare fifth on D fits them all.
     chord = [(index * 0.075, both(damped_string(note, 0.8 + 0.07 * index, 0.5))) for index, note in enumerate(("D3", "A3", "D4", "A4", "D5"))]
     color = mix(*chord, (0.1, walked(rustle(1.3, 420, 1500), 0.35, 0.65) * 0.07))
-    save(reverb(color, 1.3, 0.35, 2600), "effects/harpsichord-color-finished", -24, "80k")
-    save(reverb(walked(rustle(1.9, 380, 1500), 0.15, 0.85), 0.9, 0.25, 2200), "effects/leaves-part", -28, "80k")
+    save(reverb(color, 1.3, 0.35, 2600), "effects/harpsichord-color-finished", -18, "80k")
+    save(reverb(walked(rustle(1.9, 380, 1500), 0.15, 0.85), 0.9, 0.25, 2200), "effects/leaves-part", -24, "80k")
 
     # In B flat, the key of the last prelude: up and down, then small round bells.
     up = ("A#2", "F3", "A#3", "D4", "F4", "A#4", "D5", "F5", "A#5")
@@ -173,7 +173,7 @@ def build_chimes() -> None:
         tone = np.sin(2 * np.pi * pitch * time) * np.exp(-time * 3.2) + 0.2 * np.sin(2 * np.pi * pitch * 2.76 * time) * np.exp(-time * 11)
         bells.append((2.75 + index * 0.21, walked(fade_edges(tone * np.clip(time / 0.006, 0, 1), 0.001, 0.6) * 0.15, 0.3 + index * 0.13, 0.35 + index * 0.13)))
     finale = filtered(reverb(mix(*notes, *bells, (0, walked(rustle(3.2, 380, 1500), 0.1, 0.9) * 0.06)), 1.8, 0.45, 2600), 3000, "lowpass")
-    save(finale, "effects/harpsichord-painting-finished", -20, "96k")
+    save(finale, "effects/harpsichord-painting-finished", -16, "96k")
 
 
 BUILDERS = {"title": build_title, "painting": build_painting, "finale": build_finale, "ambience": build_ambience, "chimes": build_chimes}
