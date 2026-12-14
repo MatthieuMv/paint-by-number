@@ -2,19 +2,22 @@ import { Mesh, MirroredRepeatWrapping, PlaneGeometry, RepeatWrapping, ShaderMate
 import { PAINTING_WIDTH } from "../../config/paintingConfig";
 import { aspectOf, drawInDepthOrder } from "../../scene/cutout";
 import { Entrance } from "../../scene/entrance";
-import { heightAtDepth, scaleAtDepth } from "../../scene/placement";
+import { heightAtDepth, mix, scaleAtDepth } from "../../scene/placement";
 import type { HomeView } from "../../scene/cameraRig";
 import type { SceneElement, SceneModule, SceneMoment } from "../../scene/sceneModule";
 import { LENS, PLACED_VERTEX } from "./lens";
 import type { Projection } from "./projection";
 import { ROOM_LIGHT, type RoomLight } from "./roomLight";
-import { spotOnWall, type Spots } from "./roomPlaces";
+import { sideShare, spotOnWall, type Spots } from "./roomPlaces";
 
 export const WALL_DEPTH = 1.6;
 /** The wall goes past the edges of the view, because the camera leans. */
 const OVERSIZE = 1.8;
 /** The canvas hides the wall. This border is still drawn, for when the camera leans. */
 const HIDDEN_BORDER = 0.9;
+
+/** On a wide screen the sky stands beside her face: it must not be the brightest thing there. */
+const PROJECTED_LIGHT = { portrait: 1, landscape: 0.88 };
 
 const FRAGMENT_SHADER = /* glsl */ `
   precision highp float;
@@ -37,6 +40,7 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform float uMapIn;
   uniform float uCorner;
   uniform float uTopLine;
+  uniform float uProjected;
   ${ROOM_LIGHT}
   ${LENS}
 
@@ -56,7 +60,9 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec2 view = vec2(0.5 - (vPlace.x - uProjection.x) / uProjection.z, uTopLine - (uProjection.y - vPlace.y) / uProjection.w);
     // Clouds, stretched a little so they go on behind the roofs.
     vec2 skyPlace = vec2(view.x * 1.3 + uTime * 0.0016, 1.0 - clamp(view.y / 0.8, 0.0, 1.0));
-    vec3 light = throughLens(uSky, skyPlace, focusOf(uSkyIn), vec2(0.12)).rgb * (1.0 - smoothstep(0.62, 0.84, view.y)) * opacityOf(uSkyIn);
+    vec3 light = vec3(0.0);
+    // Sharp pictures cost one reading, blurred ones twelve: nothing is read for what is not there yet, nor behind the roofs.
+    if (uSkyIn > 0.0 && view.y < 0.84) light = throughLens(uSky, skyPlace, focusOf(uSkyIn), vec2(0.12)).rgb * (1.0 - smoothstep(0.62, 0.84, view.y)) * opacityOf(uSkyIn);
 
     vec2 townPlace = vec2(clamp(view.x, 0.002, 0.998), 1.0 - (view.y - TOWN_TOP) / (1.0 - TOWN_TOP));
     if (townPlace.y < 1.0 && uTownIn + uRiverIn > 0.0) {
@@ -64,17 +70,21 @@ const FRAGMENT_SHADER = /* glsl */ `
       float waves = softNoise(vec2(view.x * 70.0 + uTime * 0.25, view.y * 900.0 - uTime * 0.9)) - 0.5;
       float ground = smoothstep(0.2, 0.8, masks.r + masks.b);
       float presence = mix(uTownIn, uRiverIn, ground);
-      vec4 town = throughLens(uTown, townPlace + vec2(waves * 0.007 * masks.r, 0.0), focusOf(presence), vec2(0.06, 0.12));
-      float gray = dot(town.rgb, vec3(0.3, 0.55, 0.15));
-      vec3 overcast = mix(vec3(gray) * vec3(0.94, 1.0, 1.08), town.rgb, 0.6) * 0.72;
-      vec3 sunny = town.rgb * (0.86 + 0.62 * masks.g) + vec3(0.10, 0.06, 0.0) * masks.g;
-      town.rgb = mix(overcast, sunny, smoothstep(0.0, 1.0, uSunIn));
-      float cloudShadow = smoothstep(0.42, 0.66, softNoise(vec2(view.x * 2.6 + uTime * 0.016, 7.0 + view.y * 1.4)));
-      town.rgb *= 1.0 - 0.5 * cloudShadow * uShadowsIn;
-      // Where the light plays on the water.
-      town.rgb += masks.r * town.b * smoothstep(0.24, 0.42, waves) * 0.5 * uRiverIn;
-      light = mix(light, town.rgb, town.a * opacityOf(presence));
+      if (presence > 0.0) {
+        vec4 town = throughLens(uTown, townPlace + vec2(waves * 0.007 * masks.r, 0.0), focusOf(presence), vec2(0.06, 0.12));
+        float gray = dot(town.rgb, vec3(0.3, 0.55, 0.15));
+        vec3 overcast = mix(vec3(gray) * vec3(0.94, 1.0, 1.08), town.rgb, 0.6) * 0.72;
+        vec3 sunny = town.rgb * (0.86 + 0.62 * masks.g) + vec3(0.10, 0.06, 0.0) * masks.g;
+        town.rgb = mix(overcast, sunny, smoothstep(0.0, 1.0, uSunIn));
+        float cloudShadow = smoothstep(0.42, 0.66, softNoise(vec2(view.x * 2.6 + uTime * 0.016, 7.0 + view.y * 1.4)));
+        town.rgb *= 1.0 - 0.5 * cloudShadow * uShadowsIn;
+        // Where the light plays on the water.
+        town.rgb += masks.r * town.b * smoothstep(0.24, 0.42, waves) * 0.5 * uRiverIn;
+        light = mix(light, town.rgb, town.a * opacityOf(presence));
+      }
     }
+    // Below the bank there is nothing more to see of the town.
+    light *= smoothstep(1.0, 0.975, view.y) * uProjected;
     // A lens gives a round picture, darker at its border.
     vec2 fromMiddle = (view - vec2(0.5, 0.62)) * vec2(1.0, 0.72);
     return light * (1.0 - smoothstep(0.25, 0.6, length(fromMiddle)));
@@ -85,17 +95,19 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec3 surface = texture2D(uPlaster, vPlace * vec2(0.1, 0.08)).rgb * vec3(1.16, 1.13, 1.07);
     surface *= 0.94 + 0.12 * softNoise(vPlace * 0.9);
 
+    float day = daylightAt(vPlace.x);
     if (uMapIn > 0.0) {
       vec2 mapPlace = (vPlace - uMapPlace.xy) / uMapPlace.zw + vec2(0.5, 0.0);
       float blur = 1.0 - focusOf(uMapIn);
       float edge = outsideBox(mapPlace - 0.5, vec2(0.5));
       float mapShare = (1.0 - smoothstep(-0.002 - blur * 0.2, 0.004 + blur * 0.2, edge)) * opacityOf(uMapIn);
-      float shadow = exp(-max(outsideBox(mapPlace - vec2(0.515, 0.485), vec2(0.5)), 0.0) * 34.0);
+      // In the dark it is paper under the light of the town, and must not cut through the roofs.
+      mapShare *= mix(0.78, 1.0, day);
+      float shadow = mix(0.4, 1.0, day) * exp(-max(outsideBox(mapPlace - vec2(0.515, 0.485), vec2(0.5)), 0.0) * 34.0);
       surface *= 1.0 - 0.45 * shadow * opacityOf(uMapIn);
       surface = mix(surface, throughLens(uMap, clamp(mapPlace, 0.0, 1.0), focusOf(uMapIn), vec2(0.1)).rgb * 1.12, mapShare);
     }
 
-    float day = daylightAt(vPlace.x);
     float across = clamp(vPlace.x / uHalfWidth * 0.5 + 0.5, 0.0, 1.0);
     // The canvas leans on the wall: its shadow is close around it in the dark, and falls to the right by day.
     float around = max(outsideBox(vPlace - mix(vec2(0.0, -0.1), vec2(0.42, -0.2), day), uCanvas), 0.0);
@@ -165,6 +177,7 @@ export class ProjectedWall implements SceneModule {
         uMapPlace: { value: [0, 0, 1, 1] },
         uCorner: { value: 0 },
         uTopLine: { value: 0 },
+        uProjected: { value: 1 },
         uCanvas: { value: [PAINTING_WIDTH / 2, paintingHeight / 2] },
         ...Object.fromEntries(["uSkyIn", "uTownIn", "uRiverIn", "uSunIn", "uShadowsIn", "uMapIn"].map((name) => [name, { value: 0 }])),
       },
@@ -202,6 +215,7 @@ export class ProjectedWall implements SceneModule {
     uniforms.uPlace!.value = [0, home.centerY, width, height];
     const { centerX, top, topLine } = this.projection;
     uniforms.uTopLine!.value = topLine;
+    uniforms.uProjected!.value = mix(PROJECTED_LIGHT.portrait, PROJECTED_LIGHT.landscape, sideShare(home));
     uniforms.uProjection!.value = [centerX, top, this.projection.width, this.projection.height];
     uniforms.uCorner!.value = this.corner();
     const map = spotOnWall(home, MAP_SPOTS, this.paintingHeight / 2);
