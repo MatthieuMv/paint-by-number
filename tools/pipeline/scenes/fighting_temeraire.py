@@ -76,6 +76,8 @@ class Ship:
     """The border of solid things is where the sky ends. Otherwise it is the line drawn by hand."""
     veils: list[tuple[Points, float, float]] = field(default_factory=list)
     """Mist and water kept around the ship: outline, opacity and softness."""
+    raggedness: float = 0
+    """Gives the edge of the mud the bays and tongues that water leaves."""
     fades: dict[str, float] = field(default_factory=dict)
     """Sides that melt away, as a share of the size of the picture."""
     warmth: tuple[float, float, float] = (1, 1, 1)
@@ -127,6 +129,9 @@ def cut_ship(name: str, ship: Ship) -> None:
     alpha = np.maximum(alpha, thin * blurred(ropes, ship.feather))
     for polygon, opacity, softness in ship.veils:
         alpha = np.maximum(alpha, blurred(filled(shape, [polygon], ship.box), softness) * opacity)
+    if ship.raggedness:
+        bays = smooth_noise(shape[1], shape[0], 130, 12) * 0.65 + smooth_noise(shape[1], shape[0], 34, 13) * 0.35
+        alpha = smoothstep(0.34, 0.6, alpha + (bays - 0.5) * ship.raggedness * np.clip(alpha * 3, 0, 1))
     height, width = shape
     across, down = np.meshgrid(np.linspace(0, 1, width), np.linspace(0, 1, height))
     for side, share in ship.fades.items():
@@ -239,10 +244,10 @@ SHIPS: dict[str, Ship] = {
         veils=[([(62, 87.5), (75.5, 87), (74, 89.5), (72.2, 91.6), (70, 90.6), (64, 90.4)], 0.8, 12)],
         follows_sky=False, feather=5, fades={"bottom": 0.1},
     ),
-    "keelmen": Ship(
-        "keelmen", (61.6, 68.3, 67.8, 71.9), 360,
-        solid=[[(62.1, 70.6), (62.65, 70), (62.65, 69.3), (63, 68.6), (63.2, 69), (63.5, 69.7), (63.45, 71), (64, 70.4), (64.7, 69.9), (64.85, 69.4), (65.1, 69.9), (65.5, 70.4), (66.2, 70.4), (66.4, 71), (67, 71.1), (67.3, 72), (62.4, 72)]],
-        follows_sky=False, feather=4, warmth=(0.7, 0.66, 0.62),
+    "rowing-boat": Ship(
+        "teignmouth", (46.9, 66.3, 56.2, 69.25), 420,
+        solid=[[(47.25, 67.5), (48, 67.05), (50, 67.15), (52.7, 67.4), (53, 67), (53.4, 66.6), (54, 67), (54.15, 67.35), (55.2, 67.1), (55.4, 66.8), (55.75, 67), (55.5, 68.2), (55.2, 69.3), (49.4, 69.3), (48.2, 68.4)]],
+        follows_sky=False, feather=3, warmth=(0.82, 0.78, 0.76),
     ),
     "buoy": Ship(
         "keelmen", (16.0, 74.2, 22.6, 89.6), 480,
@@ -257,7 +262,7 @@ SHIPS: dict[str, Ship] = {
         follows_sky=False, feather=4, fades={"bottom": 0.08},
     ),
     "hull": Ship(
-        "teignmouth", (63.4, 46.4, 94, 71.2), 900,
+        "teignmouth", (63.4, 46.4, 94, 69.9), 900,
         solid=[
             [(66.8, 47.2), (67.6, 47.3), (67.8, 49), (70, 49.8), (72.8, 50), (72.8, 48.3), (73.4, 48.3), (73.5, 49.8), (76, 49.8), (76.6, 48.9), (79.9, 49), (80.2, 49.8), (83.8, 50), (84, 49.2), (90.4, 49.6), (91.8, 49), (92.4, 48.3), (92.4, 50.5),
              (91.9, 54), (91.4, 60), (91.4, 64), (91.6, 66), (92.8, 71.2), (66, 71.2), (65, 69.5), (68, 68), (70.4, 66), (70.3, 64), (70, 59), (68.6, 56), (67.9, 53), (67.2, 50)],
@@ -267,9 +272,9 @@ SHIPS: dict[str, Ship] = {
             [(74.2, 54.3), (74.9, 54.2), (74.9, 55), (74.2, 55)], [(68.2, 50), (69, 52), (68.4, 52)], [(68.6, 52.6), (69.3, 53.8), (68.7, 53.6)], [(86.5, 51), (87.1, 51), (87.1, 53), (86.5, 53)], [(88.6, 50.8), (89.2, 50.8), (89.2, 52.8), (88.6, 52.8)],
             [(71.3, 54.2), (71.6, 54.2), (71.9, 55.4), (71.5, 55.2)], [(84.3, 50.2), (85, 50.2), (85, 51.6), (84.3, 51.6)],
         ],
-        ropes=[[(68, 47.5), (92.4, 47.5), (92.4, 54), (68, 54)], [(63.7, 54.6), (64.7, 54.6), (70, 57), (70.4, 64), (66, 64), (65, 60)]],
-        veils=[([(64.5, 70), (70, 66), (92, 65), (94, 71), (93, 72.5), (65, 72.5)], 0.9, 14)],
-        feather=3, darkness=(0.16, 0.4), sky_reach=120, fades={"left": 0.1, "right": 0.08, "bottom": 0.06},
+        ropes=[[(68, 47.5), (92.4, 47.5), (92.4, 54), (68, 54)]],
+        veils=[([(64, 69.5), (67, 68), (70.5, 66), (91.4, 65), (93.8, 69), (94, 71), (64, 71)], 1, 12)],
+        feather=3, darkness=(0.16, 0.4), sky_reach=120, fades={"left": 0.08, "right": 0.08},
     ),
     "tug": Ship(
         "staffa", (50, 54.2, 75.6, 76.6), 640,
@@ -289,13 +294,10 @@ SHIPS: dict[str, Ship] = {
         follows_sky=False, feather=3, fades={"right": 0.3, "bottom": 0.1},
     ),
     "baskets": Ship(
-        "teignmouth", (69, 88.8, 91, 97.6), 760,
-        solid=[
-            [(70, 92.6), (70.4, 91), (71.4, 90.2), (72.6, 90.2), (73.6, 91), (74, 92.4), (73.6, 94), (72.4, 94.9), (71, 94.5)], [(75.2, 94.2), (76.2, 93.3), (79, 93.2), (79.9, 94), (79.6, 96.2), (75.8, 96)],
-            [(85.3, 92.8), (86.2, 91.5), (87.5, 91.9), (87.5, 93.4), (86.9, 95.6), (85.8, 95.4)],
-        ],
-        veils=[([(70, 92.5), (76, 91.2), (84, 91), (90, 92.5), (90.4, 95.8), (84, 97), (74, 97), (70, 95.5)], 0.96, 22)],
-        follows_sky=False, feather=4,
+        "teignmouth", (53, 85.4, 99.6, 98.9), 1200,
+        solid=[],
+        veils=[([(54, 95), (60, 93.4), (68, 91), (76, 90.2), (88, 90), (94, 92.4), (99, 94), (93, 95), (86, 96.6), (70, 96.8), (62, 96)], 1, 22)],
+        follows_sky=False, raggedness=0.9, warmth=(0.78, 0.76, 0.76),
     ),
     "white-ship": Ship(
         "whalers", (27.4, 33.5, 58.2, 70.4), 760,

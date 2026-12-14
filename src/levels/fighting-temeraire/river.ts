@@ -1,4 +1,4 @@
-import { ClampToEdgeWrapping, Mesh, MirroredRepeatWrapping, PlaneGeometry, RepeatWrapping, ShaderMaterial, Vector3, type Object3D, type Texture } from "three";
+import { Mesh, MirroredRepeatWrapping, PlaneGeometry, RepeatWrapping, ShaderMaterial, Vector3, type Object3D, type Texture } from "three";
 import type { HomeView } from "../../scene/cameraRig";
 import { Entrance } from "../../scene/entrance";
 import { heightAtDepth, mix, scaleAtDepth } from "../../scene/placement";
@@ -63,9 +63,9 @@ const FRAGMENT_SHADER = /* glsl */ `
   }
 
   /** The sky at this height over the horizon. The water asks for it too. */
-  vec3 skyAt(vec2 place) {
-    float up = clamp(place.y / uSkySize.y, 0.0, 1.0);
-    vec2 picture = vec2(place.x / uSkySize.x + 0.5 + uTime * 0.00035, 0.02 + up * 0.96);
+  vec3 skyAt(vec2 place, float sunShare) {
+    float up = min(place.y / uSkySize.y, 1.0);
+    vec2 picture = vec2(place.x / uSkySize.x + 0.5 + uTime * 0.00035, place.y / uSkySize.y);
     vec3 paint = vec3(0.0);
     if (uSkies.x > 0.0) paint += uSkies.x * texture2D(uPale, picture).rgb;
     if (uSkies.y > 0.0) paint += uSkies.y * texture2D(uGold, picture).rgb;
@@ -75,11 +75,13 @@ const FRAGMENT_SHADER = /* glsl */ `
     if (uBlueIn > 0.0) paint *= cloudsOver(uBlueClouds, uBluePlace, whole, uBlueIn);
     if (uGoldIn > 0.0) paint *= cloudsOver(uGoldClouds, uGoldPlace, whole, uGoldIn);
 
-    vec3 zenith = mix(uZenith, uZenith * vec3(0.62, 0.74, 0.98), uNightIn);
+    vec3 zenith = mix(uZenith, uZenith * vec3(0.66, 0.76, 0.92), uNightIn);
     vec3 color = mix(uHaze, zenith, smoothstep(0.0, 1.0, up * 1.05));
     float glow = glowAt(whole);
     color = mix(color, uGlow, glow * 0.92);
     // In the heart of the light, the strokes are thinner.
+    // At the end of the day the pink of the paint goes out, and its touch remains.
+    paint = mix(paint, vec3(dot(paint, vec3(0.3, 0.55, 0.15))), 0.45 * smoothstep(0.6, 1.0, uHour));
     color *= mix(vec3(1.0), paint, 0.95 - 0.45 * glow);
 
     if (uCrimsonIn > 0.0) {
@@ -91,17 +93,18 @@ const FRAGMENT_SHADER = /* glsl */ `
 
     // The disc: lost in the mist at first, then clear.
     float fromSun = length(whole - uSun.xy);
-    float spread = 1.0 + 0.5 * uSunset * smoothstep(0.5, -0.2, whole.y - uHorizon);
-    float disc = 1.0 - smoothstep(uSun.z * 0.82, uSun.z * 1.06, length((whole - uSun.xy) * vec2(1.0 / spread, 1.0)));
+    float spread = 1.0 + 0.7 * uSunset * smoothstep(0.45, 0.0, place.y);
+    float edge = mix(0.5, 0.2, smoothstep(0.0, 0.25, uHour));
+    float disc = (1.0 - smoothstep(uSun.z * (1.0 - edge), uSun.z * (1.0 + edge * 0.4), length((whole - uSun.xy) * vec2(1.0 / spread, 1.0)))) * sunShare;
     color += uGlow * exp(-fromSun * 1.5 / uSun.z) * 0.22;
-    color = mix(color, mix(vec3(1.0, 0.985, 0.93), uGlow * 1.18 + 0.1, 0.45), disc * (0.62 + 0.38 * uGlowIn));
+    color = mix(color, mix(vec3(1.0, 0.985, 0.93), uGlow * 1.18 + 0.1, 0.45), disc * (0.5 + 0.5 * uGlowIn));
 
     if (uMoonIn > 0.0) {
       // A thin crescent scraped out of the paint, lit from the side of the sun.
       vec2 fromMoon = (whole - uMoon.xy) / uMoon.z;
-      float full = 1.0 - smoothstep(0.86, 1.06, length(fromMoon));
-      float dark = 1.0 - smoothstep(0.84, 1.1, length(fromMoon - vec2(-0.42, 0.2)));
-      color += vec3(0.93, 0.93, 0.86) * (max(full - dark, 0.0) * 0.8 + exp(-length(fromMoon) * 1.3) * 0.16) * uMoonIn;
+      float full = 1.0 - smoothstep(0.7, 1.15, length(fromMoon));
+      float dark = 1.0 - smoothstep(0.7, 1.2, length(fromMoon - vec2(-0.42, 0.2)));
+      color += vec3(0.93, 0.93, 0.86) * (max(full - dark, 0.0) * 0.5 + exp(-length(fromMoon) * 1.1) * 0.14) * uMoonIn;
     }
     return color;
   }
@@ -110,7 +113,7 @@ const FRAGMENT_SHADER = /* glsl */ `
   float lightPath(float across, float down, float strokes) {
     float width = 0.22 + 0.17 * down;
     float share = exp(-pow(across / width, 2.0));
-    float broken = smoothstep(0.50 - 0.1 * share, 0.60, strokes);
+    float broken = smoothstep(0.47 - 0.1 * share, 0.66, strokes);
     return share * mix(broken, 1.0, 0.28 * exp(-down * 1.6)) * smoothstep(0.0, 0.12, down);
   }
 
@@ -120,14 +123,14 @@ const FRAGMENT_SHADER = /* glsl */ `
     bool isWater = up < 0.0;
 
     // Strokes of water: thin and close together in the distance, loose and wide near the viewer.
-    float nearness = 1.0 / (1.1 + 0.26 * down);
-    vec2 flow = vec2(vPlace.x * 0.19 * nearness + uTime * 0.0022, 0.62 * log(0.35 + down) - uTime * 0.0016);
+    float nearness = 1.0 / (1.0 + 0.07 * down);
+    vec2 flow = vec2(vPlace.x * 0.17 * nearness + uTime * 0.0022, 2.1 * log(1.0 + 0.8 * down) - uTime * 0.0035);
     vec3 strokes = texture2D(uWater, flow).rgb;
     vec3 wide = texture2D(uWater, flow * vec2(0.43, 0.37) + vec2(0.31 - uTime * 0.0035, 0.2)).rgb;
     float ripple = strokes.g * 0.6 + wide.g * 0.4 - 0.5;
 
-    vec2 look = isWater ? vec2(vPlace.x + ripple * (0.5 + 1.1 * down), down * 0.86 + ripple * down * 1.3) : vec2(vPlace.x, up);
-    vec3 color = skyAt(vec2(look.x, max(look.y, 0.0)));
+    vec2 look = isWater ? vec2(vPlace.x + ripple * (0.4 + 0.22 * down), down * 0.86 + ripple * min(down, 3.0) * 0.9) : vec2(vPlace.x, up);
+    vec3 color = skyAt(vec2(look.x, max(look.y, 0.0)), isWater ? 0.4 : 1.0);
 
     if (uBankIn > 0.0) {
       float height = isWater ? down * 1.5 + abs(ripple) * 1.2 : up;
@@ -142,13 +145,13 @@ const FRAGMENT_SHADER = /* glsl */ `
       float near = smoothstep(0.0, 9.0, down);
       color *= mix(vec3(0.95), vec3(0.80, 0.80, 0.79), near);
       color = mix(color, uDeep, 0.12 + 0.5 * near);
-      color *= 1.0 + (strokes - 0.5) * (0.5 + 0.7 * near) + (wide - 0.5) * 0.7;
+      color *= 1.0 + (strokes - 0.5) * (0.55 + 0.1 * near) + (wide - 0.5) * 0.7;
       if (uRedIn > 0.0) {
         float patches = texture2D(uMist, vec2(vPlace.x * 0.05 - uTime * 0.002, down * 0.16)).g;
         float wash = exp(-pow((vPlace.x - uSun.x) / (2.2 + 0.42 * down), 2.0)) * smoothstep(0.1, 0.9, patches + ripple * 1.4) * smoothstep(0.0, 1.2, down);
-        color = mix(color, uGlow * vec3(0.80, 0.42, 0.34), wash * 0.62 * uRedIn);
+        color = mix(color, uGlow * vec3(0.74, 0.46, 0.38), wash * 0.5 * uRedIn);
       }
-      float shine = strokes.g * 0.55 + wide.g * 0.45 + 0.02 * sin(uTime * 0.9 + down * 7.0 + vPlace.x * 3.0);
+      float shine = strokes.g * 0.42 + wide.g * 0.58 + 0.02 * sin(uTime * 0.9 + down * 7.0 + vPlace.x * 3.0);
       float sunPath = lightPath(vPlace.x - uSun.x, down, shine);
       color = mix(color, uGlow * 1.1 + 0.06, sunPath * (0.22 + 0.7 * uPathIn) * mix(1.0, 0.8, near));
       if (uMoonIn > 0.0) color += vec3(0.80, 0.83, 0.82) * lightPath(vPlace.x - uMoon.x, down, shine) * 0.42 * uMoonIn;
@@ -186,8 +189,8 @@ export class River implements SceneModule {
     private readonly evening: Evening,
   ) {
     for (const name of ["sky-pale", "sky-gold", "sky-dusk"] as const) {
-      pictures[name].wrapS = MirroredRepeatWrapping;
-      pictures[name].wrapT = ClampToEdgeWrapping;
+      // In a mirror, so no seam shows. The sky goes on above its picture in the same way.
+      pictures[name].wrapS = pictures[name].wrapT = MirroredRepeatWrapping;
     }
     pictures.water.wrapS = pictures.water.wrapT = RepeatWrapping;
     pictures.bank.wrapS = MirroredRepeatWrapping;

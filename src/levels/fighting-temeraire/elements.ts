@@ -4,7 +4,7 @@
  */
 export const ELEMENT_ORDER = [
   "glow", "farShip", "buoy", "bank", "lightPath", "brownSail", "crimson", "loading", "tug", "hull", "mist", "raft", "blueClouds", "barge",
-  "gulls", "masts", "fires", "baskets", "goldClouds", "smack", "redWater", "greatShip", "keelmen", "ridingLights", "anchor", "eveningBlue", "moon",
+  "gulls", "masts", "fires", "baskets", "goldClouds", "smack", "redWater", "greatShip", "rowers", "ridingLights", "anchor", "eveningBlue", "moon",
 ] as const; // prettier-ignore
 
 export type ElementName = (typeof ELEMENT_ORDER)[number];

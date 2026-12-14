@@ -23,8 +23,8 @@ const HOURS: readonly Hour[] = [
   { zenith: "#c3c3bb", haze: "#d6cfbd", glow: "#f1e9d6", light: "#f3ead8", deep: "#a49f8c" },
   { zenith: "#bdb49a", haze: "#dcc592", glow: "#fbe3a6", light: "#f6dcae", deep: "#8d7c5c" },
   { zenith: "#a49c94", haze: "#d5a973", glow: "#ffcf78", light: "#e8bd8f", deep: "#6f5944" },
-  { zenith: "#7f8294", haze: "#c08c70", glow: "#ffa655", light: "#c99583", deep: "#4f4039" },
-  { zenith: "#565f80", haze: "#8d7484", glow: "#f27a40", light: "#9d8693", deep: "#33303c" },
+  { zenith: "#7f8490", haze: "#c09274", glow: "#ffab5c", light: "#c99c86", deep: "#54463d" },
+  { zenith: "#5d6678", haze: "#9c8580", glow: "#f58e4a", light: "#a08d88", deep: "#3b373f" },
 ];
 
 /** Middle of the sun: high at first, then just over the water. The last color leaves it a little above, the finale lets it touch. */
@@ -50,6 +50,7 @@ export class Evening {
     uGlowIn: { value: 0 } as IUniform<number>,
     uMistIn: { value: 0 } as IUniform<number>,
     uSunset: { value: 0 } as IUniform<number>,
+    uHour: { value: 0 } as IUniform<number>,
     uMist: { value: null } as unknown as IUniform<Texture>,
     uZenith: { value: new Color() },
     uHaze: { value: new Color() },
@@ -99,6 +100,7 @@ export class Evening {
     uniforms.uGlowIn.value = this.glow.entrance.presence;
     uniforms.uMistIn.value = this.mistBank.entrance.presence;
     uniforms.uSunset.value = sunset;
+    uniforms.uHour.value = this.hour;
     const between = (name: "x" | "y" | "height"): number => mix(mix(this.high[name], this.low[name], this.hour), this.touching[name], sunset);
     uniforms.uSun.value = [between("x"), between("y"), between("height")];
     const step = Math.min(this.hour * (HOURS.length - 1), HOURS.length - 1.001);
@@ -120,6 +122,7 @@ export const AIR = /* glsl */ `
   uniform float uGlowIn;
   uniform float uMistIn;
   uniform float uSunset;
+  uniform float uHour;
   uniform sampler2D uMist;
   uniform vec3 uZenith;
   uniform vec3 uHaze;
@@ -143,7 +146,9 @@ export const AIR = /* glsl */ `
     float up = (place.y - uHorizon - 0.12) / 0.95;
     float band = exp(-up * up);
     float patches = texture2D(uMist, vec2(place.x * 0.045 + uTime * 0.0045, place.y * 0.11)).g;
-    return band * (0.28 + uMistIn * 0.72 * smoothstep(0.15, 0.8, patches));
+    // In the white afternoon nobody can tell the river from the sky.
+    float first = max(1.0 - uHour * 5.0, 0.0);
+    return band * clamp(0.24 + 0.8 * first + uMistIn * 0.66 * smoothstep(0.15, 0.8, patches), 0.0, 1.0);
   }
 `;
 
