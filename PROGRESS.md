@@ -49,6 +49,10 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - Flat things in the scene are drawn in the order of their depth (`drawInDepthOrder`): sorting by distance fails when the camera turns.
 - Region maps accept retouches by hand (`retouches` in the painting settings), for what the eye understands and the colors do not say: the wave and the sky of Hokusai are the same bare paper.
 - The koto, the shakuhachi and the surf are synthesized. They were made darker after measuring them: high sounds get tiring.
+- Girl with a Pearl Earring takes place in a closed room that works like a camera obscura: the View of Delft appears upside down on the wall, and the shutters open when the painting is finished. Outside everything moves, inside nothing does, and her face never moves: only her scarf does, and the points of light on the pearl and in the eyes.
+- Her dark background is cut into long folds with colors of their own (`areas` in the painting settings): the real paint is one color full of cracks. The real painting shows once a region is filled.
+- A standing tablet counts as a phone for a tall canvas (`roomPlaces.ts` of this level): things stay above and below it.
+- The lute is computed string by string. Its tunes were printed by Jacob van Eyck in Vermeer's youth.
 
 ## Known issues
 
@@ -57,3 +61,5 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - The sound was checked by measurement (levels, pitch, crossfades), not by ear.
 - The French closing quote (letter 638 to Theo) was not checked word for word against the published transcription.
 - iOS asks for motion permission on the first tap. Refusing it only disables the tilt effect.
+- Girl with a Pearl Earring: the frame rate was not measured on a phone, and nobody has heard the lute yet.
+- The website of the Mauritshuis asks for non-commercial use of its photos. The files of the game come from Wikimedia Commons, which marks them as public domain (see `CREDITS.md`).

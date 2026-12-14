@@ -47,8 +47,8 @@
 
 **What moves, and how:** outside, everything moves, very slowly: clouds, water, one barge, the shadows of clouds. Inside, nothing does, except the dust and the light. The contrast is the point: the world passes, she stays.
 
-**Music and ambience:** Jacob van Eyck, *Der Fluyten Lust-hof* (Amsterdam, 1644–1649), for solo recorder: he played it in the evening in a garden of Utrecht, when Vermeer was a boy. Recorder alone, or with a few notes of lute, one key for everything. Ambience: the hush of a closed room, with the town very far behind the shutters. No birds, no clock. Chimes: lute harmonics and a soft recorder note. Sources in `CREDITS.md`.
+**Music and ambience:** a lute alone, in A, with three tunes that Jacob van Eyck printed in *Der Fluyten Lust-hof* (Amsterdam, 1644–1649), when Vermeer was a boy. *Doen Daphne* in A minor for the title and for painting, with *Wat zal men op den avond doen* (What shall we do in the evening) in major in its middle, and *Engels Nachtegaeltje* (English Nightingale) in A major when the shutters open. No recorder: computed, it would sound like a toy. Ambience: the hush of a closed room, and water against the quay, very far. No birds, no clock. Chimes: open fifths and harmonics of the lute. Sources in `CREDITS.md`.
 
 **What to avoid:** any moving part of her face. Candles and golden "old master" fog: Vermeer's light is cool daylight. Furniture that pops up one piece at a time. Delft tiles and tulips as souvenirs. Anything from the other paintings: easel, stars, sparkling night, hanging sheet, visitors. Nothing passes in front of the canvas.
 
-**Next step:** the music and the sounds, then the texts, the credits and the full check.
+**Next step:** the review of a human. To listen to: the lute (nobody has heard it). To measure: the frame rate on the mid-range phone, above all while the town gets sharp, and during the finale.
