@@ -36,6 +36,8 @@ READABLE_RADIUS = 2.4
 # What counts as the surroundings of a pixel when the relief is raised, in pixels of the small copy.
 RELIEF_SIGMA = 60.0
 SHORTEST_STROKE_REACH = 4
+# Pixels of the working copy over which a contrast drawn by hand fades out.
+CONTRAST_FADE = 24.0
 # Old blacks are full of cracks and dust. Below the first lightness they are calmed completely, above the second not at all.
 CALM_SHADOWS = (12.0, 26.0)
 CALM_SHADOWS_SIGMA = 4.0
@@ -153,7 +155,7 @@ def retouch(image_rgb: np.ndarray, retouches: list[dict]) -> np.ndarray:
     "shift" moves the color of a shape (lightness, green to red, blue to yellow), so it gets its own number.
     "flatten" gives a shape one single color, which removes stains and wear.
     "paper" does the same, only for what is at least this light: bare paper that aged unevenly.
-    "contrast" moves the colors of a shape away from their middle: pale skin gets its shadows back.
+    "contrast" spreads the lightness of a shape around its middle, more in the darks than in the lights, and fades out at its border.
     "paint" covers a shape with a given color, for what is too thin or too faint to be found by itself. Points go from 0 to 1.
     """
     lab = cv2.cvtColor(image_rgb.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
@@ -162,8 +164,11 @@ def retouch(image_rgb: np.ndarray, retouches: list[dict]) -> np.ndarray:
         if "paint" in correction:
             lab[inside] = hex_to_lab(correction["paint"])
         if "contrast" in correction:
-            middle = np.median(lab[inside], axis=0)
-            lab[inside] = np.clip(middle + (lab[inside] - middle) * correction["contrast"], (0, -127, -127), (100, 127, 127))
+            middle = np.median(lab[inside][:, 0])
+            away = lab[..., 0] - middle
+            spread = np.clip(middle + away * np.where(away < 0, correction["contrast"], correction["contrast"] ** 0.5), 0, 100)
+            share = cv2.GaussianBlur(inside.astype(np.float32), (0, 0), CONTRAST_FADE)
+            lab[..., 0] += (spread - lab[..., 0]) * share
         if correction.get("flatten"):
             lab[inside] = np.median(lab[inside], axis=0)
         if "paper" in correction:
