@@ -90,12 +90,12 @@ export const WIDE_PLAN: GardenPlan = {
   park: { left: -20, top: 13, width: 40, height: 22.5 },
   holes: {
     sky: { x: 12.4, y: 6.6, width: 3.6, height: 2.9 },
-    cupid: { x: -12.4, y: 0.3, width: 2.1, height: 3 },
+    cupid: { x: -13.4, y: -0.6, width: 2.2, height: 3.2 },
     pines: { x: 8, y: -0.6, width: 2.5, height: 2.4 },
     fountain: { x: -15.6, y: -4.3, width: 1.9, height: 3.4 },
     rock: { x: 12.4, y: -3.4, width: 2.4, height: 1.5 },
     lady: { x: 7.9, y: -3.7, width: 2, height: 2 },
-    players: { x: -11.4, y: -5.9, width: 2.5, height: 1.8 },
+    players: { x: -10.9, y: -5.9, width: 2.3, height: 1.8 },
     tallTree: { x: -7.2, y: 3.4, width: 2.2, height: 3.6 },
     venus: { x: 15.7, y: -3.4, width: 1.7, height: 2.9 },
     storm: { x: 11.4, y: 2.1, width: 3.3, height: 2.1 },
@@ -103,7 +103,7 @@ export const WIDE_PLAN: GardenPlan = {
     lover: { x: -7.5, y: -5, width: 2, height: 2 },
   },
   things: {
-    cupid: { x: -12.4, y: -5.3, width: 2.8 },
+    cupid: { x: -13.4, y: -7.7, width: 3.4 },
     venus: { x: 15.7, y: -6.6, width: 3 },
     lover: { x: -7.5, y: -7.4, width: 3.3 },
     urn: { x: 12.6, y: -9.2, width: 2.6 },
