@@ -93,20 +93,20 @@ def save(signal: np.ndarray, name: str, level: float, bitrate: str, brightness: 
 def build_title() -> None:
     """The Hebrides, the two clarinets over still strings."""
     overture = read("mendelssohn-hebrides.ogg")
-    save(faded(evened(passage(overture, 7 * 60 + 36, 9 * 60 + 20), 4, 2.5), 2, 2.5), "music/hebrides-clarinets", MUSIC_LOUDNESS, "96k", MUSIC_BRIGHTNESS)
+    save(faded(evened(passage(overture, 7 * 60 + 36, 9 * 60 + 20), 4, 2.5), 2, 2.5), "music/hebrides-clarinets", MUSIC_LOUDNESS, "80k", MUSIC_BRIGHTNESS)
 
 
 def build_painting() -> None:
     """The song of the Adagio without its three marches. Each join is on a chord of A major, when the tune comes home."""
     adagio = read("mendelssohn-scottish-3.mp3")
     parts = [passage(adagio, 0, 2 * 60 + 3.6), passage(adagio, 4 * 60 + 41, 6 * 60 + 4.4), passage(adagio, 7 * 60 + 11.5, 9 * 60 + 26.6)]
-    save(faded(evened(joined(parts, 3), 4, 3), 0.4, 1.2), "music/scottish-adagio", MUSIC_LOUDNESS, "88k", MUSIC_BRIGHTNESS)
+    save(faded(evened(joined(parts, 3), 4, 3), 0.4, 1.2), "music/scottish-adagio", MUSIC_LOUDNESS, "72k", MUSIC_BRIGHTNESS)
 
 
 def build_finale() -> None:
     """The opening of The Hebrides: the sea, and a ship that leaves."""
     overture = read("mendelssohn-hebrides.ogg")
-    save(faded(evened(passage(overture, 0, 76), 6, 2.5), 0.2, 6), "music/hebrides-opening", MUSIC_LOUDNESS + 1, "96k", MUSIC_BRIGHTNESS + 1000)
+    save(faded(evened(passage(overture, 0, 76), 6, 2.5), 0.2, 6), "music/hebrides-opening", MUSIC_LOUDNESS + 1, "80k", MUSIC_BRIGHTNESS + 1000)
 
 
 def drop(pitch: float) -> np.ndarray:

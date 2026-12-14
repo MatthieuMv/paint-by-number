@@ -274,7 +274,7 @@ SHIPS: dict[str, Ship] = {
         ],
         ropes=[[(68, 47.5), (92.4, 47.5), (92.4, 54), (68, 54)]],
         veils=[([(64, 69.5), (67, 68), (70.5, 66), (91.4, 65), (93.8, 69), (94, 71), (64, 71)], 1, 12)],
-        feather=3, darkness=(0.16, 0.4), sky_reach=120, fades={"left": 0.08, "right": 0.08},
+        feather=3, darkness=(0.16, 0.4), sky_reach=120, fades={"left": 0.1, "right": 0.1, "bottom": 0.11},
     ),
     "tug": Ship(
         "staffa", (50, 54.2, 75.6, 76.6), 640,

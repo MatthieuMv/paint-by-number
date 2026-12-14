@@ -104,14 +104,15 @@ const FRAGMENT_SHADER = /* glsl */ `
       vec2 fromMoon = (whole - uMoon.xy) / uMoon.z;
       float full = 1.0 - smoothstep(0.7, 1.15, length(fromMoon));
       float dark = 1.0 - smoothstep(0.7, 1.2, length(fromMoon - vec2(-0.42, 0.2)));
-      color += vec3(0.93, 0.93, 0.86) * (max(full - dark, 0.0) * 0.5 + exp(-length(fromMoon) * 1.1) * 0.14) * uMoonIn;
+      color += vec3(0.93, 0.93, 0.86) * (max(full - dark, 0.0) * 0.34 + exp(-length(fromMoon) * 1.0) * 0.13) * uMoonIn;
     }
     return color;
   }
 
   /** Broken strokes of light on the water, under something that shines: narrow far away, and wider toward the viewer. */
   float lightPath(float across, float down, float strokes) {
-    float width = 0.22 + 0.17 * down;
+    // It stops widening near the viewer, where it would set the whole river on fire.
+    float width = 0.22 + 0.95 * (1.0 - exp(-down * 0.2));
     float share = exp(-pow(across / width, 2.0));
     float broken = smoothstep(0.47 - 0.1 * share, 0.66, strokes);
     return share * mix(broken, 1.0, 0.28 * exp(-down * 1.6)) * smoothstep(0.0, 0.12, down);
@@ -124,13 +125,13 @@ const FRAGMENT_SHADER = /* glsl */ `
 
     // Strokes of water: thin and close together in the distance, loose and wide near the viewer.
     float nearness = 1.0 / (1.0 + 0.07 * down);
-    vec2 flow = vec2(vPlace.x * 0.17 * nearness + uTime * 0.0022, 2.1 * log(1.0 + 0.8 * down) - uTime * 0.0035);
+    vec2 flow = vec2(vPlace.x * 0.17 * nearness + uTime * 0.0022, 0.9 * log(1.0 + 1.9 * down) + 0.24 * down - uTime * 0.0035);
     vec3 strokes = texture2D(uWater, flow).rgb;
     vec3 wide = texture2D(uWater, flow * vec2(0.43, 0.37) + vec2(0.31 - uTime * 0.0035, 0.2)).rgb;
     float ripple = strokes.g * 0.6 + wide.g * 0.4 - 0.5;
 
     vec2 look = isWater ? vec2(vPlace.x + ripple * (0.4 + 0.22 * down), down * 0.86 + ripple * min(down, 3.0) * 0.9) : vec2(vPlace.x, up);
-    vec3 color = skyAt(vec2(look.x, max(look.y, 0.0)), isWater ? 0.4 : 1.0);
+    vec3 color = skyAt(vec2(look.x, max(look.y, 0.0)), isWater ? 0.08 : 1.0);
 
     if (uBankIn > 0.0) {
       float height = isWater ? down * 1.5 + abs(ripple) * 1.2 : up;
@@ -149,12 +150,12 @@ const FRAGMENT_SHADER = /* glsl */ `
       if (uRedIn > 0.0) {
         float patches = texture2D(uMist, vec2(vPlace.x * 0.05 - uTime * 0.002, down * 0.16)).g;
         float wash = exp(-pow((vPlace.x - uSun.x) / (2.2 + 0.42 * down), 2.0)) * smoothstep(0.1, 0.9, patches + ripple * 1.4) * smoothstep(0.0, 1.2, down);
-        color = mix(color, uGlow * vec3(0.74, 0.46, 0.38), wash * 0.5 * uRedIn);
+        color = mix(color, uGlow * vec3(0.74, 0.46, 0.38), wash * mix(0.5, 0.3, near) * uRedIn);
       }
       float shine = strokes.g * 0.42 + wide.g * 0.58 + 0.02 * sin(uTime * 0.9 + down * 7.0 + vPlace.x * 3.0);
       float sunPath = lightPath(vPlace.x - uSun.x, down, shine);
-      color = mix(color, uGlow * 1.1 + 0.06, sunPath * (0.22 + 0.7 * uPathIn) * mix(1.0, 0.8, near));
-      if (uMoonIn > 0.0) color += vec3(0.80, 0.83, 0.82) * lightPath(vPlace.x - uMoon.x, down, shine) * 0.42 * uMoonIn;
+      color = mix(color, uGlow * 1.1 + 0.06, sunPath * (0.22 + 0.7 * uPathIn) * mix(1.0, 0.5, near));
+      if (uMoonIn > 0.0) color += vec3(0.80, 0.83, 0.82) * lightPath(vPlace.x - uMoon.x, down, shine) * 0.26 * uMoonIn;
     }
 
     color = mix(color, airAt(vPlace), mistAt(vPlace) * 0.82);

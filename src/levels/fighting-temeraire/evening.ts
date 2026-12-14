@@ -20,8 +20,8 @@ interface Hour {
 
 /** From a white afternoon to the end of the day, at equal steps. */
 const HOURS: readonly Hour[] = [
-  { zenith: "#c3c3bb", haze: "#d6cfbd", glow: "#f1e9d6", light: "#f3ead8", deep: "#a49f8c" },
-  { zenith: "#bdb49a", haze: "#dcc592", glow: "#fbe3a6", light: "#f6dcae", deep: "#8d7c5c" },
+  { zenith: "#c6c4c2", haze: "#dbd3c5", glow: "#f3ebdc", light: "#f3ebdd", deep: "#a7a096" },
+  { zenith: "#bfb4a2", haze: "#dfc79c", glow: "#fbe3a6", light: "#f6dcae", deep: "#8d7c5c" },
   { zenith: "#a49c94", haze: "#d5a973", glow: "#ffcf78", light: "#e8bd8f", deep: "#6f5944" },
   { zenith: "#7f8490", haze: "#c09274", glow: "#ffab5c", light: "#c99c86", deep: "#54463d" },
   { zenith: "#5d6678", haze: "#9c8580", glow: "#f58e4a", light: "#a08d88", deep: "#3b373f" },
