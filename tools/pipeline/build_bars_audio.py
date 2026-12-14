@@ -27,6 +27,9 @@ WORKS = {2: 773, 5: 776, 8: 779, 11: 782, 14: 785}
 LOUDNESS = MUSIC_LOUDNESS - 2
 CHIME_LOUDNESS = -15
 BITRATE = "56k"
+# The speaker of a phone plays nothing under about 500 Hz: the low bars must be heard by their overtones.
+DEEP_TONE, DEEP_CUT = (110.0, 230.0), -7.0
+SPEAKER_BAND, SPEAKER_LIFT = (560, 2600), 2.1
 TUNING = 440.0
 
 
@@ -132,10 +135,13 @@ def strike(pitch: int, force: float, softness: float, random: np.random.Generato
     fast, slow = np.exp(-time * 0.693 / ring), np.exp(-time * 0.693 / (ring * 2.1))
     # The tube answers a few milliseconds after the bar, then both exchange their sound: a tone that is alive.
     tube = 1 - np.exp(-time / (0.9 / tone + 0.002))
-    sound = np.sin(2 * np.pi * tone * time) * (0.72 * fast + 0.28 * slow * tube)
-    sound += 0.16 * tube * slow * np.sin(2 * np.pi * (tone + nature["warble"]) * time + random.uniform(0.2, 1.8))
-    levels = (0.38 * bright * (1 + 0.28 * place) + 0.03, 0.26 * bright**1.3 * (1 - 0.35 * place), 0.035 * abs(place) * bright)
-    for ratio, ring, level in zip(nature["ratios"], nature["rings"], levels):
+    # 0 for the highest bars, 1 from C3 down.
+    depth = float(np.clip((76 - pitch) / 28, 0, 1))
+    deep = 10 ** (DEEP_CUT * np.clip((DEEP_TONE[1] - tone) / (DEEP_TONE[1] - DEEP_TONE[0]), 0, 1) / 20)
+    sound = deep * np.sin(2 * np.pi * tone * time) * (0.72 * fast + 0.28 * slow * tube)
+    sound += deep * 0.16 * tube * slow * np.sin(2 * np.pi * (tone + nature["warble"]) * time + random.uniform(0.2, 1.8))
+    levels = ((0.38 * bright * (1 + 0.28 * place) + 0.03) * (1 + 3.2 * depth) + 0.22 * depth, 0.26 * bright**1.3 * (1 - 0.35 * place), 0.035 * abs(place) * bright)
+    for ratio, ring, level in zip(nature["ratios"], (nature["rings"][0] * (1 + 0.7 * depth), *nature["rings"][1:]), levels):
         if tone * ratio < 11000:
             sound += max(level, 0) * np.sin(2 * np.pi * tone * ratio * time + random.uniform(0, 0.6)) * np.exp(-time * 0.693 / ring)
     # Felt and yarn: the touch itself, darker for soft mallets, and the wood under it.
@@ -290,6 +296,11 @@ def room(signal: np.ndarray, amount: float = 0.36, length: float = 1.25) -> np.n
     return filtered(np.stack(result, axis=1), 7000, "lowpass", 1)
 
 
+def lifted(sound: np.ndarray) -> np.ndarray:
+    """What a phone can play comes forward, and nothing above it: high tones are what tires the ear."""
+    return filtered(sound, 90, "highpass", 1) + SPEAKER_LIFT * filtered(sound, SPEAKER_BAND, "bandpass", 1)
+
+
 def save(sound: np.ndarray, name: str, wanted: float, bitrate: str) -> None:
     """`wanted`: loudness in LUFS. One gain for the whole file, so that the phrases keep their own loud and soft."""
     source = SOURCE / f"{name.replace('/', '-')}.wav"
@@ -312,7 +323,7 @@ def play_all(readings: list[Reading], rest: float, seed: int) -> tuple[np.ndarra
 
 
 def finish_music(sound: np.ndarray, length: float, name: str, wanted: float = LOUDNESS) -> None:
-    sound = room(sound)[: int((length + 2) * RATE)]
+    sound = lifted(room(sound)[: int((length + 2) * RATE)])
     save(fade_edges(sound, 0.005, 1.5), name, wanted, BITRATE)
 
 
@@ -401,13 +412,14 @@ def build_chimes() -> None:
         bars = Bars(length, SEED + len(strokes))
         for stroke in strokes:
             bars.play(*stroke)
-        return fade_edges(room(bars.render(0.12), amount, 1.5)[: int(length * RATE)], 0.001, 0.6)
+        return fade_edges(lifted(room(bars.render(0.12), amount, 1.5)[: int(length * RATE)]), 0.001, 0.6)
 
     random = np.random.default_rng(SEED + 60)
     # The four notes that open the second bar of the walk, then home.
     save(chime([(0.02, 65, 0.5, 0), (0.17, 69, 0.55, 0), (0.335, 72, 0.6, 0), (0.50, 77, 0.66, 0), (0.515, 53, 0.45, 1)], 2.6), "effects/bars-color-finished", CHIME_LOUDNESS, "96k")
     pen = np.pad(scratch(1.1, random) * np.sin(np.pi * np.clip(seconds(1.1) / 1.1, 0, 1)) ** 0.7, (0, int(2.6 * RATE)))
-    low = chime([(1.12, 53, 0.72, 1), (1.14, 41, 0.5, 1)], 3.6)
+    # One low bar, and its two echoes that a phone can play.
+    low = chime([(1.12, 53, 0.72, 1), (1.14, 41, 0.4, 1), (1.15, 65, 0.6, 0), (1.17, 72, 0.5, 0)], 3.6)
     start = np.zeros_like(low)
     start[: min(len(pen), len(low))] = pen[: len(low), None] / np.abs(pen).max() * np.abs(low).max() * 0.22
     save(fade_edges(low + start, 0.01, 0.6), "effects/bars-awakening", CHIME_LOUDNESS, "96k")
