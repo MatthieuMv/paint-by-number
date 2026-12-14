@@ -5,19 +5,21 @@ import { Entrance } from "../../scene/entrance";
 import { heightAtDepth, mix, scaleAtDepth } from "../../scene/placement";
 import type { HomeView } from "../../scene/cameraRig";
 import type { SceneElement, SceneModule, SceneMoment } from "../../scene/sceneModule";
-import { sideRoomShare } from "../../scene/sheetSurroundings";
 import { LENS, PLACED_VERTEX } from "./lens";
 import { ROOM_LIGHT, type RoomLight } from "./roomLight";
-import { paletteTopOf } from "./roomPlaces";
+import { paletteTopOf, sideShare } from "./roomPlaces";
 
 const DEPTH = 0.25;
-const OVERSIZE = 1.35;
+const OVERSIZE = 1.8;
 /** Width of one copy of the carpet, in painting units. */
 const CARPET_WIDTH = { portrait: 5.6, landscape: 9 };
 /** Height of the far edge of the table, under the canvas on a phone. */
 const BACK_EDGE = { portrait: -5.45, landscape: -4.5 };
 /** The near edge, above the palette. */
 const FRONT_ABOVE_PALETTE = { portrait: 0.75, landscape: 1.25 };
+
+/** Where the palette touches the canvas, the table still has some depth. */
+const SMALLEST_DEPTH = 1.4;
 
 const FRAGMENT_SHADER = /* glsl */ `
   precision highp float;
@@ -101,9 +103,9 @@ export class Table implements SceneModule {
   }
 
   layout(home: HomeView): void {
-    const share = sideRoomShare(home);
+    const share = sideShare(home);
     const back = mix(BACK_EDGE.portrait, BACK_EDGE.landscape, share);
-    this.front = paletteTopOf(home) + mix(FRONT_ABOVE_PALETTE.portrait, FRONT_ABOVE_PALETTE.landscape, share);
+    this.front = Math.min(paletteTopOf(home) + mix(FRONT_ABOVE_PALETTE.portrait, FRONT_ABOVE_PALETTE.landscape, share), back - SMALLEST_DEPTH);
     const bottom = home.centerY - (home.height / 2) * OVERSIZE;
     const [width, height] = [home.width * OVERSIZE, back - bottom + 0.2];
     const middle = bottom + height / 2;

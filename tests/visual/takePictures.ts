@@ -61,10 +61,13 @@ async function picturesOfScreen(browser: Browser, order: PictureOrder, address: 
   watchProblems(page, problems);
   await openTitle(page, address, order.painting, { cut: order.cut ?? "cosy", ...order.comfort });
   const pictures: SheetPicture[] = [];
-  for (const [index, moment] of order.moments.entries()) {
-    if (index === 0 && moment !== "title") await startPainting(page);
+  let isPainting = false;
+  for (const moment of order.moments) {
+    if (!isPainting && moment !== "title") {
+      await startPainting(page);
+      isPainting = true;
+    }
     if (moment === "start") {
-      if (index > 0) await startPainting(page);
       await settle(page);
     } else if (typeof moment === "number" || moment === "half") await paintColors(page, moment);
     else if (moment === "living") {

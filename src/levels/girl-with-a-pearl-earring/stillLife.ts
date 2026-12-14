@@ -13,6 +13,8 @@ export interface Thing extends Spots {
   seconds: number;
   /** Follows the top of the screen instead of the table. */
   hangs?: boolean;
+  /** Leaves the screen by its side: never smaller on a short screen. */
+  keepsSize?: boolean;
   /** A ribbon may be longer than the painted one. */
   stretch?: number;
   /** Arrives together with another thing. */
@@ -56,7 +58,7 @@ export class StillLife<Name extends string> implements SceneModule {
   layout(home: HomeView): void {
     for (const { thing, piece } of this.placed) {
       const halfCanvas = this.paintingHeight / 2;
-      piece.place(home, thing.hangs ? spotOnWall(home, thing, halfCanvas) : spotOnTable(home, thing, -halfCanvas));
+      piece.place(home, thing.hangs ? spotOnWall(home, thing, halfCanvas, thing.keepsSize) : spotOnTable(home, thing, -halfCanvas));
     }
   }
 

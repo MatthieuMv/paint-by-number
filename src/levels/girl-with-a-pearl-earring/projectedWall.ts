@@ -6,13 +6,13 @@ import { heightAtDepth, scaleAtDepth } from "../../scene/placement";
 import type { HomeView } from "../../scene/cameraRig";
 import type { SceneElement, SceneModule, SceneMoment } from "../../scene/sceneModule";
 import { LENS, PLACED_VERTEX } from "./lens";
-import { TOP_LINE, type Projection } from "./projection";
+import type { Projection } from "./projection";
 import { ROOM_LIGHT, type RoomLight } from "./roomLight";
 import { spotOnWall, type Spots } from "./roomPlaces";
 
 export const WALL_DEPTH = 1.6;
 /** The wall goes past the edges of the view, because the camera leans. */
-const OVERSIZE = 1.35;
+const OVERSIZE = 1.8;
 /** The canvas hides the wall. This border is still drawn, for when the camera leans. */
 const HIDDEN_BORDER = 0.9;
 
@@ -36,6 +36,7 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform float uShadowsIn;
   uniform float uMapIn;
   uniform float uCorner;
+  uniform float uTopLine;
   ${ROOM_LIGHT}
   ${LENS}
 
@@ -52,7 +53,7 @@ const FRAGMENT_SHADER = /* glsl */ `
 
   /** The light of the town that reaches this point of the wall. */
   vec3 projectedLight() {
-    vec2 view = vec2(0.5 - (vPlace.x - uProjection.x) / uProjection.z, ${TOP_LINE} - (uProjection.y - vPlace.y) / uProjection.w);
+    vec2 view = vec2(0.5 - (vPlace.x - uProjection.x) / uProjection.z, uTopLine - (uProjection.y - vPlace.y) / uProjection.w);
     // Clouds, stretched a little so they go on behind the roofs.
     vec2 skyPlace = vec2(view.x * 1.3 + uTime * 0.0016, 1.0 - clamp(view.y / 0.8, 0.0, 1.0));
     vec3 light = throughLens(uSky, skyPlace, focusOf(uSkyIn), vec2(0.12)).rgb * (1.0 - smoothstep(0.62, 0.84, view.y)) * opacityOf(uSkyIn);
@@ -163,6 +164,7 @@ export class ProjectedWall implements SceneModule {
         uProjection: { value: [0, 0, 1, 1] },
         uMapPlace: { value: [0, 0, 1, 1] },
         uCorner: { value: 0 },
+        uTopLine: { value: 0 },
         uCanvas: { value: [PAINTING_WIDTH / 2, paintingHeight / 2] },
         ...Object.fromEntries(["uSkyIn", "uTownIn", "uRiverIn", "uSunIn", "uShadowsIn", "uMapIn"].map((name) => [name, { value: 0 }])),
       },
@@ -198,7 +200,8 @@ export class ProjectedWall implements SceneModule {
     this.mesh.scale.set(width * scale, height * scale, 1);
     this.mesh.position.y = heightAtDepth(home, WALL_DEPTH, home.centerY);
     uniforms.uPlace!.value = [0, home.centerY, width, height];
-    const { centerX, top } = this.projection;
+    const { centerX, top, topLine } = this.projection;
+    uniforms.uTopLine!.value = topLine;
     uniforms.uProjection!.value = [centerX, top, this.projection.width, this.projection.height];
     uniforms.uCorner!.value = this.corner();
     const map = spotOnWall(home, MAP_SPOTS, this.paintingHeight / 2);

@@ -4,10 +4,9 @@ import { Entrance } from "../../scene/entrance";
 import { heightAtDepth, mix, scaleAtDepth } from "../../scene/placement";
 import type { HomeView } from "../../scene/cameraRig";
 import type { SceneElement, SceneModule, SceneMoment } from "../../scene/sceneModule";
-import { sideRoomShare } from "../../scene/sheetSurroundings";
 import { LENS, PLACED_VERTEX } from "./lens";
 import { ROOM_LIGHT, type RoomLight } from "./roomLight";
-import { spotOnWall, type Spots } from "./roomPlaces";
+import { sideShare, spotOnWall, type Spots } from "./roomPlaces";
 
 const DEPTH = 1.2;
 const SPOTS: Spots = { portrait: { x: -5.4, y: 5, width: 1.7 }, landscape: { x: -15.1, y: -4.45, width: 3.9 } };
@@ -83,9 +82,9 @@ export class Shutters implements SceneModule {
   }
 
   layout(home: HomeView): void {
-    const spot = spotOnWall(home, SPOTS, this.paintingHeight / 2);
+    const spot = spotOnWall(home, SPOTS, this.paintingHeight / 2, true);
     const width = spot.width * (1 + 2 * MARGIN);
-    const height = (width / this.aspect) / mix(WIDENING.portrait, WIDENING.landscape, sideRoomShare(home));
+    const height = (width / this.aspect) / mix(WIDENING.portrait, WIDENING.landscape, sideShare(home));
     this.middle = { x: spot.x, y: spot.y + height / 2 };
     this.corner = spot.x + spot.width * (0.5 + CORNER_GAP);
     const scale = scaleAtDepth(home, DEPTH);

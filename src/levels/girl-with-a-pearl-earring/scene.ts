@@ -14,7 +14,7 @@ type ThingName = "curtain" | "ribbon" | "globe" | "jug" | "pot" | "bread" | "clo
 
 /** On a phone the things stand below the canvas, on a wide screen on both sides. On both, the bread, the jug, the pot, the rolls and the cloth stand together as in The Milkmaid. */
 const THINGS: Record<ThingName, Thing> = {
-  curtain: { texture: "curtain.webp", depth: 0.5, portrait: { x: 6.9, y: -5.4, width: 6.1 }, landscape: { x: 17, y: -4.7, width: 7.6 }, stretch: 1.35, seconds: 3.6, hangs: true },
+  curtain: { texture: "curtain.webp", depth: 0.5, portrait: { x: 6.9, y: -5.4, width: 6.1 }, landscape: { x: 17, y: -4.7, width: 7.6 }, stretch: 1.35, seconds: 3.6, hangs: true, keepsSize: true },
   ribbon: { texture: "ribbon.webp", depth: 0.72, portrait: { x: -2.75, y: 8.0, width: 0.9 }, landscape: { x: -8.8, y: 3.85, width: 1.5 }, stretch: 1.9, seconds: 3, hangs: true, arrivesWith: "globe" },
   globe: { texture: "globe.webp", depth: 0.7, portrait: { x: -2.75, y: 6.5, width: 1.66 }, landscape: { x: -8.8, y: 1.2, width: 2.9 }, seconds: 3, hangs: true },
 
@@ -43,7 +43,7 @@ export async function loadDarkRoom(tools: SceneTools): Promise<SceneBuilder> {
   const [things, pictures] = await Promise.all([load(names, (name) => THINGS[name].texture), load(PICTURES, (name) => `${name}.webp`)]);
   return (paintingHeight) => {
     const light = new RoomLight();
-    const projection = new Projection();
+    const projection = new Projection(paintingHeight);
     const shutters = new Shutters(pictures, light, paintingHeight);
     const wall = new ProjectedWall({ ...pictures, townLight: pictures["town-light"] }, tools.noise, light, projection, paintingHeight, () => shutters.corner);
     const outside = new OutsideLife(pictures, light, projection);
