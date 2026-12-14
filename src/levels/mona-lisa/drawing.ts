@@ -1,7 +1,7 @@
 import { Mesh, PlaneGeometry, ShaderMaterial, Vector3, type IUniform, type Texture } from "three";
 import { aspectOf, drawInDepthOrder } from "../../scene/cutout";
 import { Entrance } from "../../scene/entrance";
-import { heightAtDepth, scaleAtDepth } from "../../scene/placement";
+import { heightAtDepth, mix, scaleAtDepth } from "../../scene/placement";
 import type { HomeView } from "../../scene/cameraRig";
 import type { SceneElement } from "../../scene/sceneModule";
 import type { Frame, Spot, Spots } from "./frame";
@@ -9,7 +9,6 @@ import { PLACED_VERTEX, RED_PAPER, type RedPaper } from "./redPaper";
 
 /** Empty border of every picture, as a share of its width. Same value as in the pipeline. */
 export const MARGIN = 0.03;
-const BREATH = { seconds: 4.6, height: 0.012 };
 const LEAN = { seconds: 7, angle: 0.018 };
 
 const FRAGMENT_SHADER = /* glsl */ `
@@ -26,7 +25,20 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform float uLine;
   uniform vec2 uTurn;
   uniform vec4 uFade;
+  uniform float uQuiet;
   ${RED_PAPER}
+
+  /** Hatching from the upper left to the lower right: where each stroke stops, from 0 to 1, and the stroke itself. */
+  vec2 looseStrokes(vec2 place) {
+    float across = dot(place, vec2(0.80, 0.60)) * 4.2 + (texture2D(uPaper, place * 0.02).r - 0.5) * 1.5;
+    // One movement of the wrist is short: along the same line, the next stroke stops elsewhere.
+    float along = dot(place, vec2(0.60, -0.80)) * 0.7 + fract(floor(across) * 0.618) * 5.0;
+    float stop = fract(sin(floor(across) * 12.9898 + floor(along) * 78.233) * 43758.5453);
+    stop = mix(stop, 0.5, smoothstep(0.35, 0.5, abs(fract(along) - 0.5)));
+    float ridge = 1.0 - abs(fract(across) - 0.5) * 2.0;
+    return vec2(stop * 0.75 + (1.0 - ridge) * 0.35, smoothstep(0.55, 0.85, ridge));
+  }
+
 
   /** The strokes are rubbed up first, then the color flows over them. */
   const float DRAWN_AT = 0.27;
@@ -54,10 +66,14 @@ const FRAGMENT_SHADER = /* glsl */ `
     // A landscape has no border: his hand became lighter, and stopped.
     vec4 inside = vec4(vPicture.x, 1.0 - vPicture.x, vPicture.y, 1.0 - vPicture.y) / max(uFade, vec4(0.001));
     float edge = min(min(inside.x, inside.y), min(inside.z, inside.w)) + (texture2D(uPaper, vPlace * 0.037).r - 0.5) * 1.1;
-    float kept = smoothstep(0.25, 1.0, edge);
+    // Far away it melts. Near, the last strokes of the chalk are loose, and the paper shows between them.
+    vec2 loose = looseStrokes(vPlace);
+    float nearness = clamp(1.0 - uFar * 2.5, 0.0, 1.0);
+    float kept = mix(smoothstep(0.25, 1.0, edge), smoothstep(loose.x - 0.16, loose.x + 0.24, edge - 0.12), nearness);
     body *= kept;
-    dark *= smoothstep(-0.1, 0.75, edge);
-    white *= kept;
+    dark *= smoothstep(-0.1, 0.75, edge) * (1.0 - uQuiet * 0.72);
+    dark = max(dark, loose.y * smoothstep(loose.x - 0.45, loose.x - 0.3, edge - 0.12) * smoothstep(1.0, 0.6, edge) * chalk.a * caught * 0.42 * nearness);
+    white *= kept * (1.0 - uQuiet * 0.5);
     if (body + dark < 0.004) discard;
 
     float way = dot(vPicture - 0.5, uFlow) + 0.5 + (texture2D(uPaper, vPlace * 0.031).r - 0.5) * 0.9 + grain * 0.25;
@@ -69,6 +85,8 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec3 color = paperAt(vPlace, grain);
     vec3 tint = glaze.rgb * (1.0 + grain * 0.95) * (1.0 - rim * 0.18);
     tint = mix(tint, uAirColor * (1.0 + grain * 0.4), uFar);
+    // Behind something that has to be seen, his shade is only hinted at.
+    tint = mix(tint, vec3(0.70, 0.64, 0.44) * (1.0 + grain * 0.8), uQuiet * 0.8);
     color = mix(color, tint, wet * glaze.a * mix(1.0, kept, 0.6) * 0.93);
     float faint = 1.0 - uFar * 0.55;
     float strength = uLine * mix(0.82, 0.9, wet) * (1.0 - uMelting * (0.18 + uFar));
@@ -92,6 +110,8 @@ export interface DrawingSettings extends Spots {
   far?: number;
   /** How strong its strokes are. */
   line?: number;
+  /** How much the shade is taken back, under a standing canvas and beside it. */
+  quiet?: [portrait: number, landscape: number];
   turns?: boolean;
   /** Its picture is stored on its side, with its top to the right. */
   lies?: boolean;
@@ -105,7 +125,6 @@ export class Drawing implements SceneElement {
   readonly aspect: number;
   readonly entrance: Entrance;
   spot: Spot = { x: 0, y: 0, width: 1 };
-  private height = 1;
   private readonly presence: IUniform<number> = { value: 0 };
 
   constructor(
@@ -137,6 +156,7 @@ export class Drawing implements SceneElement {
         uLine: { value: line },
         uFade: { value: fade },
         uTurn: { value: [1, 0] },
+        uQuiet: { value: 0 },
       },
       transparent: true,
       depthWrite: false,
@@ -156,17 +176,17 @@ export class Drawing implements SceneElement {
     this.mesh.material.uniforms.uTurn!.value = [Math.cos(angle), Math.sin(angle)];
   }
 
-  place(home: HomeView, frame: Frame, spot = frame.place(this.settings)): void {
+  place(home: HomeView, frame: Frame, spot = frame.place(this.settings, this.aspect)): void {
     this.spot = spot;
-    const { depth } = this.settings;
+    const { depth, quiet = [0, 0] } = this.settings;
+    this.mesh.material.uniforms.uQuiet!.value = mix(...quiet, frame.sideShare);
     const scale = scaleAtDepth(home, depth);
     const full = spot.width * (1 + 2 * MARGIN);
     const height = full / this.aspect;
     const foot = spot.y - MARGIN * spot.width;
     this.mesh.position.x = spot.x * scale;
     this.mesh.position.y = heightAtDepth(home, depth, foot);
-    this.height = height * scale;
-    this.mesh.scale.set(full * scale, this.height, 1);
+    this.mesh.scale.set(full * scale, height * scale, 1);
     this.mesh.material.uniforms.uPlace!.value = [spot.x, foot, this.settings.isMirrored ? -full : full, height];
   }
 
@@ -176,11 +196,6 @@ export class Drawing implements SceneElement {
     const height = width / this.aspect + MARGIN * width * (1 / this.aspect) * 2 - 2 * MARGIN * width;
     const side = this.settings.isMirrored ? 0.5 - across : across - 0.5;
     return { x: x + side * width, y: y + (1 - down) * height };
-  }
-
-  /** The flank of a sleeping animal. */
-  breathe(time: number): void {
-    this.mesh.scale.y = this.height * (1 + BREATH.height * Math.sin((time / BREATH.seconds) * 2 * Math.PI));
   }
 
   /** A stalk in very little wind. */

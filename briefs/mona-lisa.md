@@ -132,13 +132,16 @@ The riddle: Charles Nicholl, *Leonardo da Vinci: The Flights of the Mind* ([chap
 - **Distance:** the blue range is the chalk of RCIN 912410, not paint from the *Virgin and Child with Saint Anne*. Everything around her is now a drawing, and no copy of a second portrait by him is near hers.
 - **Pictures:** each piece is one file with the strokes above (gray: darker is red chalk, lighter is white chalk) and the glaze below. The game shows the dry drawing first, then lets the color flow over it from the side of the water. A dry hill is made of the same paper as the sky.
 - **Water:** not one big picture per layout, but ribbons of triangles laid in the drawings (`places.ts`, `water.ts`). They follow the land on every screen, weigh nothing, and the empty bed is visible from the start: the player sees where the water will come.
-- **No horse:** RCIN 912310 and 912317 show only parts of horses. The second cat of RCIN 912363 took its place. It sits on top of the canvas and looks at the birds in their cage.
+- **No horse:** RCIN 912310 and 912317 show only parts of horses. One cat of RCIN 912363 took its place. It sits on top of the canvas and looks at the birds in their cage.
 - **Wheel:** the water comes over it on a wooden channel and falls on its boards. Under a phone canvas the top of the wheel is the part that can be seen.
-- **Left out:** the star-of-Bethlehem (the scan is too faint), the storm (this side of the sheet is empty on the scan), the map, the road and its walkers, the rope. Twenty-four elements remain.
+- **Left out:** the star-of-Bethlehem (the scan is too faint), the storm (this side of the sheet is empty on the scan), the map, the road and its walkers, the rope, and since the first review the sleeping cat, which looked like a stone. Twenty-three elements remain, as many as the larger palette has colors.
+- **The end of a drawing:** near drawings stop in loose strokes of hatching, like an unfinished sheet (`looseStrokes` in `drawing.ts`). Far ones melt in the air. Beside a canvas the range, the hills and the meadow go on past the edge of the view, also when the camera steps back. They are second copies of the same pictures, mirrored.
+- **Water as a glaze:** a transparent wash over chalk and paper, thick under the bank that throws its shade, paler with distance. Rivers and falls carry three strands that pass over and under each other, lakes have flat lines (`water.ts`).
+- **Under a phone canvas** the valley river leaves on the left, before the wheels: only the last water touches them.
 
 ## Elements as built
 
-In `src/levels/mona-lisa/elements.ts`, in order: range, *spring*, crag, *high lake*, mountains, oak, layered rock, *fall*, *lake behind her*, writing, willows, valley, *valley river*, bridge, marsh marigolds, *broad water*, ferry boat, bramble, sitting cat, *canal*, sedge, cage with its birds, sleeping cat, *water on the wheel*. In italics: the water goes further. Finale: the wheels turn, and the birds leave for the mountains.
+In `src/levels/mona-lisa/elements.ts`, in order: range, *spring*, crag, *high lake* (on a phone with its meadow), valley, mountains, layered rock, oak, *fall* (beside a canvas with the meadow under the rock), willows, writing, *lake behind her*, *valley river*, marsh marigolds, *broad water*, bridge, boat, *canal*, bramble, sedge, cage with its birds, cat, *water on the wheel*. In italics: the water goes further. Finale: the wheels turn, and the birds leave for the mountains.
 
 ## Checklist of `ART_DIRECTION.md`
 

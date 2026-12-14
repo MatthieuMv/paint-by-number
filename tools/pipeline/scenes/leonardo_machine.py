@@ -31,8 +31,8 @@ def spokes(pen: Pen, center: tuple[float, float], hub: float, rim: float, width:
         middle = np.array(center)
         shape = [middle + along * hub * 0.7 + across * width / 2, middle + along * rim + across * width / 2, middle + along * rim - across * width / 2, middle + along * hub * 0.7 - across * width / 2]
         pen.body(shape)
-        pen.outline([shape[0], shape[1]], 2.0, 0.85, False)
-        pen.outline([shape[3], shape[2]], 2.0, 0.85, False)
+        pen.outline([shape[0], shape[1]], 2.8, 0.85, False)
+        pen.outline([shape[3], shape[2]], 3.2, 0.85, False)
         # The shaded side of the wood.
         half = [middle + along * hub + across * width * 0.02, middle + along * rim + across * width * 0.02, middle + along * rim + across * width / 2, middle + along * hub + across * width / 2]
         pen.shade(half, 6, 1.3, 0.55, along + across * 0.8)
@@ -64,14 +64,14 @@ def toothed_wheel(size: int, seed: int) -> Pen:
         tip = size * 0.472
         tooth = [(center[0] + np.cos(angle + turn) * reach, center[1] + np.sin(angle + turn) * reach) for turn, reach in ((-half, outer * 0.97), (-half * 0.66, tip), (half * 0.66, tip), (half, outer * 0.97))]
         pen.body(tooth)
-        pen.outline(tooth, 2.1, 0.9, False)
+        pen.outline(tooth, 3.2, 0.9, False)
         pen.shade([tooth[2], tooth[3], ((tooth[0][0] + tooth[3][0]) / 2, (tooth[0][1] + tooth[3][1]) / 2), ((tooth[1][0] + tooth[2][0]) / 2, (tooth[1][1] + tooth[2][1]) / 2)], 3.2, 1.2, 0.8)
     body = Pen(size, size, seed + 1)
     wheel_ring(body, center, outer, inner)
     pen.erase(circle(center, outer * 0.985))
     np.maximum(pen._body, body._body, out=pen._body)
     spokes(pen, center, size * 0.07, inner * 1.02, size * 0.052, SPOKES)
-    for radius, width in ((outer, 2.4), (outer * 0.965, 1.0), (inner, 2.2), (inner * 1.06, 1.0)):
+    for radius, width in ((outer, 4.0), (outer * 0.965, 1.2), (inner, 3.4), (inner * 1.06, 1.0)):
         pen.arc(center, radius, 0.1, 6.45, width)
     ring_shade(pen, center, outer * 0.95, inner * 1.04, -0.5, 2.3, 90)
     ring_shade(pen, center, outer * 0.95, inner * 1.2, 2.5, 5.6, 46, 0.35)
@@ -105,10 +105,10 @@ def paddle_wheel(size: int, seed: int) -> Pen:
         for shape in (face, edge):
             pen.erase(shape)
             pen.body(shape)
-        pen.outline(face, 2.1, 0.9)
-        pen.outline([edge[0], edge[1], edge[2]], 2.1, 0.9, False)
+        pen.outline(face, 3.3, 0.9)
+        pen.outline([edge[0], edge[1], edge[2]], 3.0, 0.9, False)
         pen.shade(face, 4.6, 1.25, 0.62, along * 0.5 + across)
-    for radius, width in ((outer, 2.2), (inner, 2.1), ((outer + inner) / 2, 0.9)):
+    for radius, width in ((outer, 3.8), (inner, 3.4), ((outer + inner) / 2, 0.9)):
         for index in range(PADDLES):
             start = 2 * np.pi * index / PADDLES + 0.125
             pen.arc(center, radius, start, start + 2 * np.pi / PADDLES - 0.16, width)
@@ -287,7 +287,7 @@ def cage(width: int, height: int, seed: int) -> Pen:
 
 
 def boat(width: int, height: int, seed: int) -> Pen:
-    """The flat ferry of the Adda: a low hull of planks, a pole with its rope, a load under a cloth."""
+    """The flat ferry of the Adda: a low hull of planks, a small sail, a load under a cloth."""
     pen = Pen(width, height, seed)
     at = lambda points: [(x * width, y * height) for x, y in points]
     far_side = at([(.05, .60), (.16, .57), (.50, .56), (.82, .57), (.95, .60), (.82, .66), (.16, .66)])
@@ -302,13 +302,20 @@ def boat(width: int, height: int, seed: int) -> Pen:
         pen.body(shape)
         pen.line([*shape, shape[0]], 2.4, 0.95)
         pen.shade(shape, 5.5, 1.3, 0.6)
-    for fold in ([(.39, .43), (.37, .61)], [(.47, .45), (.46, .54), (.48, .62)], [(.54, .42), (.56, .61)]):
+    sail = at([(.26, .43), (.50, .22), (.80, .015), (.765, .25), (.705, .50), (.50, .50)])
+    pen.erase(sail)
+    pen.body(sail)
+    pen.outline(sail, 2.8, 0.95)
+    for seam in ([(.50, .23), (.52, .49)], [(.66, .12), (.63, .49)]):
+        pen.line(at(seam), 1.3, 0.5)
+    for fold in ([(.39, .52), (.37, .61)], [(.47, .52), (.46, .56), (.48, .62)], [(.54, .52), (.56, .61)]):
         pen.line(at(fold), 1.8, 0.75)
     pen.erase(hull)
     pen.body(hull)
     pen.line([*hull, hull[0]], 3.0, 0.95)
     for drop in (.055, .105):
         pen.line(at([(.09, .60 + drop), (.30, .655 + drop), (.55, .665 + drop), (.80, .645 + drop), (.925, .60 + drop)]), 1.9, 0.8)
+    pen.shade(at([(.06, .61), (.30, .67), (.55, .675), (.80, .655), (.96, .60), (.90, .76), (.80, .82), (.22, .83), (.11, .77)]), 6, 2.0, 0.7)
     pen.shade(at([(.11, .70), (.30, .74), (.80, .73), (.92, .68), (.89, .77), (.80, .82), (.22, .83), (.12, .78)]), 5, 1.4, 0.75)
     for start, end in (((.692, .09), (.045, .59)), ((.692, .09), (.955, .59)), ((.692, .09), (.34, .60))):
         pen.line(at([start, end]), 1.5, 0.7)

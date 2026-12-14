@@ -42,7 +42,7 @@ Around *Girl with a Pearl Earring*, the dark room, its light, the shutters, the 
 | White jug, fruit and cloth | *A Maid Asleep* (about 1656–57) | [The Metropolitan Museum of Art, 14.40.611](https://www.metmuseum.org/art/collection/search/437878) | CC0, open access |
 | Curtain, blue ribbon | *Allegory of the Catholic Faith* (about 1670–72) | [The Metropolitan Museum of Art, 32.100.18](https://www.metmuseum.org/art/collection/search/437877) | CC0, open access |
 
-Around the *Mona Lisa*, the landscape, the plants, the cats and the writing are the strokes of Leonardo da Vinci himself, taken from his sheets in the Royal Collection, Windsor, by `tools/pipeline/scenes/mona_lisa.py`. The scans come from Wikimedia Commons, which marks them as public domain (the artist died in 1519). The colors are ours. The water, the machine, the bridge, the cage and the birds are original, made by code in `src/levels/mona-lisa/` and `tools/pipeline/scenes/leonardo_machine.py`.
+Around the *Mona Lisa*, the landscape, the plants, the cat and the writing are the strokes of Leonardo da Vinci himself, taken from his sheets in the Royal Collection, Windsor, by `tools/pipeline/scenes/mona_lisa.py`. The scans come from Wikimedia Commons, which marks them as public domain (the artist died in 1519). The colors are ours. The water, the machine, the bridge, the boat, the cage and the birds are original, made by code in `src/levels/mona-lisa/` and `tools/pipeline/scenes/leonardo_machine.py`.
 
 | Piece | Sheet | Scan |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ Around the *Mona Lisa*, the landscape, the plants, the cats and the writing are 
 | Bramble | *A branch of blackberry* (about 1506–12) | [RCIN 912419](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912419%2C_A_branch_of_blackberry_c.1506-12.jpg) |
 | Marsh marigold | *Marsh marigold (Caltha palustris) and wood anemone (Anemone nemorosa)* (about 1505–10) | [RCIN 912423](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912423%2C_Marsh_marigold_%28Caltha_palustris%29_and_wood_anemone_%28Anemone_nemorosa%29_c.1505-10.jpg) |
 | Sedge | *Studies of two sedges* (about 1510–15) | [RCIN 912427](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912427%2C_Studies_of_two_sedges_c.1510-15.jpg) |
-| Both cats | *Cats, lions, and a dragon* (about 1517–18) | [RCIN 912363](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912363%2C_Cats%2C_lions%2C_and_a_dragon_c.1517-18.jpg) |
+| The cat | *Cats, lions, and a dragon* (about 1517–18) | [RCIN 912363](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912363%2C_Cats%2C_lions%2C_and_a_dragon_c.1517-18.jpg) |
 | Writing | *A note on the sky* (about 1503–4) | [RCIN 912327](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912327%2C_Verso_A_note_on_the_sky_c.1503-4.jpg) |
 
 ## Music

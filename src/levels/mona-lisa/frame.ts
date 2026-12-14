@@ -11,6 +11,12 @@ export interface Spot {
 export interface Spots {
   portrait: Spot;
   landscape: Spot;
+  /** Stands near the machine, which keeps its size above and below every standing canvas. */
+  isAtMachine?: boolean;
+  /** Its place goes with its size, and not with the width of the screen: neighbors of one range leave no gap. */
+  isInRow?: boolean;
+  /** Land that goes on behind a standing canvas: as wide as the screen asks, and the height of its top counts, not the one of its foot. */
+  isLand?: boolean;
 }
 
 /** The phone that portrait places are written for: 390 by 844. */
@@ -55,11 +61,18 @@ export class Frame {
   }
 
   /** Things are as large as their half of the land, but ones that hang or stand alone keep their shape. */
-  place({ portrait, landscape }: Spots): Spot {
+  place({ portrait, landscape, isAtMachine = false, isInRow = false, isLand = false }: Spots, aspect = 1): Spot {
+    if (isAtMachine) return { ...this.pointAtMachine(portrait, landscape), width: mix(portrait.width, landscape.width * this.growth, this.sideShare) };
     const { x, y } = this.point({ x: portrait.x, y: portrait.y }, { x: landscape.x, y: landscape.y });
     // On a tablet the strips are wider but lower.
     const tall = Math.sqrt(this.stretch * (portrait.y > 0 ? this.above : this.below));
-    return { x, y, width: mix(portrait.width * tall, landscape.width * this.growth, this.sideShare) };
+    const width = mix(portrait.width * (isLand ? this.stretch : tall), landscape.width * this.growth, this.sideShare);
+    if (isLand) {
+      const top = this.point({ x: portrait.x, y: portrait.y + portrait.width / aspect }, landscape).y;
+      return { x, y: mix(top - width / aspect, y, this.sideShare), width };
+    }
+    const standingX = isInRow ? x + portrait.x * (tall - this.stretch) * (1 - this.sideShare) : x;
+    return { x: standingX, y, width };
   }
 
   /** Like `point`, for what touches the machine: the machine keeps its size above and below every standing canvas. */

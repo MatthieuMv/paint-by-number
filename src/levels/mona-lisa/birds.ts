@@ -68,6 +68,8 @@ export class Birds implements SceneModule {
   private readonly mesh: Mesh<BufferGeometry, ShaderMaterial>;
   private readonly target = new Vector3();
   private home: HomeView | null = null;
+  /** Their places in the cage are written. */
+  private isPerched = false;
   private sky: Place & { width: number } = { x: 0, y: 0, width: 1 };
 
   constructor(
@@ -104,6 +106,7 @@ export class Birds implements SceneModule {
 
   layout(home: HomeView): void {
     this.home = home;
+    this.isPerched = false;
     this.sky = this.frame().place(this.round);
     this.target.set(this.sky.x * scaleAtDepth(home, this.depth), heightAtDepth(home, this.depth, this.sky.y), -this.depth);
   }
@@ -113,6 +116,10 @@ export class Birds implements SceneModule {
     this.mesh.material.uniforms.uPresence!.value = Math.min(cage * 1.6, 1);
     this.mesh.visible = cage > 0;
     if (!this.home || cage === 0) return;
+    // They sit still until the cage is open.
+    const isFree = this.freedom.entrance.presence > 0;
+    if (!isFree && this.isPerched) return;
+    this.isPerched = !isFree;
     const { geometry } = this.mesh;
     const write = (name: string): BufferAttribute => geometry.getAttribute(name) as BufferAttribute;
     const scale = scaleAtDepth(this.home, this.depth);
