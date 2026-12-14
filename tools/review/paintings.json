@@ -1,54 +1,30 @@
 {
   "paintings": [
     {
-      "identifier": "girl-with-a-pearl-earring",
-      "title": "La Jeune Fille à la perle",
-      "painter": "Johannes Vermeer, vers 1665",
-      "idea": "On la peint dans une pièce fermée et sombre, où la ville du dehors apparaît à l’envers sur le mur ; à la toute fin, les volets s’ouvrent.",
-      "lookFirst": "Les trois premières couleurs : un trou s’ouvre dans le volet, et Delft apparaît sur le mur, la tête en bas, d’abord floue, puis nette. À la fin, la lumière du jour efface la ville et se pose en dernier sur la perle.",
-      "listenTo": "Un luth seul, calculé par le programme, avec trois airs que Jacob van Eyck a publiés à Amsterdam quand Vermeer était enfant. Sonne-t-il comme un vrai luth ? L’ambiance : le silence d’une pièce fermée, et l’eau d’un quai, très loin.",
-      "doubts": [],
-      "notChecked": [],
-      "rights": "",
-      "scores": null,
-      "sheets": [
-        "full",
-        "story",
-        "comfort",
-        "detailed",
-        "lying-tablet"
-      ]
-    },
-    {
-      "identifier": "fighting-temeraire",
-      "title": "Le Dernier Voyage du Téméraire",
-      "painter": "J. M. W. Turner, 1839",
-      "idea": "On peint dans la brume de la Tamise pendant que tout un soir passe, et le fleuve rend ses navires, l’un après l’autre.",
-      "lookFirst": "Le soleil : chaque couleur le fait descendre d’un pas et réchauffe tout le décor, jusqu’à ce qu’il touche l’eau. Les navires ne glissent pas dans l’image, la brume les laisse paraître. À la fin, un trois-mâts fait de lumière repart vers le large.",
-      "listenTo": "Le seul tableau avec un orchestre : Mendelssohn, la Symphonie « écossaise » pendant la peinture, Les Hébrides au titre et à la fin. Les passages forts ont été adoucis : s’entendent-ils encore trop ? La marée contre le bois, et une cloche dans le brouillard.",
-      "doubts": [],
-      "notChecked": [],
-      "rights": "",
-      "scores": null,
-      "sheets": [
-        "full",
-        "story",
-        "comfort",
-        "detailed",
-        "lying-tablet"
-      ]
-    },
-    {
       "identifier": "the-kiss",
       "title": "Le Baiser",
       "painter": "Gustav Klimt, 1907-1908",
       "idea": "Au-dessus de la toile, dans le noir, deux arbres d’or poussent l’un vers l’autre, et c’est vous qui les réunissez.",
       "lookFirst": "Les deux premières couleurs : une branche d’or à gauche, une autre à droite. Le vide entre elles doit tenir jusqu’à la dernière couleur. Penchez aussi le téléphone : les feuilles d’or prennent la lumière l’une après l’autre.",
       "listenTo": "Une clarinette et un violoncelle qui se répondent puis se rejoignent : le Trio opus 114 de Brahms. Les carillons sont en verre frotté : deux notes qui se rencontrent. Sont-ils doux, ou trop aigus ?",
-      "doubts": [],
-      "notChecked": [],
-      "rights": "",
-      "scores": null,
+      "doubts": [
+        "11,6 Mo, au-dessus des 10 prévus : l’Adagio est gardé entier (3,7 Mo). L’accepter, ou le raccourcir ?",
+        "Avant d’être peint, le fond d’or est coupé en grandes plaques qui ne suivent pas le tableau. Une fois peint, il n’en reste rien.",
+        "La photo source tire un peu vers le vert."
+      ],
+      "notChecked": [
+        "Le son : mesuré, jamais écouté par personne.",
+        "La fluidité sur un vrai téléphone.",
+        "Une partie entière jouée à la main, du début à la fin.",
+        "Les feuilles d’or quand on penche le téléphone."
+      ],
+      "rights": "Domaine public. Le Belvédère a un meilleur fichier, sous licence CC BY-SA : il n’est pas utilisé.",
+      "scores": {
+        "idea": 9.5,
+        "beauty": 9,
+        "craft": 8.5,
+        "difference": 9.5
+      },
       "sheets": [
         "full",
         "story",
@@ -58,16 +34,28 @@
       ]
     },
     {
-      "identifier": "mona-lisa",
-      "title": "La Joconde",
-      "painter": "Léonard de Vinci, à partir de 1503 environ",
-      "idea": "Derrière elle, une vallée rouge et sèche n’existe qu’en dessin ; à chaque couleur, l’eau descend des montagnes et lui donne vie.",
-      "lookFirst": "Le chemin de l’eau : elle naît dans les montagnes bleues, remplit un lac, réveille un saule, une barque, un cheval, et arrive à la dernière couleur jusqu’à la roue, sous la toile. À la fin, la machine tourne et les oiseaux quittent leur cage.",
-      "listenTo": "Un instrument dessiné par Léonard, la viola organista : des cordes frottées par des roues. L’air est de lui aussi, tiré d’un de ses rébus, puis joué avec son reflet. Est-ce beau longtemps, ou fatigant ?",
-      "doubts": [],
-      "notChecked": [],
-      "rights": "",
-      "scores": null,
+      "identifier": "girl-with-a-pearl-earring",
+      "title": "La Jeune Fille à la perle",
+      "painter": "Johannes Vermeer, vers 1665",
+      "idea": "On la peint dans une pièce fermée et sombre, où la ville du dehors apparaît à l’envers sur le mur ; à la toute fin, les volets s’ouvrent.",
+      "lookFirst": "Les trois premières couleurs : un trou s’ouvre dans le volet, et Delft apparaît sur le mur, la tête en bas, d’abord floue, puis nette. À la fin, la lumière du jour efface la ville et se pose en dernier sur la perle.",
+      "listenTo": "Un luth seul, calculé par le programme, avec trois airs que Jacob van Eyck a publiés à Amsterdam quand Vermeer était enfant. Sonne-t-il comme un vrai luth ? L’ambiance : le silence d’une pièce fermée, et l’eau d’un quai, très loin.",
+      "doubts": [
+        "L’un des airs de luth, Daphne, revient plusieurs fois : se lasse-t-on ?",
+        "La citation de Proust vient de la transcription d’un catalogue de vente, pas de la lettre elle-même."
+      ],
+      "notChecked": [
+        "Le son : mesuré, jamais écouté par personne.",
+        "La fluidité sur un vrai téléphone.",
+        "Une partie entière jouée à la main, du début à la fin."
+      ],
+      "rights": "Domaine public. Le Mauritshuis demande un usage non commercial de ses propres photos : ce sont les fichiers de Wikimedia Commons qui sont utilisés.",
+      "scores": {
+        "idea": 9.5,
+        "beauty": 9,
+        "craft": 8.5,
+        "difference": 9.5
+      },
       "sheets": [
         "full",
         "story",
@@ -83,10 +71,23 @@
       "idea": "Un géant se compose tout seul avec la récolte, un fruit à la fois, autour du tableau qu’il tient, et il ouvre les yeux quand c’est fini.",
       "lookFirst": "Le moment où les fruits deviennent un visage : un melon pour le front, une poire pour le nez, deux pêches pour les joues. Chaque fruit tombe avec son poids. À la fin, les cosses de pois se lèvent : ce sont ses paupières.",
       "listenTo": "Un tympanon, calculé par le programme, qui joue Innsbruck, ich muss dich lassen, de Heinrich Isaac (vers 1495). La musique se compose comme le géant : la mélodie, puis la basse, puis les autres voix. L’ambiance : une cave, où un tonneau craque parfois.",
-      "doubts": [],
-      "notChecked": [],
-      "rights": "",
-      "scores": null,
+      "doubts": [
+        "Il a un air un peu sévère et ironique : est-ce le sourire que vous voulez ? Il pourrait aussi impressionner un petit enfant.",
+        "Un seul air pour toute la partie : est-ce assez ?",
+        "10,5 Mo, un peu au-dessus des 10 prévus."
+      ],
+      "notChecked": [
+        "Le son : mesuré, jamais écouté par personne.",
+        "La fluidité sur un vrai téléphone.",
+        "Une partie entière jouée à la main, du début à la fin."
+      ],
+      "rights": "Domaine public. La photo du tableau a été prise par un visiteur ; un voile bleu a été retiré.",
+      "scores": {
+        "idea": 9.5,
+        "beauty": 9,
+        "craft": 9,
+        "difference": 9.5
+      },
       "sheets": [
         "full",
         "story",
@@ -102,29 +103,24 @@
       "idea": "La toile est assise sur la balançoire, tout le jardin se balance autour d’elle, et chaque couleur écarte les feuilles sur ce qu’il ne fallait pas voir.",
       "lookFirst": "Le jardin, fermé au début : des feuilles presque noires, puis un trou de ciel, puis un Cupidon dans un autre trou. Le balancement est-il agréable, ou donne-t-il mal au cœur ? À la fin, toutes les feuilles s’ouvrent en trois temps.",
       "listenTo": "Un vrai clavecin, le seul du jeu : les préludes de François Couperin, libres, comme improvisés dans la pièce voisine. Ses aigus ont été adoucis : est-il assez doux au casque ? Le bruit des feuilles suit la balançoire.",
-      "doubts": [],
-      "notChecked": [],
-      "rights": "",
-      "scores": null,
-      "sheets": [
-        "full",
-        "story",
-        "comfort",
-        "detailed",
-        "lying-tablet"
-      ]
-    },
-    {
-      "identifier": "large-blue-horses",
-      "title": "Les Grands Chevaux bleus",
-      "painter": "Franz Marc, 1911",
-      "idea": "Les collines autour de la toile respirent, et l’on comprend peu à peu que ce sont des animaux endormis.",
-      "lookFirst": "La respiration : un seul souffle, toutes les sept secondes, qui va de la toile jusqu’à l’horizon. Puis les collines qui se révèlent être des bêtes. À la fin, le grand cheval bleu lève un peu la tête, les yeux toujours fermés.",
-      "listenTo": "Un violoncelle : le Notturno du deuxième quatuor de Borodine, par de vrais musiciens. L’ambiance : l’air de la montagne, qui suit la respiration, et une cloche très loin.",
-      "doubts": [],
-      "notChecked": [],
-      "rights": "",
-      "scores": null,
+      "doubts": [
+        "Sur grand écran, au titre, le bouton « Peindre » cache la moitié du siège de velours. La mise en page est commune à tous les tableaux : à vous de choisir.",
+        "12,2 Mo, au-dessus des 10 prévus.",
+        "La photo date d’avant le nettoyage du tableau, terminé en 2021 : les couleurs sont plus sombres qu’au musée aujourd’hui."
+      ],
+      "notChecked": [
+        "Le son : mesuré, jamais écouté par personne.",
+        "La fluidité sur un vrai téléphone.",
+        "Une partie entière jouée à la main, du début à la fin.",
+        "Si le balancement donne mal au cœur pendant une longue partie."
+      ],
+      "rights": "Domaine public.",
+      "scores": {
+        "idea": 9.5,
+        "beauty": 9.5,
+        "craft": 9,
+        "difference": 10
+      },
       "sheets": [
         "full",
         "story",
@@ -140,10 +136,121 @@
       "idea": "Une seule ligne part en promenade et dessine toute une ville autour de la toile, sans jamais lever le crayon.",
       "lookFirst": "Le point noir du début : à chaque couleur, la ligne repart exactement de là où elle s’était arrêtée. Elle passe sous la toile et ressort de l’autre côté. Aucun rouge autour de la toile avant la toute dernière seconde.",
       "listenTo": "Des lames de bois, calculées par le programme : les Inventions à deux voix de Bach, deux lignes qui se promènent l’une derrière l’autre. On entend aussi la pointe sur le papier pendant que la ligne se dessine. Chaque couleur terminée joue les notes suivantes du morceau.",
-      "doubts": [],
-      "notChecked": [],
-      "rights": "",
-      "scores": null,
+      "doubts": [
+        "Aux États-Unis, la situation du tableau (1922) repose sur la notice de Wikimedia Commons."
+      ],
+      "notChecked": [
+        "Le son : mesuré, jamais écouté par personne.",
+        "La fluidité sur un vrai téléphone.",
+        "Une partie entière jouée à la main, du début à la fin."
+      ],
+      "rights": "Domaine public en Europe : Klee est mort en 1940.",
+      "scores": {
+        "idea": 9.5,
+        "beauty": 9,
+        "craft": 8,
+        "difference": 10
+      },
+      "sheets": [
+        "full",
+        "story",
+        "comfort",
+        "detailed",
+        "lying-tablet"
+      ]
+    },
+    {
+      "identifier": "large-blue-horses",
+      "title": "Les Grands Chevaux bleus",
+      "painter": "Franz Marc, 1911",
+      "idea": "Les collines autour de la toile respirent, et l’on comprend peu à peu que ce sont des animaux endormis.",
+      "lookFirst": "La respiration : un seul souffle, toutes les sept secondes, qui va de la toile jusqu’à l’horizon. Puis les collines qui se révèlent être des bêtes. À la fin, le grand cheval bleu lève un peu la tête, les yeux toujours fermés.",
+      "listenTo": "Un violoncelle : le Notturno du deuxième quatuor de Borodine, par de vrais musiciens. L’ambiance : l’air de la montagne, qui suit la respiration, et une cloche très loin.",
+      "doubts": [
+        "La seule image libre est un scan d’imprimé, avec un grain visible (2036 pixels).",
+        "Sur téléphone, au début, la colline bleue peut encore faire penser à une chute d’eau.",
+        "Sur tablette, du renard on ne voit que le dos.",
+        "10,4 Mo, un peu au-dessus des 10 prévus."
+      ],
+      "notChecked": [
+        "Le son : mesuré, jamais écouté par personne.",
+        "La fluidité sur un vrai téléphone.",
+        "Une partie entière jouée à la main, du début à la fin."
+      ],
+      "rights": "Domaine public : Franz Marc est mort en 1916.",
+      "scores": {
+        "idea": 9,
+        "beauty": 8.5,
+        "craft": 8,
+        "difference": 9
+      },
+      "sheets": [
+        "full",
+        "story",
+        "comfort",
+        "detailed",
+        "lying-tablet"
+      ]
+    },
+    {
+      "identifier": "fighting-temeraire",
+      "title": "Le Dernier Voyage du Téméraire",
+      "painter": "J. M. W. Turner, 1839",
+      "idea": "On peint dans la brume de la Tamise pendant que tout un soir passe, et le fleuve rend ses navires, l’un après l’autre.",
+      "lookFirst": "Le soleil : chaque couleur le fait descendre d’un pas et réchauffe tout le décor, jusqu’à ce qu’il touche l’eau. Les navires ne glissent pas dans l’image, la brume les laisse paraître. À la fin, le Téméraire lui-même repart vers le large, fait de lumière.",
+      "listenTo": "Le seul tableau avec un orchestre : Mendelssohn, la Symphonie « écossaise » pendant la peinture, Les Hébrides au titre et à la fin. Les passages forts ont été adoucis : s’entendent-ils encore trop ? La marée contre le bois, et une cloche dans le brouillard.",
+      "doubts": [
+        "À écouter : deux raccords dans l’Adagio, vers 2 min 01 et 3 min 21.",
+        "Sur grand écran, le navire de lumière reste caché derrière la toile pendant les premières secondes de la fin.",
+        "Il reste une tache sombre en haut du ciel du soir.",
+        "La note de réalisation a été donnée avant la correction du navire : personne d’autre que moi ne l’a rejugé."
+      ],
+      "notChecked": [
+        "Le son : mesuré, jamais écouté par personne.",
+        "La fluidité sur un vrai téléphone.",
+        "Une partie entière jouée à la main, du début à la fin.",
+        "Le navire en mouvement : il n’a été vu que sur des images fixes."
+      ],
+      "rights": "Domaine public. La National Gallery réclame des droits sur ses photographies : le droit européen ne les reconnaît pas, à confirmer avant une sortie au Royaume-Uni.",
+      "scores": {
+        "idea": 9,
+        "beauty": 8.5,
+        "craft": 7.5,
+        "difference": 9
+      },
+      "sheets": [
+        "full",
+        "story",
+        "comfort",
+        "detailed",
+        "lying-tablet"
+      ]
+    },
+    {
+      "identifier": "mona-lisa",
+      "title": "La Joconde",
+      "painter": "Léonard de Vinci, à partir de 1503 environ",
+      "idea": "Derrière elle, une vallée rouge et sèche n’existe qu’en dessin ; à chaque couleur, l’eau descend des montagnes et lui donne vie.",
+      "lookFirst": "Le chemin de l’eau : elle naît dans les montagnes bleues, remplit un lac, fait verdir des saules, porte une barque, et arrive à la dernière couleur jusqu’à la roue, sous la toile. À la fin, la machine tourne et les oiseaux quittent leur cage.",
+      "listenTo": "Un instrument dessiné par Léonard, la viola organista : des cordes frottées par des roues. L’air est de lui aussi, tiré d’un de ses rébus, puis joué avec son reflet. Est-ce beau longtemps, ou fatigant ?",
+      "doubts": [
+        "La viola organista est calculée : elle peut ressembler à un orgue.",
+        "11,4 Mo, et le tableau le plus lourd en mémoire (environ 145 Mo de textures).",
+        "Sur une tablette debout, il reste du papier rouge nu à côté de la toile."
+      ],
+      "notChecked": [
+        "Le son : mesuré, jamais écouté par personne.",
+        "La fluidité sur un vrai téléphone.",
+        "Une partie entière jouée à la main, du début à la fin.",
+        "Le mouvement de l’eau : il n’a été vu que sur des images fixes."
+      ],
+      "rights": "Domaine public.",
+      "scores": {
+        "idea": 9,
+        "beauty": 8.5,
+        "craft": 8.5,
+        "difference": 9
+      },
       "sheets": [
         "full",
         "story",
