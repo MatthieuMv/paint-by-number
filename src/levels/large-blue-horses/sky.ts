@@ -9,7 +9,7 @@ import { sideShare } from "./landPlaces";
 const DEPTH = 14;
 const ORDER = -100;
 /** Width and bottom edge of the picture, in painting units. The arcs need to stay round the canvas on every screen. */
-const PLACE = { portrait: { width: 22, bottom: 1.2 }, landscape: { width: 34, bottom: -3.5 } };
+const PLACE = { portrait: { width: 22, bottom: 1.2 }, landscape: { width: 34, bottom: -6 } };
 const ARRIVAL_SECONDS = 5;
 
 const VERTEX_SHADER = /* glsl */ `
