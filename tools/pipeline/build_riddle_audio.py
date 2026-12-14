@@ -266,19 +266,19 @@ def drop(random: np.random.Generator, pitch: float, level: float) -> np.ndarray:
     """A bubble that closes in water: its note rises while it dies."""
     time = np.arange(int(0.09 * RATE)) / RATE
     glide = pitch * (1 + 2.2 * time / 0.09 * random.uniform(0.1, 0.35))
-    return level * np.sin(2 * np.pi * np.cumsum(glide) / RATE) * np.exp(-time / random.uniform(0.010, 0.022)) * (1 - np.exp(-time / 0.0015))
+    return level * np.sin(2 * np.pi * np.cumsum(glide) / RATE) * np.exp(-time / (random.uniform(0.010, 0.022) * min(700 / pitch, 1) ** 0.6)) * (1 - np.exp(-time / 0.0015))
 
 
-def trickle(length: float, random: np.random.Generator, density: float) -> np.ndarray:
+def trickle(length: float, random: np.random.Generator, density: float, pitch: float = 520, spread: float = 0.45) -> np.ndarray:
     """Many small bubbles, in groups, on a thread of soft noise. Never a swell: that is the sea."""
     count = int(length * RATE)
     sound = np.zeros((count, 2))
     moment = 0.0
     while moment < length - 0.2:
-        pitch = 520 * 2 ** random.normal(0, 0.45)
+        middle = pitch * 2 ** random.normal(0, spread)
         for _ in range(random.poisson(2.2) + 1):
             begin = int((moment + random.exponential(0.06)) * RATE)
-            bubble = drop(random, np.clip(pitch * 2 ** random.normal(0, 0.18), 260, 1250), random.uniform(0.15, 1) ** 2)
+            bubble = drop(random, np.clip(middle * 2 ** random.normal(0, 0.18), 260, 3400), random.uniform(0.15, 1) ** 2)
             end = min(begin + len(bubble), count)
             if end <= begin:
                 continue
@@ -292,9 +292,13 @@ def build_ambience() -> None:
     length = 72.0
     count = int(length * RATE)
     random = np.random.default_rng(SEED + 80)
-    thread = np.stack([smooth_noise(count, 320, 1100, np.random.default_rng(SEED + 81 + side)) for side in range(2)], axis=1) * 0.035
-    sound = filtered(trickle(length, random, 9.0) * 0.5 + thread, 1500, "lowpass", 1)
-    far = chapel(sound, 1.2, 0.7)
+    # Bubbles of every size: large ones are rare and low, small ones are many and bright.
+    sound = trickle(length, random, 8.0) * 0.5
+    sound += trickle(length, random, 22.0, pitch=1150, spread=0.6) * 0.3
+    for side in range(2):
+        thread = np.random.default_rng(SEED + 81 + side)
+        sound[:, side] += smooth_noise(count, 320, 1400, thread) * 0.04 + smooth_noise(count, 1100, 3800, thread) * 0.022
+    far = chapel(filtered(sound, 2600, "lowpass", 1), 1.2, 0.5)
     save(fade_edges(far, 0.3, 0.3), "ambience/thin-stream", "loudnorm=I=-38:TP=-9:LRA=12", "56k")
 
 

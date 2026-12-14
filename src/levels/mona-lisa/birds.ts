@@ -18,7 +18,7 @@ const BEATS_PER_SECOND = 2.6;
 /** Finches beat their wings, then glide for a moment. */
 const GLIDE = { seconds: 2.7, share: 0.35, frame: 2 };
 /** Width of one picture as a share of the cage, and how small a bird becomes over the mountains. */
-const SIZE = { perched: 0.23, flying: 0.36, far: 0.34 };
+const SIZE = { perched: 0.23, flying: 0.52, far: 0.7 };
 const ROUND_SECONDS = 34;
 
 const VERTEX_SHADER = /* glsl */ `

@@ -62,12 +62,18 @@ export class Frame {
     return { x, y, width: mix(portrait.width * tall, landscape.width * this.growth, this.sideShare) };
   }
 
-  point(portrait: { x: number; y: number }, landscape: { x: number; y: number }): { x: number; y: number } {
+  /** Like `point`, for what touches the machine: the machine keeps its size above and below every standing canvas. */
+  pointAtMachine(portrait: { x: number; y: number }, landscape: { x: number; y: number }): { x: number; y: number } {
+    const lying = this.point(landscape, landscape, 1);
+    return { x: mix(portrait.x, lying.x, this.sideShare), y: mix(portrait.y, lying.y, this.sideShare) };
+  }
+
+  point(portrait: { x: number; y: number }, landscape: { x: number; y: number }, sideShare = this.sideShare): { x: number; y: number } {
     const edge = portrait.y > 0 ? this.halfCanvas : -this.halfCanvas;
     const fit = portrait.y > 0 ? this.above : this.below;
     const standing = { x: portrait.x * this.stretch, y: edge + (portrait.y - edge) * fit };
     const side = Math.max(Math.abs(landscape.x) - HALF_CANVAS_WIDTH, 0) * this.growth;
     const lying = { x: Math.abs(landscape.x) < HALF_CANVAS_WIDTH ? landscape.x : Math.sign(landscape.x) * (HALF_CANVAS_WIDTH + side), y: landscape.y };
-    return { x: mix(standing.x, lying.x, this.sideShare), y: mix(standing.y, lying.y, this.sideShare) };
+    return { x: mix(standing.x, lying.x, sideShare), y: mix(standing.y, lying.y, sideShare) };
   }
 }

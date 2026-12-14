@@ -9,6 +9,8 @@ import { PLACED_VERTEX, RED_PAPER, type RedPaper } from "./redPaper";
 
 /** Empty border of every picture, as a share of its width. Same value as in the pipeline. */
 export const MARGIN = 0.03;
+const BREATH = { seconds: 4.6, height: 0.012 };
+const LEAN = { seconds: 7, angle: 0.018 };
 
 const FRAGMENT_SHADER = /* glsl */ `
   precision highp float;
@@ -35,6 +37,9 @@ const FRAGMENT_SHADER = /* glsl */ `
       vec2 arm = spot - 0.5;
       spot = vec2(arm.x * uTurn.x - arm.y * uTurn.y, arm.x * uTurn.y + arm.y * uTurn.x) + 0.5;
       if (abs(spot.x - 0.5) > 0.499 || abs(spot.y - 0.5) > 0.499) discard;
+    #endif
+    #ifdef LIES
+      spot = vec2(spot.y, 1.0 - spot.x);
     #endif
     vec4 chalk = texture2D(uPicture, vec2(spot.x, 0.5 + spot.y * 0.5));
     vec4 glaze = texture2D(uPicture, vec2(spot.x, spot.y * 0.5));
@@ -88,6 +93,8 @@ export interface DrawingSettings extends Spots {
   /** How strong its strokes are. */
   line?: number;
   turns?: boolean;
+  /** Its picture is stored on its side, with its top to the right. */
+  lies?: boolean;
   /** How much of the picture fades out at its left, right, foot and top. */
   fade?: [number, number, number, number];
 }
@@ -98,6 +105,7 @@ export class Drawing implements SceneElement {
   readonly aspect: number;
   readonly entrance: Entrance;
   spot: Spot = { x: 0, y: 0, width: 1 };
+  private height = 1;
   private readonly presence: IUniform<number> = { value: 0 };
 
   constructor(
@@ -106,9 +114,10 @@ export class Drawing implements SceneElement {
     melting: IUniform<number>,
     readonly settings: DrawingSettings,
   ) {
-    const { depth, seconds = 4.2, isMirrored = false, flow = [0, -1], far = 0, line = 1, turns = false, fade = [0, 0, 0, 0] } = settings;
+    const { depth, seconds = 4.2, isMirrored = false, flow = [0, -1], far = 0, line = 1, turns = false, lies = false, fade = [0, 0, 0, 0] } = settings;
     // Strokes above, colors below: the picture is twice as high as the drawing.
-    this.aspect = aspectOf(picture) * 2;
+    const aspect = aspectOf(picture) * 2;
+    this.aspect = lies ? 1 / aspect : aspect;
     this.entrance = new Entrance(seconds, "none");
     const geometry = new PlaneGeometry(1, 1);
     geometry.translate(0, 0.5, 0);
@@ -116,7 +125,7 @@ export class Drawing implements SceneElement {
     const material = new ShaderMaterial({
       vertexShader: PLACED_VERTEX,
       fragmentShader: FRAGMENT_SHADER,
-      defines: turns ? { TURNS: true } : {},
+      defines: { ...(turns && { TURNS: true }), ...(lies && { LIES: true }) },
       uniforms: {
         ...paper.uniforms,
         uPicture: { value: picture },
@@ -156,7 +165,8 @@ export class Drawing implements SceneElement {
     const foot = spot.y - MARGIN * spot.width;
     this.mesh.position.x = spot.x * scale;
     this.mesh.position.y = heightAtDepth(home, depth, foot);
-    this.mesh.scale.set(full * scale, height * scale, 1);
+    this.height = height * scale;
+    this.mesh.scale.set(full * scale, this.height, 1);
     this.mesh.material.uniforms.uPlace!.value = [spot.x, foot, this.settings.isMirrored ? -full : full, height];
   }
 
@@ -166,6 +176,16 @@ export class Drawing implements SceneElement {
     const height = width / this.aspect + MARGIN * width * (1 / this.aspect) * 2 - 2 * MARGIN * width;
     const side = this.settings.isMirrored ? 0.5 - across : across - 0.5;
     return { x: x + side * width, y: y + (1 - down) * height };
+  }
+
+  /** The flank of a sleeping animal. */
+  breathe(time: number): void {
+    this.mesh.scale.y = this.height * (1 + BREATH.height * Math.sin((time / BREATH.seconds) * 2 * Math.PI));
+  }
+
+  /** A stalk in very little wind. */
+  lean(time: number): void {
+    this.mesh.rotation.z = LEAN.angle * (Math.sin((time / LEAN.seconds) * 2 * Math.PI) + 0.5 * Math.sin((time / LEAN.seconds) * 5.1));
   }
 
   destination(): Vector3 {

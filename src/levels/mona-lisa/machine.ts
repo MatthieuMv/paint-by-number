@@ -1,9 +1,10 @@
 import type { IUniform, Object3D, Texture } from "three";
 import { Entrance } from "../../scene/entrance";
+import { mix } from "../../scene/placement";
 import type { HomeView } from "../../scene/cameraRig";
 import type { SceneElement, SceneModule, SceneMoment } from "../../scene/sceneModule";
 import { Drawing } from "./drawing";
-import type { Frame } from "./frame";
+import type { Frame, Spot } from "./frame";
 import { MACHINE } from "./places";
 import type { RedPaper } from "./redPaper";
 
@@ -55,7 +56,12 @@ export class Machine implements SceneModule {
 
   layout(home: HomeView): void {
     // It touches the canvas: it keeps its size on every screen.
-    for (const part of this.parts) part.place(home, this.frame(), part.settings.portrait);
+    const { sideShare } = this.frame();
+    for (const part of this.parts) {
+      const { portrait, landscape } = part.settings;
+      const between = (name: keyof Spot): number => mix(portrait[name], landscape[name], sideShare);
+      part.place(home, this.frame(), { x: between("x"), y: between("y"), width: between("width") });
+    }
   }
 
   update({ time }: SceneMoment): void {

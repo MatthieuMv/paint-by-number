@@ -126,3 +126,16 @@ The riddle: Charles Nicholl, *Leonardo da Vinci: The Flights of the Mind* ([chap
 - **Too little to see on a phone.** Test elements 1, 2, 5 and 24 first, at 390 x 844. If the lower strip is too thin, hang near plants (3, 13, 20) higher on both edges of the beam, never in front of the canvas.
 - **Terracotta too strong beside her dark greens.** Lower its saturation by a quarter before touching anything else; the paper of the canvas must stay the brightest large area.
 - **Sustained strings that sound like a synthesizer.** Plan B: the same verses on a small reed organ (a regal, low-passed at 2 kHz), with the viola organista only under the finale. Not on a plucked string: the lute of *Girl with a Pearl Earring* is too near.
+
+## What was built, and where it differs
+
+- **Distance:** the blue range is the chalk of RCIN 912410, not paint from the *Virgin and Child with Saint Anne*. Everything around her is now a drawing, and no copy of a second portrait by him is near hers.
+- **Pictures:** each piece is one file with the strokes above (gray: darker is red chalk, lighter is white chalk) and the glaze below. The game shows the dry drawing first, then lets the color flow over it from the side of the water. A dry hill is made of the same paper as the sky.
+- **Water:** not one big picture per layout, but ribbons of triangles laid in the drawings (`places.ts`, `water.ts`). They follow the land on every screen, weigh nothing, and the empty bed is visible from the start: the player sees where the water will come.
+- **No horse:** RCIN 912310 and 912317 show only parts of horses. The second cat of RCIN 912363 took its place. It sits on top of the canvas and looks at the birds in their cage.
+- **Wheel:** the water comes over it on a wooden channel and falls on its boards. Under a phone canvas the top of the wheel is the part that can be seen.
+- **Left out:** the star-of-Bethlehem (the scan is too faint), the storm (this side of the sheet is empty on the scan), the map, the road and its walkers, the rope. Twenty-four elements remain.
+
+## Elements as built
+
+In `src/levels/mona-lisa/elements.ts`, in order: range, *spring*, crag, *high lake*, oak, layered rock, *fall*, writing, mountains, *lake behind her*, willows, valley, *valley river*, bridge, marsh marigolds, *broad water*, ferry boat, bramble, sitting cat, *canal*, sedge, cage with its birds, sleeping cat, *water on the wheel*. In italics: the water goes further. Finale: the wheels turn, and the birds leave for the mountains.

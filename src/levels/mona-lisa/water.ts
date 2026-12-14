@@ -1,4 +1,4 @@
-import { BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, Mesh, ShaderMaterial, Vector3, type Object3D } from "three";
+import { BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, Mesh, ShaderMaterial, Vector3, type Object3D, type Texture } from "three";
 import { drawInDepthOrder } from "../../scene/cutout";
 import { Entrance } from "../../scene/entrance";
 import { heightAtDepth, mix, scaleAtDepth } from "../../scene/placement";
@@ -22,6 +22,8 @@ export interface Reach {
   /** Or stands in the land by itself, in painting units. */
   portrait?: BedPoint[];
   landscape?: BedPoint[];
+  /** Runs to the machine, which does not move with the land. */
+  isAtMachine?: boolean;
   /** From 0, a lake, to 1, a fall. */
   rush?: number;
   far?: number;
@@ -77,18 +79,21 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform float uTime;
   ${RED_PAPER}
 
+  uniform sampler2D uNoise;
+
+  /** Without any grain: banks and currents are drawn with one movement of the wrist. */
   float soft(vec2 place) {
-    return texture2D(uPaper, place).r - 0.5;
+    return texture2D(uNoise, place).r - 0.5;
   }
 
   void main() {
     float grain = grainAt(vPlace);
     // Distance to the bank, in painting units. Wide water has calm banks, a brook has nervous ones.
-    float wander = soft(vPlace * 0.019) * 1.2 + soft(vPlace * 0.047 + 0.4) * 0.22;
+    float wander = soft(vPlace * 0.0070) * 1.15 + soft(vPlace * 0.021 + 0.4) * 0.34;
     float bank = (1.0 - abs(vAcross)) * vHalf + wander * min(vHalf * 1.1, 0.55);
     float ends = smoothstep(0.0, 0.05, vCourse) * 1.0;
     float shape = smoothstep(0.0, 0.035, bank);
-    float reached = smoothstep(0.0, 0.016, uLevel - vCourse + soft(vPlace * 0.05) * 0.03);
+    float reached = smoothstep(0.0, 0.016, uLevel - vCourse + soft(vPlace * 0.012) * 0.04);
     float water = shape * reached;
 
     // The empty bed, as he drew it: two thin lines.
@@ -96,7 +101,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     float bed = line * mix(0.34, 0.75, reached) * (1.0 - uFar * 0.5);
 
     // Azurite settles in clouds, and is thicker along the banks.
-    float cloud = soft(vPlace * vec2(0.017, 0.05) + 0.7) * 1.4 + grain * 0.7;
+    float cloud = soft(vPlace * vec2(0.004, 0.012) + 0.7) * 0.9 + soft(vPlace * vec2(0.011, 0.034)) * 0.35 + grain * 0.6;
     float shore = exp(-max(bank, 0.0) * 5.0);
     vec3 color = mix(uPale, uDeep, clamp(0.5 + cloud + shore * 0.45, 0.0, 1.0));
     color = mix(color, uAirColor, uFar * 0.5);
@@ -105,22 +110,22 @@ const FRAGMENT_SHADER = /* glsl */ `
     float speed = mix(0.14, 0.85, uRush);
     float flow = vAlong - uTime * speed;
     float count = clamp(vHalf * 7.0, 2.0, 9.0);
-    float lane = vAcross * count + soft(vec2(flow * 0.030, vAcross * 0.11 + 0.3)) * 5.0;
+    float lane = vAcross * count + soft(vec2(flow * 0.0052, vAcross * 0.012 + 0.3)) * 3.4;
     float name = floor(lane);
     float thread = abs(fract(lane) - 0.5) * 2.0;
     float width = fwidth(lane) * 1.5 + 0.10;
-    float dash = smoothstep(mix(0.06, -0.06, uRush), 0.2, soft(vec2(flow * 0.055 + name * 0.37, name * 0.173)) + soft(vec2(flow * 0.021, name * 0.61)) * 0.8);
+    float dash = smoothstep(mix(0.10, -0.10, uRush), 0.28, soft(vec2(flow * 0.0065 + name * 0.37, name * 0.173)));
     float threads = (1.0 - smoothstep(width * 0.4, width, thread)) * dash;
     // Behind a fall, foam.
-    float foam = uRush * smoothstep(0.02, 0.22, soft(vec2(vAcross * 0.32, flow * 0.045)) + soft(vec2(vAcross * 0.9, flow * 0.11)) * 0.7);
+    float foam = uRush * smoothstep(0.02, 0.22, soft(vec2(vAcross * 0.035, flow * 0.008)) + soft(vec2(vAcross * 0.10, flow * 0.02)) * 0.6);
     color = mix(color, uWhite, clamp(threads * 0.62 + foam * 0.7, 0.0, 0.85) * (1.0 - uFar * 0.5));
     color *= 1.0 + grain * 0.7;
     // His own lines of the current, in red chalk under the blue.
-    float second = vAcross * count * 0.8 + soft(vec2(flow * 0.024 + 0.5, vAcross * 0.13)) * 6.0;
+    float second = vAcross * count * 0.8 + soft(vec2(flow * 0.0045 + 0.5, vAcross * 0.014)) * 4.0;
     float secondName = floor(second);
     float secondWidth = fwidth(second) * 1.3 + 0.07;
     float chalk = 1.0 - smoothstep(secondWidth * 0.4, secondWidth, abs(fract(second) - 0.5) * 2.0);
-    chalk *= smoothstep(0.02, 0.2, soft(vec2(flow * 0.04 + secondName * 0.29, secondName * 0.41)));
+    chalk *= smoothstep(0.02, 0.2, soft(vec2(flow * 0.006 + secondName * 0.29, secondName * 0.41)));
     color = mix(color, uInk, chalk * 0.4 * (1.0 - uFar));
 
     // The wet front runs ahead on the dry paper.
@@ -141,6 +146,7 @@ export class Water implements SceneModule {
 
   constructor(
     paper: RedPaper,
+    noise: Texture,
     private readonly reaches: readonly Reach[],
     private readonly steps: readonly Stage[],
     private readonly frame: () => Frame,
@@ -158,7 +164,7 @@ export class Water implements SceneModule {
       const material = new ShaderMaterial({
         vertexShader: VERTEX_SHADER,
         fragmentShader: FRAGMENT_SHADER,
-        uniforms: { ...paper.uniforms, uDeep: { value: deep }, uPale: { value: pale }, uLevel: this.level, uRush: { value: rush }, uFar: { value: far } },
+        uniforms: { ...paper.uniforms, uNoise: { value: noise }, uDeep: { value: deep }, uPale: { value: pale }, uLevel: this.level, uRush: { value: rush }, uFar: { value: far } },
         transparent: true,
         depthWrite: false,
         side: 2,
@@ -213,11 +219,12 @@ export class Water implements SceneModule {
     });
   }
 
-  private bedOf({ on, points = [], portrait = [], landscape = [] }: Reach, frame: Frame): { x: number; y: number; half: number }[] {
+  private bedOf({ on, points = [], portrait = [], landscape = [], isAtMachine = false }: Reach, frame: Frame): { x: number; y: number; half: number }[] {
     if (on) return points.map(([across, down, half]) => ({ ...on.pointAt(across, down), half: half * on.spot.width }));
     return portrait.map(([x, y, half], index) => {
       const [wideX, wideY, wideHalf] = landscape[index]!;
-      return { ...frame.point({ x, y }, { x: wideX, y: wideY }), half: mix(half, wideHalf, frame.sideShare) };
+      const place = isAtMachine ? frame.pointAtMachine({ x, y }, { x: wideX, y: wideY }) : frame.point({ x, y }, { x: wideX, y: wideY });
+      return { ...place, half: mix(half, wideHalf, frame.sideShare) };
     });
   }
 

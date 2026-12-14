@@ -156,12 +156,12 @@ def beam(width: int, height: int, seed: int) -> Pen:
 def post(width: int, height: int, seed: int) -> Pen:
     """An upright with notches, so that the sill can be lifted and held by a peg."""
     pen = Pen(width, height, seed)
-    left, right = width * 0.26, width * 0.74
-    ridge = width * 0.56
+    left, right = width * 0.04, width * 0.96
+    ridge = width * 0.62
     shape = [(left, height * 0.02), (right, height * 0.02), (right, height * 0.99), (left, height * 0.99)]
     pen.body(shape)
     notches = np.arange(0.06, 0.96, 0.052) * height
-    size = width * 0.15
+    size = width * 0.29
     for y in notches:
         cut = [(left - 2, y - size * 0.15), (left + size, y + size * 0.1), (left - 2, y + size * 0.95)]
         pen.erase(cut)
@@ -182,15 +182,15 @@ def post(width: int, height: int, seed: int) -> Pen:
 def flume(width: int, height: int, seed: int) -> Pen:
     """The open wooden channel that leads the water to the top of the wheel, on two trestles. The water runs behind its front board."""
     pen = Pen(width, height, seed)
-    left, right, top, bottom = width * 0.01, width * 0.985, height * 0.10, height * 0.30
+    left, right, top, bottom = width * 0.01, width * 0.985, 42, 126
     for share in (0.22, 0.68):
         x = width * share
         for lean in (-1, 1):
-            leg = [(x + lean * width * 0.004, bottom - 4), (x + lean * width * 0.004 + width * 0.013, bottom - 4), (x + lean * width * 0.038 + width * 0.013, height * 0.97), (x + lean * width * 0.038, height * 0.97)]
+            leg = [(x + lean * width * 0.004, bottom - 4), (x + lean * width * 0.004 + width * 0.013, bottom - 4), (x + lean * width * 0.05 + width * 0.013, height * 0.97), (x + lean * width * 0.05, height * 0.97)]
             pen.body(leg)
             pen.outline(leg, 2.2, 0.9)
             pen.shade(leg, 5.5, 1.2, 0.6)
-        y = height * 0.66
+        y = height * 0.58
         pen.line([(x - width * 0.028, y), (x + width * 0.042, y - 3)], 3.2, 0.9)
         pen.line([(x - width * 0.028, y + 9), (x + width * 0.042, y + 6)], 2.0, 0.8)
     board = [(left, top), (right, top), (right, bottom), (left, bottom)]
@@ -198,7 +198,7 @@ def flume(width: int, height: int, seed: int) -> Pen:
     pen.body(board)
     pen.outline(board, 2.5, 0.95)
     grain(pen, left + 5, top + 4, right - 5, bottom - 4, 46)
-    pen.shade([(left, height * 0.21), (right, height * 0.21), (right, bottom), (left, bottom)], 7, 1.3, 0.6)
+    pen.shade([(left, 88), (right, 88), (right, bottom), (left, bottom)], 7, 1.3, 0.6)
     for share in (0.12, 0.335, 0.56, 0.80, 0.955):
         x = width * share
         batten = [(x, top - 8), (x + width * 0.013, top - 8), (x + width * 0.013, bottom + 7), (x, bottom + 7)]
@@ -209,50 +209,6 @@ def flume(width: int, height: int, seed: int) -> Pen:
     return pen
 
 
-def gate(width: int, height: int, seed: int) -> Pen:
-    """The frame of a sluice: two uprights, a lintel with a windlass. The board is another picture, because it goes up."""
-    pen = Pen(width, height, seed)
-    sides = [(0.12, 0.22), (0.78, 0.88)]
-    for start, end in sides:
-        shape = [(width * start, height * 0.10), (width * end, height * 0.10), (width * end, height * 0.97), (width * start, height * 0.97)]
-        pen.body(shape)
-        pen.outline(shape, 2.5)
-        pen.shade([(width * (start + end) / 2, height * 0.10), shape[1], shape[2], (width * (start + end) / 2, height * 0.97)], 5.5, 1.3, 0.65)
-        grain(pen, width * start + 4, height * 0.12, width * end - 4, height * 0.95, 8, True)
-    lintel = [(width * 0.05, height * 0.06), (width * 0.95, height * 0.06), (width * 0.95, height * 0.16), (width * 0.05, height * 0.16)]
-    pen.erase(lintel)
-    pen.body(lintel)
-    pen.outline(lintel, 2.5)
-    pen.shade([(width * 0.05, height * 0.11), (width * 0.95, height * 0.11), lintel[2], lintel[3]], 6, 1.3, 0.65)
-    roller = [(width * 0.20, height * 0.205), (width * 0.80, height * 0.205), (width * 0.80, height * 0.265), (width * 0.20, height * 0.265)]
-    pen.body(roller)
-    pen.outline(roller, 2.2)
-    for x in np.arange(0.28, 0.74, 0.022):
-        # Turns of rope.
-        pen.line([(width * x, height * 0.203), (width * (x + 0.012), height * 0.267)], 1.6, 0.7)
-    for lean in (-0.12, 0.12):
-        pen.line([(width * 0.91, height * (0.235 - lean)), (width * (0.91 + lean * 0.3), height * (0.235 + lean))], 3.6, 0.95)
-    return pen
-
-
-def gate_board(width: int, height: int, seed: int) -> Pen:
-    pen = Pen(width, height, seed)
-    for rope in (0.32, 0.68):
-        pen.line([(width * rope, height * 0.01), (width * rope, height * 0.34)], 2.2, 0.85)
-    shape = [(width * 0.04, height * 0.33), (width * 0.96, height * 0.33), (width * 0.96, height * 0.98), (width * 0.04, height * 0.98)]
-    pen.body(shape)
-    pen.outline(shape, 2.5)
-    for share in (0.22, 0.41, 0.6, 0.79):
-        pen.line([(width * share, height * 0.33), (width * share + 1, height * 0.98)], 1.7, 0.8)
-    grain(pen, width * 0.06, height * 0.36, width * 0.94, height * 0.95, 26, True)
-    pen.shade([(width * 0.04, height * 0.33), (width * 0.96, height * 0.33), (width * 0.96, height * 0.50), (width * 0.04, height * 0.50)], 6, 1.3, 0.55)
-    for y in (0.43, 0.86):
-        bar = [(width * 0.05, height * y), (width * 0.95, height * y), (width * 0.95, height * (y + 0.055)), (width * 0.05, height * (y + 0.055))]
-        pen.erase(bar)
-        pen.body(bar)
-        pen.outline(bar, 2.0)
-        pen.shade(bar, 4.6, 1.2, 0.7)
-    return pen
 
 
 def bridge(width: int, height: int, seed: int) -> Pen:
@@ -327,6 +283,37 @@ def cage(width: int, height: int, seed: int) -> Pen:
     pen.outline(base, 2.4)
     pen.shade(base, 5, 1.4, 0.75)
     pen.line([(center - half * 0.8, height * 0.76), (center + half * 0.8, height * 0.75)], 3.2, 0.9)
+    return pen
+
+
+def boat(width: int, height: int, seed: int) -> Pen:
+    """The flat ferry of the Adda: a low hull of planks, a pole with its rope, a load under a cloth."""
+    pen = Pen(width, height, seed)
+    at = lambda points: [(x * width, y * height) for x, y in points]
+    far_side = at([(.05, .60), (.16, .57), (.50, .56), (.82, .57), (.95, .60), (.82, .66), (.16, .66)])
+    load = at([(.30, .62), (.33, .47), (.39, .42), (.47, .44), (.53, .41), (.60, .46), (.63, .62)])
+    hull = at([(.03, .58), (.10, .635), (.30, .665), (.55, .67), (.80, .65), (.97, .585), (.90, .76), (.80, .82), (.22, .83), (.11, .77)])
+    pen.body(far_side)
+    pen.shade(far_side, 5, 1.5, 0.8)
+    pen.line([*far_side[:5]], 2.6, 0.9)
+    mast = at([(.685, .08), (.700, .08), (.708, .64), (.688, .64)])
+    for shape in (mast, load):
+        pen.erase(shape)
+        pen.body(shape)
+        pen.line([*shape, shape[0]], 2.4, 0.95)
+        pen.shade(shape, 5.5, 1.3, 0.6)
+    for fold in ([(.39, .43), (.37, .61)], [(.47, .45), (.46, .54), (.48, .62)], [(.54, .42), (.56, .61)]):
+        pen.line(at(fold), 1.8, 0.75)
+    pen.erase(hull)
+    pen.body(hull)
+    pen.line([*hull, hull[0]], 3.0, 0.95)
+    for drop in (.055, .105):
+        pen.line(at([(.09, .60 + drop), (.30, .655 + drop), (.55, .665 + drop), (.80, .645 + drop), (.925, .60 + drop)]), 1.9, 0.8)
+    pen.shade(at([(.11, .70), (.30, .74), (.80, .73), (.92, .68), (.89, .77), (.80, .82), (.22, .83), (.12, .78)]), 5, 1.4, 0.75)
+    for start, end in (((.692, .09), (.045, .59)), ((.692, .09), (.955, .59)), ((.692, .09), (.34, .60))):
+        pen.line(at([start, end]), 1.5, 0.7)
+    # The long oar over the stern.
+    pen.line(at([(.86, .50), (.99, .84)]), 3.4, 0.9)
     return pen
 
 

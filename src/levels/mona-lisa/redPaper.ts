@@ -41,7 +41,9 @@ export const RED_PAPER = /* glsl */ `
   uniform float uAwake;
 
   float grainAt(vec2 place) {
-    return texture2D(uPaper, place * vec2(0.086, 0.086)).r - 0.5;
+    // Two copies at an angle: no mark of the sheet comes back.
+    vec2 turned = vec2(place.x * 0.8 - place.y * 0.6, place.x * 0.6 + place.y * 0.8);
+    return (texture2D(uPaper, place * 0.086).r + texture2D(uPaper, turned * 0.071 + 0.37).r - 1.0) * 0.72;
   }
 
   vec3 paperAt(vec2 place, float grain) {
@@ -71,9 +73,9 @@ export class RedPaper implements SceneModule {
     grain.wrapS = grain.wrapT = MirroredRepeatWrapping;
     this.uniforms = {
       uPaper: { value: grain },
-      uPaperColor: toColor("#a3583b"),
+      uPaperColor: toColor("#9f5b42"),
       uAirColor: toColor("#b0c4ba"),
-      uHighAir: toColor("#c9a184"),
+      uHighAir: toColor("#ccae94"),
       uGroundColor: toColor("#8a5a38"),
       uInk: toColor("#45150d"),
       uWhite: toColor("#f7ead6"),
