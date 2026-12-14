@@ -7,6 +7,8 @@ const LAMP = { reach: [0.17, 0.12], periods: [26, 37] } as const;
 /** Units per second of the wave of light that leaves the two trees when they touch. */
 const WAVE_SPEED = 3.4;
 const WAVE_START = -3;
+const WAVE_END = 60;
+const FEAST_SECONDS = 6;
 
 /** The only light of the scene: one lamp behind the player, and what gold gives back of it. Shared by everything in the scene. */
 export class GoldLight {
@@ -18,9 +20,12 @@ export class GoldLight {
     /** Where the camera stands in the framed view: x, y, distance. */
     uEye: { value: [0, 0, 1] } as IUniform<number[]>,
     /** x and y of the place where the trees touch, then how far the wave of light has gone from there. */
+    /** From 0 to 1 once the trees have touched: all the gold is a little brighter, for good. */
+    uFeast: { value: 0 } as IUniform<number>,
     uWave: { value: [0, 0, WAVE_START] } as IUniform<number[]>,
   };
   private waveStart: number | undefined;
+  private lastTouch = 0;
 
   constructor(leaf: Texture) {
     leaf.wrapS = leaf.wrapT = RepeatWrapping;
@@ -32,14 +37,17 @@ export class GoldLight {
     this.uniforms.uWave.value = [kissPoint.x, kissPoint.y, WAVE_START];
   }
 
-  /** The wave leaves once, when the trees touch. */
-  update({ time }: SceneMoment, areTouching: boolean): void {
+  /** The wave leaves once, when the trees touch. `touch` goes from 0 to 1. */
+  update({ time }: SceneMoment, touch: number): void {
     this.uniforms.uTime.value = time;
     const { reach, periods } = LAMP;
     this.uniforms.uLamp.value = [reach[0] * Math.sin((time / periods[0]) * 2 * Math.PI), reach[1] * Math.sin((time / periods[1]) * 2 * Math.PI + 1)];
-    if (!areTouching) this.waveStart = undefined;
-    else this.waveStart ??= time;
-    this.uniforms.uWave.value[2] = this.waveStart === undefined ? WAVE_START : WAVE_START + (time - this.waveStart) * WAVE_SPEED;
+    // A painting that was finished on another day opens with its light already there.
+    if (touch < 1) this.waveStart = undefined;
+    else this.waveStart ??= this.lastTouch > 0 ? time : -Infinity;
+    this.lastTouch = touch;
+    this.uniforms.uFeast.value = this.waveStart === undefined ? 0 : Math.min((time - this.waveStart) / FEAST_SECONDS, 1);
+    this.uniforms.uWave.value[2] = this.waveStart === undefined ? WAVE_START : Math.min(WAVE_START + (time - this.waveStart) * WAVE_SPEED, WAVE_END);
   }
 }
 
@@ -64,6 +72,7 @@ export const GOLD_LIGHT = /* glsl */ `
   uniform vec2 uLamp;
   uniform vec3 uEye;
   uniform vec3 uWave;
+  uniform float uFeast;
 
   vec2 hash2(vec2 cell) {
     vec3 mixed = fract(vec3(cell.xyx) * vec3(0.1031, 0.1030, 0.0973));
@@ -73,7 +82,9 @@ export const GOLD_LIGHT = /* glsl */ `
 
   /** The slope that a small mirror needs here to show the lamp to the player. It follows the camera, so it follows the hand. */
   vec2 shiningSlope(vec2 place) {
-    vec2 glance = clamp((cameraPosition.xy - uEye.xy) / uEye.z * 4.5, -0.45, 0.45);
+    vec2 glance = (cameraPosition.xy - uEye.xy) / uEye.z * 5.0;
+    // However far the player leans, some gold still answers.
+    glance /= 1.0 + length(glance) / 0.30;
     return glance + uLamp - vec2(place.x * 0.011, (place.y - 2.0) * 0.014);
   }
 
@@ -102,6 +113,7 @@ export const GOLD_LIGHT = /* glsl */ `
     float sheen = exp(-square / 0.085);
     float glint = exp(-square / 0.0045);
     float light = 0.13 + 0.16 * leaf.x + 0.34 * crease.b * (0.4 + sheen) + 0.40 * sheen + 0.62 * glint;
+    light += uFeast * (0.10 + 0.16 * leaf.y);
     light += (extra + waveAt(place)) * (0.35 + 0.75 * crease.b);
     // Leaves are never from the same book: redder, or greener.
     return goldRamp(light) * mix(vec3(1.03, 0.94, 0.84), vec3(0.95, 1.0, 0.92), leaf.y);

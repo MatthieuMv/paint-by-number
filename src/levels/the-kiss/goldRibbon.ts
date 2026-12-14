@@ -5,6 +5,8 @@ import type { GrownRibbon } from "./treePlan";
 
 /** Width of the brown line around the gold, in painting units. */
 const CONTOUR = 0.045;
+/** Where the dark ends at the foot of a tree that has no ground yet. */
+const ROOT_HEIGHT = -7.2;
 /** Side of a leaf of gold, in painting units. */
 const LEAF = 0.27;
 
@@ -34,6 +36,7 @@ const FRAGMENT_SHADER = /* glsl */ `
   varying float vSeed;
   varying float vStart;
   uniform float uPresence;
+  uniform float uRooted;
   ${GOLD_LIGHT}
 
   void main() {
@@ -41,6 +44,8 @@ const FRAGMENT_SHADER = /* glsl */ `
     float edge = (1.0 - abs(across)) * vHalfWidth;
     float soft = fwidth(vRibbon.y) * vHalfWidth;
     float shape = smoothstep(0.0, soft * 1.3 + 0.004, edge);
+    // Before there is a meadow to stand in, the foot of a tree is lost in the dark.
+    shape *= mix(smoothstep(ROOT_HEIGHT, ROOT_HEIGHT + 2.4, vPlace.y), 1.0, uRooted);
     #ifdef CONTOUR
       // First the line, drawn from the root to the tip.
       float drawn = smoothstep(vStart, vStart + 0.05, uPresence * 2.6 * 1.05);
@@ -82,15 +87,16 @@ export class GoldRibbon {
   readonly gold: Mesh<BufferGeometry, ShaderMaterial>;
   private readonly presence: IUniform<number> = { value: 0 };
 
-  constructor(light: GoldLight) {
+  /** Every branch shares one value: how much of the meadow is there. */
+  constructor(light: GoldLight, rooted: IUniform<number>) {
     const create = (isContour: boolean): Mesh<BufferGeometry, ShaderMaterial> =>
       new Mesh(
         new BufferGeometry(),
         new ShaderMaterial({
           vertexShader: VERTEX_SHADER,
           fragmentShader: FRAGMENT_SHADER,
-          defines: { LEAF: LEAF.toFixed(3), ...(isContour ? { CONTOUR: true } : {}) },
-          uniforms: { ...light.uniforms, uPresence: this.presence },
+          defines: { LEAF: LEAF.toFixed(3), ROOT_HEIGHT: `(${ROOT_HEIGHT.toFixed(2)})`, ...(isContour ? { CONTOUR: true } : {}) },
+          uniforms: { ...light.uniforms, uPresence: this.presence, uRooted: rooted },
           transparent: true,
           depthWrite: false,
           side: DoubleSide,

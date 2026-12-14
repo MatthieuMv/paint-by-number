@@ -27,7 +27,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     float beyond = (across - 1.0) * width;
 
     // Dents of a small hammer, side by side and never in line.
-    vec2 blow = vPlace / 0.235;
+    vec2 blow = vPlace / 0.30;
     vec2 base = floor(blow);
     float nearest = 9.0;
     float second = 9.0;
@@ -44,13 +44,13 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec3 wear = texture2D(uLeaf, vPlace * 0.3).rgb;
     // Both rims of the band are rolled.
     float roll = (across - 0.5) * 2.0;
-    vec2 slope = dent * 0.75 + (wear.rg - 0.5) * 0.3 + (outside.x > outside.y ? vec2(sign(vPlace.x), 0.0) : vec2(0.0, sign(vPlace.y))) * roll * abs(roll) * 0.35;
+    vec2 slope = dent * 0.5 + (dice - 0.5) * 0.2 + (wear.rg - 0.5) * 0.35 + (outside.x > outside.y ? vec2(sign(vPlace.x), 0.0) : vec2(0.0, sign(vPlace.y))) * roll * abs(roll) * 0.35;
     vec2 away = slope - shiningSlope(vPlace) * 1.2 + vec2(0.06, -0.10);
     float square = dot(away, away);
     float light = 0.10 + 0.14 * dice.x + 0.36 * exp(-square / 0.10) + 0.5 * exp(-square / 0.008);
-    light *= 0.62 + 0.38 * smoothstep(0.0, 0.22, second - nearest);
+    light *= 0.78 + 0.22 * smoothstep(0.0, 0.16, second - nearest);
     light *= 0.7 + 0.5 * wear.b;
-    vec3 color = goldRamp(light + 0.5 * waveAt(vPlace)) * vec3(0.98, 0.90, 0.80);
+    vec3 color = goldRamp(light + 0.5 * waveAt(vPlace)) * vec3(0.90, 0.88, 0.80);
     // A dark line on each side, as around everything in this world.
     color *= smoothstep(0.0, 0.03, (1.0 - across) * width) * smoothstep(-0.005, 0.035, across * width);
 

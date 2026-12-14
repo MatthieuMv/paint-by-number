@@ -1,4 +1,4 @@
-import { Vector3, type Object3D } from "three";
+import { Vector3, type IUniform, type Object3D } from "three";
 import { Entrance } from "../../scene/entrance";
 import type { HomeView } from "../../scene/cameraRig";
 import type { SceneElement, SceneModule } from "../../scene/sceneModule";
@@ -17,12 +17,13 @@ export class Trees implements SceneModule {
   readonly layer = new FlatLayer(TREE_DEPTH);
   readonly objects: Object3D[] = [this.layer.group];
   readonly elements: Record<BranchName, SceneElement>;
+  private readonly root: IUniform<number> = { value: 0 };
   private readonly branches: Record<BranchName, GoldRibbon>;
   private ribbons = new Map<string, GrownRibbon>();
 
   constructor(light: GoldLight) {
     const names = Object.keys(GILDING_SECONDS) as BranchName[];
-    this.branches = Object.fromEntries(names.map((name) => [name, new GoldRibbon(light)])) as Record<BranchName, GoldRibbon>;
+    this.branches = Object.fromEntries(names.map((name) => [name, new GoldRibbon(light, this.root)])) as Record<BranchName, GoldRibbon>;
     this.elements = Object.fromEntries(
       names.map((name) => [name, { entrance: new Entrance(GILDING_SECONDS[name], "none"), destination: () => this.middleOf(name) }]),
     ) as Record<BranchName, SceneElement>;
@@ -31,6 +32,11 @@ export class Trees implements SceneModule {
       this.layer.add(contour);
       this.layer.add(gold, 1);
     }
+  }
+
+  /** From 0, no ground under the trees, to 1, the meadow is there. */
+  set rooted(presence: number) {
+    this.root.value = presence;
   }
 
   static kissPoint(home: HomeView): Point {
@@ -52,6 +58,13 @@ export class Trees implements SceneModule {
   /** A place on a ribbon, from its root (0) to its tip (1). */
   at(ribbon: string, share: number): ReturnType<typeof pointOn> {
     return pointOn(this.ribbons.get(ribbon)!.line, share);
+  }
+
+  /** The highest place of a ribbon: where a bird would sit. */
+  topOf(ribbon: string): ReturnType<typeof pointOn> {
+    const { points } = this.ribbons.get(ribbon)!.line;
+    const highest = points.reduce((best, { y }, index) => (y > points[best]!.y ? index : best), 0);
+    return this.at(ribbon, this.ribbons.get(ribbon)!.line.distances[highest]! / this.ribbons.get(ribbon)!.line.length);
   }
 
   private middleOf(name: BranchName): Vector3 {

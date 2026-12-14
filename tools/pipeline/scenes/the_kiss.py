@@ -1,11 +1,13 @@
 """Scenery of The Kiss: the void and the meadow are grown from the painting itself, the ornaments are cut out of Klimt's working drawings.
 
-    python -m scenes.the_kiss [void | meadow | ornaments | ornament name ...]
+    python -m scenes.the_kiss [void | meadow | flowers | leaf | ornaments ...]
 
 The trees are not here: their golden branches are drawn by the game (src/levels/the-kiss). The sources are listed in CREDITS.md.
 """
 
 import sys
+from dataclasses import dataclass
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -19,6 +21,7 @@ from scene_files import save_picture, scene_folder
 Image.MAX_IMAGE_PIXELS = None
 FOLDER = scene_folder("the-kiss")
 SEED = 1908
+ATLAS_CODE = Path(__file__).parents[3] / "src" / "levels" / "the-kiss" / "ornamentAtlas.ts"
 
 
 def read(source: str) -> np.ndarray:
@@ -230,7 +233,241 @@ def build_leaf() -> None:
     print("leaf.webp", (FOLDER / "leaf.webp").stat().st_size // 1024, "KB")
 
 
-BUILDERS = {"void": build_void, "meadow": build_meadow, "flowers": build_flowers, "leaf": build_leaf}
+# --- Ornaments, cut out of the working drawings for the Stoclet dining room ---
+
+ATLAS_WIDTH = 2048
+# Every ornament gets the same thin line as the branches, so nothing shows that it was cut out.
+LINE = 3.2
+LINE_COLOR = np.array([0.105, 0.055, 0.022], np.float32)
+EMPTY_BORDER = 10
+Point = tuple[float, float]
+PAPER = (224, 190, 145)
+BRONZE = (168, 128, 72)
+
+
+@dataclass
+class Ornament:
+    """A part of a drawing. Places are shares of its width and height."""
+
+    source: str
+    # Left, top, right, bottom.
+    box: tuple[float, float, float, float]
+    # Width in the atlas, in pixels.
+    width: int
+    # "box", "oval", or the corners of the shape.
+    shape: str | list[Point] = "box"
+    # How far the border may move to follow the paint, as a share of the width. 0 keeps the drawn shape.
+    search: float = 0
+    # Removes what has the color of the paper inside the shape.
+    has_paper: bool = False
+    # Removes crumbs of this background along the border.
+    ground: tuple[int, int, int] | None = None
+
+
+def triangle(*corners: Point) -> dict:
+    xs, ys = zip(*corners)
+    return {"box": (min(xs) - 0.002, min(ys) - 0.001, max(xs) + 0.002, max(ys) + 0.001), "shape": list(corners)}
+
+
+# fmt: off
+ORNAMENTS = {
+    # His: squares, black, white and silver.
+    "block1": Ornament("fulfilment", (.645, .6695, .690, .7085), 90),
+    "block2": Ornament("fulfilment", (.715, .669, .744, .706), 70),
+    "block3": Ornament("fulfilment", (.770, .687, .800, .7065), 80),
+    "block4": Ornament("fulfilment", (.672, .7165, .706, .7515), 80),
+    "block5": Ornament("fulfilment", (.743, .7395, .822, .7925), 150),
+    "block6": Ornament("fulfilment", (.743, .8035, .799, .8335), 110),
+    "block7": Ornament("fulfilment", (.665, .7575, .697, .7885), 76),
+    "block8": Ornament("fulfilment", (.7735, .7145, .822, .7315), 110),
+    "silver1": Ornament("fulfilment", (.7085, .782, .735, .7965), 70),
+    "silver2": Ornament("fulfilment", (.641, .762, .658, .788), 46),
+    "gold1": Ornament("fulfilment", (.713, .715, .735, .7355), 60),
+    "seal": Ornament("knight", (.2965, .8115, .6995, .9965), 400),
+    "moonBlack": Ornament("knight", (.1185, .2225, .1785, .2475), 110, "oval"),
+    "moonWhite": Ornament("knight", (.1278, .3135, .1695, .3335), 100, "oval"),
+    "falcon": Ornament("tree-of-life", (.738, .4395, .836, .598), 300, [(.757, .4485), (.763, .4455), (.777, .4428), (.805, .4432), (.822, .449), (.826, .460), (.822, .472), (.8225, .49), (.825, .51), (.827, .54), (.8305, .5735), (.812, .5755), (.800, .580), (.796, .5885), (.787, .5955), (.770, .5915), (.756, .587), (.751, .574), (.752, .563), (.758, .5555), (.7595, .54), (.759, .52), (.756, .498), (.751, .483), (.747, .470), (.748, .4605), (.755, .455), (.768, .4535)], search=0.02, ground=PAPER),
+    "eye": Ornament("tree-of-life", (.877, .679, .978, .7175), 190, [(.8805, .7168), (.8800, .7005), (.8850, .6925), (.8960, .6850), (.9120, .6813), (.9290, .6805), (.9460, .6820), (.9600, .6862), (.9710, .6935), (.9755, .7015), (.9755, .7168), (.928, .7165)]),
+    # Hers: rings, flowers and eyes.
+    "ring1": Ornament("fulfilment", (.5830, .5560, .6135, .5765), 90, "oval"),
+    "ring2": Ornament("fulfilment", (.6610, .3372, .6930, .3560), 90, "oval"),
+    "ring3": Ornament("fulfilment", (.5705, .3115, .6045, .3305), 90, "oval"),
+    "ring4": Ornament("fulfilment", (.8350, .6475, .8705, .6640), 90, "oval"),
+    "ring5": Ornament("fulfilment", (.6400, .2795, .6840, .3010), 100, "oval"),
+    "ring6": Ornament("fulfilment", (.6445, .6415, .6995, .6635), 120, "oval"),
+    "ring7": Ornament("fulfilment", (.6725, .5235, .7185, .5435), 100, "oval"),
+    "ring8": Ornament("fulfilment", (.4520, .8755, .4975, .8930), 110, "oval"),
+    "redDisc": Ornament("tree-of-life", (.6270, .9138, .6712, .9352), 240, "oval"),
+    "oval1": Ornament("fulfilment", (.6330, .3585, .8225, .4280), 300, "oval"),
+    "oval2": Ornament("fulfilment", (.4300, .7185, .6300, .7985), 300, "oval"),
+    "oval3": Ornament("fulfilment", (.7315, .6170, .8345, .6645), 210, "oval"),
+    "oval4": Ornament("fulfilment", (.4300, .5805, .5170, .6335), 170, "oval"),
+    "rose1": Ornament("rosebush", (.5440, .2412, .5940, .2720), 120, "oval"),
+    "rose2": Ornament("rosebush", (.5960, .2465, .6445, .2765), 120, "oval"),
+    "rose3": Ornament("rosebush", (.2395, .3275, .2890, .3575), 120, "oval"),
+    "leaf1": Ornament("rosebush", width=110, **triangle((.174, .3935), (.2175, .3895), (.1955, .4155))),
+    "leaf2": Ornament("rosebush", width=110, **triangle((.2715, .3865), (.3185, .3865), (.2945, .4125))),
+    "leaf3": Ornament("rosebush", width=110, **triangle((.3770, .3905), (.4205, .3945), (.4010, .4155))),
+    "leaf4": Ornament("rosebush", width=110, **triangle((.4270, .3960), (.4700, .3945), (.4475, .4170))),
+    "leaf5": Ornament("rosebush", width=110, **triangle((.6040, .4900), (.6540, .4910), (.6330, .5195))),
+    "leaf6": Ornament("rosebush", width=110, **triangle((.6580, .4915), (.7090, .4930), (.6860, .5185))),
+    "butterflyRed": Ornament("rosebush", (.718, .132, .794, .184), 190, has_paper=True),
+    "butterflyEyes": Ornament("rosebush", (.664, .0475, .7135, .0675), 150, has_paper=True),
+    "butterflyBlue": Ornament("rosebush", (.052, .3165, .1195, .3575), 190, has_paper=True),
+    "butterflyBlack": Ornament("rosebush", (.6465, .0805, .7445, .1225), 200, has_paper=True),
+    # The meadow.
+    "bell1": Ornament("tree-of-life", (.0500, .8765, .0900, .9055), 130, [(.0525, .903), (.056, .897), (.0565, .885), (.061, .879), (.0675, .8775), (.0745, .879), (.0785, .885), (.0795, .897), (.0865, .9015), (.083, .9045), (.076, .9025), (.072, .904), (.067, .901), (.062, .904), (.057, .902)], search=.05),
+    "bell2": Ornament("tree-of-life", (.0165, .8905, .0595, .9200), 130, [(.0165, .9175), (.0225, .913), (.0215, .902), (.0245, .8945), (.033, .8915), (.042, .8935), (.0465, .900), (.0495, .912), (.056, .913), (.0555, .917), (.048, .917), (.0415, .9155), (.036, .9185), (.029, .916), (.022, .919)], search=.05),
+    "bell3": Ornament("tree-of-life", (.1030, .8995, .1535, .9300), 140, [(.106, .920), (.114, .919), (.1195, .907), (.1265, .9015), (.136, .9005), (.147, .9025), (.1505, .908), (.1475, .919), (.1475, .925), (.1495, .928), (.1445, .9285), (.1385, .925), (.131, .9255), (.124, .922), (.1165, .9235), (.108, .922)], search=.05),
+    "bell4": Ornament("tree-of-life", (.1555, .8930, .2000, .9245), 140, [(.1575, .9145), (.160, .918), (.166, .916), (.167, .903), (.171, .897), (.179, .8945), (.1895, .896), (.195, .902), (.196, .914), (.1985, .9195), (.1905, .920), (.184, .9195), (.180, .923), (.175, .9195), (.168, .9195), (.160, .919)], search=.05),
+    "bell5": Ornament("tree-of-life", (.1855, .9055, .2315, .9355), 140, [(.187, .9265), (.190, .9295), (.1965, .9275), (.200, .918), (.202, .910), (.209, .907), (.219, .9065), (.226, .910), (.227, .922), (.2265, .930), (.2305, .9335), (.225, .934), (.218, .931), (.210, .933), (.205, .930), (.195, .931), (.188, .929)], search=.05),
+    "star1": Ornament("tree-of-life", (.1640, .8505, .2210, .8790), 180, [(.1655, .8585), (.178, .8595), (.1985, .8515), (.2025, .861), (.2195, .863), (.2085, .868), (.2085, .8768), (.1955, .872), (.1765, .8762), (.1790, .868)], search=.04, ground=BRONZE),
+    "star2": Ornament("expectation", (.3895, .9395, .4400, .9705), 170, [(.3915, .9500), (.4050, .9505), (.4120, .9415), (.4190, .9500), (.4385, .9490), (.4275, .9580), (.4330, .9665), (.4200, .9640), (.4110, .9690), (.4085, .9625), (.3950, .9600), (.4010, .9555)], search=.04, ground=BRONZE),
+    "star4": Ornament("expectation", (.5945, .9325, .6430, .9645), 170, [(.5975, .9440), (.6090, .9435), (.6135, .9345), (.6220, .9420), (.6395, .9400), (.6325, .9490), (.6400, .9590), (.6250, .9575), (.6125, .9630), (.6110, .9555), (.5990, .9530), (.6060, .9490)], search=.04, ground=BRONZE),
+    "roseBush": Ornament("tree-of-life", (.6950, .8430, .8170, .8955), 330, [(.704, .849), (.716, .8455), (.737, .8445), (.765, .8460), (.785, .8520), (.802, .8600), (.812, .8710), (.8125, .8800), (.808, .8855), (.785, .8890), (.765, .8935), (.745, .8935), (.725, .8930), (.710, .8870), (.703, .8780), (.7005, .8630)], search=.03),
+    "violetBush": Ornament("expectation", (.6480, .8930, .8000, .9960), 330, [(.661, .9090), (.675, .9050), (.695, .9080), (.712, .9020), (.728, .8970), (.745, .8945), (.760, .8975), (.765, .9055), (.784, .9090), (.789, .9250), (.7925, .9500), (.7940, .9700), (.7915, .9945), (.660, .9945), (.657, .9700), (.656, .9450), (.661, .9280)], search=.015),
+    "daisy1": Ornament("tree-of-life", (.2800, .8880, .3250, .9125), 150, "oval"),
+    "daisy2": Ornament("tree-of-life", (.3270, .8825, .3720, .9070), 150, "oval"),
+    "daisy3": Ornament("tree-of-life", (.1240, .8810, .1610, .8990), 130, "oval"),
+    "daisy4": Ornament("tree-of-life", (.0855, .8798, .1195, .8955), 130, "oval"),
+    "goldTriangle": Ornament("knight", width=80, **triangle((.2005, .1968), (.2440, .1968), (.2225, .2125))),
+    "goldLeaf": Ornament("fulfilment", (.612, .5185, .6460, .5440), 70),
+}
+# fmt: on
+
+
+def shape_of(ornament: Ornament, crop: np.ndarray) -> np.ndarray:
+    """1 inside the ornament, 0 outside."""
+    height, width = crop.shape[:2]
+    left, top, right, bottom = ornament.box
+    mask = np.zeros((height, width), np.uint8)
+    if ornament.shape == "box":
+        # Cut by hand: never quite straight.
+        random = np.random.default_rng(round(left * 10000))
+        inset = np.array([width, height]) * 0.015
+        corners = np.array([[0, 0], [width, 0], [width, height], [0, height]]) + np.array([[1, 1], [-1, 1], [-1, -1], [1, -1]]) * inset * (1 + random.random((4, 2)))
+    elif ornament.shape == "oval":
+        turn = np.linspace(0, 2 * np.pi, 60, endpoint=False)
+        corners = np.stack([np.cos(turn), np.sin(turn)], 1) * np.array([width, height]) * 0.492 + np.array([width, height]) / 2
+    else:
+        corners = np.array([[(x - left) / (right - left) * width, (y - top) / (bottom - top) * height] for x, y in ornament.shape])
+    cv2.fillPoly(mask, [np.round(corners * 16).astype(np.int32)], 1, cv2.LINE_8, 4)
+    if ornament.has_paper:
+        colors = cv2.cvtColor(cv2.GaussianBlur(crop, (0, 0), 1.2), cv2.COLOR_RGB2LAB).astype(np.float32)
+        paper = np.median(np.concatenate([colors[0], colors[-1], colors[:, 0], colors[:, -1]]), axis=0)
+        difference = np.abs(colors - paper) * np.array([0.35, 1.6, 1.0])
+        # Paint is red, blue or black. The olive branches behind it are only a little darker than the paper.
+        mask &= (np.sqrt((difference**2).sum(-1)) > 46).astype(np.uint8)
+        mask = closed(mask, 23)
+        mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+        mask = largest_part(mask)
+    reach = round(ornament.search * width)
+    if reach:
+        kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * reach + 1,) * 2)
+        certain, possible = cv2.erode(mask, kernel), cv2.dilate(mask, kernel)
+        guess = np.where(certain, cv2.GC_FGD, np.where(possible, np.where(mask, cv2.GC_PR_FGD, cv2.GC_PR_BGD), cv2.GC_BGD)).astype(np.uint8)
+        cv2.grabCut(crop, guess, None, np.zeros((1, 65)), np.zeros((1, 65)), 5, cv2.GC_INIT_WITH_MASK)
+        mask = np.isin(guess, (cv2.GC_FGD, cv2.GC_PR_FGD)).astype(np.uint8)
+        mask = largest_part(cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)))
+    if ornament.ground:
+        wanted = cv2.cvtColor(np.uint8([[ornament.ground]]), cv2.COLOR_RGB2LAB).astype(np.float32)
+        colors = cv2.cvtColor(cv2.GaussianBlur(crop, (0, 0), 1.5), cv2.COLOR_RGB2LAB).astype(np.float32)
+        similar = (np.sqrt((((colors - wanted) * np.array([0.5, 1, 1])) ** 2).sum(-1)) < 21) | (mask == 0)
+        # Only what touches the outside: the same color in the middle of a flower stays.
+        _, labels = cv2.connectedComponents(cv2.morphologyEx(similar.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), connectivity=4)
+        outside = np.unique(labels[mask == 0])
+        mask = largest_part(mask & ~np.isin(labels, outside[outside > 0]).astype(np.uint8) & 1)
+        mask = largest_part(cv2.morphologyEx(closed(mask, 31), cv2.MORPH_OPEN, np.ones((7, 7), np.uint8)))
+    return mask
+
+
+def closed(mask: np.ndarray, size: int) -> np.ndarray:
+    """Fills the gaps that are narrower than this. The room around the picture keeps its edges from counting as paint."""
+    room = cv2.copyMakeBorder(mask, size, size, size, size, cv2.BORDER_CONSTANT, value=0)
+    filled = cv2.morphologyEx(room, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (size, size)))
+    return filled[size:-size, size:-size]
+
+
+def largest_part(mask: np.ndarray) -> np.ndarray:
+    _, labels, statistics, _ = cv2.connectedComponentsWithStats(mask)
+    part = (labels == 1 + np.argmax(statistics[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
+    # Holes belong to the ornament.
+    outlines, _ = cv2.findContours(part, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    return cv2.fillPoly(np.zeros_like(part), outlines, 1)
+
+
+def cut_out(ornament: Ornament) -> tuple[np.ndarray, np.ndarray]:
+    drawing = read(f"klimt-{ornament.source}")
+    height, width = drawing.shape[:2]
+    left, top, right, bottom = ornament.box
+    crop = drawing[round(top * height) : round(bottom * height), round(left * width) : round(right * width)]
+    scale = ornament.width / crop.shape[1]
+    size = (ornament.width, round(crop.shape[0] * scale))
+    colors = cv2.resize(crop, size, interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    if ornament.source == "rosebush" and ornament.shape == "oval":
+        # Klimt wrote numbers for the workshop in pencil on the white petals.
+        low, high = colors.min(axis=-1), colors.max(axis=-1)
+        pencil = cv2.dilate(((high - low < 0.16) & (high < 0.83)).astype(np.uint8), np.ones((3, 3), np.uint8))
+        colors = cv2.inpaint((colors * 255).astype(np.uint8), pencil, 3, cv2.INPAINT_TELEA).astype(np.float32) / 255
+    inside = cv2.resize(shape_of(ornament, crop).astype(np.float32), size, interpolation=cv2.INTER_AREA)
+    border = EMPTY_BORDER
+    inside = cv2.copyMakeBorder(inside, border, border, border, border, cv2.BORDER_CONSTANT, value=0)
+    colors = cv2.copyMakeBorder(colors, border, border, border, border, cv2.BORDER_REPLICATE)
+    # Distance to the shape gives an even line, with round corners.
+    outside = cv2.distanceTransform((inside < 0.5).astype(np.uint8), cv2.DIST_L2, 5)
+    alpha = np.clip(LINE + 0.5 - outside, 0, 1)
+    paint = cv2.GaussianBlur(np.clip(inside, 0, 1), (0, 0), 0.6)[..., None]
+    return colors * paint + LINE_COLOR * (1 - paint), alpha
+
+
+def painted_stem() -> tuple[np.ndarray, np.ndarray]:
+    """One long dab of green, for the flowers that stand alone."""
+    random = np.random.default_rng(SEED + 4)
+    height, width = 300, 14
+    shade = ndimage.gaussian_filter(random.normal(size=(height, width)), (14, 1.2))
+    shade = shade / shade.std() * 0.035
+    inside = np.zeros((height + 2 * EMPTY_BORDER, width + 2 * EMPTY_BORDER), np.float32)
+    inside[EMPTY_BORDER:-EMPTY_BORDER, EMPTY_BORDER:-EMPTY_BORDER] = 1
+    colors = np.zeros((*inside.shape, 3), np.float32) + LINE_COLOR
+    colors[EMPTY_BORDER:-EMPTY_BORDER, EMPTY_BORDER:-EMPTY_BORDER] = np.array([0.27, 0.42, 0.20]) + shade[..., None]
+    return colors, cv2.GaussianBlur(cv2.dilate(inside, np.ones((3, 3), np.uint8)), (0, 0), 0.7)
+
+
+def build_ornaments() -> None:
+    """All ornaments in one picture, with their places in it."""
+    cut = {name: cut_out(ornament) for name, ornament in ORNAMENTS.items()}
+    cut["stem"] = painted_stem()
+    places: dict[str, tuple[int, int]] = {}
+    x = y = row = 0
+    for name in sorted(cut, key=lambda name: -cut[name][1].shape[0]):
+        height, width = cut[name][1].shape
+        if x + width > ATLAS_WIDTH:
+            x, y, row = 0, y + row, 0
+        places[name] = (x, y)
+        x, row = x + width, max(row, height)
+    total = int(np.ceil((y + row) / 4) * 4)
+    colors = np.full((total, ATLAS_WIDTH, 3), LINE_COLOR, np.float32)
+    alpha = np.zeros((total, ATLAS_WIDTH), np.float32)
+    lines = []
+    for name, (left, top) in places.items():
+        part, opacity = cut[name]
+        height, width = opacity.shape
+        colors[top : top + height, left : left + width] = part
+        alpha[top : top + height, left : left + width] = opacity
+        box = [left / ATLAS_WIDTH, 1 - (top + height) / total, (left + width) / ATLAS_WIDTH, 1 - top / total]
+        inner = [width - 2 * EMPTY_BORDER, height - 2 * EMPTY_BORDER]
+        lines.append(f'  {name}: {{ box: [{", ".join(f"{value:.5f}" for value in box)}], width: {inner[0]}, height: {inner[1]} }},')
+    save("ornaments", colors, alpha)
+    order = {name: index for index, name in enumerate(cut)}
+    lines.sort(key=lambda line: order[line.split(":")[0].strip()])
+    ATLAS_CODE.write_text(
+        "/** Written by tools/pipeline/scenes/the_kiss.py. Places of the ornaments in their picture (left, bottom, right, top, from 0 to 1), and their sizes in pixels. */\n"
+        f"export const ATLAS_BORDER = {EMPTY_BORDER};\n"
+        "export const ATLAS = {\n" + "\n".join(lines) + "\n} as const satisfies Record<string, { box: readonly [number, number, number, number]; width: number; height: number }>;\n"
+    )
+
+
+BUILDERS = {"void": build_void, "meadow": build_meadow, "flowers": build_flowers, "leaf": build_leaf, "ornaments": build_ornaments}
 
 
 if __name__ == "__main__":

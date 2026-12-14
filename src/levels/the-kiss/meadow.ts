@@ -6,9 +6,9 @@ import { FlatLayer } from "./flatLayer";
 import { PLACE_VERTEX } from "./goldLight";
 import { layoutFor, placerFor } from "./scenePlacer";
 
-/** Painting units covered by one copy of the picture of the meadow. */
+/** The trees stand between the two sheets. Painting units covered by one copy of the picture of the meadow. */
 const PICTURE = { width: 14.2, height: 4.99 };
-const DEPTHS = { behind: 0.5, front: 0.35 };
+const DEPTHS = { behind: 0.66, front: 0.35 };
 /** Ground line at the left edge, in the middle and at the cliff, then the place of the cliff. The front strip hides the feet of the trees. */
 const GROUND = {
   landscape: { behind: [-4.75, -5.35, -5.6], front: [-6.9, -7.05, -6.85], cliff: 11.2 },
@@ -48,6 +48,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     float toCliff = uCliff - vPlace.x;
     float leftward = clamp(-vPlace.x / uEdge, 0.0, 1.0);
     float line = mix(uGround.y, vPlace.x < 0.0 ? uGround.x : uGround.z, vPlace.x < 0.0 ? leftward * leftward * 0.4 + leftward * 0.6 : smoothstep(0.0, uCliff, vPlace.x));
+    line += 0.13 * sin(vPlace.x * 0.75 + PICTURE_SHIFT * 9.0) + 0.06 * sin(vPlace.x * 1.9 + PICTURE_SHIFT * 5.0);
     float inside = max(dabs(vPlace, line, 0.10, 0.34, 1.0), dabs(vPlace + vec2(0.04, 0.0), line - 0.05, 0.075, 0.42, 2.0));
     // At the cliff the dabs hang over the edge, and then there is nothing.
     float row = floor((vPlace.y + 0.13 * dice(vec2(floor(vPlace.x / 0.11), 5.0))) / 0.2);
@@ -69,8 +70,8 @@ const FRAGMENT_SHADER = /* glsl */ `
 
     // Evening on the meadow: the canvas keeps the brightest greens. Deeper in the grass it is darker.
     float deep = clamp((line - vPlace.y) / 3.2, 0.0, 1.0);
-    vec3 dusk = mix(vec3(0.60, 0.585, 0.50), vec3(0.27, 0.25, 0.24), deep);
-    color *= mix(dusk * 0.80, dusk * 1.12, bloom);
+    vec3 dusk = mix(vec3(0.70, 0.68, 0.58), vec3(0.30, 0.28, 0.26), deep);
+    color *= mix(dusk * 0.74, dusk * 1.15, bloom);
     // A dark line of soil along the cliff, and the edge of the grass against the void.
     color *= mix(0.45, 1.0, smoothstep(0.0, 0.12, inside));
     gl_FragColor = vec4(color, shape);
