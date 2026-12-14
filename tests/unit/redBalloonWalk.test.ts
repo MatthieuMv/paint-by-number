@@ -76,6 +76,49 @@ describe("the walk", () => {
     expect(walk.washes.slice(0, 3)).toEqual([1, 1, 0]);
   });
 
+  test("keeps its walking pace when nothing waits", () => {
+    const walk = new Walk();
+    walk.setEnds(ELEMENT_ORDER.map((_, index) => (index + 1) * 4000));
+    walk.update(FRAME);
+    walk.entrances[0]!.play();
+    run(walk, 2);
+    expect(walk.moment).toBeCloseTo(2, 1);
+  });
+
+  // A computer, a slow phone, and a machine that draws two frames a second.
+  test.each([1 / 60, 0.1, 0.5])("catches up when all colors are finished at once, with frames of %f s", async (frame) => {
+    for (const name of ["phone", "short", "wide"]) {
+      const walk = new Walk();
+      walk.setEnds((await load(name)).ends);
+      walk.update(0);
+      for (const entrance of walk.entrances) entrance.play();
+      let [time, last] = [0, 0];
+      while (!walk.isComplete && time < 60) {
+        walk.update(frame);
+        time += frame;
+        // In order, and never back.
+        expect(walk.moment).toBeGreaterThanOrEqual(last);
+        walk.entrances.forEach(({ presence }, figure) => expect(presence > 0 && figure > 0 ? walk.entrances[figure - 1]!.presence : 1).toBe(1));
+        last = walk.moment;
+      }
+      expect(time).toBeLessThan(5 + 2 * frame);
+      for (let dried = 0; dried < 3; dried += frame) walk.update(frame);
+      expect(walk.washes.every((wash) => wash === 1)).toBe(true);
+    }
+  });
+
+  test("is soon at its end when the colors come one after the other, faster than it walks", async () => {
+    const walk = new Walk();
+    walk.setEnds((await load("phone")).ends);
+    walk.update(0);
+    for (const entrance of walk.entrances) {
+      entrance.play();
+      run(walk, 0.3);
+    }
+    run(walk, 5.2);
+    expect(walk.isComplete).toBe(true);
+  });
+
   test("shows a saved town at once", () => {
     const walk = new Walk();
     walk.setEnds(ELEMENT_ORDER.map((_, index) => (index + 1) * 2000));

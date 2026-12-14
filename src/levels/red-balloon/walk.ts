@@ -3,8 +3,12 @@ import { ELEMENT_ORDER } from "./elements";
 
 /** Seconds. The color waits until the hand has gone on looking for a moment. */
 const WASH = { delay: 0.5, duration: 1.9 };
-/** When several colors were finished at once, the hand walks faster instead of jumping. */
-const HASTE = { perFigure: 0.6, most: 2.6 };
+/** When drawings wait for the pen, the hand walks faster, the more it is behind. In seconds of walk: hardly for one drawing, a lot for a whole town. */
+const HASTE = { gentle: 8, strong: 15 };
+/** Seconds. Once every color is finished, the balloon waits for the line, and nobody should wait for the balloon. */
+const LONGEST_FINISH = 5;
+/** Seconds. The pace is chosen again this often, even inside one long frame. */
+const STRIDE = 1 / 30;
 
 /** A figure is never in a hurry: it waits until the line has drawn everything before it. */
 class FigureEntrance extends Entrance {
@@ -34,6 +38,8 @@ export class Walk {
   /** Counted in figures, so it means the same for every layout. */
   private drawn = 0;
   private mustJump = true;
+  /** The pace that brings the line to its end in time, once everything is asked. 0 before. */
+  private lastPace = 0;
   private ends: readonly number[] = ELEMENT_ORDER.map((_, index) => index + 1);
   /** From 0, at rest, to about 1. */
   speed = 0;
@@ -66,26 +72,42 @@ export class Walk {
     return this.ends[figure]!;
   }
 
-  /** True when the whole walk was already there, as in a saved painting. */
+  /** Seconds of walk drawn per second, with everything asked before the figure `asked`. */
+  private paceTo(asked: number): number {
+    const behind = this.endOf(asked - 1) - this.moment;
+    const waiting = this.endOf(asked - 1) - this.endOf(Math.floor(this.drawn));
+    if (asked === this.entrances.length && this.lastPace === 0) this.lastPace = waiting > 0 ? behind / LONGEST_FINISH : 1;
+    return Math.max(1 + waiting / HASTE.gentle + (waiting / HASTE.strong) ** 2, this.lastPace);
+  }
+
+  /** One line, in order: each figure is finished before the next one begins, so that its color can start. */
+  private walk(elapsed: number, asked: number): void {
+    let left = elapsed;
+    while (left > 0 && this.drawn < asked) {
+      const figure = Math.floor(this.drawn);
+      const pace = this.paceTo(asked);
+      const needed = (this.endOf(figure) - this.moment) / pace;
+      const stride = Math.min(left, STRIDE);
+      if (needed <= stride) {
+        this.drawn = figure + 1;
+        this.waits[figure] = 0;
+      } else this.drawn += (stride * pace) / (this.endOf(figure) - this.startOf(figure));
+      left -= Math.min(needed, stride);
+    }
+  }
+
   update(elapsed: number): void {
     const firstMissing = this.entrances.findIndex(({ isAsked }) => !isAsked);
     const asked = firstMissing < 0 ? this.entrances.length : firstMissing;
     if (this.mustJump) {
       this.mustJump = false;
+      this.lastPace = 0;
       this.drawn = asked;
       this.washes.forEach((_, figure) => (this.washes[figure] = figure < asked ? 1 : 0));
       this.waits.fill(WASH.delay);
     }
-    const isWalking = this.drawn < asked;
-    this.speed = isWalking ? 1 : 0;
-    if (isWalking) {
-      const figure = Math.floor(this.drawn);
-      const haste = Math.min(1 + HASTE.perFigure * Math.max(asked - this.drawn - 1, 0), HASTE.most);
-      const step = (elapsed * haste) / (this.ends[figure]! - this.startOf(figure));
-      // Each figure is finished before the next one begins, so that its color can start.
-      this.drawn = Math.min(this.drawn + step, figure + 1, asked);
-      if (this.drawn === figure + 1) this.waits[figure] = 0;
-    }
+    this.speed = this.drawn < asked ? 1 : 0;
+    this.walk(elapsed, asked);
     this.entrances.forEach((entrance, figure) => {
       entrance.presence = Math.min(Math.max(this.drawn - figure, 0), 1);
       if (entrance.presence < 1) return;

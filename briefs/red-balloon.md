@@ -146,6 +146,10 @@ The picture frames of the drawing are in `~/paint-by-number-night/shots/red-ball
 - **Wide:** the line of stars goes around the kite, and the handle of the crank is drawn with fewer strokes.
 - **Pen:** one recording stays in memory, instead of one more at each visit.
 
+### When colors finish faster than the hand walks
+
+The whole line takes almost two minutes at the pace of a hand. With one drawing to do, it keeps this pace. When others wait, it goes faster, the more it is behind, always in order and without a jump. Once every color is finished, whatever is left is drawn in 5 seconds, and the balloon starts only then. On a machine so slow that the stage clips its frames, the line follows the real time, because the end of the painting does too.
+
 ## Review checklist
 
 Answered by the builder, from pictures and measurements. A box stays open where only a person or a phone can answer.

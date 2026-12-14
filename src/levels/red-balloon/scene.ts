@@ -19,7 +19,10 @@ const ORDER = { sheet: -10, smudges: -9, line: -8, disc: -7, floatingLine: -6, p
 const LINE_WIDTH: Record<LayoutName, number> = { phone: 0.024, short: 0.016, wide: 0.028 };
 /** A hand at its usual speed, for the sound. */
 const USUAL_SPEED = 4;
-const LONGEST_FRAME = 0.1;
+/** Seconds. The stage makes every longer frame this short, see `Stage.render`. */
+const CLIPPED_FRAME = 0.099;
+/** Seconds. After a hidden page, the hand goes on from where it was. */
+const LONGEST_FRAME = 1;
 
 /** A sheet of chalked gauze, where one line goes for a walk around the canvas. */
 class KleeSheet implements SceneModule {
@@ -38,6 +41,7 @@ class KleeSheet implements SceneModule {
   /** How far the finished town has taken the room of the pots. */
   private unfolded = 0;
   private lastTime: number | null = null;
+  private lastClock = 0;
   private lastPlace: [number, number] = [0, 0];
 
   constructor(
@@ -126,10 +130,22 @@ class KleeSheet implements SceneModule {
     this.balloon.layout(drawing, fit);
   }
 
+  /**
+   * Seconds of the scene since the last frame. On a slow machine the stage clips its frames, but the end of the painting does not
+   * wait: a clipped frame counts for the time that it really took. A scene at rest stays at rest.
+   */
+  private elapsedAt(time: number): number {
+    const clock = performance.now() / 1000;
+    const real = clock - this.lastClock;
+    const elapsed = Math.max(time - (this.lastTime ?? time), 0);
+    this.lastTime = time;
+    this.lastClock = clock;
+    return Math.min(elapsed < CLIPPED_FRAME ? elapsed : Math.max(elapsed, real), LONGEST_FRAME);
+  }
+
   update({ time }: SceneMoment): void {
     if (!this.shown) return;
-    const elapsed = Math.min(Math.max(time - (this.lastTime ?? time), 0), LONGEST_FRAME);
-    this.lastTime = time;
+    const elapsed = this.elapsedAt(time);
     this.walk.update(elapsed);
     if (this.unfolded !== this.balloon.joy) {
       this.unfolded = this.balloon.joy;
