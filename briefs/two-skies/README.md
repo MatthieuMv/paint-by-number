@@ -12,7 +12,9 @@ The user asked for the intensity of the original sky on `master`. These studies 
 
 ![Three new paintings of the sky at phone and wide sizes](blue.jpg)
 
-### D · The Cypress and the Wind · Recommended
+### D · The Cypress and the Wind · Selected
+
+[View the selected composition](index.html#night-d) · [Phone](art/night-cypress-phone.webp) · [Wide](art/night-cypress-wide.webp)
 
 The closest to the original. The cypress cuts across the wind on the left. The lantern below makes the white strokes in the sky feel colder. On the phone, keep the first star in the open part of the sky. The two upper corners are clear for controls.
 

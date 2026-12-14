@@ -4,7 +4,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 ## Decisions
 
-- The user requested three additional Van Gogh settings closer to the intense blues on `master`. [The Cypress and the Wind, The Orchard of Stars and The Roofs Below](briefs/two-skies/blue.jpg) join the first three studies on [Two skies](briefs/two-skies/index.html#night-blue). A choice is pending.
+- The user requested three additional Van Gogh settings closer to the intense blues on `master`. [The Cypress and the Wind, The Orchard of Stars and The Roofs Below](briefs/two-skies/blue.jpg) join the first three studies on [Two skies](briefs/two-skies/index.html#night-blue). The user chose [D · The Cypress and the Wind](briefs/two-skies/index.html#night-d). This selection covers the concept. The original field remains the validated level.
 - The user selected A, [The First Visitor](briefs/two-skies/visitor/README.md), for The Great Wave. The motion study pairs 20 entrances with 12 Cosy and 20 Detailed colors. The koto, surf and Sakura follow the visitors. Motion review is pending. Both validated levels remain unchanged.
 
 - The user chose the revised, front-facing [Old Vine easel](briefs/easels/choose.html#box-c) for [The Last Vintage](briefs/autumn-v2/vintage/README.md). Both feet stand at equal depth on one straight tabletop. The support stays under the painting from the opening. The vineyard builds in 23 entrances shared across 18 Cosy and 23 Detailed colors. Leaves join the dulcimer after the second color. A swallow crosses the sky on the last color.

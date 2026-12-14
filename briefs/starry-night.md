@@ -1,6 +1,6 @@
 # The Starry Night, Vincent van Gogh, 1889
 
-[Compare three new blue skies](two-skies/index.html#night-blue) · [Earlier studies](two-skies/index.html#night-early) · [Second pass notes](two-skies/README.md#the-starry-night)
+[Selected concept · The Cypress and the Wind](two-skies/index.html#night-d) · [Compare three new blue skies](two-skies/index.html#night-blue) · [Earlier studies](two-skies/index.html#night-early) · [Second pass notes](two-skies/README.md#the-starry-night)
 
 ## Validated game
 
