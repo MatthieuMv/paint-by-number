@@ -89,9 +89,9 @@ def build_painting() -> None:
     print("levels of the pieces:", np.round(levels, 1))
     pieces = [piece * 10 ** ((max(levels) - level) * EVENNESS / 20) for piece, level in zip(pieces, levels)]
     breath = np.zeros((int(1.2 * RATE), 2))
-    joined = np.concatenate([part for piece in pieces for part in (piece, breath)])
+    joined = np.concatenate([part for piece in pieces for part in (piece, breath)][:-1])
     # The loop starts again during its last seconds: they are silent.
-    save(np.concatenate([softened(joined), np.zeros((int(3 * RATE), 2))]), "music/couperin-preludes", MUSIC_LOUDNESS, "72k")
+    save(np.concatenate([softened(joined), np.zeros((int(2 * RATE), 2))]), "music/couperin-preludes", MUSIC_LOUDNESS, "72k")
 
 
 def build_finale() -> None:

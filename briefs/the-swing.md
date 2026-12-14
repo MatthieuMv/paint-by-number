@@ -18,66 +18,61 @@
 
 ## How it is made
 
-**Canvas and screen** (the canvas is 10 x 12.6, its middle is 0). Phone: free strips from 6.3 to 9.1 and from -7 (under the seat) to -9.1; behind buttons and pots the scene goes on from -12.1 to 10.9. Wide: x from -17.4 to 17.4, y from -10.4 to 9.2, pots below -7.4: 12 units of park on each side, the best place of this painting.
+Everything around the canvas is paint by Fragonard himself, from nine other pictures. Only the ropes, the seat, the light and the petals are painted by code. The pipeline is `tools/pipeline/scenes/the_swing.py`, the scene is in `src/levels/the-swing/`.
 
-- **The park, one opaque picture per layout,** put together from the sources below. Wide: 2048 x 1152; left, the round trees and little figures of *The Swing* (NGA), right, the cypresses, trellis and table of *Blindman's Buff* (NGA), and one sky of white and violet clouds across both; what stands behind the canvas is only plain foliage. Phone: 1024 x 2048 with sky, treetops and cascade in the upper fifth, terrace, figures and flowers in the lower fifth. Join the parts in foliage, with strokes of `BrushCanvas`. Bring all to the light of the *The Swing* (NGA): same blue of the sky, same gold.
-- **Secrets that move or stand nearer** are separate pieces, cut from the same works.
-- **The lace (`PartingLeaves`).** Eight sprays painted in Python, 512 x 512: a stem, then 60 to 90 comma strokes that taper and curl, in three passes (thicket green, middle green, a few touches of leaf light on the upper left), with real holes between them. About 44 sprays on a phone and 60 on a wide screen, as one instanced mesh, cover the whole park at the start. Each has a pivot at its stem, an opening (which color parts it) and the angle to which it turns back, from 60 to 110 degrees, with a small elastic end. Behind them, a plain dark plane with the same openings as soft holes, so no light leaks before its time. Two more rows of leaves in the corners never open: they are the frame.
-- **The swing of the garden:** one uniform, `sway = sin(2 * pi * time / 8)`. Shift at depth: far park 0.05, pieces 0.12, lace 0.28, corner leaves 0.4, plus a rise at both ends (a quarter of the shift, squared sine) so it is an arc and not a slide. It fades to zero when the player zooms past 1.3, so tiny regions never have anything moving beside them.
+- **The park** (`park.ts`), one opaque picture per layout. *Blindman's Buff* and *The Swing* of Washington were made to hang side by side: they are joined along the least visible path, behind the canvas. On a wide screen they stand left and right of it, on a phone above and below it. The little lady of *The Swing* is taken out of the picture, because she really swings (`farLady.ts`). Only the fountain of water moves in the picture itself.
+- **Statues and the lover** (`things.ts`), cut out of the panels of *The Progress of Love*, between the park and the leaves.
+- **The thicket** (`thicket.ts`), one seamless picture of leaves. No leaf is drawn by code: about 280 pieces of real foliage, taken out of six paintings by their light or against their skies, are laid over each other in four depths, from blue-black to yellow-green. A second picture gives each touch of the brush its own moment to turn aside, so a hole always ends on whole leaves. Around a hole the leaves are pushed aside, and the light of the park comes through them.
+- **The sprays** (`sprays.ts`), larger branches in front: six around each hole, which bend and turn back one after the other, and a frame that never opens.
+- **The swing of the canvas** (`swing.ts`): velvet seat, two ropes. It never moves.
+- **The swing of the garden** (`garden.ts`): one clock of 8 seconds for all. Way to each side, in painting units: park 0.05, statues 0.12, thicket 0.26, sprays 0.31, frame 0.40, with a rise of a quarter at both ends, so it is an arc and not a slide. There is no rotation.
+
+**Comfort.** The garden holds still as soon as the player zooms in (it fades out between 1.3 and 2). With "reduced motion" the garden does not swing at all. `PROGRESS.md` says that the setting only stops the scene from moving with the gyroscope and that other animations stay: here the whole world around the player moves together, which the body feels exactly like the gyroscope, so it stops too. Leaves, water, the far lady and the petals stay.
 
 ## Elements
 
-What the leaves uncover, in order. Phone and wide places are the middle of the opening and its diameter.
+24, the same in both cuts. Places are in `gardenPlaces.ts`. "Opens" means that the leaves turn aside on it, "found" that it was in the leaves or comes on the swing.
 
-| # | Secret | From | Phone | Wide |
-| --- | --- | --- | --- | --- |
-| 1 | **Blue sky with the edge of a white cloud**, large | NGA *Swing*, upper right | 2.4, 8.4, 3.6 | 10.5, 6, 6 |
-| 2 | A **Cupid leaning over his globe**, on top of a column | *Reverie* (Frick), 35-70 % across, 19-40 % down | -2.9, 8, 2.6 | -9.4, 3.4, 4.4 |
-| 3 | Roses at the foot of the swing, close, they take the light | *The Meeting* (Frick), bottom right | 3.4, -8.6, 2.4 | 8, -8.6, 3.6 |
-| 4 | The little **fountain** with its jet | *Blindman's Buff*, 2-14 %, 68-100 % | -3.5, -8, 2 | -13.6, -4.6, 5 |
-| 5 | **The two great cypresses**, far, very tall | *Blindman's Buff*, 42-75 %, 22-85 % | 0, 8.2, 2.6 | 12.8, 1, 9 |
-| 6 | A letter with a red seal, slipped into the bark of a branch | by hand: four strokes of white, one fold, one red dot | -4.6, 6.9, 0.8 | -6.6, 5.6, 1 |
-| 7 | White ladies sitting in the grass, tiny | NGA *Swing*, 42-65 %, 88-100 % | 1, -8.4, 1.6 | -8.6, -5.8, 3.2 |
-| 8 | Stone **cascade with dolphins**, spray in the shade | *The Pursuit* (Frick), 72-100 %, 25-55 % | 4.6, 7.2, 2 | 15.6, -1.4, 5 |
-| 9 | Straw hat with a blue ribbon, caught on a twig | by hand | -1.2, 6.9, 0.9 | -5.9, -1.9, 1.3 |
-| 10 | **A second swing, far away:** a lady in yellow and red, who goes up when the garden goes down | NGA *Swing*, 34-43 %, 80-92 %; its ropes are redrawn | -1.4, -7.7, 1.4 | -11.6, -2.4, 3 |
-| 11 | Stone vase with sharp leaves | *The Pursuit*, 2-22 %, 44-66 % | 4.4, -7.9, 1.8 | 6.8, -4.4, 4 |
-| 12 | **Storm cloud**, violet, tall as a tower | NGA *Swing*, 55-100 %, 40-75 % | -0.4, 10.2, 3.4 | 3, 8, 5 |
-| 13 | A guitar left on the bench, its ribbon hanging | by hand | -0.2, -8.9, 1.1 | 5.8, -7.4, 1.8 |
-| 14 | Players of blindman's buff, arms stretched out | *Blindman's Buff*, 19-40 %, 80-96 % | 2.8, -7.6, 1.3 | 9.6, -5.4, 3 |
-| 15 | Venus of stone, seen from behind, between two trees | *The Meeting*, 32-50 %, 23-58 % | 4.6, 8.8, 1.8 | -15.6, 2, 6 |
-| 16 | Sunbeam full of dust, slanted, through the widest hole | 2 soft planes and 30 points | from 1 | from 12 |
-| 17 | White rock on the horizon, in full sun | NGA *Swing*, 58-90 %, 76-86 % | 0.9, 6.9, 1.2 | -13.2, 0.4, 3 |
-| 18 | Two turtledoves on one branch; one moves over a little | by hand, eight strokes each | -3, 6.8, 0.9 | 6.6, 6.2, 1.3 |
-| 19 | Trellis covered with small roses | *Blindman's Buff*, 40-64 %, 82-95 % | -4.7, -8.9, 1.8 | 13.4, -6.4, 4 |
-| 20 | **The lover in the red coat climbing over the wall** | *The Meeting*, 68-92 %, 61-82 % | 1.9, -8.9, 1.5 | -6.4, -5.4, 3.4 |
-| 21 | Bent tree with yellow leaves, against the sky | *Horse and Rider* (NGA), 60-100 %, 5-60 % | -4.4, 9.8, 2.6 | -16.4, 6.4, 6 |
-| 22 | Supper table and its guests, on the terrace | *Blindman's Buff*, 73-92 %, 84-96 % | -2.4, -8.6, 1.5 | 15.6, -6.8, 3.2 |
-| 23 | Hat full of flowers, spilled in the grass | *The Pursuit*, 80-100 %, 88-98 % | -0.7, -7.6, 1 | -8.2, -8.4, 2 |
-| 24 | Grove of umbrella pines, lit from the side | NGA *Swing*, 37-62 %, 67-85 % | 2.3, 6.8, 1.3 | -10.4, 0.4, 4 |
-| 25 | Garland of ribbon and flowers tied on both ropes | by hand, with roses of 3 | on the ropes | on the ropes |
-| 26 | **The pink slipper.** It hangs by its heel from a twig, above the canvas | by hand: satin in six strokes, one white light | 0.6, 7, 0.8 | 1.8, 7.2, 1 |
+| # | Element | From |
+| --- | --- | --- |
+| 1 | Opens: blue sky and a tower of white cloud | *The Swing* (Washington) |
+| 2 | Opens: marble Cupid on his globe, on a column | *Reverie* |
+| 3 | Found: pink roses at the foot of the garden | *The Meeting* |
+| 4 | Opens: umbrella pines | *The Swing* (Washington) |
+| 5 | Opens: fountain | *Blindman's Buff* |
+| 6 | Found: blue silk ribbon that climbs both ropes | by code |
+| 7 | Opens: white rock on the horizon | *The Swing* (Washington) |
+| 8 | Opens: somebody else's swing, very far away. It moves | *The Swing* (Washington) |
+| 9 | Found: white roses | *The Pursuit* |
+| 10 | Opens: the players of blindman's buff | *Blindman's Buff* |
+| 11 | Opens: the tall trees | both |
+| 12 | Found: a bouquet wrapped around a letter | *The Love Letter* |
+| 13 | Opens: Venus and a Cupid, in stone | *The Meeting* |
+| 14 | Found: gold fringe under the seat | by code |
+| 15 | Opens: the storm cloud | *The Swing* (Washington) |
+| 16 | Opens: ladies in the grass, or the trellis on a phone | *The Swing*, *Blindman's Buff* |
+| 17 | Found: a golden branch | *Horse and Rider* |
+| 18 | Found: stone urn and its sharp leaves | *The Pursuit* |
+| 19 | Sunbeam and its dust | by code |
+| 20 | Opens: the lover in the red coat, climbing over the wall | *The Meeting* |
+| 21 | Found: red roses | *The Meeting* |
+| 22 | Found: a spaniel that looks over the canvas | *The Love Letter* |
+| 23 | Found: garland of roses on both ropes | *The Meeting* |
+| 24 | Found: **the slipper**, in the air | the painting itself |
 
 The slipper is last: on the canvas it has just flown off the lady's foot, and nobody in the picture is looking for it. The player finds it.
 
-**The finished painting:** all the leaves open one after the other from the middle outward, on three beats, and the park stands in full sun around the canvas. The swing of the garden becomes twice as wide for four beats, then comes back. A shower of rose petals crosses, thrown from the left, following the arc; none passes in front of the canvas. The second lady, far away, has stopped, and she waves her hat.
-
-**What moves, and how:** everything on one clock of 8 seconds, like a breath taken on a swing: garden, petals, ribbon ends (a quarter beat late), the far lady (half a beat late). The jet and the cascade have their own small shimmer. Still: canvas, seat, ropes.
+**The finished painting:** the leaves open from the canvas outwards until only a frame of them is left, and the park stands in full sun. The garden swings almost twice as wide for a moment, then comes back. Petals cross, thrown from the left, and follow the arc. None passes in front of the canvas.
 
 ## Music and ambience
 
-François Couperin, *L'Art de toucher le clavecin* (1716-1717): the preludes he wrote to loosen the fingers before playing, free in their rhythm, like somebody improvising in the next room. A real **harpsichord**, played by David Joseph Stith on an instrument built by Gerald Self. The only harpsichord of the game. This was the music a rich French house had on its instrument when Fragonard was young.
+François Couperin, *L'Art de toucher le clavecin* (1716): pieces that he wrote to loosen the fingers before playing, free in their rhythm, like somebody who improvises in the next room. A real **harpsichord**, played by David Joseph Stith. The only harpsichord of the game. `tools/pipeline/build_harpsichord_audio.py` cuts and softens it.
 
-The recording lasts 14:03 and has clear silences. Measured: very even, 80 % of it within 6 dB.
-
-- **Painting:** 0:00 to 9:58, whole, then 3 s of silence and loop. Ten minutes before anything comes back.
-- **Title:** 12:27 to 14:00, the last and most tender one.
-- **Finale:** 10:00 to 12:24.
-- **Treatment:** the mirror of the strings is bright (7 % of the energy above 3 kHz, more than any other track of the game). Low-pass at 5 kHz with a gentle slope, 2 dB less around 2.5 kHz, a short soft room, and 2 dB quieter than the other paintings: a harpsichord is heard more than it measures.
-- **Ambience:** leaves. Noise between 500 and 1800 Hz, -38 dB, whose volume follows the same 8 second arc, strongest when the swing passes the middle, with a slow random change over it. No birds, no crickets, no creaking rope.
-- **Chimes:** the instrument is tuned low (A near 415 Hz, measured): the chimes must use the same pitch, or they will sound false. Harpsichord with its buff stop (the same plucked string, damped in 0.4 s). *Color finished:* `G4 B4 D5 G5`, quickly spread, and a rustle of leaves. *Awakening:* the rustle alone, from left to right. *Painting finished:* a spread chord up and down over three beats of the swing, then small round bells, low-passed at 3 kHz.
-
-**Closing line:** none of Fragonard's own words survive about this picture. Use a line of the story instead, told as a fact and without quotation marks: the painter Doyen was asked first, refused, and sent the patron to Fragonard (Charles Collé, *Journal*, October 1767). The builder checks it in Collé's published journal.
+- **Painting:** the first five pieces, 0:00 to 5:42, with the silences between them, then the loop.
+- **Title:** 12:27 to 14:00, the last and most tender one. **Finale:** 10:00 to 12:24.
+- **Treatment:** the recording is bright. Gentle low-pass at 2.9 kHz, 2.5 dB less around 2.5 kHz, a short soft room, and 2 dB quieter than the other paintings: a harpsichord is heard more than it measures. Its spectrum is now close to the lute of *Girl with a Pearl Earring*.
+- **Ambience:** leaves between 500 and 1800 Hz, loudest when the garden passes the middle of its arc. No birds, no crickets, no creaking rope.
+- **Chimes:** harpsichord strings with the buff stop, at the pitch of the instrument (A near 416 Hz, measured). *Color finished:* a bare fifth on D, which fits the keys of all five pieces. *Awakening:* a rustle of leaves from left to right. *Painting finished:* a chord of B flat up and down, the key of the last prelude, then small round bells.
 
 **What to avoid:** candy rococo: gold scrolls, pastel hearts, Cupids with bows everywhere. Green that is too bright: the lace stays almost black. The figures of the painting itself. A vertical seam between two park pictures. Motion sickness: keep the numbers above, never add a rotation.
 
@@ -89,6 +84,8 @@ The recording lasts 14:03 and has clear silences. Measured: very even, 80 % of i
 | *Blindman's Buff*, about 1775-1780, NGA | `File:Jean Honoré Fragonard, Blindman's Buff, c. 1775-1780, NGA 46115.jpg`, 3661 x 4000 | CC0 |
 | *A Game of Horse and Rider*, NGA | `File:Jean Honoré Fragonard, A Game of Horse and Rider, c. 1775-1780, NGA 32683.jpg`, 3010 x 4000 | CC0 |
 | *The Progress of Love: The Pursuit*, *The Meeting*, *Reverie*, Frick Collection, New York | `File:The Progress of Love - The Pursuit - Fragonard 1771-72.jpg` (2490 x 3681), `File:Jean-Honoré Fragonard - Les Progrès de l'amour - Le rendez-vous - Google Art Project.jpg` (5036 x 6501), `File:The Progress of Love - Reverie - Fragonard 1771-72.jpg` (2184 x 3558) | Public domain |
+| *A Game of Hot Cockles*, NGA | `File:Jean Honoré Fragonard, A Game of Hot Cockles, c. 1775-1780, NGA 32684.jpg` | CC0 |
+| *The Love Letter*, Metropolitan Museum of Art | `File:The Love Letter MET DP-1014-001.jpg`, 3164 x 3915 | CC0 |
 | Couperin, *L'Art de toucher le clavecin*, D. J. Stith, harpsichord | `File:François Couperin "L'Art de toucher le Clavecin".wav`, 14:03 | CC0 (own work of the performer) |
 
 An mp3 of the recording made by Commons is in `~/paint-by-number-night/notes/briefs-work/audio/couperin.mp3`; take the WAV for the final version if the server allows it. Pictures 1280 wide are in `img/` beside it.

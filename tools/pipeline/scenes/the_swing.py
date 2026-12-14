@@ -156,6 +156,9 @@ def build_wide_park() -> None:
     save_picture(OUTPUT / "park-wide.webp", bytes_of(park))
 
 
+CLOUD = {"part": (0.58, 0.15, 0.99, 0.43), "size": (360, 288), "place": (478, 180)}
+
+
 def build_tall_park() -> None:
     """On a phone: The Swing above the canvas, Blindman's Buff below. They meet behind the canvas."""
     scale, width = TALL_PARK["scale"], TALL_PARK["width"]
@@ -166,7 +169,17 @@ def build_tall_park() -> None:
     above = fitted(both, start + swing_width // 2 - width // 2, round(0.86 * rows) - top_of(6.4), width, top_of(3.2))
     blind = load("blindmans-buff", round(13.5 * scale))
     below = fitted(blind, round(-2.4 * scale), round(0.8 * blind.shape[0]) - round((4.2 + 6.9) * scale), width, TALL_PARK["height"] - top_of(4.2))
-    save_picture(OUTPUT / "park-tall.webp", bytes_of(join_upright(above, below, top_of(3.2) - top_of(4.2))))
+    park = join_upright(above, below, top_of(3.2) - top_of(4.2))
+
+    # The first hole opens on the sky: the white cloud of The Swing comes down to it, from higher up in the same sky.
+    cloud = cv2.resize(part(load("nga-swing", 3422), *CLOUD["part"]), CLOUD["size"], interpolation=cv2.INTER_AREA)
+    left, top = CLOUD["place"]
+    sky = park.copy()
+    sky[top : top + cloud.shape[0], left : left + cloud.shape[1]] = cloud
+    middle, half = (left + cloud.shape[1] / 2, top + cloud.shape[0] / 2), (cloud.shape[1] / 2, cloud.shape[0] / 2)
+    round_border = [((middle[0] + 0.8 * half[0] * np.cos(angle)) / width, (middle[1] + 0.78 * half[1] * np.sin(angle)) / park.shape[0]) for angle in np.linspace(0, 2 * np.pi, 40)]
+    park = blend_bands(park, sky, feathered(park.shape[:2], round_border, 14), 5)
+    save_picture(OUTPUT / "park-tall.webp", bytes_of(park))
 
 
 # ---------------------------------------------------------------- The leaves, in front of the park
@@ -332,6 +345,8 @@ def build_thicket(sprays: list, touches: list) -> None:
     touches = cv2.GaussianBlur(gray, (0, 0), 1.5) - cv2.GaussianBlur(gray, (0, 0), 14)
     turn = layers["turn"] + np.clip(touches / 60, -0.18, 0.18)
     save_picture(OUTPUT / "thicket.webp", bytes_of(picture))
+    # Only the border of a hole reads it: half the size is enough.
+    turn = cv2.resize(turn.astype(np.float32), (THICKET_SIZE // 2, THICKET_SIZE // 2), interpolation=cv2.INTER_AREA)
     save_picture(OUTPUT / "thicket-turn.webp", bytes_of(np.repeat(turn[..., None] * 255, 3, 2)))
 
 
@@ -415,8 +430,9 @@ def flowers(picture: np.ndarray, outline: list, darkest: float, softness: float 
 
 def build_pieces() -> None:
     picture, alpha = cut_out(part(load("reverie", 2184), 0.38, 0.19, 0.72, 0.62), CUPID)
-    # A white statue, in the open air instead of a brown evening.
-    save_piece("cupid", graded(picture, (1.0, 1.02, 1.06), 0.95), alpha, 480)
+    # White marble in the open air, instead of a brown evening.
+    marble = picture * 0.6 + picture.mean(2, keepdims=True) * 0.4
+    save_piece("cupid", graded(marble, (1.07, 1.06, 1.04), 0.85), alpha, 480)
 
     picture, alpha = cut_out(part(load("meeting", 2600), 0.28, 0.23, 0.57, 0.68), VENUS)
     save_piece("venus", graded(picture, (1.12, 1.1, 1.0), 0.85), sunk(alpha, 0.9), 520)
