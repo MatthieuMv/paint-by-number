@@ -7,19 +7,14 @@ import type { HomeView } from "../../scene/cameraRig";
 import type { SceneElement, SceneModule, SceneMoment } from "../../scene/sceneModule";
 import { LENS, PLACED_VERTEX } from "./lens";
 import { ROOM_LIGHT, type RoomLight } from "./roomLight";
-import { paletteTopOf, sideShare } from "./roomPlaces";
+import { sideShare, tableEdges } from "./roomPlaces";
 
 const DEPTH = 0.25;
 const OVERSIZE = 1.8;
 /** Width of one copy of the carpet, in painting units. */
 const CARPET_WIDTH = { portrait: 5.6, landscape: 9 };
-/** Height of the far edge of the table, under the canvas on a phone. */
-const BACK_EDGE = { portrait: -5.45, landscape: -4.5 };
-/** The near edge, above the palette. */
-const FRONT_ABOVE_PALETTE = { portrait: 0.75, landscape: 1.25 };
-
-/** Where the palette touches the canvas, the table still has some depth. */
-const SMALLEST_DEPTH = 1.4;
+/** The copies of the carpet are mirrored. No line between two of them falls in the middle of the screen. */
+const CARPET_SHIFT = 0.33;
 
 const FRAGMENT_SHADER = /* glsl */ `
   precision highp float;
@@ -48,7 +43,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     float away = isTop ? depth / (2.4 - depth) * 2.0 : 0.0;
     float fold = isTop ? 0.0 : smoothstep(0.0, 1.6, -beyond);
     float wave = sin(vPlace.x * 1.25 + 0.7 * sin(vPlace.x * 0.6)) * fold;
-    vec2 place = vec2(vPlace.x * (1.0 + 0.09 * away) + wave * 0.12, isTop ? away * 1.9 : beyond) / uCarpetSize;
+    vec2 place = vec2(vPlace.x * (1.0 + 0.09 * away) + wave * 0.12, isTop ? away * 1.9 : beyond) / uCarpetSize + vec2(${CARPET_SHIFT.toFixed(2)}, 0.0);
 
     float grain = texture2D(uNoise, vec2(vPlace.x * 0.02, vPlace.y * 0.45)).r + texture2D(uNoise, vec2(vPlace.x * 0.05, vPlace.y * 1.3)).r - 1.0;
     vec3 wood = vec3(0.27, 0.19, 0.14) * (1.0 + 0.22 * grain);
@@ -74,7 +69,7 @@ export class Table implements SceneModule {
   private readonly carpetAspect: number;
   private front = 0;
 
-  constructor(carpet: Texture, noise: Texture, light: RoomLight, paintingHeight: number) {
+  constructor(carpet: Texture, noise: Texture, light: RoomLight, private readonly paintingHeight: number) {
     carpet.wrapS = carpet.wrapT = MirroredRepeatWrapping;
     this.carpetAspect = aspectOf(carpet);
     const material = new ShaderMaterial({
@@ -104,8 +99,8 @@ export class Table implements SceneModule {
 
   layout(home: HomeView): void {
     const share = sideShare(home);
-    const back = mix(BACK_EDGE.portrait, BACK_EDGE.landscape, share);
-    this.front = Math.min(paletteTopOf(home) + mix(FRONT_ABOVE_PALETTE.portrait, FRONT_ABOVE_PALETTE.landscape, share), back - SMALLEST_DEPTH);
+    const { back, front } = tableEdges(home, -this.paintingHeight / 2);
+    this.front = front;
     const bottom = home.centerY - (home.height / 2) * OVERSIZE;
     const [width, height] = [home.width * OVERSIZE, back - bottom + 0.2];
     const middle = bottom + height / 2;
