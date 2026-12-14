@@ -184,7 +184,8 @@ const FRAGMENT_SHADER = /* glsl */ `
     float tufts = pen(abs(fract(tuft) - 0.5), 0.17 + fwidth(tuft) * 0.6) * smoothstep(0.03, 0.16, soft(vec2(vAlong * 0.010 + 0.1, side > 0.0 ? 0.15 : 0.65)));
     tufts *= smoothstep(-0.05 - reachOut * 0.22, -0.02, bank) * smoothstep(0.02 + reachOut * 0.07, 0.0, bank) * smoothstep(0.08, 0.2, breadth);
     float drawn = max(line, tufts * 0.8) * ends * (0.75 + grain * 1.5) * near;
-    drawn *= mix(0.30, 0.8, reached);
+    // The whole plan is on the dry sheet from the start.
+    drawn *= mix(0.62, 0.8, reached) * mix(1.0 + uFar * 1.2, 1.0, reached);
 
     // The wet front runs ahead on the dry paper.
     float front = reached * (1.0 - reached) * 4.0 * shape * ends;
