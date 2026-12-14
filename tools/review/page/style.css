@@ -13,7 +13,7 @@
   --redo: #e2bd74;
   --remove: #e2a093;
   --edge: max(16px, env(safe-area-inset-left));
-  --bar: 52px;
+  --bar: 64px;
   --display: "Cormorant", Georgia, serif;
 }
 
@@ -77,7 +77,7 @@ h3 {
   top: 0;
   z-index: 1;
   min-height: var(--bar);
-  padding: env(safe-area-inset-top) var(--edge) 0;
+  padding: calc(env(safe-area-inset-top) + 10px) var(--edge) 0;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
@@ -227,7 +227,6 @@ h2 {
 
 .story li {
   flex: 1 0 104px;
-  max-width: 190px;
 }
 
 .story span {
@@ -290,6 +289,11 @@ h2 {
 
 .is-empty {
   color: var(--quiet);
+}
+
+.finished .is-empty {
+  grid-column: 1 / -1;
+  justify-self: start;
 }
 
 .scores {
@@ -524,6 +528,7 @@ h2 {
   .bar {
     grid-template-columns: auto 1fr auto;
     gap: 32px;
+    padding-top: env(safe-area-inset-top);
     padding-inline: max(32px, calc((100vw - 1180px) / 2));
   }
 
