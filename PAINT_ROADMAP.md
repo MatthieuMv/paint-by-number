@@ -26,7 +26,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 ## Paintings
 
-74 paintings: 2 human validated, 6 implemented, 54 todo, 9 license to verify, 3 not found.
+74 paintings: 2 human validated, 7 implemented, 53 todo, 9 license to verify, 3 not found.
 
 ### Before the Renaissance (prehistory to 1400)
 
@@ -159,7 +159,7 @@ When a painting has several versions, the best known is used. The notes say whic
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Cinq femmes dans la rue | Ernst Ludwig Kirchner | `todo` | |
-| Les Grands Chevaux bleus | Franz Marc | `todo` | |
+| Les Grands Chevaux bleus | Franz Marc | `implemented` | `src/levels/large-blue-horses`. 10.4 MB, over the budget of 10 |
 | Promenade | August Macke | `todo` | 1913, Lenbachhaus, Munich |
 
 ### Futurism (1910 to 1920)

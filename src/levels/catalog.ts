@@ -4,6 +4,7 @@ import { autumnCard } from "./autumn/card";
 import { fightingTemeraireCard } from "./fighting-temeraire/card";
 import { girlWithAPearlEarringCard } from "./girl-with-a-pearl-earring/card";
 import { greatWaveCard } from "./great-wave/card";
+import { largeBlueHorsesCard } from "./large-blue-horses/card";
 import { monaLisaCard } from "./mona-lisa/card";
 import { starryNightCard } from "./starry-night/card";
 import { theKissCard } from "./the-kiss/card";
@@ -79,6 +80,14 @@ export const MOVEMENTS: readonly [Movement, ...Movement[]] = [
       { card: starryNightCard, loadLevel: async () => (await import("./starry-night/level")).starryNight },
       { card: theKissCard, loadLevel: async () => (await import("./the-kiss/level")).theKiss },
     ],
+  },
+  {
+    identifier: "expressionism",
+    texts: {
+      en: { name: "Expressionism", dates: "1905 – 1920" },
+      fr: { name: "Expressionnisme", dates: "1905 – 1920" },
+    },
+    paintings: [{ card: largeBlueHorsesCard, loadLevel: async () => (await import("./large-blue-horses/level")).largeBlueHorses }],
   },
   {
     identifier: "ukiyo-e",

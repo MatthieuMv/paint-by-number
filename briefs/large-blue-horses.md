@@ -74,7 +74,7 @@ At the end of 1911 Kandinsky, Marc's companion in the Blue Rider, published *Con
 - **Ambience:** mountain air: very low noise under 200 Hz that follows the breath of the land at a quarter of its strength, and every 40 to 90 s one far bell, dark (350 to 700 Hz, 4 s), as from another valley. No birds, no hooves, no animal sounds: a recorded breath would be unpleasant.
 - **Chimes:** in A, low strings plucked by a finger (double bass, Karplus-Strong, long and dark) and a wooden bar. *Color finished:* `A2`, then `E3` and `C#4` together. *Awakening:* a breath of air and a soft low drum skin (55 Hz). *Painting finished:* `A2 E3 A3 C#4 E4` rising in one breath of 2.6 s, held, and let go in 4 s.
 
-**Closing line:** from Marc's letters or aphorisms, for example his question of how a horse sees the world (*How does a horse see the world, or an eagle, a deer, or a dog?*, notes of 1911-1912). The builder checks the German text in the edition of his *Schriften* before quoting. Not the letter about the three colors: one of its sentences has aged badly.
+**Closing line:** from Marc's notes, his question of how a horse sees the world (*How does a horse see the world, or an eagle, a deer, or a dog?*, notes of 1911-1912). Checked in the edition of 1920: “Wie sieht ein Pferd die Welt? oder ein Adler, ein Reh oder ein Hund?” ([Project Gutenberg](https://www.gutenberg.org/ebooks/53845)). Not the letter about the three colors: one of its sentences has aged badly.
 
 **What to avoid:** cute sleepers: no "z", no smile. Hills that jump like jelly: the breath is slow and small. Blue used anywhere else than in horses (and one line in the rainbow). Sharp cubist splinters from Marc's last years. The thick parallel strokes and the swirls of The Starry Night: here strokes are wide, smooth and follow a body.
 
@@ -86,12 +86,10 @@ Marc died in 1916. All pictures are marked public domain on Commons.
 | --- | --- |
 | *Dog Lying in the Snow*, 1911, Städel Museum | `File:Dog Lying in the Snow by Franz Marc (SM 2085).png`, 5754 x 3416 |
 | *Three Animals (Dog, Fox and Cat)*, 1912, Kunsthalle Mannheim | `File:Franz Marc Drei Tiere.jpg`, 3000 x 2252 |
-| *Deer in the Forest II*, 1914, Kunsthalle Karlsruhe | `File:Franz Marc - Rehe im Walde II - 2322 - Staatliche Kunsthalle Karlsruhe.jpg`, 3010 x 3322 |
-| *Deer in the Forest I*, 1913, Phillips Collection | `File:Franz Marc - Deer in the Forest I - Google Art Project.jpg`, 4001 x 3885 |
+| *The White Cat*, 1912, Kunstmuseum Moritzburg, Halle | `File:Franz Marc - Kater auf gelbem Kissen.jpg`, 1000 x 875 |
+| *The White Bull*, 1911, Guggenheim | `File:Marc-bull.jpg`, 2703 x 1977 |
 | *The World Cow*, 1913, MoMA | `File:The World Cow by Franz Marc.jpg`, 1600 x 789 |
 | *The Yellow Cow*, 1911, Guggenheim | `File:Marc die-gelbe-kuh.jpg`, 2390 x 1767 |
-| *Two Blue Horses before a Red Rock*, 1913, Lenbachhaus | `File:Franz Marc - Zwei blaue Pferde vor rotem Felsen.jpg`, 2000 x 3070 |
-| *The Tiger*, 1912, Lenbachhaus | `File:Marc, Franz - The Tiger - Google Art Project.jpg`, 3673 x 4025 |
 | *Blue Horse I*, 1911, Lenbachhaus: model for the hills, and the two heads of the finale (20-62 %, 2-36 %) | `File:Marc, Franz - Blue Horse I - Google Art Project.jpg`, 3881 x 5180 |
 | Borodin, *Quartet No. 2*, III. Notturno, Musopen String Quartet | `File:Borodin - String Quartet No. 2 in D major - III. Notturno. Andante (Musopen String Quartet).flac`, 9:07, public domain (composition and recording) |
 | Borodin, *Quartet No. 1*, II. Andante con moto, Musopen String Quartet | `File:Borodin - String Quartet No. 1 in A major - II. Andante con moto (Musopen String Quartet).flac`, 8:38, public domain (composition and recording) |
@@ -104,3 +102,41 @@ Mp3 versions made by Commons are already in `~/paint-by-number-night/notes/brief
 - **Animals from different years do not match.** Repaint their edge with the same broken dark line, and shift the darks of *Deer II* and *The Tiger* toward violet.
 - **Too colorful beside the canvas.** The scene keeps 80 % of the saturation of the canvas, and the strip that touches it is always the dark blue hill or the violet mountain.
 - **Breathing that gives seasickness.** The horizon line itself, the water and the canvas never move.
+
+## What was built, where it differs from the plan
+
+The order of the elements is in `elements.ts`, their places in `land.ts`: the table above is the plan.
+
+- **The brush** (`tools/pipeline/scenes/marc_brush.py`) models a form from its edge inward, lays bristle strokes that wrap it, melts them, and adds the threads of a real canvas, taken from the photograph of *Blue Horse I*. Every hill, the clouds and the body of the horse come from it.
+- **A sleeper is made of its hill** (`land` in `large_blue_horses.py`): the light and dark of Marc's animal are kept, its colors are those of the hill it lies in, its paint is pulled along its forms by the same strokes, and its belly goes into the ground. No shadow, no outline. Yellow cat in the yellow hill, rose bull in the rose hill, green cow in the fir hill, red fox in the red hill. The backs of the cat, the bull and the cow are the crest. Only the dog keeps some of its white.
+- **The great horse** is one drawing for a phone and another for a wide screen. Its head is the head of a horse in *The Little Blue Horses*, turned to one blue. It comes in two steps: a mane, then at once the sleeping head with the last color.
+- **The canvas leans in front of the body.** It is not held by the two slopes: on a phone there was no room for them.
+- **Added:** a plum hill under the dog, a fir hill under the cow, a rose hill under the bull, two clouds. What carries always comes before what it carries.
+- **Left out:** stones and water (both looked pasted on the land), flowers, bird, tiger (angles too sharp for this land), every deer (awake, or cut by their neighbors), the two small blue horses (unreadable at that size).
+- **Cat and bull:** *The White Cat* (1912) and *The White Bull* (1911), two whole animals asleep whose backs are hills already. They replace the deer.
+- **Colors:** the land keeps 76 % of its saturation and 90 % of its light while the player paints (`uAwake`), and gets everything back with the last color.
+- **The blue hill** has the fold of a thigh and strokes that fall like a coat: level strokes looked like the sea.
+- **Finale:** the two heads stay. Sending them away again after the last color felt like a loss. The left one is *Blue Horse I*, the right one comes from *Grazing Horses IV*, its orange turned into blue.
+- **Closing line:** the question about the horse and the world, not the letter about the colors.
+- **Glow of the finished canvas:** none. It draws waves in broad areas of one color.
+- **Music:** cut, evened out and made less bright by `tools/pipeline/build_marc_audio.py`: the Notturno whole while painting (9:07, loop joined in a silence), the opening of the Andante for the title, its last page for the finished painting.
+
+## Review checklist of `ART_DIRECTION.md`
+
+- [x] **Recognizable without its title.** Marc's own animals, his hills with a dark line melting into a light core, his birches and his rainbow.
+- [ ] **Signature idea clear after two colors.** Two hills swell out of the ground and go on breathing with the blue one. Judged from still pictures at several times: somebody must feel the rhythm of seven seconds on a phone.
+- [x] **No shared toolkit visible.** No wall, easel or rail. The canvas leans against a body.
+- [x] **Phone and wide, standing and lying.** Seen in pictures only, with a tablet too.
+- [ ] **Numbers easy to read.** 15.8 px (Cosy) and 9.6 px (Detailed) at the closest zoom. Nobody has played it on a phone.
+- [ ] **Colorblind, largest numbers, reduced motion.** Seen in pictures, not tried by hand.
+- [ ] **Frame rate on a mid-range phone.** Not measured. About 25 flat pieces with one cheap shader; the sky and the great body are the only large ones. 159 MB of textures. If the Galaxy A34 is slow, look first at the morning light in `landPiece.ts` (seven more reads of the picture per pixel on the hills, only once the morning has come, never on the great body).
+- [ ] **Sounds heard a hundred times.** Only measured (level, peaks, highs, loops). Listen first to the loop of the Notturno, the far bell and the three chimes. Wooden bars two octaves above the bass carry them on a small speaker (-20 LUFS above 300 Hz).
+- [x] **Texts in French and English.** The closing line was read in the German edition of 1920.
+- [x] **Sources and licenses in `CREDITS.md`.**
+- [ ] **Play tested to the end.** Only by the picture tool, not by a person.
+
+## State and next step
+
+Built and complete. Next: a person plays it on the phone, listens to it, and measures `bun run profile:android`.
+
+Known limits: on a tablet the great body hides the lower half of the fox and of the cat. On a very large screen the great body is a little soft (2000 pixels for 32 units). Weight: 10.4 MB, with 6.9 MB of sound.

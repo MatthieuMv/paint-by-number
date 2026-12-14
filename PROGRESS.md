@@ -68,6 +68,8 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - Renaissance (Mona Lisa, to 1520) and Mannerism (Autumn, 1573) stay two movements, as in `PAINT_ROADMAP.md`: one follows the other, and their styles are far apart.
 - The Swing: the canvas sits on the swing and stays still, so the garden swings around it, 8 seconds for a round (`garden.ts`). The scene goes from closed to open: each color parts the leaves on a secret of the park. The garden rests as soon as the player zooms in.
 - The Swing is an exception to the rule of reduced motion: there the garden stops swinging too, because the body feels it like the gyroscope. The user decided that the setting stops nothing else, so this one is for the user to confirm.
+- The Large Blue Horses: the hills are animals asleep, and one breath of 7 seconds goes through the whole land. Each sleeper, cut from another painting by Marc, takes the colors of the hill it lies in. Blue belongs to the horses only. The deer, the tiger and the flowers of the first plan were left out: cut or pasted on, they looked wrong.
+- The land around The Large Blue Horses keeps its colors a little lower while the player paints (`uAwake`), and gets them back with the last color: otherwise it was stronger than the canvas.
 
 ## Known issues
 
@@ -84,3 +86,4 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - The National Gallery in London claims rights on its photographs. Confirm the one of The Fighting Temeraire before a release in the United Kingdom (see `CREDITS.md`).
 - Mona Lisa: nobody has heard its music, and the frame rate was not measured on a phone. Its textures are heavy, about 145 MB, and up to seven transparent drawings over one another above the canvas of a phone. It weighs 11.4 MB, over the budget of 10.
 - The Swing: nobody has felt the rocking of the garden for long, which could make somebody sick (`LAYERS` in `garden.ts` makes it smaller), nor heard its harpsichord. The frame rate was not measured on a phone: two transparent layers fill the screen, and it has the heaviest textures of the game, about 161 MB. It weighs 12.2 MB, over the budget of 10.
+- The Large Blue Horses: nobody has felt its rhythm on a phone nor heard its music, and the frame rate was not measured (about 159 MB of textures; if it is slow, look first at the morning light in `landPiece.ts`). It weighs 10.4 MB, over the budget of 10.
