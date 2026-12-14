@@ -44,13 +44,17 @@ const VERTEX_SHADER = /* glsl */ `
       if (presence <= 0.0) continue;
       vec4 hole = uHoles[index];
       vec2 away = (place - hole.xy) / hole.zw;
-      float distance = length(away);
+      // Nobody cut this hole: its border goes in and out.
+      float around = atan(away.y, away.x);
+      float distance = length(away) * (1.0 + 0.13 * sin(around * 3.0 + float(index) * 2.4) + 0.08 * sin(around * 5.0 + float(index) * 1.3));
       float reach = max(presence, 0.001);
       closed *= 1.0 - (1.0 - smoothstep(0.55 * reach, 1.3 * reach, distance)) * min(presence * 1.6, 1.0);
       // The leaves are pushed aside: they come from closer to the middle.
       pushed += away * hole.zw * 0.55 * reach * exp(-distance * distance * 1.1);
       light = max(light, presence * exp(-distance * distance * 0.55));
     }
+    // Between two holes that touch, no leaf stays alone in the air.
+    closed = pow(closed, 1.7);
     // At the end everything opens, from the canvas outwards.
     float edge = windowDistance(place);
     float opened = smoothstep(1.16, 0.84, edge) * smoothstep(0.0, 0.25, uFinale * 1.3 - edge * 1.05);
@@ -85,7 +89,11 @@ const FRAGMENT_SHADER = /* glsl */ `
     float leaf = max(color.g, color.r);
     // The light of the park comes through the leaves around a hole, yellow-green.
     float border = smoothstep(0.34, 0.0, turn - vOpen) * step(0.002, vOpen);
-    color *= 0.62 + 0.2 * uAwake + 0.75 * vLight;
+    // The sun does not reach all the leaves: large spots of light wander over them.
+    float spots = sin(vPlace.x * 0.46 + sin(vPlace.y * 0.37 + uTime * 0.05) * 1.7) * sin(vPlace.y * 0.55 + sin(vPlace.x * 0.29 - uTime * 0.04) * 1.9);
+    spots = smoothstep(-0.35, 0.95, spots);
+    color *= (0.6 + 0.2 * uAwake) * mix(0.8, 1.75, spots) + 0.75 * vLight;
+    color += vec3(0.05, 0.045, 0.0) * leaf * spots;
     color += vec3(0.52, 0.56, 0.2) * leaf * border * 0.95;
     gl_FragColor = vec4(color, alpha);
   }

@@ -11,8 +11,8 @@ const JOINTS = 7;
 const ATLAS_SIDE = 3;
 /** The last cell of the atlas is a bare twig: it only hangs at the edges. */
 const TWIG_CELL = 8;
-/** Cells with light leaves. The others are too dark to stand beside a hole. */
-const GUARD_CELLS = [0, 2, 5, 6, 7];
+/** The lightest touches, separate leaf by leaf. The whole crowns would look like one large leaf beside a hole. */
+const GUARD_CELLS = [0, 2, 0, 2, 7];
 const SPRAYS_PER_HOLE = 5;
 const SEED = 1767;
 
@@ -47,7 +47,7 @@ const VERTEX_SHADER = /* glsl */ `
         covers = max(covers, min(uPresence[index], 1.0) * exp(-dot(away, away)));
       }
     }
-    float size = place.z * (1.0 - 0.75 * leaving) * (1.0 - 0.4 * min(opened, 1.0)) * (1.0 - smoothstep(0.14, 0.34, covers));
+    float size = place.z * (1.0 - 0.75 * leaving) * (1.0 - 0.4 * min(opened, 1.0)) * (1.0 - smoothstep(0.2, 0.42, covers));
     float along = position.x;
     float rustle = sin(uTime * 1.3 + move.w + along * 2.0) * 0.022 + sin(uTime * 2.1 + move.w * 1.7) * 0.012;
     float angle = place.w + move.x * (opened + leaving * 0.6);
@@ -197,7 +197,7 @@ const FEET: Record<"tall" | "wide", Standing[]> = {
     [2.5, -9.9, 0.2, 1.9, 1, 1.2], [4.8, -10, 0.29, 1.9, 2, 1.2],
   ],
   wide: [
-    [-13.9, -7, 0.2, 2.6, 0, 1.7], [-11, -7, 0.28, 2.5, 2, 1.7], [14.2, -8.2, 0.2, 3.1, 0, 1.4], [17.3, -8, 0.3, 3, 3, 1.3],
+    [14.2, -8.2, 0.2, 3.1, 0, 1.4], [17.3, -8, 0.3, 3, 3, 1.3],
     [-9.2, -9, 0.19, 3.4, 2, 1.3], [-5.6, -8.8, 0.3, 3.2, 0, 1.3], [4.4, -8.4, 0.16, 3, 1, 1.2],
   ],
 }; // prettier-ignore

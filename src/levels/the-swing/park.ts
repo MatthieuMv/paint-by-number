@@ -4,6 +4,9 @@ import type { SceneModule } from "../../scene/sceneModule";
 import { GardenLayer, LAYERS, SWAY, type Garden } from "./garden";
 import { settle } from "./gardenPlaces";
 
+/** More light on the lower half of the park. On a phone it is a small strip, and it must be read at once. */
+const LOW_LIGHT = { tall: 0.24, wide: 0.12 };
+
 const VERTEX_SHADER = /* glsl */ `
   varying vec2 vPicture;
   varying vec2 vPark;
@@ -27,6 +30,7 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform vec4 uPark;
   uniform vec4 uWater;
   uniform float uDrop;
+  uniform float uLowLight;
   uniform float uTime;
   uniform float uFinale;
   void main() {
@@ -38,6 +42,9 @@ const FRAGMENT_SHADER = /* glsl */ `
     float water = (1.0 - smoothstep(0.5, 1.0, fromWater.x)) * (1.0 - smoothstep(0.8, 1.0, fromWater.y)) * smoothstep(0.42, 0.75, color.b);
     float glitter = texture2D(uNoise, vec2(vPark.x * 0.21, vPark.y * 0.05 + uTime * 0.11)).r - 0.42;
     color += water * glitter * 0.9;
+    // Old varnish took the blue out of the sky, and half of the sun out of the terrace below the canvas.
+    color = mix(vec3(dot(color, vec3(0.3, 0.59, 0.11))), color, 1.22) * vec3(0.97, 1.0, 1.07);
+    color *= 1.0 + uLowLight * smoothstep(2.0, -6.0, vPark.y);
     // Quieter than the canvas until it is finished.
     color *= mix(0.84, 1.04, uFinale);
     gl_FragColor = vec4(color, 1.0);
@@ -65,6 +72,7 @@ export class Park implements SceneModule {
         uPark: { value: new Vector4(0, 0, 1, 1) },
         uWater: { value: new Vector4() },
         uDrop: { value: 0 },
+        uLowLight: { value: 0 },
       },
       depthWrite: false,
     });
@@ -87,6 +95,7 @@ export class Park implements SceneModule {
     uniforms.uPark!.value.set(park.left, park.top, park.width, park.height);
     uniforms.uWater!.value.set(...water);
     uniforms.uDrop!.value = fit.drop;
+    uniforms.uLowLight!.value = fit.isWide ? LOW_LIGHT.wide : LOW_LIGHT.tall;
   }
 
   update(): void {}

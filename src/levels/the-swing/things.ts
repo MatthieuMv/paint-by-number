@@ -10,6 +10,7 @@ import type { ThingName } from "./gardenPlaces";
 /** Empty border of every cut-out, as a share of its width. Same value as in the pipeline. */
 const MARGIN = 0.05;
 const UNCOVER_SECONDS = 1.7;
+const SHADOW = 0.6;
 
 interface ThingLook {
   texture: string;
@@ -18,6 +19,8 @@ interface ThingLook {
   isStatue?: boolean;
   /** Tucked behind the upper edge of the canvas: it does not swing with the garden. */
   isTucked?: boolean;
+  /** Lies on the leaves behind it. Others stand against the sky, or against the canvas. */
+  hasShadow?: boolean;
   light?: number;
   /** Angle at rest, in radians, and how far it dangles. */
   angle?: number;
@@ -29,12 +32,12 @@ export const THINGS: Record<ThingName, ThingLook> = {
   venus: { texture: "venus.webp", isStatue: true, light: 1, isMirrored: true },
   lover: { texture: "lover.webp", isStatue: true, light: 0.92, isMirrored: true },
   urn: { texture: "urn.webp", light: 0.86 },
-  "pink-roses": { texture: "pink-roses.webp", isMirrored: true, light: 1.1 },
-  "white-roses": { texture: "white-roses.webp", light: 0.95 },
+  "pink-roses": { texture: "pink-roses.webp", hasShadow: true, isMirrored: true, light: 1.1 },
+  "white-roses": { texture: "white-roses.webp", hasShadow: true, light: 0.95 },
   "golden-twig": { texture: "golden-twig.webp", light: 1, angle: 0.25, dangle: 0.03 },
   letter: { texture: "letter.webp", isTucked: true, light: 0.96, angle: 0.08 },
   spaniel: { texture: "spaniel.webp", isTucked: true, light: 0.92, isMirrored: true },
-  "red-flowers": { texture: "red-flowers.webp", light: 1 },
+  "red-flowers": { texture: "red-flowers.webp", hasShadow: true, light: 1 },
   slipper: { texture: "slipper.webp", light: 1.06, angle: 0.5, dangle: 0.07 },
 };
 
@@ -64,6 +67,7 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform float uPresence;
   uniform float uLight;
   uniform float uFinale;
+  uniform float uShadow;
   uniform float uMirror;
   uniform vec4 uPlace;
   void main() {
@@ -74,7 +78,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     #ifdef IN_LEAVES
       // Its shadow on the leaves behind it, until they are gone.
       vec2 away = vec2(mix(-0.10, 0.10, uMirror), 0.13) / uPlace.zw;
-      float shadow = texture2D(uPicture, place + away, 2.0).a * 0.6 * (1.0 - uFinale);
+      float shadow = texture2D(uPicture, place + away, 2.0).a * uShadow * (1.0 - uFinale);
       float both = alpha + shadow * (1.0 - alpha);
       color *= alpha / max(both, 0.001);
       // The leaves in front of it turn aside, touch by touch, from its middle.
@@ -98,7 +102,7 @@ class Thing implements SceneElement {
     turn: Texture,
     private readonly garden: Garden,
   ) {
-    const { isStatue = false, isTucked = false, isMirrored = false, light = 1 } = THINGS[name];
+    const { isStatue = false, isTucked = false, isMirrored = false, hasShadow = false, light = 1 } = THINGS[name];
     const material = new ShaderMaterial({
       vertexShader: VERTEX_SHADER,
       fragmentShader: FRAGMENT_SHADER,
@@ -109,6 +113,7 @@ class Thing implements SceneElement {
         uTurn: { value: turn },
         uPresence: this.presence,
         uLight: { value: light },
+        uShadow: { value: hasShadow ? SHADOW : 0 },
         uMirror: { value: isMirrored ? 1 : 0 },
         uPlace: { value: [0, 0, 1, 1] },
         uAngle: { value: 0 },
