@@ -16,6 +16,6 @@ export const THINGS: Record<ThingName, Thing> = {
   rolls: { texture: "rolls.webp", depth: -0.18, portrait: { x: 4.3, forward: 0.78, width: 1.8 }, landscape: { x: 13.6, forward: 0.72, width: 3.6 }, seconds: 2.6 },
   bread: { texture: "bread.webp", depth: -0.2, portrait: { x: 2.35, forward: 0.84, width: 2.4 }, landscape: { x: 9.6, forward: 0.78, width: 4.6 }, seconds: 3.2 },
   letter: { texture: "letter.webp", depth: -0.3, portrait: { x: -2.6, forward: 0.96, width: 1.6 }, landscape: { x: -12.8, forward: 0.94, width: 2.7 }, isSmall: true, seconds: 2.6 },
-  box: { texture: "box.webp", depth: -0.32, portrait: { x: 3.2, forward: 0.96, width: 0.95 }, landscape: { x: 6.6, forward: 0.92, width: 1.7 }, isSmall: true, seconds: 2.6 },
+  box: { texture: "box.webp", depth: -0.32, portrait: { x: 3.45, forward: 0.96, width: 0.95 }, landscape: { x: 6.6, forward: 0.92, width: 1.7 }, isSmall: true, seconds: 2.6 },
   pearls: { texture: "pearls.webp", depth: -0.34, portrait: { x: 0.35, forward: 0.97, width: 2.7 }, landscape: { x: -8.3, forward: 0.95, width: 4.6 }, isSmall: true, seconds: 2.4 },
 }; // prettier-ignore
