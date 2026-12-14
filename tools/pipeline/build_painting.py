@@ -15,7 +15,8 @@ from scipy import ndimage
 from threadpoolctl import threadpool_limits
 
 from flow import build_flow
-from regions import Area, Cut, Guidance, border_distance, build_region_map, find_label
+from regions import Area, Cut, Guidance, border_distance, build_region_map, fill_shape, find_label
+from veil import lift_veil
 
 PIPELINE_FOLDER = Path(__file__).parent
 OUTPUT_FOLDER = PIPELINE_FOLDER.parent.parent / "public" / "paintings"
@@ -37,7 +38,13 @@ def load_source(settings: dict) -> Image.Image:
         request = urllib.request.Request(settings["source_url"], headers={"User-Agent": USER_AGENT})
         path.write_bytes(urllib.request.urlopen(request).read())
     crop = settings["crop"]
-    return Image.open(path).convert("RGB").crop((crop["left"], crop["top"], crop["right"], crop["bottom"]))
+    picture = Image.open(path).convert("RGB").crop((crop["left"], crop["top"], crop["right"], crop["bottom"]))
+    if "veil" not in settings:
+        return picture
+    # The only step that changes the painting the player sees, for a photograph with the light of a room on it.
+    veil = dict(settings["veil"])
+    figures = np.any([fill_shape(picture.size[::-1], shape) for shape in veil.pop("figures")], axis=0)
+    return Image.fromarray(lift_veil(np.asarray(picture), figures, **veil))
 
 
 def build_cut(pixels: np.ndarray, cut: Cut, guidance: Guidance, areas: list[Area], output: Path) -> None:
