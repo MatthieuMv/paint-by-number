@@ -74,4 +74,7 @@ The first lines of `tests/visual/pictures.ts` list every option. These commands 
 
 `/?painting=<name>` opens a painting directly. `PAINTING=<name> bun tests/visual/references.ts save` keeps pictures of its current look, and `compare` shows what changed since.
 
+`bun run review --port 3001` serves the review page of a night run at `/review`, and a fresh build of the game on the same port, to this machine and to the Tailscale network only.
+The texts come from `tools/review/paintings.json`, the pictures from `~/paint-by-number-night/shots/`, and the answers go to `~/paint-by-number-night/review-answers.json`.
+
 See `PLAN.md` for the roadmap, `PROGRESS.md` for decisions and `CREDITS.md` for sources and licenses.
