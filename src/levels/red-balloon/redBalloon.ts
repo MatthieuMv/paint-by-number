@@ -17,13 +17,13 @@ const WANDER = {
 const WANDER_SPEED = 0.16;
 
 const VERTEX_SHADER = /* glsl */ `
-  uniform vec4 uDisc; // middle, radius
+  uniform vec4 uDisc; // middle, half width, half height
   uniform vec4 uFloat;
   varying vec2 vDisc;
   varying vec2 vPlace;
   void main() {
     vDisc = position.xy * 2.2;
-    vPlace = uDisc.xy + vDisc * uDisc.z;
+    vPlace = uDisc.xy + vDisc * uDisc.zw;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(vPlace + uFloat.xy, 0.0, 1.0);
   }
 `;
@@ -92,7 +92,7 @@ export class RedBalloon implements SceneElement {
       new ShaderMaterial({
         vertexShader: VERTEX_SHADER,
         fragmentShader: FRAGMENT_SHADER,
-        uniforms: { uGauze: ink.uGauze, uFloat: this.float, uDisc: { value: [0, 0, 1, 0] }, uFilled: { value: 0 } },
+        uniforms: { uGauze: ink.uGauze, uFloat: this.float, uDisc: { value: [0, 0, 1, 1] }, uFilled: { value: 0 } },
         transparent: true,
         depthTest: false,
         depthWrite: false,
@@ -125,7 +125,9 @@ export class RedBalloon implements SceneElement {
     this.data = data;
     this.way = WANDER[fit.layout.name];
     this.center = fitPlace(fit, data.balloon.center);
-    this.disc.material.uniforms.uDisc!.value = [...this.center, data.balloon.radius * Math.min(...fit.sides, fit.across), 0];
+    // Squeezed like the circle around it: the balloon is always above the canvas, or on its right.
+    const [away, across] = [data.balloon.radius * fit.sides[0], data.balloon.radius * fit.across];
+    this.disc.material.uniforms.uDisc!.value = fit.layout.isStanding ? [...this.center, across, away] : [...this.center, away, across];
     this.float.value[3] = this.center[1];
   }
 
