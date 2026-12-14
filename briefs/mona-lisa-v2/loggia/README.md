@@ -14,8 +14,8 @@ Press **Play** for the complete sequence. The arrows move one color at a time. *
 | --- | ---: | ---: | --- |
 | Mist | 0/18 | 0/23 | A warm, empty sill under numbered paper. The light is diffuse. |
 | First water | 2/18 | 2/23 | A silver spring runs down from a blue ridge. Cosy also opens the first pool. |
-| Quarter | 5/18 | 6/23 | The road curls around the ochre bluff. Soft edges hold the two bends together. |
-| Three fifths | 11/18 | 14/23 | Stone columns frame an uninterrupted river. Both sides of the sill are still bare. |
+| Quarter | 5/18 | 6/23 | The first stretch of road curls around the bluff. The lower bend and right crags are still in mist. |
+| Three fifths | 11/18 | 14/23 | The western slope reaches the first carved base. Both shafts and the right crags are still to come. |
 | Finish | 18/18 | 23/23 | A sprig lies across the ledge. The bridge and its reflection remain after the final phrase. |
 
 ## Entrance order
@@ -23,12 +23,14 @@ Press **Play** for the complete sequence. The arrows move one color at a time. *
 | Detailed color | What arrives |
 | --- | --- |
 | 1–3 | The far ridge emerges through haze. A spring follows a cleft in the rock. The pool widens at the bend. |
-| 4–6 | An ochre bluff rises at left. Distant fields connect the slopes. A road winds back toward the viewer. |
-| 7–10 | The right crags, cypresses and near woods come forward. The river turns again as the last mist clears. |
-| 11–14 | Two plinths settle on the sill. The round mouldings follow. The left shaft rises, then the right. |
-| 15–17 | A woody stem crosses the ledge, followed by two sprays of needles. |
-| 18–21 | The abutments reach out from the banks. Piers rise from the water. Three arches join them. The parapet closes the crossing. |
-| 22–23 | A cluster of blue flowers opens. Broken horizontal strokes gather into an inverted arch. |
+| 4–6 | An ochre bluff rises at left. Distant fields connect the slopes. The high road winds along the bluff. |
+| 7–10 | Cypresses appear. The lower road comes forward. A rocky bank emerges opposite and the stream rounds a second bend. |
+| 11–13 | The western woods, the grove below and the near slope emerge in succession. |
+| 14–17 | The left plinth and moulding settle on the sill. The column rises. A woody stem reaches across the stone and opens into a fan of needles. |
+| 18–20 | The limestone crags emerge at right. The near trees and stone base frame the east bank. The right column rises. |
+| 21–23 | As the mist lifts along the river, the abutments and piers appear. A second spray of rosemary flowers on the sill. The arches close in from both banks and their reflection settles in the water. |
+
+**Pacing check.** Hold the portrait still and compare Cosy steps 5–7 and 14–18. Step 6 adds cypresses and one stretch of road. The crags wait until 14. The last five steps alternate between near and far, with the entire bridge crossing reserved for the last color. The finished composition stays the same.
 
 The study uses the same rounded boundaries as [Unfolding](../../../src/scene/unfolding.ts). Cosy pairs adjacent entrances on colors 2, 6, 9, 13 and 17. The stroke masks follow the slope, river, masonry and sprig independently. The art stays registered to the panel. A system preference for reduced motion skips the animated strokes. The playback speed lets a reviewer see the whole sequence in under a minute.
 
@@ -38,7 +40,7 @@ The study uses the same rounded boundaries as [Unfolding](../../../src/scene/unf
 - **Phone.** Keep the game’s 390 × 844 canvas footprint. Crop into the upright painting at 105% with the sill held low. Let the buttons cover the far corners. Keep the bridge between the settings button and the panel, and the rosemary above the pots. Test the narrow clearance under the reflection on shorter devices.
 - **Wide.** Keep the panel 24.15% of the width at 16∶9, centered at 46.8% of the height. The two sides of the valley should read across the gap. Separate the dark verticals from the numbered face by leaving broad passages of middle distance either side.
 - **Sound.** The study plays the current mirrored viola organista arrangement. The stream enters at the second color. The closing music takes over at the finish. For play, try the reply farther away in the mix. Let the jingle and mechanical clicks rest under the last phrase. Keep the current bilingual card and closing quotation.
-- **Checks for play.** Give the bridge piers and parapet a visible destination for the color reward. They are small on a phone. Keep the spring distinct from the first pool. Check alternate pot orders, re-entry, zoom, quick successive completions, tilt and the final words on both cuts. Keep the existing regions, color IDs and saves.
+- **Checks for play.** Aim the color reward at the clearing river as the piers appear. Verify the arch closes before its reflection arrives. Keep the spring distinct from the first pool. Check alternate pot orders, re-entry, zoom, quick successive completions, tilt and the final words on both cuts. Keep the existing regions, color IDs and saves.
 
 ## Sources and scope
 

@@ -9,10 +9,10 @@ const pair = get("pair")
 const root = "../../../public/"
 const names = [
   "Morning mist", "The far ridge", "A spring", "The first pool", "An ochre bluff", "Distant fields",
-  "The winding road", "Limestone crags", "Cypresses", "The near woods", "A second bend",
-  "Stone plinths", "Carved bases", "The left column", "The right column", "A rosemary stem",
-  "A fan of needles", "A second spray", "The two banks", "Stone piers", "Three arches",
-  "The parapet", "Rosemary flowers", "The reflected arch",
+  "The high road", "Cypresses", "The lower road", "The rocky bank", "A second bend",
+  "The western woods", "A grove below", "The western slope", "The left base", "The left column",
+  "A rosemary stem", "A fan of needles", "Limestone crags", "The east bank and base", "The right column",
+  "The piers", "Flowering rosemary", "The bridge and its reflection",
 ]
 const colors = {
   18: "2a222e 412a34 5e312a 4c3e40 604835 7d4a32 5a624f 785d35 895a2e 99622a 6e7c53 a87530 9a7e3d 878f5c c09333 a7a96f e1b547 f5d873".split(" "),
