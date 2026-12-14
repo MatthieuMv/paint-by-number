@@ -34,7 +34,7 @@ const BEAM_FRAGMENT = /* glsl */ `
     float light = smoothstep(0.22, 0.8, rays) * (1.0 - across * across) * smoothstep(0.0, 0.5, vPicture.y) * smoothstep(1.0, 0.86, vPicture.y);
     // It comes down from the hole.
     light *= smoothstep(1.0 - vPicture.y, 1.0 - vPicture.y + 0.3, uPresence * 1.3);
-    gl_FragColor = vec4(vec3(1.0, 0.86, 0.52) * light * 0.38, 1.0);
+    gl_FragColor = vec4(vec3(1.0, 0.86, 0.52) * light * 0.3, 1.0);
   }
 `;
 
