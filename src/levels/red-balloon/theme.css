@@ -1,0 +1,10 @@
+/* Brown-black printing ink on chalk. The red of the balloon stays out of the buttons: it is kept for the end. */
+[data-painting="red-balloon"] {
+  --gold: #e0c88f;
+  --shade: 38 29 25;
+  --depth: 24 18 15;
+  --heading-shadow: 0 2px 26px rgb(26 18 14 / 0.75);
+  --title-veil: radial-gradient(90% 34% at 50% 12%, rgb(34 25 21 / 0.74), transparent), linear-gradient(to top, rgb(27 20 17 / 0.85), transparent 30%);
+  --button: linear-gradient(176deg, #ead9ac, #cdb57c);
+  --button-text: #2b211c;
+}
