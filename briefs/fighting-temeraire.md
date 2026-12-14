@@ -141,4 +141,4 @@ The order of the elements and their places are in `elements.ts` and `fleet.ts`: 
 
 Built and complete on the branch `night/fighting-temeraire`. Next: a person plays it on the phone, listens to it, and measures `bun run profile:android`.
 
-Known limits: on a wide screen the great ship is cut by the left edge while painting, and is whole only in the last view. The anchor and the mud are partly under the pots there. Weight: 10.2 MB, with 5.1 MB of sound.
+Known limits: on a wide screen the great ship is cut by the left edge while painting, and is whole only in the last view. The anchor and the mud are partly under the pots there. On a tablet standing up, the lower spar covers the top of the hull and of the buoy. Weight: 10.2 MB, with 5.1 MB of sound.
