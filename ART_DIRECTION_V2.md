@@ -2,7 +2,7 @@
 
 **The first question at a review is where your eye goes.** Look at the empty setting, the numbered canvas, a half-painted canvas and the finished work. Each view needs a reason to linger. While painting, the eye should return easily to the next small patch of paper.
 
-[First study · Three rooms for Vermeer](briefs/vermeer-v2/README.md) · [Open the comparison locally](briefs/vermeer-v2/index.html)
+[Selected study · The Room of Light](briefs/vermeer-v2/light/README.md) · [Open the stages locally](briefs/vermeer-v2/light/index.html) · [Three original concepts](briefs/vermeer-v2/README.md)
 
 This is the working direction for the next round of concepts. [Art direction](ART_DIRECTION.md) still describes the production brief and play checks. The current levels remain the references until a replacement earns its place.
 
@@ -34,7 +34,7 @@ These are proposals to explore. The order lets the first three studies test diff
 
 | Work | Composition and gesture | Sound and restraint |
 | --- | --- | --- |
-| Girl with a Pearl Earring | A room understood through reflected light. Compare window, merchant’s table and inverted Delft. Echo the shape of one highlight in two different materials. | Plucked lute and room air. Reserve the high harmonics for one discovery. |
+| Girl with a Pearl Earring | **The Room of Light**. A window high on the left shares the light on her face. Repeat one pane on the glazed jug and let its edges dissolve on the plaster. | Plucked lute and room air. Reserve the high harmonics for one discovery. |
 | Mona Lisa | A stone loggia opens to a winding river. Lose the edges of successive ridges in blue air until the view seems to continue behind her shoulders. Keep her face still. | Let the mirrored melody answer from farther away. Leave the mechanical clicks out of the loggia study. |
 | The Kiss | Two fields of gold approach across a dark ground. Rectangles travel one way, small circles the other. The last gap closes above the couple. | Let the glass voices meet at contact. Preserve the long Brahms movement while painting. |
 | Autumn | Fruit and oak staves surround a wedge of darkness. A profile becomes legible in that gap when a pear and a leaf complete the contour. Keep it a still life. | A dulcimer tune acquires supporting voices, then the melody drops out as the face appears. |

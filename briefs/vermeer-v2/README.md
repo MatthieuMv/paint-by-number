@@ -1,16 +1,16 @@
 # Three rooms for Vermeer
 
-*Girl with a Pearl Earring* · First concept review · [Collection direction](../../ART_DIRECTION_V2.md)
+*Girl with a Pearl Earring* · Concept archive · [Collection direction](../../ART_DIRECTION_V2.md)
+
+**Selected · [The Room of Light](light/README.md)** · [Four stages](light/study.jpg) · [Interactive study for both cuts](light/index.html)
 
 [Open the interactive comparison](index.html) locally in a browser. Select **Room only** to see how each setting holds together. Try **2 colors** and **11 colors** before looking at **Finished**. Switch between **Phone** and **Wide**, or choose a single room to inspect it at a larger size.
 
 ![Three studies with the same portrait on a standing phone and a wide screen](comparison.jpg)
 
-## Recommendation
+## Decision
 
-**C, The Camera Obscura**, has the strongest idea for Allegory. Your eye can discover the same tower twice, hanging from the wall and standing upright in the glass. That visual rhyme is legible even with the painting between the two views. The risk is that the globe becomes a second subject. Borrow the restraint of A. Keep the globe dark through most of play, give it one brief moment of clarity and leave the final white accent to the earring.
-
-**A** is the strongest alternative for a quiet room. It wins on the wide screen when the eye follows the light straight to the face. **B** offers the richest material contrasts. Its hardest problem is the abundance of pearls competing with the one that matters.
+**A, The Room of Light**, keeps the face at the center of the experience. The window lights the room from the same side as the girl. A single reflection on the jug carries the idea even when the picture is unfinished. The abundance of pearls in B and the inverted town in C each give the eye another subject to follow. Leave both out of A.
 
 ## A · The Room of Light
 
@@ -42,7 +42,7 @@ A cold blue plane of plaster takes the distant light. A warm sliver from the shu
 - **Sound.** Let two quiet notes of *Daphne* answer in reverse order when the tower appears in the glass. Leave the water distant. At the final tap try the first phrase of *The English Nightingale* with only one plucked flourish.
 - **Revision.** Shorten the long spire on wide screens to leave room above the globe. Soften the projected edges toward the corners. The town should look like light striking plaster. Keep the rim of the globe below the earring in brightness.
 
-## Proposed sequence for the next painting study
+## Original proposals
 
 These are directions for the artist. The comparison page approximates the light at each stage using the finished settings. It does not simulate the entrances in this table.
 
@@ -57,5 +57,5 @@ These are directions for the artist. The comparison page approximates the light 
 
 - **Framing.** Use the bare panel against the wall, with a small contact shadow. Keep the canvas fixed. The preview uses the existing 390 × 844 and 1280 × 720 painting footprints. It repositions the phone foreground to clear the lower canvas edge. Allow extra separation below the jug lid, clasp and globe for camera drift. Check palette overlap on a shorter phone before building these as separate layers.
 - **Timing.** The current first two Cosy pots contain 87 of 297 regions. Try the opening in palette order as well as with two small pots. A trace of the light source should be present from the start. Any change to the dark curtain regions needs a separate save review.
-- **Story.** The [current card](../../src/levels/girl-with-a-pearl-earring/card.ts) describes an inverted *View of Delft* and ends with Proust on that painting. If A or B is chosen, revisit both languages and the closing quotation. If C is chosen, use the credited *View of Delft* as the source for both views of the town in production.
+- **Story.** The [current card](../../src/levels/girl-with-a-pearl-earring/card.ts) describes an inverted *View of Delft* and ends with Proust on that painting. The [selected brief](light/README.md) proposes new text for both languages.
 - **Provenance.** Six original concept images were generated with OpenAI’s image generation tool for this review. Their architecture, objects and projected town are interpretations. The four numbered studies are captures of the existing game in Cosy at 0, 2, 5 and 11 completed colors, in palette order. The finished portrait uses the game’s [existing image](../../public/paintings/girl-with-a-pearl-earring/thumbnail.webp). See [Credits](../../CREDITS.md) for the portrait, existing scenery and lute arrangements. All new art stays in the briefs folder.
