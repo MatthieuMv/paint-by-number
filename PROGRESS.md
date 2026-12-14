@@ -4,7 +4,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 ## Decisions
 
-- [The Kiss concept review](briefs/the-kiss-v2/README.md) compares The Golden Seam, The Hanging Meadow and The Last Waltz on phone and wide screens. The three settings await selection. The current golden trees and Brahms arrangement remain in the game.
+- The user chose B, [The Hanging Meadow](briefs/the-kiss-v2/meadow/README.md), for The Kiss. The standalone motion study pairs 22 entrances with game captures for 21 Cosy and 22 Detailed colors. The first two bring a mossy ledge and a suspended gold thread. The last cascade, crescent and answering chain arrive in the last two colors. The crescent closes on the glass chord at 2.05 seconds. The study shares playback controls with the loggia and awaits review. The game keeps its golden trees and Brahms arrangement.
 
 - The user chose [The Loggia of Two Horizons](briefs/mona-lisa-v2/loggia/README.md) for Mona Lisa. The standalone motion study pairs 23 entrances with game captures for both cuts, with separate upright and wide compositions. After pacing feedback, Cosy step 6 brings cypresses and the lower road. The crags, east bank, right column, flowering rosemary and bridge now carry steps 14–18. The user approved the revised motion study. Development and the separate `loggia-study` preview now have a playable pilot. It keeps the mirrored melody, brings in the stream after two colors and removes the reward chimes. The preview has isolated saves and the whole-color shortcut. Normal release builds keep the dry valley pending play validation, source review and A34 measurements.
 

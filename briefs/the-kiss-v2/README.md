@@ -1,12 +1,14 @@
 # Three settings for The Kiss
 
+The user chose **B · The Hanging Meadow**. [Play the study](meadow/index.html) · [Review the pacing](meadow/README.md)
+
 [Compare the compositions](index.html) · [See the full sheet](comparison.jpg) · [Current level](../the-kiss.md) · [Collection direction](../../ART_DIRECTION_V2.md)
 
 Use **Scene only** to follow the shapes around the square. Switch to **6 colors** and then **Finished**. The numbered canvases show real game progress. The surrounding paintings hold still for this comparison.
 
 ![Three concepts for The Kiss, with separate upright and wide compositions](comparison.jpg)
 
-## Recommendation
+## Selected direction
 
 **B · The Hanging Meadow** gives the couple the clearest silhouette. The dark teal cools the gold. The flowers beneath their knees continue beyond the painting, then fall away into darkness. The edge of that meadow is the most interesting place to animate. A player should gradually discover how little ground holds the lovers up.
 
@@ -37,7 +39,7 @@ Use **Scene only** to follow the shapes around the square. Switch to **6 colors*
 - This has the strongest contrast of blue and gold. The skyline risks becoming a second subject. Lose the brightest dome in the night haze and keep the windows sparse. Move the crossing upward to clear the last pot.
 - Give the glass tones one long approach over the water. Keep the skyline quiet.
 
-## For the selected study
+## Motion brief
 
 Keep the complete Brahms Adagio during play. The existing [glass arrangement](../../tools/pipeline/build_glass_audio.py) lands its chord around 2.05 seconds. The [current trees](../../src/levels/the-kiss/trees.ts) take about 4.5 seconds to meet. Time the chord to the visible contact in the selected version and check the transition to the quotation.
 

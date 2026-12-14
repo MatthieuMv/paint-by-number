@@ -18,8 +18,8 @@ button[aria-pressed=true], #play { color: #242014; background: #ddb879 }
 .phone { aspect-ratio: 390/844; width: 20.34% }
 .wide { aspect-ratio: 16/9; width: 78.26% }
 canvas { display: block; width: 100%; height: 100% }
-.phone canvas { transform: scale(1.05); transform-origin: 50% 80% }
-.scene img { position: absolute; top: 46.8056%; left: 50%; width: 24.15%; transform: translate(-50%, -50%); outline: .1cqw solid #2e2117; box-shadow: .1cqw .22cqw .3cqw #080401a3, .55cqw .7cqw 1.6cqw #1007018f }
+.phone canvas { transform: scale(1.05); transform-origin: 50% var(--anchor, 80%) }
+.scene img { position: absolute; top: 46.8056%; left: 50%; width: var(--wide-panel, 24.15%); transform: translate(-50%, -50%); outline: .1cqw solid #2e2117; box-shadow: .1cqw .22cqw .3cqw #080401a3, .55cqw .7cqw 1.6cqw #1007018f }
 .phone img { top: 47.27%; width: 94%; box-shadow: .2cqw .4cqw .6cqw #080401a3, 1cqw 1.4cqw 3.2cqw #1007018f }
 [data-mode=empty] .scene img, [data-layout=phone] .wide, [data-layout=wide] .phone { display: none }
 [data-layout=phone] .phone { width: min(100%, 390px, 30svh) }

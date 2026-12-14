@@ -1,6 +1,8 @@
 # The Kiss, Gustav Klimt, 1907-1908
 
-[Second-pass concepts for The Kiss](the-kiss-v2/README.md) · [Interactive comparison](the-kiss-v2/index.html)
+[Selected motion study · The Hanging Meadow](the-kiss-v2/meadow/README.md) · [Play the sequence](the-kiss-v2/meadow/index.html) · [Three concepts](the-kiss-v2/README.md)
+
+## Current game
 
 **In one sentence:** above your canvas, in the dark, two golden trees grow toward each other, and you are the one who brings them together.
 

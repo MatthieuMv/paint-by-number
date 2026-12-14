@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Kiss · The Hanging Meadow</title>
+<link rel="stylesheet" href="../../motion/player.css">
+<style>
+  body { --anchor: 0%; --wide-panel: 36.3%; background: radial-gradient(ellipse at 42% 34%, #1a332e, #0d1717 70%) }
+  canvas { filter: brightness(.74) }
+  button, select { background: #1d2b28 }
+  .scene { background: #041512 }
+</style>
+<main>
+  <header>
+    <div><small>Allegory &nbsp; / &nbsp; The Kiss</small>
+      <h1>The Hanging Meadow</h1>
+    </div>
+    <div class="options">
+      <select aria-label="Palette" id="cut"><option value="21">Cosy</option><option value="22">Detailed</option></select>
+      <select aria-label="Composition" id="layout"><option value="both">Both</option><option value="phone">Phone</option><option value="wide">Wide</option></select>
+      <select aria-label="Canvas" id="mode"><option value="painting">Progress</option><option value="finished">Finished</option><option value="empty">Scene only</option></select>
+      <button id="music" aria-pressed="false">Sound</button>
+    </div>
+  </header>
+  <div id="pair">
+    <div class="scene phone" role="img" aria-label="Phone composition"><canvas></canvas><img alt=""></div>
+    <div class="scene wide" role="img" aria-label="Wide composition"><canvas></canvas><img alt=""></div>
+  </div>
+  <section>
+    <div class="readout"><h2 id="caption">A sky of deep teal</h2><output id="count" for="step"></output></div>
+    <input id="step" type="range" min="0" max="21" value="0" aria-label="Colors completed">
+    <div class="buttons">
+      <button id="prev" aria-label="Previous color">‹</button>
+      <button id="play" disabled>Play</button>
+      <button id="next" aria-label="Next color">›</button>
+      <div class="jumps">
+      <button data-jump="0">Start</button>
+      <button data-jump="2">2 colors</button>
+      <button data-jump=".25">¼</button>
+      <button data-jump=".6">⅗</button>
+      <button data-jump="1">Finish</button>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <label><input id="guides" type="checkbox"> Show control positions</label>
+    <p>Motion study · Each step completes one color in palette order. Use the arrows to step through the scene.</p>
+  </footer>
+</main>
+<script src="meadow.js"></script>
+<script src="study.js"></script>
+<script src="../../motion/player.js"></script>
+</html>

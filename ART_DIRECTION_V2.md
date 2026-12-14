@@ -2,7 +2,7 @@
 
 **The first question at a review is where your eye goes.** Look at the empty setting, the numbered canvas, a half-painted canvas and the finished work. Each view needs a reason to linger. While painting, the eye should return easily to the next small patch of paper.
 
-[Next choice · Three settings for The Kiss](briefs/the-kiss-v2/README.md) · [Compare the canvases](briefs/the-kiss-v2/index.html)
+[Motion study · The Hanging Meadow](briefs/the-kiss-v2/meadow/README.md) · [Play the sequence](briefs/the-kiss-v2/meadow/index.html) · [Three settings for The Kiss](briefs/the-kiss-v2/README.md)
 
 [Playable pilot · The Loggia of Two Horizons](briefs/mona-lisa-v2/loggia/README.md) · [Play the selected motion study](briefs/mona-lisa-v2/loggia/index.html)
 
@@ -40,7 +40,7 @@ These are proposals to explore. The order lets the first three studies test diff
 | --- | --- | --- |
 | Girl with a Pearl Earring | **The Room of Light**. A window high on the left shares the light on her face. Repeat one pane on the glazed jug and let its edges dissolve on the plaster. | Plucked lute and room air. Reserve the high harmonics for one discovery. |
 | Mona Lisa | A stone loggia opens to a winding river. Lose the edges of successive ridges in blue air until the view seems to continue behind her shoulders. Keep her face still. | Let the mirrored melody answer from farther away. Leave the mechanical clicks out of the loggia study. |
-| The Kiss | Two fields of gold approach across a dark ground. Rectangles travel one way, small circles the other. The last gap closes above the couple. | Let the glass voices meet at contact. Preserve the long Brahms movement while painting. |
+| The Kiss | A mosaic meadow hangs in teal darkness. Threads and wisteria fall below the lovers as olive boughs grow above. Echo the final crescent in a hanging chain. | Let the glass voices meet as the crescent forms. Preserve the long Brahms movement while painting. |
 | Autumn | Fruit and oak staves surround a wedge of darkness. A profile becomes legible in that gap when a pear and a leaf complete the contour. Keep it a still life. | A dulcimer tune acquires supporting voices, then the melody drops out as the face appears. |
 | The Swing | An oval of pale atmosphere opens through cool foliage. A pink slipper crosses that opening. The ropes and seat anchor the view. | Keep the harpsichord light. Let the leaves settle with the garden at close zoom and under reduced motion. |
 | The Large Blue Horses | End one arc as a hill and begin the same arc as a sleeping animal. Reveal this by the second color. Hold the strongest blue for the horses. | One long breath passes through several slopes. Keep the quartet free of that pulse. |
