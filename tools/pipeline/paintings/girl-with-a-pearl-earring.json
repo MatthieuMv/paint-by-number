@@ -19,7 +19,7 @@
       "stroke_contrast": 7
     },
     "detailed": {
-      "colors": 9,
+      "colors": 10,
       "shades": 12,
       "min_region_area": 18,
       "min_region_radius": 2.4,
