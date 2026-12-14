@@ -236,7 +236,7 @@ def build_title() -> None:
 
 def build_painting() -> None:
     """Like the giant, the music puts itself together: one voice, then two, then four; then the tune itself is left out."""
-    half, pause = 0.98, 2.0
+    half, pause = 0.98, 1.0
     consort = Consort(6 * LENGTH * half)
     tune, deep, alto, tenor = ("dulcimer", 2.6, 0), ("deep_wire", 2.6, 0), ("harp", 2.2, 0), ("harp", 2.2, 0)
     end = verse(consort, 0.3, half, {"upper": tune}, first=2)
