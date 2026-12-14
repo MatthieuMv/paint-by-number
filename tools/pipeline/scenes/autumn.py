@@ -138,6 +138,28 @@ def repaint(picture: np.ndarray, hidden: np.ndarray, generator: np.random.Genera
     return picture * (1 - share) + filled * share
 
 
+# Turns in degrees, then the share of the distance to the middle: the outer end of a rib looks like its inner part, wider.
+RIB_TURNS = [(turn, stretch) for turn in (0, 33, -33, 66, -66, 99, -99, 132, -132, 165) for stretch in (1, 0.8, 0.64, 0.5)]
+
+
+def turn_ribs(rgb: np.ndarray, own: np.ndarray, visible: np.ndarray, middle: tuple[float, float]) -> np.ndarray:
+    """Paints hidden ribs with the marks of the visible ones. The light stays where it is: only the marks turn."""
+    size = (rgb.shape[1], rgb.shape[0])
+    seen = cv2.erode(visible, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))).astype(np.float32) / 255
+    light = cv2.GaussianBlur(own * seen[..., None], (0, 0), 22) / np.maximum(cv2.GaussianBlur(seen, (0, 0), 22), 1e-3)[..., None]
+    marks = np.clip(own / np.maximum(light, 4), 0.35, 2.2)
+    missing, painted = 1 - seen, np.ones_like(rgb)
+    for turn, stretch in RIB_TURNS:
+        move = cv2.getRotationMatrix2D(middle, turn, 1 / stretch)
+        there = cv2.warpAffine(seen, move, size, flags=cv2.INTER_LINEAR)
+        share = (cv2.GaussianBlur((there > 0.98).astype(np.float32), (0, 0), 3) * 2 - 1).clip(0, 1) * missing
+        painted = painted * (1 - share[..., None]) + cv2.warpAffine(marks, move, size, flags=cv2.INTER_LINEAR) * share[..., None]
+        missing = missing * (1 - share)
+    base = cv2.GaussianBlur(rgb, (0, 0), 9)
+    unseen = cv2.GaussianBlur(1 - seen, (0, 0), 2)[..., None]
+    return rgb * (1 - unseen) + base * painted * unseen
+
+
 def shade_below(rgb: np.ndarray, alpha: np.ndarray, start: int) -> np.ndarray:
     above = (alpha > 200) & (np.arange(len(rgb))[:, None] < start)
     foot = np.where(alpha > 200)[0].max()
@@ -208,6 +230,9 @@ def cut_out(piece: Piece, pieces: dict[str, Piece]) -> Cut:
         # Colors come from the piece only, never from what is beside it.
         own = spread_colors(rgb, np.where(wide > 8, 0, alpha))
         rgb = repaint(own, wide, generator)
+        if piece.ribs_around:
+            middle = (piece.ribs_around[0] * width / 100 - left, piece.ribs_around[1] * height / 100 - top)
+            rgb = turn_ribs(rgb, own, np.where(wide > 8, 0, alpha).astype(np.uint8), middle)
     if piece.shade_from:
         rgb = shade_below(rgb, alpha, round(piece.shade_from * height / 100) - top)
     rgb = spread_colors(rgb, alpha)

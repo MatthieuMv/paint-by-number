@@ -29,9 +29,11 @@ class Piece:
     gamma: float = 1
     saturation: float = 1
     tint: tuple[float, float, float] = (1, 1, 1)
-    # New colors for the shadow, the body and the lights of a fruit that keeps its form.
+    # Middle of a round fruit with ribs: its hidden ribs are painted again from the visible ones, turned around it.
+    ribs_around: Point | None = None
     # Height from which its lower part is its own color in the shade, down to its foot: nobody sees what is under a melon.
     shade_from: float = 0
+    # New colors for the shadow, the body and the lights of a fruit that keeps its form.
     dye: list[tuple[int, int, int]] = field(default_factory=list)
     shadow: float = 1
     # Pixels kept, as a share of the ones of the source.
@@ -42,9 +44,9 @@ GRAPE_BUNCH = [(18, 18), (19.6, 17.7), (20.6, 18.3), (22, 18.2), (23.2, 19), (23
 GRAPE_LEAVES = [[(15.5, 14.2), (16.8, 13.8), (18.2, 13.9), (20, 14.5), (21.4, 15.2), (22.8, 16.1), (22.8, 18), (22, 19), (17, 20), (16, 18.8), (14.8, 17.8), (15, 16)], [(10.2, 20.8), (12, 20.2), (13.6, 19.4), (15.6, 19.2), (16.4, 20.4), (13, 22.2), (11, 22.2), (10, 21.7)]]  # fmt: skip
 
 HEAD = [
-    Piece("melon", [(37.5, 14), (41, 13), (45, 12.2), (49, 12.2), (52, 13), (54.5, 14), (56.5, 16.5), (57.6, 19.8), (57, 22), (58.8, 23.6), (60, 26), (60.5, 29.5), (57, 31), (49, 31), (47, 30), (43, 30), (36, 31), (33.5, 29.5), (32.2, 27), (31.2, 24.5), (31.5, 22.6), (32.8, 21.2), (33.2, 19.6), (36.4, 18), (37.8, 16)],
-          border="drawn", shade_from=25, hidden_by=["pod_left", "pod_right", "eye_left", "eye_right", "brow_left", "brow_right", "nose", "millet", "plums", "green_pears"],
-          repainted=[[(35, 26), (40, 26), (44, 26), (44, 31), (35, 31)], [(49, 25.6), (57, 25.6), (61, 31), (48, 31)], [(43, 26), (49, 26), (50, 31), (42, 31)]]),
+    Piece("melon", [(38.2, 13.4), (41.6, 12.4), (45.4, 12), (49.4, 12.1), (53, 12.9), (56.2, 14.6), (58.6, 17.2), (60, 20.2), (60.6, 23.4), (60.6, 26.6), (59.6, 29.2), (57, 31), (49, 31), (43, 31), (36, 31), (33.2, 29.4), (31.9, 26.8), (31.6, 23.6), (32, 20.6), (33.2, 17.6), (35.3, 15)],
+          border="drawn", shade_from=26, ribs_around=(46.1, 18), hidden_by=["pod_left", "pod_right", "eye_left", "eye_right", "brow_left", "brow_right", "nose", "millet", "plums", "green_pears"],
+          repainted=[[(30, 10), (40, 10), (38.6, 14.2), (37.6, 17.4), (36.2, 19.4), (30, 23)], [(40, 9), (62, 9), (62, 30), (58, 30), (58.4, 23), (54.6, 17.4), (52.6, 14.3), (47, 13.8), (41, 13.8)], [(30, 20), (40, 20.4), (40, 28), (30, 28)], [(35, 26), (40, 26), (44, 26), (44, 31), (35, 31)], [(49, 25.6), (57, 25.6), (61, 31), (48, 31)], [(43, 26), (49, 26), (50, 31), (42, 31)]]),
     Piece("cheek_left", [(33.6, 30.6), (35.5, 29.6), (40, 29.4), (43.4, 30.6), (44.8, 33.4), (44.6, 37), (42.6, 39.6), (39.6, 40.8), (36, 40.4), (33.6, 38.8), (32.4, 36.2), (32.5, 33)], hidden_by=["nose", "moustache_left", "bags_left"], border="drawn", repainted=[[(40.6, 31), (46, 31), (46, 41), (40.6, 41)], [(33, 39), (46, 37.4), (46, 42), (33, 42)]]),
     Piece("cheek_right", [(49, 29.5), (53, 30), (57.5, 29), (60, 30), (62, 32), (62.6, 34.5), (62.2, 37.2), (60.2, 39.4), (56.6, 40.8), (51.6, 40.4), (48.6, 38.4), (47.4, 35), (47.6, 31.5)], hidden_by=["nose", "moustache_right", "bags_right", "beard_right"], border="drawn", repainted=[[(46, 31), (49.6, 31), (50.4, 41), (46, 41)], [(48, 38.4), (57, 39), (61, 38.6), (58, 42), (48, 42)]]),
     Piece("bags_left", [(35.3, 29), (36.5, 28.4), (38.5, 28.6), (40, 28.5), (41.8, 28.4), (43, 28.9), (42.4, 30.1), (40.5, 31.1), (38.5, 31.2), (37, 30.8), (35.8, 30.2)], hidden_by=["nose"], search=0.004),
