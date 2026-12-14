@@ -9,6 +9,7 @@ import { Mist } from "../../scene/modules/mist";
 import { Sky } from "../../scene/modules/sky";
 import { Stars } from "../../scene/modules/stars";
 import type { SceneBuilder, SceneElement, SceneTools } from "../../scene/sceneModule";
+import { ELEMENT_ORDER } from "./elements";
 
 type LayerName =
   | "dawn" | "swirl" | "smallSwirl" | "mountains" | "hills" | "grove" | "village" | "church" | "smoke" | "smallCypress"
@@ -42,16 +43,6 @@ const LAYERS: Record<LayerName, LayerSettings> = {
 /** Great stars that light up together. */
 const STAR_GROUPS = [1, 2, 2, 3, 2, 3];
 
-/**
- * What each color brings, in this order. Both cuts end with the same scene, and the larger palette has 30 colors.
- * Land, sky and close things take turns, so no two colors in a row feel the same.
- */
-export const NIGHT_ORDER = [
-  "dawn", "mountains", "morningStar", "wheat", "village", "dust", "cypress", "windows", "firstStars", "irises", "hills",
-  "fireflies", "church", "swirl", "haystacks", "secondStars", "poppies", "grove", "moreWindows", "chair", "thirdStars",
-  "smoke", "foreground", "fourthStars", "smallCypress", "mist", "shootingStar", "smallSwirl", "lastStars", "moon",
-] as const; // prettier-ignore
-
 /** A field at night, almost empty. Each color paints a piece of it, until the sky of the painting is all around. */
 export async function loadStarryScene(tools: SceneTools): Promise<SceneBuilder> {
   const names = Object.keys(LAYERS) as LayerName[];
@@ -77,7 +68,7 @@ export async function loadStarryScene(tools: SceneTools): Promise<SceneBuilder> 
     const stars = new Stars(STAR_GROUPS, paintingHeight);
     const [morningStar, firstStars, secondStars, thirdStars, fourthStars, lastStars] = stars.groups as [SceneElement, SceneElement, SceneElement, SceneElement, SceneElement, SceneElement];
     const [mist, fireflies, shootingStar, starShower] = [new Mist(tools.noise), new Fireflies(), new Meteors(1, 16, 7), new Meteors(5, 9, 19)];
-    const elements: Record<(typeof NIGHT_ORDER)[number], SceneElement> = {
+    const elements: Record<(typeof ELEMENT_ORDER)[number], SceneElement> = {
       ...landscape.elements,
       ...{ morningStar, firstStars, secondStars, thirdStars, fourthStars, lastStars, windows, moreWindows, mist, fireflies, shootingStar },
       dust: stars.dust,
@@ -85,7 +76,7 @@ export async function loadStarryScene(tools: SceneTools): Promise<SceneBuilder> 
     };
     return {
       modules: [new Sky(tools), easel, landscape, windows, moreWindows, churchWindows, mist, fireflies, stars, shootingStar, starShower],
-      elements: NIGHT_ORDER.map((name) => elements[name]),
+      elements: ELEMENT_ORDER.map((name) => elements[name]),
       finale: [starShower, churchWindows],
     };
   };

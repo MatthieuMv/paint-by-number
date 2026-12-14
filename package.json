@@ -9,6 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "bun test tests/unit",
+    "pictures": "bun tests/visual/pictures.ts",
+    "check:painting": "bun tools/check/painting.ts",
     "deploy:android": "bun tools/android/deploy.ts",
     "profile:android": "bun tools/android/profile.ts"
   },

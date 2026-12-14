@@ -58,8 +58,17 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 1. Write its brief first: see `ART_DIRECTION.md`.
 2. `tools/pipeline/paintings/<name>.json` for the cuts, `tools/pipeline/scenes/<name>.py` for the scenery.
-3. `src/levels/<name>/`: `card.ts` (title, story), `level.ts` (light, sounds), `scene.ts` (modules, and the ordered list of what each color brings), and `theme.css` if the interface needs other colors.
+3. `src/levels/<name>/`: `card.ts` (title, story), `elements.ts` (`ELEMENT_ORDER`: what each color brings, in order; it imports nothing, so the tests can read it), `level.ts` (light, sounds), `scene.ts` (modules), and `theme.css` if the interface needs other colors.
 4. Add it to its art movement in `src/levels/catalog.ts`, or add a movement with its name and dates. The order of the paintings is the order of the swipe, and the first one hangs on the wall.
+5. Look at it, then check it:
+
+```sh
+bun run pictures <name>                    # phone and wide, start and finished, on one sheet
+bun run pictures <name> --set story        # the phone after 0, 2, 6 and 12 colors, then finished
+bun run check:painting <name>              # yes or no, with a line per check; --pictures quick|full|none
+```
+
+The first lines of `tests/visual/pictures.ts` list every option. These commands start their own server, find the browser, and take turns with the other sessions of the machine (two browsers at most, locks in `BROWSER_LOCKS`).
 
 `/?painting=<name>` opens a painting directly. `PAINTING=<name> bun tests/visual/references.ts save` keeps pictures of its current look, and `compare` shows what changed since.
 

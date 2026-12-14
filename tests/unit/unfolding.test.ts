@@ -1,10 +1,11 @@
 import { describe, expect, test } from "bun:test";
-import { WAVE_ORDER } from "../../src/levels/great-wave/scene";
-import { NIGHT_ORDER } from "../../src/levels/starry-night/scene";
+import { MOVEMENTS } from "../../src/levels/catalog";
+import { CUTS } from "../../src/levels/level";
 import { Entrance } from "../../src/scene/entrance";
 import { shareOut, Unfolding } from "../../src/scene/unfolding";
 
 const PAINTINGS = `${import.meta.dir}/../../public/paintings`;
+const LEVELS = `${import.meta.dir}/../../src/levels`;
 
 describe("sharing the scene out between the colors", () => {
   test("brings everything, in order, whatever the number of colors", () => {
@@ -18,12 +19,14 @@ describe("sharing the scene out between the colors", () => {
     }
   });
 
-  for (const [painting, order] of Object.entries({ "great-wave": WAVE_ORDER, "starry-night": NIGHT_ORDER })) {
-    test(`${painting} has something new for every color of both cuts`, async () => {
-      expect(new Set(order).size).toBe(order.length);
-      for (const cut of ["cosy", "detailed"]) {
-        const { colors } = await Bun.file(`${PAINTINGS}/${painting}/${cut}/palette.json`).json();
-        expect(shareOut(order, colors.length).every((share) => share.length > 0)).toBe(true);
+  // Every level lists its elements in `elements.ts`, which imports nothing, so no test needs a graphics card.
+  for (const { card } of MOVEMENTS.flatMap(({ paintings }) => paintings)) {
+    test(`${card.identifier} has something new for every color of both cuts`, async () => {
+      const { ELEMENT_ORDER } = (await import(`${LEVELS}/${card.identifier}/elements`)) as { ELEMENT_ORDER: readonly string[] };
+      expect(new Set(ELEMENT_ORDER).size).toBe(ELEMENT_ORDER.length);
+      for (const cut of CUTS) {
+        const { colors } = await Bun.file(`${PAINTINGS}/${card.identifier}/${cut}/palette.json`).json();
+        expect(shareOut(ELEMENT_ORDER, colors.length).every((share) => share.length > 0)).toBe(true);
       }
     });
   }

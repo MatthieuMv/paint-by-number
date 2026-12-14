@@ -1,3 +1,4 @@
+import gsap from "gsap";
 import { pauseWhenHidden, setMuted } from "../audio/audioSwitch";
 import { SoundEffects } from "../audio/soundEffects";
 import { WALL_COLOR } from "../config/interfaceConfig";
@@ -200,7 +201,7 @@ export class Exhibition {
       player.open();
       page.revealScene();
       // Lets automated play sessions find regions. Removed from production builds.
-      if (import.meta.env.DEV) Object.assign(window, { paintedAtmospheres: { game: player, stage } });
+      if (import.meta.env.DEV) Object.assign(window, { paintedAtmospheres: { game: player, stage, gsap } });
     } catch (error) {
       console.error(error);
       if (isOver()) return;
