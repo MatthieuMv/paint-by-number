@@ -414,11 +414,13 @@ def sunk(alpha: np.ndarray, start: float) -> np.ndarray:
     return alpha * np.clip((1 - y) / (1 - start), 0, 1).astype(np.float32)
 
 
-def inside(alpha: np.ndarray, sides: float = 0.08) -> np.ndarray:
-    """Leaves the straight sides of a crop: the cover fades before them, in the dark between the leaves."""
+def ragged(alpha: np.ndarray) -> np.ndarray:
+    """Hides the straight sides of a crop: flowers stop at a different distance from them everywhere."""
     rows, columns = alpha.shape
-    x, y = np.linspace(0, 1, columns)[None], np.linspace(0, 1, rows)[:, None]
-    return (alpha * np.clip(np.minimum(np.minimum(x, 1 - x), np.minimum(y, 1 - y)) / sides, 0, 1)).astype(np.float32)
+    noise = cv2.resize(np.random.default_rng(1771).random((14, 9)).astype(np.float32), (columns, rows), interpolation=cv2.INTER_CUBIC)
+    x, y = np.linspace(0, 1, columns)[None], np.linspace(0, 1, rows)[:, None] * rows / columns
+    side = np.minimum(np.minimum(x, 1 - x), np.minimum(y, y.max() - y))
+    return (alpha * np.clip((side - 0.04 - 0.16 * noise) / 0.035, 0, 1)).astype(np.float32)
 
 
 def flowers(picture: np.ndarray, outline: list, darkest: float, softness: float = 14) -> tuple[np.ndarray, np.ndarray]:
@@ -450,9 +452,9 @@ def build_pieces() -> None:
     save_piece("urn", graded(body, (1.02, 1.05, 1.05), 0.9), sunk(np.maximum(np.maximum(alpha, blades), roses), 0.86).astype(np.float32), 480)
 
     picture, alpha = flowers(part(load("meeting", 2600), 0.82, 0.77, 1, 1), [(0.3, 0.3), (0.4, 0.06), (0.5, 0.1), (0.7, 0.18), (1.1, 0.14), (1.1, 1.1), (0.3, 1.1), (0.1, 0.96), (0.2, 0.78), (0.3, 0.7), (0.2, 0.5)], 62)
-    save_piece("pink-roses", graded(picture, (1.08, 1.04, 1.04), 0.86), inside(alpha), 560)
+    save_piece("pink-roses", graded(picture, (1.08, 1.04, 1.04), 0.86), ragged(alpha), 560)
     picture, alpha = flowers(part(load("pursuit", 2490), 0.8, 0.55, 1, 0.8), [(0.3, 0.4), (0.38, 0.39), (0.5, 0.4), (0.56, 0.36), (0.56, 0.3), (0.64, 0.29), (0.8, 0.24), (0.9, 0.23), (0.97, 0.33), (0.99, 0.5), (0.99, 0.89), (0.93, 0.9), (0.85, 0.9), (0.72, 0.89), (0.65, 0.83), (0.62, 0.8), (0.7, 0.75), (0.64, 0.7), (0.66, 0.64), (0.57, 0.62), (0.5, 0.61), (0.42, 0.57), (0.41, 0.5), (0.31, 0.49)], 84, 5)
-    save_piece("white-roses", graded(picture, (1.0, 1.02, 1.05), 0.95), alpha, 480)
+    save_piece("white-roses", graded(picture, (1.0, 1.02, 1.05), 0.95), ragged(alpha), 480)
 
 
 # ---------------------------------------------------------------- What the leaves had kept, and the swing that holds the canvas

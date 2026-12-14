@@ -131,7 +131,9 @@ class Thing implements SceneElement {
   }
 
   layout(): void {
-    const { x, y, width } = this.garden.spotOf(this.name);
+    const spot = this.garden.spotOf(this.name);
+    // What is tucked behind the canvas keeps its height: the canvas is as large in every plan.
+    const { x, y, width } = THINGS[this.name].isTucked ? { ...spot, y: this.garden.fit!.plan.things[this.name].y } : spot;
     const full = width * (1 + 2 * MARGIN);
     this.mesh.material.uniforms.uPlace!.value = [x, y, full, full / aspectOf(this.mesh.material.uniforms.uPicture!.value as Texture)];
   }
