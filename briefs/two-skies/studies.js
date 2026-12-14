@@ -8,6 +8,9 @@ const works = {
     a: ["field", "The Lamp in the Wheat", "The lantern finds the first ear of wheat. The bend travels uphill through the field and into the sky."],
     b: ["shutters", "The Blue Shutters", "A shutter opens onto a sliver of hills. An iris uncurls against the sky, then the moon catches its yellow throat."],
     c: ["river", "The Gold Mooring", "A lamp appears on the far bank. Its reflection breaks into strokes as a boat draws up to the easel."],
+    d: ["cypress", "The Cypress and the Wind", "A lantern wakes the irises. The cypress rises through a coil of blue and the wind crosses the wheat to the village."],
+    e: ["olive", "The Orchard of Stars", "An olive branch curls toward a yellow star. Each silver leaf picks up a little of its light."],
+    f: ["roofs", "The Roofs Below", "A window lights. A thread of chimney smoke gathers the blue sky into a spiral over the roofs."],
     original: ["original", "The original field", "The lantern, cypress and village surround the finished painting."],
   },
   wave: {
@@ -25,7 +28,8 @@ const swatches = {"night":{"cosy":["#242730","#362b23","#0e4164","#354145","#195
 
 const get = id => document.getElementById(id)
 const layout = get("layout"), cut = get("cut"), phase = get("phase"), guides = get("guides")
-const settings = ["a", "b", "c"]
+const earlier = ["a", "b", "c"], blues = ["d", "e", "f"]
+let settings = earlier
 let work, choice, listening
 const music = new Audio(), ambience = new Audio()
 ambience.loop = true
@@ -102,7 +106,15 @@ function draw() {
   const gallery = get("gallery")
   gallery.dataset.layout = layout.value
   gallery.replaceChildren()
-  get("premise").textContent = subject.premise
+  get("premise").textContent = settings === blues
+    ? "Vincent van Gogh   ·   Three new studies of the original field’s rolling blue sky."
+    : subject.premise
+  get("series").hidden = work !== "night"
+  get("series").value = settings === blues ? "blue" : "early"
+  get("visitor").hidden = work !== "wave"
+  get("choices").querySelectorAll(".letter").forEach((button, index) => {
+    button.value = settings[index]
+  })
   get("credit").textContent = subject.credit
   get("note").textContent = original
     ? "Game capture with every color filled."
@@ -163,17 +175,22 @@ function draw() {
 }
 
 function openStudy() {
-  const [id, letter] = location.hash.slice(1).split("-")
+  const [id, letter, subview] = location.hash.slice(1).split("-")
   const next = id === "wave" ? "wave" : "night"
   if (work !== next) listen(null)
   work = next
-  choice = [...settings, "original"].includes(letter) ? letter : "all"
+  if (work === "wave" || letter === "early" || earlier.includes(letter)) settings = earlier
+  else settings = blues
+  choice = subview === "original" || letter === "original" ? "original" : settings.includes(letter) ? letter : "all"
   draw()
 }
 for (const button of get("works").children) button.onclick = () => location.hash = button.value
 for (const button of get("choices").children) button.onclick = () => {
-  location.hash = work + (button.value === "all" ? "" : "-" + button.value)
+  const prefix = work === "night" && settings === earlier && button.value === "original" ? "night-early" : work
+  const group = work === "night" && settings === earlier ? "-early" : ""
+  location.hash = prefix + (button.value === "all" ? group : "-" + button.value)
 }
+get("series").onchange = () => location.hash = get("series").value === "early" ? "night-early" : "night-blue"
 for (const input of [layout, cut, phase, guides]) input.onchange = draw
 window.onhashchange = openStudy
 openStudy()

@@ -1,6 +1,6 @@
 # The Great Wave off Kanagawa, Katsushika Hokusai, about 1831
 
-[Compare three new settings](two-skies/index.html#wave) · [Second pass notes](two-skies/README.md#the-great-wave)
+[Play The First Visitor](two-skies/visitor/index.html) · [Compare three new settings](two-skies/index.html#wave) · [Second pass notes](two-skies/README.md#the-great-wave)
 
 ## Validated game
 

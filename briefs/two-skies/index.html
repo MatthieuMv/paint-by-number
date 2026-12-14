@@ -14,8 +14,9 @@
   <p id="premise"></p>
   <nav aria-label="Compare studies">
     <div id="choices" role="group" aria-label="Setting">
-      <button value="all">All three</button><button value="a">A</button><button value="b">B</button><button value="c">C</button><button value="original">Original</button>
+      <button value="all">All three</button><button class="letter" value="a">A</button><button class="letter" value="b">B</button><button class="letter" value="c">C</button><button value="original">Original</button>
     </div>
+    <select aria-label="Van Gogh studies" id="series"><option value="blue">D–F · Blue skies</option><option value="early">A–C · First studies</option></select>
     <div class="tools">
       <select aria-label="Screen" id="layout"><option value="both">Both screens</option><option value="phone">Phone</option><option value="wide">Wide</option></select>
       <select aria-label="Palette" id="cut"><option value="cosy">Cosy</option><option value="detailed">Detailed</option></select>
@@ -26,11 +27,12 @@
   <aside>
     <p id="note">The setting stays complete as you change the canvas. Each caption describes a proposed reveal.</p>
     <div id="listen" role="group" aria-label="Listen to the score"><button value="painting">♪ Painting</button><button value="finale">♪ Finale</button></div>
+    <a id="visitor" href="visitor/index.html" hidden>Play The First Visitor →</a>
     <span role="status" id="status"></span>
   </aside>
   <section id="gallery" aria-label="Studies"></section>
   <footer>
-    <p>Use A, B and C to switch in place. The original shows the completed game scene. Stars save a favorite on this device.</p>
+    <p>Use the letter buttons to switch in place. The original shows the completed game scene. Stars save a favorite on this device.</p>
     <p id="credit"></p>
   </footer>
 </main>

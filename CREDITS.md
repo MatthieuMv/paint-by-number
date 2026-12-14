@@ -25,7 +25,7 @@ The National Gallery claims rights on its photographs. Wikimedia Commons marks t
 
 The picture of *Autumn* was photographed at Louvre-Lens by the Commons user JackyM59 after the restoration of 2024. The reflection of the room on its varnish was removed by `tools/pipeline/veil.py`.
 
-The six [Two skies concepts](briefs/two-skies/README.md) were made with the built-in OpenAI image generator using [original layout guides and prompts](briefs/two-skies/prompts.md). The game supplied the original scene captures, numbered panels, finished paintings and existing audio. The new studies remain outside the game pending selection and source review.
+The nine [Two skies concepts](briefs/two-skies/README.md) were made with the built-in OpenAI image generator using [layout guides and prompts](briefs/two-skies/prompts.md). The three blue sky studies use a capture of the validated field as their reference. The First Visitor motion study uses the selected veranda art and the original koto, surf and Sakura recordings. The game supplied the original scene captures, numbered panels and finished paintings. The new studies remain outside the game pending selection and source review.
 
 The six [Autumn concept paintings](briefs/autumn-v2/README.md) were created for the project using the built-in OpenAI image generator. The [prompts](briefs/autumn-v2/prompts.md) identify each image. These comparison studies remain outside the game.
 

@@ -2,7 +2,7 @@
 
 **The first question at a review is where your eye goes.** Look at the empty setting, the numbered canvas, a half-painted canvas and the finished work. Each view needs a reason to linger. While painting, the eye should return easily to the next small patch of paper.
 
-[Two skies · Six new settings](briefs/two-skies/README.md) · [Compare The Starry Night](briefs/two-skies/index.html#night) · [Compare The Great Wave](briefs/two-skies/index.html#wave)
+[Two skies · Nine settings](briefs/two-skies/README.md) · [Three new blue skies](briefs/two-skies/index.html#night) · [The First Visitor · Motion study](briefs/two-skies/visitor/index.html)
 
 [Playable pilot · The Last Vintage](briefs/autumn-v2/vintage/README.md) · [Play the sequence](briefs/autumn-v2/vintage/index.html) · [Three settings for Autumn](briefs/autumn-v2/README.md)
 

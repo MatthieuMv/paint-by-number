@@ -2,12 +2,37 @@
 
 [Compare Van Gogh](index.html#night) · [Compare Hokusai](index.html#wave) · [Original field](../starry-night.md) · [Original tea house](../great-wave.md)
 
-The two validated levels remain in the game. These are studies of the completed settings. The proposed entrances below are for the motion pass after a choice.
+Both validated levels remain in the game. Compare the completed settings here and [play the selected motion study for The Great Wave](visitor/index.html).
 
-Select **Original** to see a finished game capture. Compare **A**, **B** and **C** at the same size, first with a blank support and then with the numbered paper. Check the phone again with **Controls** on. The stars remember one favorite for each work in this browser.
+Select **Original** to see a finished game capture. Compare the three options in each set at the same size, first with a blank support and then with the numbered paper. Check the phone again with **Controls** on. The stars remember one favorite for each work in this browser.
 
 ## The Starry Night
 
+The user asked for the intensity of the original sky on `master`. These studies use the [validated scene at both sizes](field-layout.png) as a color and layout reference. The light blues matter as much as the cobalt. Follow a pale band all the way around a star, then check whether the darkest part of the ground still holds the canvas in place.
+
+![Three new paintings of the sky at phone and wide sizes](blue.jpg)
+
+### D · The Cypress and the Wind · Recommended
+
+The closest to the original. The cypress cuts across the wind on the left. The lantern below makes the white strokes in the sky feel colder. On the phone, keep the first star in the open part of the sky. The two upper corners are clear for controls.
+
+Begin with the paint-stained easel and lantern. An iris opens, then the wheat bends toward the village. Let the cypress assemble against the growing coil of blue. Keep the hat, the warm church window and the crescent apart in the last stretch. If the scene feels busy, drop the haystack before losing the chair. Let the wind arrive in the wheat under the quiet piano.
+
+### E · The Orchard of Stars
+
+A silver olive leaf nearly touches a star. The violet path between the easel feet gives the phone a second point of interest without adding more stars. The basket belongs on the wide screen.
+
+Start a branch and turn its first leaf toward the sky. Pass that movement down the tree through the bark, lavender, basket and olives. End with a last pale leaf catching the light. On the wide view keep a gap between the bright center of the star and the painting. Try a short rustle at the first turn and leave the other leaves silent.
+
+### F · The Roofs Below
+
+The widest sweep of uninterrupted sky. A lit window below the blue roofs starts the story. Raise a chimney and let its smoke turn into the long stroke that circles the moon. A traveler’s paint box sits on the stone ledge with three colors of fresh paint.
+
+On the phone, the easel divides the rooftops from the sky. Carry the smoke up one side as the sky forms, then lose the thin end behind the picture. Leave the notebook still. Try bringing in the strings as the last curve closes.
+
+### Earlier studies
+
+[A, B and C](index.html#night-early) remain available for comparison with the same game panels.
 ![Three settings for The Starry Night at phone and wide sizes](night.jpg)
 
 The field has a quality worth protecting. A player can look down at their hands, look up at a star and know where they are. In the original wide view two tall cypresses and several star spirals compete with the same shapes on the canvas. Each new view gives one small yellow stroke a job outside the picture.
@@ -18,7 +43,7 @@ The oak field easel stands in darkness with its lamp already lit. Two colors bri
 
 The lamp reads especially well under the phone canvas. The crescent comes close to the settings button. Move it inward for the motion pass and keep the first star in the open band on the left. Leave out the chair and flowers. Let the wind start low in the field under Satie.
 
-### B · The Blue Shutters · First choice
+### B · The Blue Shutters
 
 A little tabletop stand braces the canvas against the night. The vertical shutters give the eye a still edge beside the turning paint. The broken white on the pitcher leads up through violet petals to the yellow inside the flower. That yellow can answer the moon even where the wide view has room for a chair and the phone has none.
 
@@ -38,7 +63,9 @@ The vertical strokes make the strongest change from the original field. The risk
 
 The crest is the one moment of danger. Outside the sheet, gestures and objects belong to an ordinary morning. The scale of a child, a brush or a hat gives the wave its height.
 
-### A · The First Visitor · First choice
+### A · The First Visitor · Selected
+
+[Motion study](visitor/index.html) · [Timing and composition](visitor/README.md)
 
 Two pegs and a weighted strip hold the print steady from the start. The child sees it first. On the first two colors the child comes to the rail and leans forward. The open space between the nose and the sheet matters as much as the expression. On the phone, keep the same tilt in the kneeling pose.
 
@@ -62,6 +89,6 @@ The broad sweep of sail makes this the quietest phone setting. The two empty fla
 
 The numbered panels are [game captures](panels/) in palette order. Van Gogh has 18 Cosy and 30 Detailed colors. Hokusai has 12 and 20. Both cuts show the start, two colors, a quarter and three fifths, rounded to the closest whole color. Finished panels use the existing thumbnails. The controls approximate the space needed by the buttons and pots. The music buttons play the existing tracks and ambience directly. They do not simulate game crossfades or chimes.
 
-Use the selected ideas to write 30 and 20 physical entrances and verify their grouping with [shareOut](../../src/scene/unfolding.ts). Review the first two and last three rewards in both cuts before building a pilot. Keep the player’s canvas, region IDs and validation records intact.
+Van Gogh needs 30 entrances. The Hokusai study groups 20 entrances. Verify both with [shareOut](../../src/scene/unfolding.ts). Review the first two and last three rewards in both cuts before building a pilot. Keep the player’s canvas, region IDs and validation records intact.
 
 [Art prompts and layouts](prompts.md) · [Sources](../../CREDITS.md) · [Art direction](../../ART_DIRECTION_V2.md)
