@@ -101,7 +101,7 @@ The metal frames of Georg Klimt: [Belvedere Research Journal](https://journals.u
 
 ## State and next step
 
-Built from the scenery to the music. `bun run check:painting the-kiss --pictures full` passes. What is left needs a person:
+Built from the scenery to the music. `bun run check:painting the-kiss` passes, with the `full` and `story` pictures. The `comfort` pictures (colorblind, large numbers, reduced motion) passed before the review, and were not taken again since the canvas was cut anew. What else is left needs a person:
 
 1. **Listen.** Nobody has heard these sounds: they were only measured (loudness, highs, seams of the loops, clicks). First the rustle of gold leaf in the ambience, then the glass chime that ends each color.
 2. **Hold it on the Galaxy A34.** Frame rate, and how the glints answer a real hand. They are tuned on pictures taken at fixed angles.
@@ -118,7 +118,7 @@ Answered by the builder, from pictures and measurements. A box stays open where 
 - [x] Side by side, nobody would guess a shared toolkit. The gold, the ribbons and the meadow exist only here.
 - [x] Phone, wide, lying phone and tablet. On a phone the trunks show at full width only in the finished scene.
 - [x] Numbers are easy to read in both cuts: 11.0 px in Cosy and 9.6 px in Detailed for the smallest, at the closest zoom.
-- [x] Colorblind mode, the largest numbers and reduced motion.
+- [ ] Colorblind mode, the largest numbers and reduced motion: seen before the review, not since the canvas was cut anew.
 - [ ] Frame rate on a mid-range phone: not measured. There are few large transparent layers: the two sheets of the meadow and the finished scene are the ones to watch.
 - [ ] Sounds that can be heard a hundred times: nobody has heard them, only measured them.
 - [x] Texts in French and in English, read again. The quote was read in German on the scan.
