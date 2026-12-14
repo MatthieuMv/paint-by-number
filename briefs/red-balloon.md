@@ -120,7 +120,8 @@ In the **United States**, works of Klee published from 1931 on may still be prot
 - **The order of the figures.** The route goes where the line can really go without crossing itself too much, so a few figures swapped places. The numbers of the table above are not the numbers of `elements.ts`.
 - **Three drawings instead of two:** phone, wide, and one for standing tablets and short phones, where the strips above and below the canvas are very low. Only the one that the screen needs is loaded.
 - **The line is geometry, not a picture.** Small pieces drawn one after the other, broken against the weave of the gauze by the shader. A picture would have been blurred on a large screen and could not tremble.
-- **The balloon stays.** It rises out of the walker's hand with his hat, then wanders between the sun and the kite. The plan let it leave the screen, and the finished scene lost its only red.
+- **The balloon leaves the town, not the screen.** It rises out of the walker's hand with his hat, by more than its own width, to the torn upper edge of the sheet, and stays there. The plan let it leave the screen, and the finished scene lost its only red.
+- **The finished town unfolds.** Once the pots are gone, the low strips of a tablet take the empty part of the sheet, at the moment when the balloon leaves. While painting they cannot: an iPad leaves about one unit between the canvas and the pots.
 - **One chime for every finished color**, not the next notes of the piece each time: the game knows a single sound for it.
 - **No organ** behind the last Invention: the wooden bars alone.
 - **Never lifted, measured:** the pen moves by at most 0.05 between two points. The file of the game keeps one point out of two, so its longest step is 0.12. The script refuses a larger jump, and a unit test refuses it in the file.
@@ -137,6 +138,14 @@ The picture frames of the drawing are in `~/paint-by-number-night/shots/red-ball
 
 `bun run check:painting red-balloon --pictures full` passes, with one remark: 10.8 MB, for a budget of about 10. That counts the three drawings, of which a screen loads one.
 
+### After the first review
+
+- **Music:** nearly all its energy was under 400 Hz, which a phone cannot play. The lowest tones went down, and the overtones of the low and middle bars went up, in the music, in the finale and in the chimes. Measured above 500 Hz, see `notes/red-balloon/bands.py` of the night run.
+- **Balloon and tablet:** see "What the build changed".
+- **Lower right corner of the phone:** the fish swims alone between the garden and the cart, the cart has fewer planks, the bridge and the garden are narrower, and the line to the ship no longer crosses them.
+- **Wide:** the line of stars goes around the kite, and the handle of the crank is drawn with fewer strokes.
+- **Pen:** one recording stays in memory, instead of one more at each visit.
+
 ## Review checklist
 
 Answered by the builder, from pictures and measurements. A box stays open where only a person or a phone can answer.
@@ -144,7 +153,7 @@ Answered by the builder, from pictures and measurements. A box stays open where 
 - [x] Recognizable without its title: the furry line, the chalked gauze and the thin washes are Klee's.
 - [x] The signature idea is clear after two colors: the dot has drawn a house, gone up a stair, and waits at the foot of a church. Pictures taken during the drawing show the line growing and the color that follows it.
 - [x] Side by side, nobody would guess a shared toolkit: no other painting is a flat sheet, or is drawn by one line.
-- [x] Phone, wide, lying phone and tablet. The weakest is the standing tablet: the strips above and below the canvas are low there, so the figures are small and flattened.
+- [x] Phone, wide, lying phone and tablet. The weakest is the standing tablet while painting: the figures are small and low there, until the finished town unfolds.
 - [x] Numbers are easy to read in both cuts: 15.3 px in Cosy and 9.6 px in Detailed for the smallest, at the closest zoom.
 - [x] Colorblind mode, the largest numbers and reduced motion, in pictures of a phone in Detailed. Reduced motion stops the tilt of the phone; the line is still drawn and the balloon still wanders.
 - [ ] Frame rate on a mid-range phone: not measured. The sheet is one opaque plane; the many small pieces of the line are what to watch.
