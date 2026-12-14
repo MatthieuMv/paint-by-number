@@ -5,6 +5,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 ## Decisions
 
 - [The Room of Light](briefs/vermeer-v2/light/README.md) is playable in development for Vermeer. The user chose the upper-left light and a spare room that assembles object by object. The 24 entrances share the existing 18 and 24 color cuts. The pearls catch soft light as they appear. The panel shadow sits behind the strand so it cannot darken the ends on wide screens. The lute, ambience, regions and save format stay the same. The dedicated `room-study` build uses separate preview saves and enables the whole-color shortcut. Normal release builds keep the camera obscura while the concept texture, performance on the A34 and the new closing lines await review.
+- Upright screens crop the window, handle and cloth more closely. The jug keeps its scale under the palette and the pearls stay above the remaining pots. The painting surface and wide layout keep their original framing.
 
 - The gallery uses 480 px previews and fetches them as frames come into view. The 920 px covers still open each painting. Three.js, gameplay, region decoding and painting assets start together on selection. A muted player can browse without loading the music or ambience.
 - Both cuts use lossless RGB PNGs with the Up filter. All 20 maps decode to the previous bytes, keeping region IDs, borders and existing saves intact. Larger savings from WebP would need another decoder to guarantee exact channel values. Artwork, scene textures and sound recordings keep their original quality.

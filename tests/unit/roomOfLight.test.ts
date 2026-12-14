@@ -8,7 +8,8 @@ import { CameraRig } from "../../src/scene/cameraRig";
 import { shareOut, Unfolding } from "../../src/scene/unfolding";
 
 const PANEL_HEIGHT = 10 * 4460 / 3760;
-const SCREENS = [[390, 844], [360, 640], [820, 1180], [844, 390], [1280, 720]] as const; // prettier-ignore
+const UPRIGHT = [[320, 568], [360, 640], [390, 844], [412, 915], [344, 920], [768, 1024], [820, 1180]] as const; // prettier-ignore
+const SCREENS = [...UPRIGHT, [844, 390], [1280, 720]] as const;
 
 function homeOf(width: number, height: number) {
   const rig = new CameraRig(PANEL_HEIGHT);
@@ -29,6 +30,26 @@ test.each(SCREENS)("the jug and strand rest on the oak at %i by %i", (width, hei
     expect(foot + jugHeight).toBeLessThan(-PANEL_HEIGHT / 2);
     expect(sill).toBeGreaterThan(PANEL_HEIGHT / 2);
   }
+});
+
+test.each(UPRIGHT)("the close crop at %i by %i keeps the reflection and strand in view", (width, height) => {
+  const home = homeOf(width, height);
+  const { left, jugLeft, jugWidth, jugHeight, linenHeight, strandX, strandWidth, curtainWidth, castBottom, castHeight } =
+    lightLayout(home, PANEL_HEIGHT);
+  expect(jugLeft).toBeLessThan(left);
+  expect(jugLeft + jugWidth * 0.36).toBeGreaterThan(left);
+  expect(linenHeight).toBeLessThan(jugHeight * 0.6);
+  expect(strandX + strandWidth / 2).toBeLessThan(-left - curtainWidth);
+  expect(castBottom).toBeLessThan(PANEL_HEIGHT / 2);
+  expect(castBottom + castHeight).toBeGreaterThan(home.centerY + home.height / 2);
+});
+
+test("the wide composition keeps its original window, jug and pearls", () => {
+  const layout = lightLayout(homeOf(1280, 720), PANEL_HEIGHT);
+  expect(layout.windowWidth).toBeCloseTo(5.35);
+  expect(layout.jugHeight).toBeCloseTo(5.65);
+  expect(layout.strandWidth).toBeCloseTo(5.35);
+  expect(layout.strandY).toBeCloseTo(-6.63);
 });
 
 test("restoring either cut rebuilds the same room and removes the strand on a fresh canvas", async () => {

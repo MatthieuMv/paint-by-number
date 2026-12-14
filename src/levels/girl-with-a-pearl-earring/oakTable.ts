@@ -1,4 +1,6 @@
 import type { HomeView } from "../../scene/cameraRig";
+import { mix } from "../../scene/placement";
+import { sideShare } from "./roomPlaces";
 import type { LightLayout } from "./lightLayout";
 import type { Gestures, Paint } from "./lightPieces";
 
@@ -9,6 +11,10 @@ export function oakTable(paint: Paint, cues: Gestures) {
       // Mirror a clear area of wood to keep the surface bare until the necklace arrives.
       color = pigment(vec2(abs(fract(at.x * 3.4) * 2. - 1.), at.y));
       color *= 1.55 - .9 * at.x + .14 * at.y;
+      // When the front edge falls under the pots, pick out the far edge as well.
+      float cut = uCloseView * smoothstep(at.x - .10, at.x + .10, bevel);
+      color *= 1. - .44 * cut * smoothstep(.82, 1., at.y);
+      color += vec3(.24,.16,.08) * cut * (1.-smoothstep(.0,.018,abs(at.y-.95)));
       alpha = reveal(at.x);
     `,
   });
@@ -59,17 +65,18 @@ export function oakTable(paint: Paint, cues: Gestures) {
       color *= (.77 + .23 * fold) * smoothstep(-.16,.22,vLocal.x);
     `,
   });
-  return (home: HomeView, { left, back, front, foot, jugLeft, jugWidth, linenWidth }: LightLayout) => {
+  return (home: HomeView, { left, back, front, foot, jugLeft, jugWidth, linenWidth, linenHeight }: LightLayout) => {
     const thickness = back - front;
-    oak.place(home, -home.width, front, 2 * home.width, thickness);
+    // Keep the oak grain running along the board when the phone crops its sides.
+    const halfWidth = Math.max(home.width, thickness * 6);
+    oak.place(home, -halfWidth, front, 2 * halfWidth, thickness);
     bevel.place(home, -home.width, front - home.height * .32, 2 * home.width, home.height * .32);
     sun.place(home, jugLeft, front, 2.4 * jugWidth, thickness);
     shadow.place(home, jugLeft + jugWidth * .12, foot - jugWidth * .073, jugWidth * 1.6, jugWidth * .17);
-    const linenHeight = Math.min(linenWidth * .41, thickness * 1.27);
     linen.place(home, left - linenWidth * .52, front - linenHeight * .12, linenWidth * 1.52, linenHeight);
     cues.linen.aim(home, left + linenWidth * .59, front + linenHeight * .52, 1.1);
     cues.oak.aim(home, 0, back - .22, 2.8);
-    cues.bevel.aim(home, left * .72, front, 2.75);
+    cues.bevel.aim(home, left * .72, mix(back, front, sideShare(home)), 2.75);
     cues.fold.aim(home, left + linenWidth * .45, front + linenHeight * .26, 1.1);
   };
 }

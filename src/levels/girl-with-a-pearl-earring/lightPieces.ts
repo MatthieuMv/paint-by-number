@@ -4,6 +4,7 @@ import { Entrance } from "../../scene/entrance";
 import { heightAtDepth, scaleAtDepth } from "../../scene/placement";
 import type { SceneElement } from "../../scene/sceneModule";
 import type { LightElementName } from "./elements";
+import { sideShare } from "./roomPlaces";
 
 export class Gesture implements SceneElement {
   readonly entrance: Entrance;
@@ -63,6 +64,7 @@ export class PaintedPiece {
   readonly mesh: Mesh<BufferGeometry, ShaderMaterial>;
   private readonly depth: number;
   private readonly arrival?: Gesture;
+  private readonly closeView = { value: 0 };
 
   constructor(picture: Texture, gestures: Gestures, piece: Piece) {
     this.depth = piece.depth;
@@ -73,6 +75,7 @@ export class PaintedPiece {
     const material = new ShaderMaterial({
       uniforms: {
         ...gestures, uPicture: { value: picture }, uArrival: piece.arrival ?? { value: 1 },
+        uCloseView: this.closeView,
         uPatch: { value: [left / width, 1 - bottom / height, (right - left) / width, (bottom - top) / height] },
       },
       vertexShader: `
@@ -91,6 +94,7 @@ export class PaintedPiece {
       fragmentShader: `
         ${declarations}
         uniform sampler2D uPicture;
+        uniform float uCloseView;
         uniform vec4 uPatch;
         uniform float uArrival;
         varying vec2 vLocal;
@@ -122,6 +126,7 @@ export class PaintedPiece {
 
   place(home: HomeView, left: number, bottom: number, width: number, height: number): void {
     const scale = scaleAtDepth(home, this.depth);
+    this.closeView.value = 1 - sideShare(home);
     this.mesh.position.set(left * scale, heightAtDepth(home, this.depth, bottom), -this.depth);
     this.mesh.scale.set(width * scale, height * scale, 1);
     this.arrival?.aim(home, left + width / 2, bottom + height / 2, this.depth);

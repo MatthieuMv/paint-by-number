@@ -40,7 +40,7 @@ export function jugAndCurtain(paint: Paint, cues: Gestures) {
       color = mix(color, pigment(vec2(clamp(at.x,.19,.88),.30 - at.y * .5)), base);
       color *= .52 + .48 * smoothstep(.0,.24, at.y);
       float glint = smoothstep(.61,.87,color.g) * (1.-smoothstep(.45,.57,at.x));
-      color *= 1. - glint * (1.-reflection) * .73;
+      color *= 1. - glint * (1.-reflection) * mix(.73, .32, uCloseView);
       color += vec3(.24,.23,.17) * glint * sin(reflection * 3.14159);
       alpha = reveal(at.y + .05 * sin(at.x * 13.));
     `,

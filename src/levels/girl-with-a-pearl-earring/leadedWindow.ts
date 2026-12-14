@@ -17,6 +17,8 @@ export function leadedWindow(paint: Paint, cues: Gestures) {
     source: [265, 3, 690, 525], depth: 7.9, arrival: cues.panes,
     paint: `
       float edge = 1. - smoothstep(.54, 1., at.x);
+      // The upright crop exposes the plaster below the hinge. Lose the seam there.
+      edge *= mix(1., smoothstep(0., .18, at.x), uCloseView);
       float softness = smoothstep(0., .35, at.y) * (1.-smoothstep(.70,1.,at.y));
       alpha = reveal(at.x * .64 + (1.-at.y) * .36) * edge * softness;
       color = mix(vec3(dot(color,vec3(.333))), color, .3 + .7 * amber);
@@ -57,20 +59,18 @@ export function leadedWindow(paint: Paint, cues: Gestures) {
     paint: `color *= 1.32 + .56 * (1. - opening);`,
   });
 
-  return (home: HomeView, { left, top, windowWidth, hinge, sill: bottom }: LightLayout) => {
+  return (home: HomeView, { left, top, windowWidth, hinge, sill: bottom, castBottom, castHeight, frameHeight }: LightLayout) => {
     const height = top - bottom;
     const frame = windowWidth * 0.129;
-    const overscan = home.height * 0.32;
-    const windowHeight = height + overscan;
     const glassLeft = left - home.width * .19;
     const ledge = height * 0.082;
     // Carry the wall beyond the framed view for the oblique title and admire poses.
     plaster.place(home, -home.width, home.centerY - home.height, home.width * 2, home.height * 2);
-    cast.place(home, hinge, bottom + ledge, windowWidth * 2.43, height * 1.38);
-    jamb.place(home, hinge - frame, bottom + ledge, frame, windowHeight);
+    cast.place(home, hinge, castBottom, windowWidth * 2.43, castHeight);
+    jamb.place(home, hinge - frame, bottom + ledge, frame, frameHeight);
     sill.place(home, glassLeft, bottom - ledge * 0.44, hinge - glassLeft + windowWidth * .42, ledge * 1.5);
-    glass.place(home, glassLeft, bottom + ledge, hinge - glassLeft - frame * .94, windowHeight);
-    shutter.place(home, hinge, bottom + ledge, windowWidth * 0.56, windowHeight);
+    glass.place(home, glassLeft, bottom + ledge, hinge - glassLeft - frame * .94, frameHeight);
+    shutter.place(home, hinge, bottom + ledge, windowWidth * 0.56, frameHeight);
     cues.sill.aim(home, hinge, bottom, 6.7);
     cues.jamb.aim(home, hinge, bottom + height * 0.48, 6.8);
     cues.glass.aim(home, left + frame, bottom + height * 0.38, 7);
