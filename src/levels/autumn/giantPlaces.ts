@@ -29,7 +29,8 @@ const HALF_CANVAS = 5;
 const SMALLEST_SIDE = 5;
 /** The wide screen that places are written for: 1280 by 720. */
 const WIDE_SIDE = 11.45;
-const PHONE = { width: 12.1, rise: 2.35 };
+/** `above`: free height over the canvas that his size is made for. A standing tablet has less: he is smaller there. */
+const PHONE = { width: 12.1, rise: 2.35, above: 4.8, smallest: 0.74 };
 const WIDE = { width: 16.4, x: -10.7, y: 1.35, tilt: -0.09, nod: -0.075, rise: 0.12 };
 const SMALLEST_SIZE = 0.62;
 
@@ -40,7 +41,10 @@ export function sideScale(home: HomeView): number {
 
 export function giantFrame(home: HomeView, paintingHeight: number): GiantFrame {
   const side = home.width / 2 - HALF_CANVAS;
-  if (side < SMALLEST_SIDE) return { isBeside: false, width: PHONE.width, x: 0, y: paintingHeight / 2, anchor: CANVAS_LINE, rise: PHONE.rise, tilt: 0, nod: 0 };
+  if (side < SMALLEST_SIDE) {
+    const size = Math.min(Math.max((home.centerY + (home.height - paintingHeight) / 2) / PHONE.above, PHONE.smallest), 1);
+    return { isBeside: false, width: PHONE.width * size, x: 0, y: paintingHeight / 2, anchor: CANVAS_LINE, rise: PHONE.rise * size, tilt: 0, nod: 0 };
+  }
   const scale = sideScale(home);
   const x = -HALF_CANVAS - (Math.abs(WIDE.x) - HALF_CANVAS) * scale;
   return { isBeside: true, width: WIDE.width * scale, x, y: WIDE.y, anchor: NOSE, rise: WIDE.rise, tilt: WIDE.tilt, nod: WIDE.nod };
