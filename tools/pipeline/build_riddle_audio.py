@@ -104,8 +104,11 @@ class Piece:
     notes: list[Note] = field(default_factory=list)
     random: np.random.Generator = field(default_factory=lambda: np.random.default_rng(SEED))
 
-    def verse(self, long: list[tuple[list[int], float, float]], running: list[tuple[list[tuple[int, float, float, int]], float, float]] = [], breath: float = 0.75, slowing: float = 0.0, dynamics: tuple[float, float] = (0.9, 1.0)) -> None:
-        """Long voices hold one note per step: (pitches, weight, place). Running voices come from `running_voice`."""
+    def verse(self, long: list[tuple[list[int], float, float]], running: list[tuple[list[tuple[int, float, float, int]], float, float]] = [], breath: float = 0.75, slowing: float = 0.0, dynamics: tuple[float, ...] = (0.9, 1.0), rests: dict[int, range] = {}) -> None:
+        """
+        Long voices hold one note per step: (pitches, weight, place). Running voices come from `running_voice`.
+        `dynamics`: at the ends and in the middle, or along the whole verse. `rests`: the steps in which a long voice is silent.
+        """
         count = len(long[0][0])
         halves = STEPS_IN_HALVES if count == sum(STEPS_IN_HALVES) else (count,)
         starts, lengths, moment = [], [], self.moment
@@ -122,11 +125,16 @@ class Piece:
 
         def weight_at(step: float) -> float:
             share = step / count
+            if len(dynamics) > 2:
+                return float(np.interp(share, np.linspace(0, 1, len(dynamics)), dynamics))
             return dynamics[0] + (dynamics[1] - dynamics[0]) * np.sin(np.pi * min(share * 1.1, 1))
 
-        for voice, weight, place in long:
+        for number, (voice, weight, place) in enumerate(long):
             index = 0
             while index < count:
+                if index in rests.get(number, ()):
+                    index += 1
+                    continue
                 # A repeated note is one long note.
                 last = index
                 while last + 1 < count and voice[last + 1] == voice[index] and last not in ends_half:
@@ -183,9 +191,20 @@ def save(sound: np.ndarray, name: str, filters: str, bitrate: str) -> None:
     encode(source, OUTPUT / f"{name}.mp3", filters, bitrate)
 
 
+def loudness(sound: np.ndarray) -> float:
+    """About what a loudness meter says: the power of the middle band, without the quiet moments."""
+    heard = filtered(sound, 120, "highpass", 1)
+    block = int(0.4 * RATE)
+    powers = np.array([np.sum(np.mean(heard[index : index + block] ** 2, axis=0)) for index in range(0, len(heard) - block, block // 2)])
+    return 10 * np.log10(np.mean(powers[powers > powers.max() * 0.01]) + 1e-12)
+
+
 def finish_music(piece: Piece, name: str, tail: float = 3.0) -> None:
     sound = chapel(piece.render(tail))[: int((piece.moment + tail) * RATE)]
-    save(fade_edges(sound, 0.01, tail * 0.8), name, f"loudnorm=I={MUSIC_LOUDNESS}:TP=-3:LRA=11", "64k")
+    sound = fade_edges(sound, 0.01, tail * 0.8)
+    # One gain for the whole piece: a meter that follows the music would take its breath away.
+    gain = MUSIC_LOUDNESS - loudness(sound / np.abs(sound).max() * 0.8)
+    save(sound, name, f"volume={gain:.2f}dB,alimiter=limit=0.7:level=disabled:attack=8:release=200", "64k")
 
 
 LEFT, MIDDLE, RIGHT = 0.28, 0.5, 0.72
@@ -250,13 +269,13 @@ def build_finale() -> None:
     piece = Piece(2.15)
     riddle, mirror, bass = pitches(RIDDLE), pitches(MIRROR), pitches(BASS)
     inner = running_voice([riddle, mirror, bass], 50, 67, shape(55, 60, 57, 62, 57), "whthqtw" + "hthqw")
-    piece.verse([(riddle, 0.84, RIGHT), (mirror, 0.76, LEFT), (bass, 0.8, MIDDLE)], [(inner, 0.76, 0.42)], dynamics=(0.85, 1.0))
+    piece.verse([(riddle, 0.84, RIGHT), (mirror, 0.76, LEFT), (bass, 0.8, MIDDLE)], [(inner[7:], 0.76, 0.42)], dynamics=(0.5, 0.62, 0.8, 0.95, 0.8), rests={1: range(0, 4), 2: range(0, 2)})
     low = [pitch - OCTAVE if pitch > 48 else pitch for pitch in bass]
     above = running_voice([riddle, bass], 67, 86, shape(74, 81, 77, 84, 79), "htqhqqh" + "qhqqw")
-    piece.verse([(riddle, 0.84, LEFT), (bass, 0.76, MIDDLE), (low, 0.6, MIDDLE)], [(above, 0.8, RIGHT)], dynamics=(0.95, 1.05))
+    piece.verse([(riddle, 0.84, LEFT), (bass, 0.76, MIDDLE), (low, 0.6, MIDDLE)], [(above, 0.8, RIGHT)], dynamics=(0.6, 0.8, 1.05, 0.72, 0.5), rests={1: range(0, 3), 2: range(7, 12)})
     high = pitches(RIDDLE, OCTAVE)
     between = running_voice([mirror, bass], 55, 69, shape(60, 64, 59, 65, 60), "tqhqtqw" + "qtqtw")
-    piece.verse([(high, 0.74, RIGHT), (mirror, 0.8, LEFT), (bass, 0.8, MIDDLE), (low, 0.6, MIDDLE)], [(between, 0.76, 0.4)], slowing=0.25, dynamics=(1.0, 1.1))
+    piece.verse([(high, 0.74, RIGHT), (mirror, 0.8, LEFT), (bass, 0.8, MIDDLE), (low, 0.6, MIDDLE)], [([note for note in between if note[0] >= 4], 0.76, 0.4)], slowing=0.25, dynamics=(0.42, 0.6, 0.9, 1.0, 1.2), rests={2: range(0, 4), 3: range(0, 7)})
     piece.hold([(43, 0.7, MIDDLE), (55, 0.7, LEFT), (59, 0.65, 0.4), (62, 0.65, RIGHT), (71, 0.55, RIGHT)], 4.0)
     piece.hold([(38, 0.72, MIDDLE), (50, 0.72, MIDDLE), (57, 0.68, LEFT), (62, 0.66, 0.4), (66, 0.64, RIGHT), (69, 0.6, 0.6), (74, 0.52, RIGHT)], 8.5, 0.28)
     finish_music(piece, "music/riddle-finale", 4.0)
@@ -343,7 +362,7 @@ def build_chimes() -> None:
     sound = play(notes, length)[: int(length * RATE)]
     moment, gap = 0.02, 0.21
     for _ in range(12):
-        lay(sound, notch(random, 0.55), moment)
+        lay(sound, notch(random, 1.9), moment)
         moment += gap
         gap *= 0.9
     save(fade_edges(chapel(sound, 2.8, 0.6), 0.001, 1.6), "effects/riddle-painting-finished", "anull", "128k")

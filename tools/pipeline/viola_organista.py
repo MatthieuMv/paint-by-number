@@ -27,7 +27,9 @@ DETUNING = 3.5
 WHEEL_PLACE = 0.115
 WHEEL_TURNS = 1.35
 RELEASE = 0.5
-WHEEL_BREATH = 0.011
+WHEEL_BREATH = 0.028
+# How much the hand on the crank swells and tires, for every string at once.
+CRANK_SWAY = 0.10
 # In cents.
 SCOOP = 22
 PRESSURE_BEND = 11
@@ -155,6 +157,7 @@ def play(notes: list[Note], length: float) -> np.ndarray:
     body = [wooden_body(np.random.default_rng(SEED + 7 + side)) for side in range(2)]
     # Notes of similar length are computed together.
     waiting = sorted(notes, key=lambda note: note.length)
+    crank = slow_drift(len(sound), 1, 0.7, random)[0] * CRANK_SWAY
     size = 40
     for group in [waiting[index : index + size] for index in range(0, len(waiting), size)]:
         samples = int((max(note.length for note in group) + RELEASE + 0.25) * RATE)
@@ -167,16 +170,17 @@ def play(notes: list[Note], length: float) -> np.ndarray:
         # The wheel is never quite round: its rosin comes back at every turn, and the hand on the crank is not a motor.
         time = np.arange(samples)[:, None] / RATE
         phase = random.uniform(0, 6.28, count)
-        turn = 0.07 * np.sin(2 * np.pi * WHEEL_TURNS * time + phase) + 0.04 * np.sin(4 * np.pi * WHEEL_TURNS * time + phase * 1.7)
-        wander = slow_drift(samples, count, 2.2, random).T * 0.07 + slow_drift(samples, count, 9.0, random).T * 0.03
-        pulled = np.clip(weight * (1 + turn + wander), 0, None)
+        turn = 0.14 * np.sin(2 * np.pi * WHEEL_TURNS * time + phase) + 0.08 * np.sin(4 * np.pi * WHEEL_TURNS * time + phase * 1.7)
+        wander = slow_drift(samples, count, 2.2, random).T * 0.15 + slow_drift(samples, count, 9.0, random).T * 0.05
+        moments = np.array([int(note.start * RATE) for note in group])[owners][None, :] + np.arange(samples)[:, None]
+        pulled = np.clip(weight * (1 + turn + wander + crank[np.minimum(moments, len(crank) - 1)]), 0, None)
         speed = (0.035 + 0.06 * pulled) * np.clip(weight * 12, 0, 1)
         pressure = 3.3 - 1.0 * np.clip(pulled, 0, 1.3)
         # Grains of rosin, rougher when the string starts to move.
         grain = filtered(random.normal(size=(samples, count)), (300, 5200), "bandpass", 1)
-        grit = grain * (0.10 + 0.26 * np.exp(-time / 0.1))
+        grit = grain * (0.15 + 0.34 * np.exp(-time / 0.1))
         # What the wheel itself says: a thin breath, never alone.
-        breath = filtered(random.normal(size=(samples, count)), (900, 4800), "bandpass", 1) * pulled * (WHEEL_BREATH * (1 + 2.5 * np.exp(-time / 0.07)))
+        breath = filtered(random.normal(size=(samples, count)), (900, 4800), "bandpass", 1) * pulled * (WHEEL_BREATH * (1 + 3.0 * np.exp(-time / 0.09)))
         # The pitch follows the finger: it slides in from below, rises a little with the swell, and wanders. Never a vibrato.
         scoop = -SCOOP * np.exp(-time / 0.06) * random.uniform(0.4, 1.4, count)
         bend = scoop + PRESSURE_BEND * (pulled - 0.8) + slow_drift(samples, count, 1.6, random).T * 2.6
