@@ -4,7 +4,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 ## Decisions
 
-- For the [second art pass](ART_DIRECTION_V2.md), the user chose [The Room of Light](briefs/vermeer-v2/light/README.md) for Vermeer. The upper-left window follows the light on the face and keeps the room spare. The four stages and two-color proof are ready for review in both cuts. The game still uses the camera obscura. Saves, sound and validation statuses are unchanged.
+- [The Room of Light](briefs/vermeer-v2/light/README.md) is playable in development for Vermeer. The user chose the upper-left light and a spare room that assembles object by object. The 24 entrances share the existing 18 and 24 color cuts. The lute, ambience, regions and save format stay the same. The dedicated `room-study` build uses separate preview saves and enables the whole-color shortcut. Normal release builds keep the camera obscura while the concept texture, performance on the A34 and the new closing lines await review.
 
 - The gallery uses 480 px previews and fetches them as frames come into view. The 920 px covers still open each painting. Three.js, gameplay, region decoding and painting assets start together on selection. A muted player can browse without loading the music or ambience.
 - Both cuts use lossless RGB PNGs with the Up filter. All 20 maps decode to the previous bytes, keeping region IDs, borders and existing saves intact. Larger savings from WebP would need another decoder to guarantee exact channel values. Artwork, scene textures and sound recordings keep their original quality.

@@ -46,7 +46,9 @@ Around The Great Wave, the sky, the water, the floor, the rail, the roof, the cl
 
 Around *Red Balloon*, everything is original: the sheet of gauze, the line, its figures and their colors are made by code in `src/levels/red-balloon/` and `tools/pipeline/scenes/red_balloon.py`. Nothing is cut out of a picture by Klee. *The Tightrope Walker* (1923) and *Twittering Machine* (1922) were looked at for the line, the smudges and the sprayed ink, and the bird on its crank is a nod to the second one, not a copy.
 
-Around *Girl with a Pearl Earring*, the dark room, its light, the shutters, the pearls, the letter, the glass ball, the beam of light, the dust, the mill, the sails of the boat, the lid and the handle of the pitcher, and the swifts are original, made by code in `src/levels/girl-with-a-pearl-earring/` and `tools/pipeline/scenes/girl_with_a_pearl_earring.py`. Everything else is cut out of five other paintings by Johannes Vermeer by the same script:
+**The Room of Light** is the development study for *Girl with a Pearl Earring*. The [wide concept painting](briefs/vermeer-v2/light-wide.webp) was created for the project with OpenAI image generation. It supplies the surface colors for the window, plaster, oak, linen, jug and drape. Geometry, animation, the pearl strand and the English and French closing lines are original work for Allegory. This texture is for the pilot only. Normal release builds exclude it and retain the following sources and Proust quotation.
+
+In the release version of *Girl with a Pearl Earring*, the dark room, its light, the shutters, the pearls, the letter, the glass ball, the beam of light, the dust, the mill, the sails of the boat, the lid and the handle of the pitcher, and the swifts are original, made by code in `src/levels/girl-with-a-pearl-earring/` and `tools/pipeline/scenes/girl_with_a_pearl_earring.py`. Everything else is cut out of five other paintings by Johannes Vermeer by the same script:
 
 | Piece | Painting | Source | License |
 | --- | --- | --- | --- |
