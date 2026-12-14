@@ -8,13 +8,13 @@ import type { WalkData } from "./walkData";
 
 /** Seconds after the walker has lifted his hat. */
 const STORY = { fillStart: 0.25, fillEnd: 2.1, liftOff: 3.1, free: 16 };
-/** Once free it wanders over the town, and never over the canvas. Middle and reach of its way, from where it was drawn. */
+/** Once free it wanders in the free space between the sun and the kite, never over the canvas. Middle and reach of its way, from where it was drawn. */
 const WANDER = {
-  phone: { x: 0.5, y: 0.15, reachX: 2.7, reachY: 0.42 },
-  short: { x: 0.4, y: -0.1, reachX: 3, reachY: 0.12 },
-  wide: { x: 0.2, y: 0.1, reachX: 2.3, reachY: 0.5 },
+  phone: { x: -1, y: 0, reachX: 0.8, reachY: 0.35 },
+  short: { x: 0, y: 0, reachX: 0.3, reachY: 0.08 },
+  wide: { x: 0.35, y: 0, reachX: 0.5, reachY: 0.45 },
 } as const;
-const WANDER_SPEED = 0.085;
+const WANDER_SPEED = 0.16;
 
 const VERTEX_SHADER = /* glsl */ `
   uniform vec4 uDisc; // middle, radius

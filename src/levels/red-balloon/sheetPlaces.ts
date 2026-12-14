@@ -32,7 +32,7 @@ const CROSS_POWER = 0.6;
 const SMALLEST_SHARE = 0.35;
 /** The palette is this many times higher than what it moves the middle of the view by. */
 const PALETTE_SHARE = 4.86;
-const MARGIN = 0.3;
+const MARGIN = 0.12;
 /** Room on each side of the canvas, in painting units, from which the drawing stands beside it. */
 const SMALLEST_SIDE = 3.5;
 /** Under this share of its height, the drawing of a tall phone would look flat. */
@@ -58,7 +58,8 @@ export function fitOf(home: HomeView): Fit {
   const isTall = Math.min(...sharesOf(LAYOUTS.phone, home)) > SMALLEST_TALL_SHARE;
   const layout = hasSideRoom ? LAYOUTS.wide : isTall ? LAYOUTS.phone : LAYOUTS.short;
   const sides = sharesOf(layout, home);
-  return { layout, sides, across: Math.min(...sides) ** CROSS_POWER };
+  // Above and below the canvas, figures stand too close to it to be moved sideways: the line would bend.
+  return { layout, sides, across: layout.isStanding ? 1 : Math.min(...sides) ** CROSS_POWER };
 }
 
 /** From the drawing to the sheet, and back. Both follow `Fit`. */

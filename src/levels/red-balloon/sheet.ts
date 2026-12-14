@@ -15,16 +15,16 @@ const RESTING_LIGHT = 0.93;
 
 /** Large stains of very wet color that some figures leave in the gauze around them, as in Twittering Machine. They stain the light. */
 const STAINS: Partial<Record<ElementName, { color: [number, number, number]; radius: number }>> = {
-  house: { color: [0.98, 0.74, 0.66], radius: 2.6 },
+  house: { color: [0.93, 0.8, 0.79], radius: 2.6 },
   church: { color: [0.62, 0.86, 0.93], radius: 2.4 },
   bridge: { color: [1, 0.86, 0.6], radius: 2 },
   fir: { color: [0.76, 0.9, 0.62], radius: 2.2 },
-  sun: { color: [1, 0.84, 0.52], radius: 2.5 },
+  sun: { color: [1, 0.88, 0.58], radius: 2.5 },
   telegraph: { color: [0.63, 0.88, 0.9], radius: 2.7 },
-  kite: { color: [0.94, 0.74, 0.78], radius: 2.3 },
+  kite: { color: [0.9, 0.78, 0.86], radius: 2.3 },
   ladder: { color: [0.8, 0.74, 0.9], radius: 2 },
   ship: { color: [0.6, 0.86, 0.95], radius: 2.2 },
-  horse: { color: [0.98, 0.8, 0.62], radius: 1.8 },
+  horse: { color: [0.97, 0.86, 0.7], radius: 1.8 },
   bird: { color: [0.66, 0.9, 0.86], radius: 2 },
   town: { color: [0.84, 0.74, 0.9], radius: 2.4 },
   smoke: { color: [0.78, 0.84, 0.88], radius: 1.8 },

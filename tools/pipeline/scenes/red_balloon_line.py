@@ -128,7 +128,7 @@ def figure(draws: Callable) -> Callable:
 
 # ---------------------------------------------------------------- the figures
 
-ROSE, SLATE, OCHER, MOSS, YELLOW, BLUE, GRAY, UMBER, WHITE = "#c27a68", "#4f6a80", "#b98a3c", "#6d7f45", "#d9ad3e", "#456f94", "#7d8a84", "#7a5238", "#f3ead2"
+ROSE, SLATE, OCHER, MOSS, YELLOW, BLUE, GRAY, UMBER, WHITE = "#bb918e", "#4f6a80", "#bd9a52", "#6d7f45", "#d8bc50", "#456f94", "#7d8a84", "#88705a", "#f3ead2"
 
 
 @figure
@@ -201,9 +201,10 @@ def fir(pen: Pen, x: float, y: float, width: float, height: float) -> None:
 
 
 @figure
-def sun(pen: Pen, x: float, y: float, radius: float) -> None:
-    pen.ring((x, y), (radius, radius * 0.96), 0.55, 1.04, 0.05)
-    pen.ring((x + radius * 0.02, y - radius * 0.02), (radius * 0.94, radius * 0.97), 0.59, 1.0, 0.07)
+def sun(pen: Pen, x: float, y: float, radius: float, start: float = 0.55) -> None:
+    """`start`: the side from which the pen comes, in turns. It leaves from the same side."""
+    pen.ring((x, y), (radius, radius * 0.96), start, 1.04, 0.05)
+    pen.ring((x + radius * 0.02, y - radius * 0.02), (radius * 0.94, radius * 0.97), start + 0.04, 1.0, 0.07)
     pen.wash(round_outline((x, y), (radius * 0.98, radius * 0.95)), YELLOW, 0.95)
 
 

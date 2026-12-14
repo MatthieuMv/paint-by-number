@@ -18,13 +18,15 @@ from scipy.ndimage import gaussian_filter1d
 from scipy.signal import fftconvolve
 
 from build_audio import MUSIC_LOUDNESS, OUTPUT, RATE, SOURCE, USER_AGENT, encode, fade_edges, filtered, seconds, smooth_noise, write_wave
+from check_audio import loudness
 
 SEED = 1922
 PAGES = "https://www.mutopiaproject.org/ftp/BachJS/BWV{work}/bach-invention-{number:02d}/bach-invention-{number:02d}.mid"
 WORKS = {2: 773, 5: 776, 8: 779, 11: 782, 14: 785}
 # Two lines of equal rights are busier than one tune with its chords, so this music is a little quieter than the others.
 LOUDNESS = MUSIC_LOUDNESS - 2
-BITRATE = "64k"
+CHIME_LOUDNESS = -15
+BITRATE = "56k"
 TUNING = 440.0
 
 
@@ -132,13 +134,13 @@ def strike(pitch: int, force: float, softness: float, random: np.random.Generato
     tube = 1 - np.exp(-time / (0.9 / tone + 0.002))
     sound = np.sin(2 * np.pi * tone * time) * (0.72 * fast + 0.28 * slow * tube)
     sound += 0.16 * tube * slow * np.sin(2 * np.pi * (tone + nature["warble"]) * time + random.uniform(0.2, 1.8))
-    levels = (0.30 * bright * (1 + 0.28 * place) + 0.02, 0.15 * bright**1.3 * (1 - 0.35 * place), 0.035 * abs(place) * bright)
+    levels = (0.38 * bright * (1 + 0.28 * place) + 0.03, 0.26 * bright**1.3 * (1 - 0.35 * place), 0.035 * abs(place) * bright)
     for ratio, ring, level in zip(nature["ratios"], nature["rings"], levels):
-        if tone * ratio < 9000:
+        if tone * ratio < 11000:
             sound += max(level, 0) * np.sin(2 * np.pi * tone * ratio * time + random.uniform(0, 0.6)) * np.exp(-time * 0.693 / ring)
     # Felt and yarn: the touch itself, darker for soft mallets, and the wood under it.
     touch_time = time[: int(0.06 * RATE)]
-    touch = filtered(random.normal(size=len(touch_time)), (160, 520 + 900 * bright), "bandpass", 1) * np.exp(-touch_time / (0.007 + 0.004 * softness))
+    touch = filtered(random.normal(size=len(touch_time)), (160, 700 + 2400 * bright), "bandpass", 1) * np.exp(-touch_time / (0.007 + 0.004 * softness))
     sound[: len(touch)] += touch * (0.16 + 0.22 * force) * random.uniform(0.7, 1.2)
     contact = 0.0012 + 0.0028 * softness * (1.2 - force) + 0.0006 * max(60 - pitch, 0) / 12
     rise = np.sin(np.pi / 2 * np.clip(time / contact, 0, 1)) ** 2
@@ -285,13 +287,14 @@ def room(signal: np.ndarray, amount: float = 0.36, length: float = 1.25) -> np.n
         tail /= np.sqrt(np.sum(tail**2))
         wet = fftconvolve(0.7 * signal[:, side] + 0.3 * signal[:, 1 - side], tail)
         result.append(np.pad(signal[:, side], (0, len(wet) - len(signal))) + filtered(wet, 120, "highpass", 1) * amount)
-    return filtered(np.stack(result, axis=1), 4200, "lowpass", 1)
+    return filtered(np.stack(result, axis=1), 7000, "lowpass", 1)
 
 
-def save(sound: np.ndarray, name: str, filters: str, bitrate: str) -> None:
+def save(sound: np.ndarray, name: str, wanted: float, bitrate: str) -> None:
+    """`wanted`: loudness in LUFS. One gain for the whole file, so that the phrases keep their own loud and soft."""
     source = SOURCE / f"{name.replace('/', '-')}.wav"
     write_wave(source, sound, 0.8)
-    encode(source, OUTPUT / f"{name}.mp3", filters, bitrate)
+    encode(source, OUTPUT / f"{name}.mp3", f"volume={wanted - loudness(str(source)):.2f}dB,alimiter=limit=0.8:level=disabled", bitrate)
 
 
 def play_all(readings: list[Reading], rest: float, seed: int) -> tuple[np.ndarray, list[list[tuple[float, int, float, int]]], float]:
@@ -308,10 +311,9 @@ def play_all(readings: list[Reading], rest: float, seed: int) -> tuple[np.ndarra
     return bars.render(), performances, moment
 
 
-def finish_music(sound: np.ndarray, length: float, name: str, loudness: float = LOUDNESS) -> None:
+def finish_music(sound: np.ndarray, length: float, name: str, wanted: float = LOUDNESS) -> None:
     sound = room(sound)[: int((length + 2) * RATE)]
-    # No leveling over time: the phrases keep their own loud and soft.
-    save(fade_edges(sound, 0.005, 1.5), name, f"loudnorm=I={loudness}:TP=-3:LRA=20:linear=true", BITRATE)
+    save(fade_edges(sound, 0.005, 1.5), name, wanted, BITRATE)
 
 
 def build_title() -> None:
@@ -325,7 +327,7 @@ WALKS = [Reading(14, 43, 4, 2), Reading(11, 52, 4, 2), Reading(5, 60, 4, 4), Rea
 
 
 def build_painting() -> None:
-    sound, _, length = play_all(WALKS, 4.0, 40)
+    sound, _, length = play_all(WALKS, 3.0, 40)
     finish_music(sound, length, "music/bars-inventions")
 
 
@@ -365,7 +367,7 @@ def build_ambience() -> None:
         random = np.random.default_rng(SEED + 30 + side)
         air = filtered(random.normal(size=count), (60, 320), "bandpass", 1) + 0.12 * filtered(random.normal(size=count), (320, 1300), "bandpass", 1)
         channels.append(air * (0.9 + 0.1 * smooth_noise(count, 0.03, 0.1, random)))
-    sound = np.stack(channels, axis=1)
+    sound = filtered(np.stack(channels, axis=1), 1400, "lowpass", 4)
     sound /= np.sqrt(np.mean(sound**2))
     random = np.random.default_rng(SEED + 33)
     for moment in (6.5, 15.8, 22.1, 31.4):
@@ -374,7 +376,7 @@ def build_ambience() -> None:
         settle = grains * np.sin(np.pi * time / time[-1]) ** 3
         start, place = int(moment * RATE), random.uniform(0.3, 0.7)
         sound[start : start + len(settle)] += (settle / np.abs(settle).max())[:, None] * 2.2 * np.array([1 - place, place])
-    save(fade_edges(sound, 0.3, 0.3), "ambience/studio-paper", "loudnorm=I=-44:TP=-9:LRA=12", "64k")
+    save(fade_edges(sound, 0.3, 0.3), "ambience/studio-paper", -44, "64k")
 
 
 def scratch(length: float, random: np.random.Generator) -> np.ndarray:
@@ -385,13 +387,13 @@ def scratch(length: float, random: np.random.Generator) -> np.ndarray:
     jumps = np.clip(gaussian_filter1d(random.normal(size=len(time)), RATE * 0.004) * np.sqrt(RATE * 0.004) * 1.6 + 0.8, 0.12, 2)
     slow = np.clip(gaussian_filter1d(random.normal(size=len(time)), RATE * 0.05) * np.sqrt(RATE * 0.05) * 0.7 + 1, 0.4, 1.7)
     body = filtered(random.normal(size=len(time)), (180, 480), "bandpass", 1) * 0.35
-    return (threads * jumps + body) * slow
+    return filtered((threads * jumps + body) * slow, 2600, "lowpass", 3)
 
 
 def build_pen() -> None:
     random = np.random.default_rng(SEED + 50)
     sound = fade_edges(scratch(1.6, random), 0.12, 0.16)
-    save(np.stack([sound, sound], axis=1), "effects/red-balloon-pen", "loudnorm=I=-30:TP=-9:LRA=7", "64k")
+    save(np.stack([sound, sound], axis=1), "effects/red-balloon-pen", -30, "64k")
 
 
 def build_chimes() -> None:
@@ -403,16 +405,16 @@ def build_chimes() -> None:
 
     random = np.random.default_rng(SEED + 60)
     # The four notes that open the second bar of the walk, then home.
-    save(chime([(0.02, 65, 0.5, 0), (0.17, 69, 0.55, 0), (0.335, 72, 0.6, 0), (0.50, 77, 0.66, 0), (0.515, 53, 0.45, 1)], 2.6), "effects/bars-color-finished", "anull", "96k")
+    save(chime([(0.02, 65, 0.5, 0), (0.17, 69, 0.55, 0), (0.335, 72, 0.6, 0), (0.50, 77, 0.66, 0), (0.515, 53, 0.45, 1)], 2.6), "effects/bars-color-finished", CHIME_LOUDNESS, "96k")
     pen = np.pad(scratch(1.1, random) * np.sin(np.pi * np.clip(seconds(1.1) / 1.1, 0, 1)) ** 0.7, (0, int(2.6 * RATE)))
     low = chime([(1.12, 53, 0.72, 1), (1.14, 41, 0.5, 1)], 3.6)
     start = np.zeros_like(low)
     start[: min(len(pen), len(low))] = pen[: len(low), None] / np.abs(pen).max() * np.abs(low).max() * 0.22
-    save(fade_edges(low + start, 0.01, 0.6), "effects/bars-awakening", "anull", "96k")
+    save(fade_edges(low + start, 0.01, 0.6), "effects/bars-awakening", CHIME_LOUDNESS, "96k")
     steps = [(0.02, 65), (0.23, 69), (0.43, 65), (0.64, 72), (0.85, 65), (1.07, 77)]
     opening = [(moment + float(random.normal(0, 0.006)), pitch, 0.6 + 0.05 * index, 0) for index, (moment, pitch) in enumerate(steps)]
     ending = [(1.62, 41, 0.75, 1), (1.645, 53, 0.8, 1), (1.67, 60, 0.6, 0), (1.70, 65, 0.7, 0), (1.74, 69, 0.66, 0), (1.95, 77, 0.6, 0), (2.2, 81, 0.5, 0)]
-    save(chime([*opening, *ending], 6.0), "effects/bars-painting-finished", "anull", "128k")
+    save(chime([*opening, *ending], 6.0), "effects/bars-painting-finished", CHIME_LOUDNESS + 1, "128k")
 
 
 PARTS = {"title": build_title, "painting": build_painting, "finale": build_finale, "ambience": build_ambience, "chimes": build_chimes, "pen": build_pen}
