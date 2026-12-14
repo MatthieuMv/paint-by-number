@@ -57,7 +57,7 @@ export const TALL_PLAN: GardenPlan = {
     cupid: { x: -2.95, y: 8.2, width: 1.35, height: 1.9 },
     pines: { x: 0.7, y: 7.6, width: 1.3, height: 1.4 },
     fountain: { x: -4.2, y: -8, width: 1.2, height: 1.15 },
-    rock: { x: 2.6, y: 7.3, width: 1.25, height: 0.9 },
+    rock: { x: 2.8, y: 7.5, width: 1.4, height: 1.15 },
     lady: { x: -0.7, y: 7.6, width: 1.2, height: 1.3 },
     players: { x: -1.9, y: -8, width: 1.4, height: 1.05 },
     tallTree: { x: -1.3, y: 9.9, width: 1.5, height: 1.15 },
