@@ -32,6 +32,8 @@ const MEGABYTE = 1024 * 1024;
 const REGION_COUNTS = { cosy: [100, 600], detailed: [400, 1800] } as const;
 const MOST_COLORS = 24;
 const LONGEST_STORY = 700;
+/** Commons puts the width before the name of a smaller copy: the credits name the file itself. */
+const COPY_WIDTH = /^\d+px-/;
 
 const text = { type: "string" } as const;
 const { values, positionals } = parseArgs({ args: process.argv.slice(2), allowPositionals: true, options: { pictures: text, port: text, out: text } });
@@ -114,7 +116,7 @@ function checkTexts({ texts }: Level): void {
 async function checkCredits({ texts }: Level): Promise<void> {
   const credits = await Bun.file(`${REPOSITORY}/CREDITS.md`).text();
   const { source_url: source } = (await Bun.file(`${REPOSITORY}/tools/pipeline/paintings/${name}.json`).json()) as { source_url: string };
-  const picture = decodeURIComponent(source.split("/").at(-1)!);
+  const picture = decodeURIComponent(source.split("/").at(-1)!).replace(COPY_WIDTH, "");
   const faults = [
     ...(decodeURIComponent(credits).includes(picture) ? [] : [`the picture ${picture} is not there`]),
     ...(credits.includes(`### ${texts.en.title}`) ? [] : [`no part named "### ${texts.en.title}" for the music`]),
