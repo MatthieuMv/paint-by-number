@@ -9,13 +9,15 @@ const OPENING_SECONDS = 9;
 
 /** The light of the room, shared by everything in it: dark, with the glow of the projected town, then daylight from the left. */
 export class RoomLight {
-  readonly uniforms: Record<"uTime" | "uDay" | "uGlow" | "uHalfWidth", IUniform<number>> = {
+  readonly uniforms: Record<"uTime" | "uDay" | "uGlow" | "uHalfWidth" | "uCorner", IUniform<number>> = {
     uTime: { value: 0 },
     /** 0 behind closed shutters, 1 in full daylight. */
     uDay: { value: 0 },
     /** Light that the projected picture sends back into the room. */
     uGlow: { value: 0 },
     uHalfWidth: { value: 1 },
+    /** Where the side wall with the window meets the wall behind the canvas. The shutters know it. */
+    uCorner: { value: 0 },
   };
   readonly daylight: SceneElement = {
     entrance: new Entrance(OPENING_SECONDS, "sine.inOut"),
@@ -39,11 +41,17 @@ export const ROOM_LIGHT = /* glsl */ `
   uniform float uDay;
   uniform float uGlow;
   uniform float uHalfWidth;
+  uniform float uCorner;
 
   /** The day enters by the window on the left, and reaches the right side last. */
   float daylightAt(float x) {
     float across = clamp(x / uHalfWidth * 0.5 + 0.5, 0.0, 1.0);
     return smoothstep(0.0, 1.0, uDay * 2.0 - across);
+  }
+
+  /** 1 on the wall of the window, which the picture of the town does not reach. */
+  float sideWallAt(float x) {
+    return smoothstep(0.03, -0.03, x - uCorner);
   }
 
   /** The color of something in the room. Cool and quiet in the dark, with its own colors by day. */

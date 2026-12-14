@@ -4,6 +4,7 @@ import { girlWithAPearlEarringCard } from "./girl-with-a-pearl-earring/card";
 import { greatWaveCard } from "./great-wave/card";
 import { redBalloonCard } from "./red-balloon/card";
 import { starryNightCard } from "./starry-night/card";
+import { theKissCard } from "./the-kiss/card";
 
 export interface CatalogEntry {
   card: PaintingCard;
@@ -18,7 +19,7 @@ export interface Movement {
   paintings: readonly [CatalogEntry, ...CatalogEntry[]];
 }
 
-/** Every art movement of the game, in the order of the wall. */
+/** Every art movement of the game, in the order of the wall: the West from the oldest to the latest, then Ukiyo-e, which has a history of its own. */
 export const MOVEMENTS: readonly [Movement, ...Movement[]] = [
   {
     identifier: "baroque",
@@ -36,10 +37,13 @@ export const MOVEMENTS: readonly [Movement, ...Movement[]] = [
   {
     identifier: "post-impressionism",
     texts: {
-      en: { name: "Post-Impressionism", dates: "1886 – 1905" },
-      fr: { name: "Postimpressionnisme", dates: "1886 – 1905" },
+      en: { name: "Post-Impressionism and Symbolism", dates: "1875 – 1910" },
+      fr: { name: "Postimpressionnisme et symbolisme", dates: "1875 – 1910" },
     },
-    paintings: [{ card: starryNightCard, loadLevel: async () => (await import("./starry-night/level")).starryNight }],
+    paintings: [
+      { card: starryNightCard, loadLevel: async () => (await import("./starry-night/level")).starryNight },
+      { card: theKissCard, loadLevel: async () => (await import("./the-kiss/level")).theKiss },
+    ],
   },
   {
     identifier: "ukiyo-e",

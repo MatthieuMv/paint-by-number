@@ -73,7 +73,7 @@ bun run check:titles                       # every title on five screens in both
 
 The first lines of `tests/visual/pictures.ts` list every option. These commands start their own server, find the browser, and take turns with the other sessions of the machine (two browsers at most, locks in `BROWSER_LOCKS`).
 
-`/?painting=<name>` opens a painting directly. `PAINTING=<name> bun tests/visual/references.ts save` keeps pictures of its current look, and `compare` shows what changed since.
+`/?painting=<name>` opens a painting directly. `PAINTING=<name> bun tests/visual/references.ts save` keeps pictures of its current look, and `compare` shows what changed since, and fails if anything did. `REFERENCES=<folder>` keeps them in another folder.
 
 `bun run review --port 3001` serves the review page of a night run at `/review`, and a fresh build of the game on the same port, to this machine and to the Tailscale network only.
 The texts come from `tools/review/paintings.json`, the pictures from `~/paint-by-number-night/shots/`, and the answers go to `~/paint-by-number-night/review-answers.json`.
