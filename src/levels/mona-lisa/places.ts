@@ -5,16 +5,16 @@ import type { BedPoint } from "./water";
 export const LAND = {
   range: { depth: 14, portrait: { x: 0.4, y: 7.55, width: 13.6 }, landscape: { x: -15, y: 2.6, width: 27 }, far: 0.34, seconds: 5, flow: [0.25, -0.6], fade: [0.06, 0.06, 0.2, 0] },
   rangeRight: { depth: 14.2, portrait: { x: 12.6, y: 7.5, width: 13.6 }, landscape: { x: 11.5, y: 3, width: 29 }, far: 0.38, seconds: 5, flow: [0.25, -0.6], fade: [0.06, 0.1, 0.2, 0] },
-  crag: { depth: 11, portrait: { x: 3.4, y: 6.75, width: 5.4 }, landscape: { x: 13.4, y: -2, width: 17 }, far: 0.12, flow: [-0.5, -0.5], fade: [0, 0.12, 0.1, 0] },
+  crag: { depth: 11, portrait: { x: 3.7, y: 7, width: 5.6 }, landscape: { x: 13.4, y: -2, width: 17 }, far: 0.12, flow: [-0.5, -0.5], fade: [0, 0.12, 0.1, 0] },
   mountains: { depth: 10, portrait: { x: -3.9, y: 6.4, width: 4.5 }, landscape: { x: -14.5, y: -2.7, width: 19 }, far: 0.24, flow: [0.8, -0.2], fade: [0.1, 0, 0.12, 0.05] },
   valley: { depth: 8, portrait: { x: -1.2, y: -13.4, width: 13 }, landscape: { x: -14.6, y: -9.6, width: 21 }, flow: [0.8, -0.3], fade: [0.1, 0, 0.06, 0.2] },
   bridge: { depth: 7.5, portrait: { x: 3.2, y: -8.85, width: 2.8 }, landscape: { x: -12.3, y: -3.4, width: 4.4 }, flow: [-0.7, 0.2] },
-  strata: { depth: 7, portrait: { x: 1.45, y: 6.6, width: 3.1 }, landscape: { x: 13.9, y: -10, width: 18 }, flow: [-0.4, -0.7], fade: [0, 0.14, 0.16, 0] },
-  willows: { depth: 6, portrait: { x: 3.9, y: 7.2, width: 1.7 }, landscape: { x: 17.2, y: -3.4, width: 7 }, flow: [0, 0.9], fade: [0.03, 0.03, 0.14, 0] },
+  strata: { depth: 7, portrait: { x: 2.95, y: 6.85, width: 3.3 }, landscape: { x: 13.9, y: -10, width: 18 }, flow: [-0.4, -0.7], fade: [0, 0.14, 0.16, 0] },
+  willows: { depth: 6, portrait: { x: 4.2, y: 7.3, width: 1.6 }, landscape: { x: 17.2, y: -3.4, width: 7 }, flow: [0, 0.9], fade: [0.03, 0.03, 0.14, 0] },
   boat: { depth: 4.9, portrait: { x: -3.95, y: -9, width: 1.6 }, landscape: { x: -8.4, y: -10.7, width: 3.6 }, flow: [0.5, 0.6] },
-  sittingCat: { depth: 1.8, portrait: { x: -1, y: 7.4, width: 1.5 }, landscape: { x: -0.2, y: 7.35, width: 2.3 }, flow: [0, 0.9] },
+  sittingCat: { depth: 1.8, portrait: { x: -1.3, y: 7.4, width: 1.5 }, landscape: { x: -0.2, y: 7.35, width: 2.3 }, flow: [0, 0.9] },
   sleepingCat: { depth: 2.5, portrait: { x: -3.6, y: -10.3, width: 1.7 }, landscape: { x: 10.6, y: -9.4, width: 3.6 }, flow: [0, 0.9] },
-  cage: { depth: 2, portrait: { x: -2.75, y: 7.4, width: 1.8 }, landscape: { x: -3, y: 7.35, width: 2.6 }, flow: [0, 0.9] },
+  cage: { depth: 2, portrait: { x: -2.95, y: 7.4, width: 1.8 }, landscape: { x: -3, y: 7.35, width: 2.6 }, flow: [0, 0.9] },
   writing: { depth: 13, portrait: { x: 1.6, y: 9.8, width: 2 }, landscape: { x: 8.6, y: 8.4, width: 4.6 }, line: 0.6, fade: [0.05, 0.05, 0.05, 0.05] },
   // Their cut stems are behind a post, or outside the screen.
   oak: { depth: 1.2, portrait: { x: 5.5, y: 7.8, width: 2.3 }, landscape: { x: -7.5, y: 2.2, width: 3.6 }, flow: [-0.7, -0.5] },
@@ -54,8 +54,13 @@ export const BEDS = {
 /** Water that crosses the land by itself. */
 export const STREAMS = {
   spring: {
-    portrait: [[2.1, 9.7, 0.02], [1.95, 9.3, 0.035], [2, 8.9, 0.05], [1.7, 8.5, 0.075], [1.75, 8, 0.11]],
+    portrait: [[1.15, 9.75, 0.07], [0.85, 9.35, 0.1], [1.15, 8.95, 0.14], [0.6, 8.5, 0.19], [0.75, 7.95, 0.26]],
     landscape: [[7.9, 7.1, 0.03], [7.3, 6, 0.06], [7.6, 4.9, 0.09], [7, 3.8, 0.12], [7.4, 2.5, 0.18]],
+  },
+  /** Above a standing canvas the crag is too small to hold a lake: it lies along the edge of the canvas, and ends behind her. */
+  phoneLake: {
+    portrait: [[-0.6, 7.75, 0.1], [0, 7.8, 0.3], [0.9, 7.84, 0.38], [1.8, 7.82, 0.36], [3, 7.8, 0.24]],
+    landscape: [],
   },
   broadWater: {
     portrait: [[-11, -8.3, 0.25], [-7, -8.5, 0.3], [-5.2, -8.65, 0.3], [-4, -8.75, 0.26], [-3.2, -8.75, 0.14]],

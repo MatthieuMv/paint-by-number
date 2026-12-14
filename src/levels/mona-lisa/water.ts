@@ -19,7 +19,9 @@ export interface Reach {
   /** Follows a drawing: places from 0 to 1 across it and down, widths as a share of its width. */
   on?: Drawing;
   points?: BedPoint[];
-  /** Or stands in the land by itself, in painting units. */
+  /** Widths are this many times larger under a standing canvas, where the drawing itself is small. */
+  swell?: number;
+  /** Or stands in the land by itself, in painting units. With a drawing as well: only under or above a standing canvas. */
   portrait?: BedPoint[];
   landscape?: BedPoint[];
   /** Runs to the machine, which does not move with the land. */
@@ -103,7 +105,8 @@ const FRAGMENT_SHADER = /* glsl */ `
 
     // The empty bed, as he drew it: two thin lines.
     float line = (1.0 - smoothstep(0.012, 0.04, abs(bank - 0.02))) * (0.65 + grain * 2.0);
-    float bed = line * mix(0.34, 0.75, reached) * (1.0 - uFar * 0.5);
+    // Around a brook the pen is lighter, or the ink would cover the blue.
+    float bed = line * mix(0.34, 0.75 * clamp(vHalf * 4.0, 0.3, 1.0), reached) * (1.0 - uFar * 0.5);
 
     // Azurite settles in clouds, and is thicker along the banks.
     float cloud = soft(vPlace * vec2(0.004, 0.012) + 0.7) * 0.9 + soft(vPlace * vec2(0.011, 0.034)) * 0.35 + grain * 0.6;
@@ -224,10 +227,14 @@ export class Water implements SceneModule {
     });
   }
 
-  private bedOf({ on, points = [], portrait = [], landscape = [], isAtMachine = false }: Reach, frame: Frame): { x: number; y: number; half: number }[] {
-    if (on) return points.map(([across, down, half]) => ({ ...on.pointAt(across, down), half: half * on.spot.width }));
-    return portrait.map(([x, y, half], index) => {
-      const [wideX, wideY, wideHalf] = landscape[index]!;
+  private bedOf({ on, points = [], swell = 1, portrait, landscape = [], isAtMachine = false }: Reach, frame: Frame): { x: number; y: number; half: number }[] {
+    const isBeside = frame.sideShare > 0.5;
+    if (on && (isBeside || !portrait)) {
+      return points.map(([across, down, half]) => ({ ...on.pointAt(across, down), half: half * on.spot.width * mix(swell, 1, frame.sideShare) }));
+    }
+    const beds = { portrait: portrait ?? [], landscape: on ? (portrait ?? []) : landscape };
+    return beds.portrait.map(([x, y, half], index) => {
+      const [wideX, wideY, wideHalf] = beds.landscape[index]!;
       const place = isAtMachine ? frame.pointAtMachine({ x, y }, { x: wideX, y: wideY }) : frame.point({ x, y }, { x: wideX, y: wideY });
       return { ...place, half: mix(half, wideHalf, frame.sideShare) };
     });

@@ -39,12 +39,12 @@ export async function loadDryValley(tools: SceneTools): Promise<SceneBuilder> {
     ) as Record<LandName, Drawing>;
 
     const reaches: Reach[] = [
-      { course: [0, 0.1], depth: 13.5, ...STREAMS.spring, rush: 0.5, far: 0.25 },
-      { course: [0.1, 0.24], depth: 10.9, on: land.crag, points: BEDS.highLake, far: 0.12 },
-      { course: [0.24, 0.34], depth: 6.95, on: land.strata, points: BEDS.fallTop, rush: 0.5 },
-      { course: [0.34, 0.39], depth: 6.9, on: land.strata, points: BEDS.fall, rush: 1 },
-      { course: [0.39, 0.46], depth: 6.92, on: land.strata, points: BEDS.pool },
-      { course: [0.46, 0.54], depth: 9.9, on: land.mountains, points: BEDS.tarn, far: 0.12 },
+      { course: [0, 0.1], depth: 13.5, ...STREAMS.spring, rush: 0.45, far: 0.12 },
+      { course: [0.1, 0.24], depth: 10.9, on: land.crag, points: BEDS.highLake, portrait: STREAMS.phoneLake.portrait, far: 0.06 },
+      { course: [0.24, 0.34], depth: 6.95, on: land.strata, points: BEDS.fallTop, swell: 2.6, rush: 0.5 },
+      { course: [0.34, 0.39], depth: 6.9, on: land.strata, points: BEDS.fall, swell: 2.4, rush: 1 },
+      { course: [0.39, 0.46], depth: 6.92, on: land.strata, points: BEDS.pool, swell: 1.5 },
+      { course: [0.46, 0.54], depth: 9.9, on: land.mountains, points: BEDS.tarn, swell: 1.3, far: 0.08 },
       { course: [0.54, 0.72], depth: 7.9, on: land.valley, points: BEDS.river },
       { course: [0.72, 0.84], depth: 5, ...STREAMS.broadWater, isAtMachine: true },
       { course: [0.84, 0.92], depth: 0.68, ...STREAMS.canal, rush: 0.2, isAtMachine: true },
