@@ -107,6 +107,15 @@ describe("the walk", () => {
     }
   });
 
+  test("ends the town when the painting is finished, even if the sparks have not landed", async () => {
+    const walk = new Walk();
+    walk.setEnds((await load("phone")).ends);
+    walk.update(0);
+    walk.entrances[0]!.play();
+    for (let time = 0; time < 7; time += FRAME) walk.update(FRAME, true);
+    expect(walk.isComplete).toBe(true);
+  });
+
   test("is soon at its end when the colors come one after the other, faster than it walks", async () => {
     const walk = new Walk();
     walk.setEnds((await load("phone")).ends);

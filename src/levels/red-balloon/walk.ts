@@ -7,6 +7,8 @@ const WASH = { delay: 0.5, duration: 1.9 };
 const HASTE = { gentle: 8, strong: 15 };
 /** Seconds. Once every color is finished, the balloon waits for the line, and nobody should wait for the balloon. */
 const LONGEST_FINISH = 5;
+/** Seconds. The sparks of the last color have this long to land, before the line goes on without them. */
+const SPARKS_LANDING = 1.5;
 /** Seconds. The pace is chosen again this often, even inside one long frame. */
 const STRIDE = 1 / 30;
 
@@ -40,6 +42,7 @@ export class Walk {
   private mustJump = true;
   /** The pace that brings the line to its end in time, once everything is asked. 0 before. */
   private lastPace = 0;
+  private endingFor = 0;
   private ends: readonly number[] = ELEMENT_ORDER.map((_, index) => index + 1);
   /** From 0, at rest, to about 1. */
   speed = 0;
@@ -96,7 +99,13 @@ export class Walk {
     }
   }
 
-  update(elapsed: number): void {
+  /**
+   * `isEnding`: the painting is finished, so everything has been earned. The sparks that ask for each figure are slower than the end
+   * of the painting on a slow machine: then nobody waits for them.
+   */
+  update(elapsed: number, isEnding = false): void {
+    this.endingFor = isEnding ? this.endingFor + elapsed : 0;
+    if (this.endingFor > SPARKS_LANDING) for (const entrance of this.entrances) entrance.play();
     const firstMissing = this.entrances.findIndex(({ isAsked }) => !isAsked);
     const asked = firstMissing < 0 ? this.entrances.length : firstMissing;
     if (this.mustJump) {

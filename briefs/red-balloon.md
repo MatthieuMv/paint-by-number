@@ -148,7 +148,7 @@ The picture frames of the drawing are in `~/paint-by-number-night/shots/red-ball
 
 ### When colors finish faster than the hand walks
 
-The whole line takes almost two minutes at the pace of a hand. With one drawing to do, it keeps this pace. When others wait, it goes faster, the more it is behind, always in order and without a jump. Once every color is finished, whatever is left is drawn in 5 seconds, and the balloon starts only then. On a machine so slow that the stage clips its frames, the line follows the real time, because the end of the painting does too.
+The whole line takes almost two minutes at the pace of a hand. With one drawing to do, it keeps this pace. When others wait, it goes faster, the more it is behind, always in order and without a jump. Once every color is finished, whatever is left is drawn in 5 seconds, and the balloon starts only then. It does not wait more than 1.5 seconds for sparks still in the air. On a machine so slow that the stage clips its frames, the line follows the real time, because the end of the painting does too.
 
 ## Review checklist
 

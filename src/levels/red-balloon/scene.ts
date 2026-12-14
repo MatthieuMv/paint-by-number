@@ -21,8 +21,8 @@ const LINE_WIDTH: Record<LayoutName, number> = { phone: 0.024, short: 0.016, wid
 const USUAL_SPEED = 4;
 /** Seconds. The stage makes every longer frame this short, see `Stage.render`. */
 const CLIPPED_FRAME = 0.099;
-/** Seconds. After a hidden page, the hand goes on from where it was. */
-const LONGEST_FRAME = 1;
+/** Seconds. After a hidden page, the hand goes on from where it was. At the end, what was missed has simply happened. */
+const LONGEST_FRAME = { painting: 1, ending: 10 };
 
 /** A sheet of chalked gauze, where one line goes for a walk around the canvas. */
 class KleeSheet implements SceneModule {
@@ -140,13 +140,13 @@ class KleeSheet implements SceneModule {
     const elapsed = Math.max(time - (this.lastTime ?? time), 0);
     this.lastTime = time;
     this.lastClock = clock;
-    return Math.min(elapsed < CLIPPED_FRAME ? elapsed : Math.max(elapsed, real), LONGEST_FRAME);
+    return Math.min(elapsed < CLIPPED_FRAME ? elapsed : Math.max(elapsed, real), LONGEST_FRAME[this.balloon.isAsked ? "ending" : "painting"]);
   }
 
   update({ time }: SceneMoment): void {
     if (!this.shown) return;
     const elapsed = this.elapsedAt(time);
-    this.walk.update(elapsed);
+    this.walk.update(elapsed, this.balloon.isAsked);
     if (this.unfolded !== this.balloon.joy) {
       this.unfolded = this.balloon.joy;
       this.adapt();
