@@ -1,5 +1,7 @@
 # Mona Lisa, Leonardo da Vinci, about 1503-1519
 
+[Selected second-pass concept · The Loggia of Two Horizons](mona-lisa-v2/loggia/README.md) · [Motion study](mona-lisa-v2/loggia/index.html)
+
 **In one sentence:** behind her lies a dry red valley that exists only as a drawing, and with every color you paint, water comes down from the mountains and brings it to life.
 
 **Mood and time of day:** no hour. Open air, altitude, a great silence with a little water in it. Curiosity more than awe: the pleasure of following a stream to see where it goes.

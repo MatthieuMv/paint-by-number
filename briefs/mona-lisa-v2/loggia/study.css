@@ -1,0 +1,79 @@
+* { box-sizing: border-box }
+body { margin: 0; color: #f3e5c7; background: radial-gradient(ellipse at 42% 34%, #302d20, #141511 69%); min-height: 100svh; font: 16px Georgia, serif }
+main { width: min(94%, 1330px); margin: auto; padding: 2.7vh 0 15px }
+header, footer, .readout, .options, .buttons { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+h1, h2, p { margin: 0; font-weight: normal }
+h1 { font-size: clamp(24px, 3.2vw, 42px); margin-top: 5px }
+small, footer, output { color: #c9b895; font: 13px/1.35 system-ui, sans-serif }
+small { font-size: 11px; text-transform: uppercase; letter-spacing: .18em }
+button, select { font: 15px Georgia, serif; color: #efdebc; background: #28261e; border: 1px solid #695b41; padding: 0 12px; height: 39px; border-radius: 6px; cursor: pointer }
+button:enabled:hover, select:hover { background: #433c2a }
+button:disabled { opacity: .46; cursor: default }
+button[aria-pressed=true], #play { color: #242014; background: #ddb879 }
+#play { width: 92px }
+#play:hover, #music[aria-pressed=true]:hover { background: #f6d79d }
+#prev, #next { font-size: 24px; width: 42px; padding: 0 }
+#pair { display: flex; justify-content: center; gap: 1.4%; margin: 2.4vh auto 0; width: min(100%, 145svh) }
+.scene { position: relative; overflow: hidden; box-shadow: 0 8px 20px #0005; container-type: inline-size; background: #3b392b }
+.phone { aspect-ratio: 390/844; width: 20.34% }
+.wide { aspect-ratio: 16/9; width: 78.26% }
+canvas { display: block; width: 100%; height: 100% }
+.phone canvas { transform: scale(1.05); transform-origin: 50% 80% }
+.scene img { position: absolute; top: 46.8056%; left: 50%; width: 24.15%; transform: translate(-50%, -50%); outline: .1cqw solid #2e2117; box-shadow: .1cqw .22cqw .3cqw #080401a3, .55cqw .7cqw 1.6cqw #1007018f }
+.phone img { top: 47.27%; width: 94%; box-shadow: .2cqw .4cqw .6cqw #080401a3, 1cqw 1.4cqw 3.2cqw #1007018f }
+[data-mode=empty] .scene img, [data-layout=phone] .wide, [data-layout=wide] .phone { display: none }
+[data-layout=phone] .phone { width: min(100%, 390px, 30svh) }
+[data-layout=wide] .wide { width: min(100%, 116svh) }
+section { width: min(100%, 800px); margin: 2.4vh auto 0 }
+h2 { font-size: clamp(18px, 2.2vw, 26px) }
+output { white-space: nowrap; font-variant-numeric: tabular-nums }
+input { accent-color: #dfb876; cursor: pointer }
+#step { width: 100%; display: block; margin: 5px 0 10px; height: 22px }
+[data-jump="0"] { margin-left: auto }
+footer { margin: 20px auto 0; width: min(100%, 800px); font-size: 12px; color: #bcad91 }
+label { white-space: nowrap }
+label input { vertical-align: middle }
+.guide { position: absolute; inset: 0; background: linear-gradient(transparent 83%,#160c08aa); pointer-events: none }
+.guide b { position: absolute; display: grid; place-items: center; border-radius: 50%; font: bold 1.5cqw system-ui; background: #30180cbf; border: 1px solid #fff3; color: #fff3dc; width: 3.55cqw; aspect-ratio: 1; transform: translate(-50%,-50%) }
+.phone b { width: 11.6cqw; font-size: 4.5cqw }
+.guide b.pot { width: 4.1cqw; border: .3cqw solid #432e1f80; box-shadow: 0 .2cqw .6cqw #25120080; text-shadow: 0 1px 3px #201509 }
+.phone b.pot { width: 13cqw }
+@media(max-width: 860px) {
+  header, footer { flex-direction: column; text-align: center }
+  main { padding-top: 10px }
+  h1 { margin-top: 2px }
+  .options, .buttons { gap: 4px }
+  button, select { font-size: 14px; padding: 0 6px; height: 36px }
+  .options { justify-content: center }
+  #pair { margin-top: 12px }
+  [data-layout=phone] .phone { width: min(100%, 390px, max(165px, (100svh - 270px) * .462)) }
+  section { margin-top: 12px }
+  #play { width: 65px }
+  #prev, #next { width: 32px }
+  .buttons { flex-wrap: wrap }
+  #step { margin: 2px 0 5px }
+  footer { margin-top: 10px }
+}
+@media(max-width: 670px) {
+  [data-layout=both] #pair { flex-direction: column; gap: 10px; align-items: center }
+  [data-layout=both] .phone { width: min(62%, 27svh) }
+  [data-layout=both] .wide { width: 100% }
+}
+@media(max-width: 860px) {
+  h2 { font-size: clamp(14px, 4vw, 18px); text-align: left }
+  .readout { min-height: 34px }
+  .options { width: min(100%, 410px) }
+  .options select { min-width: 0; padding: 0 2px }
+  section { display: grid; grid-template-columns: 35px 67px 35px minmax(0, 1fr); gap: 5px }
+  .readout { grid-column: 1 / -1 }
+  #step { grid-area: 2 / 4; align-self: center; margin: 0 }
+  .buttons { display: contents }
+  #prev, #next, #play { width: 100% }
+  #prev { grid-area: 2 / 1 }
+  #play { grid-area: 2 / 2 }
+  #next { grid-area: 2 / 3 }
+  .jumps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; grid-column: 1 / -1 }
+  [data-jump] { margin: 0; white-space: nowrap; padding: 0 2px }
+  [data-layout=phone] .phone { width: min(100%, 390px, max(165px, (100svh - 295px) * .462)) }
+}
+@media(min-width: 861px) { .jumps { display: contents } }

@@ -2,7 +2,7 @@
 
 **The first question at a review is where your eye goes.** Look at the empty setting, the numbered canvas, a half-painted canvas and the finished work. Each view needs a reason to linger. While painting, the eye should return easily to the next small patch of paper.
 
-[Next choice · Three settings for Mona Lisa](briefs/mona-lisa-v2/README.md) · [Compare the canvases](briefs/mona-lisa-v2/index.html)
+[Mona Lisa · The Loggia of Two Horizons](briefs/mona-lisa-v2/loggia/README.md) · [Play the selected motion study](briefs/mona-lisa-v2/loggia/index.html)
 
 [Human validated · The Room of Light](briefs/vermeer-v2/light/README.md) · [Open the stages locally](briefs/vermeer-v2/light/index.html) · [Three original concepts](briefs/vermeer-v2/README.md)
 
