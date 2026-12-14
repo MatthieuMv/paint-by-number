@@ -1,4 +1,6 @@
 import type { PaintingCard } from "../level";
+// With the card, so the colors are there as soon as the painting can be opened.
+import "./theme.css";
 
 export const theSwingCard: PaintingCard = {
   identifier: "the-swing",
