@@ -59,7 +59,7 @@ export const STREAMS = {
   },
   /** Above a standing canvas the crag is too small to hold a lake: it lies along the edge of the canvas, and ends behind her. */
   phoneLake: {
-    portrait: [[-0.6, 7.75, 0.1], [0, 7.8, 0.3], [0.9, 7.84, 0.38], [1.8, 7.82, 0.36], [3, 7.8, 0.24]],
+    portrait: [[-0.6, 7.75, 0.1], [0, 7.8, 0.3], [0.9, 7.84, 0.38], [1.8, 7.82, 0.36], [3, 7.78, 0.22], [4.4, 7.7, 0.02]],
     landscape: [],
   },
   broadWater: {
