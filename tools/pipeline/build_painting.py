@@ -14,7 +14,7 @@ from PIL import Image
 from scipy import ndimage
 
 from flow import build_flow
-from regions import Cut, border_distance, build_region_map, find_label
+from regions import Area, Cut, border_distance, build_region_map, find_label
 
 PIPELINE_FOLDER = Path(__file__).parent
 OUTPUT_FOLDER = PIPELINE_FOLDER.parent.parent / "public" / "paintings"
@@ -22,6 +22,7 @@ USER_AGENT = "paint-by-number-build/1.0"
 THUMBNAIL_WIDTH = 920
 # Larger pictures cost download time and memory that no phone screen can show.
 LARGEST_WIDTH = 3072
+LARGEST_HEIGHT = 3072
 # One pixel of distance is stored as this many levels, which keeps the outlines smooth when zoomed in.
 BORDER_DISTANCE_SCALE = 8
 # Coarser steps compress far better, and the shader interpolates between pixels anyway.
@@ -38,8 +39,8 @@ def load_source(settings: dict) -> Image.Image:
     return Image.open(path).convert("RGB").crop((crop["left"], crop["top"], crop["right"], crop["bottom"]))
 
 
-def build_cut(pixels: np.ndarray, cut: Cut, retouches: list[dict], output: Path) -> None:
-    region_map = build_region_map(pixels, cut, retouches)
+def build_cut(pixels: np.ndarray, cut: Cut, retouches: list[dict], areas: list[Area], output: Path) -> None:
+    region_map = build_region_map(pixels, cut, retouches, areas)
     identifiers = region_map.identifiers
     height, width = identifiers.shape
 
@@ -74,6 +75,11 @@ def build_cut(pixels: np.ndarray, cut: Cut, retouches: list[dict], output: Path)
     print(palette)
 
 
+def areas_of(settings: dict, cut: str) -> list[Area]:
+    """A value of an area can be written once, or once per cut."""
+    return [Area(**{name: value[cut] if isinstance(value, dict) else value for name, value in area.items()}) for area in settings.get("areas", [])]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("settings", type=Path)
@@ -86,11 +92,11 @@ def main() -> None:
 
     for name, values in settings["cuts"].items():
         if arguments.cut in (None, name):
-            build_cut(pixels, Cut(**values), settings.get("retouches", []), output / name)
+            build_cut(pixels, Cut(**values), settings.get("retouches", []), areas_of(settings, name), output / name)
     if arguments.cut:
         return
 
-    for name, width, quality in (("painting", min(painting.width, LARGEST_WIDTH), 84), ("thumbnail", THUMBNAIL_WIDTH, 78)):
+    for name, width, quality in (("painting", min(painting.width, LARGEST_WIDTH, round(LARGEST_HEIGHT * painting.width / painting.height)), 84), ("thumbnail", THUMBNAIL_WIDTH, 78)):
         size = (width, round(width * painting.height / painting.width))
         picture = painting if size == painting.size else painting.resize(size, Image.LANCZOS)
         picture.save(output / f"{name}.webp", quality=quality, method=6)
