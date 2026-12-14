@@ -32,6 +32,8 @@ export interface Reach {
   speed?: number;
   /** From 0, near, to 1: as pale as the air. */
   far?: number;
+  /** Where the strip above a standing canvas is small, from 0 to 1: pure azurite instead of the air of the distance. */
+  strong?: number;
 }
 
 export interface Stage {
@@ -47,6 +49,8 @@ const SAMPLES = 64;
 const COLUMNS = 6;
 /** The ribbon is wider than the bed: the pen goes over its banks. */
 const SHORE = { least: 0.07, share: 0.6, most: 0.3 };
+/** Width of a dry bank on a standing screen, as a share of the usual one. */
+const FINE_PEN = 0.62;
 /** One turn of the braid is this many times as long as the water is wide. */
 const TURN_LENGTH = 6.5;
 
@@ -96,6 +100,8 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform float uBraid;
   uniform float uSpeed;
   uniform float uFar;
+  uniform float uStrong;
+  uniform float uPen;
   uniform float uTime;
   ${RED_PAPER}
 
@@ -134,10 +140,12 @@ const FRAGMENT_SHADER = /* glsl */ `
     float pigment = clamp(0.36 + cloud + smoothstep(0.05, 1.0, lee) * 0.55 - smoothstep(0.1, 0.9, -lee) * 0.12, 0.0, 1.0);
     // It gathers where the wash stops.
     pigment = min(pigment + exp(-max(bank, 0.0) * 34.0) * 0.4, 1.0);
+    pigment = mix(pigment, 0.82 + pigment * 0.18, uStrong);
     vec3 color = mix(uPale, uDeep, pigment);
     color = mix(color, uAirColor * 0.96, uFar * 0.8) * (1.0 + grain * 1.1);
     // The high points of the paper stay bare.
     float cover = mix(0.60, 0.84, pigment) * (1.0 - smoothstep(0.02, 0.22, grain) * 0.35) * mix(1.0, 0.86, uFar);
+    cover = mix(cover, 0.95, uStrong);
 
     // Three strands that pass over and under each other, each one made of a few hairs.
     float thickness = fwidth(side);
@@ -176,7 +184,8 @@ const FRAGMENT_SHADER = /* glsl */ `
 
     // The banks: a thin line that the pen leaves and takes up again, heavier on the side of the shade.
     float weight = 0.014 + 0.016 * smoothstep(-0.2, 0.8, lee);
-    float line = pen(abs(bank - 0.008), weight + fwidth(bank)) * smoothstep(-0.16, 0.02, soft(vec2(vAlong * 0.018, side > 0.0 ? 0.3 : 0.8)) + smoothstep(0.0, 1.0, lee) * 0.12);
+    float nib = mix(uPen, 1.0, reached * (1.0 - uStrong));
+    float line = pen(abs(bank - 0.008), (weight + fwidth(bank)) * nib) * smoothstep(-0.16, 0.02, soft(vec2(vAlong * 0.018, side > 0.0 ? 0.3 : 0.8)) + smoothstep(0.0, 1.0, lee) * 0.12);
     line *= clamp(breadth * 6.0, 0.45, 1.0);
     // Short strokes from the land that go over the edge, only where he shaded the bank.
     float tuft = vAlong * 9.0 + bank * 5.0;
@@ -233,7 +242,7 @@ export class Water implements SceneModule {
       const material = new ShaderMaterial({
         vertexShader: VERTEX_SHADER,
         fragmentShader: FRAGMENT_SHADER,
-        uniforms: { ...paper.uniforms, uNoise: { value: noise }, uDeep: { value: deep }, uPale: { value: pale }, uLevel: this.level, uCourse: { value: course }, uBraid: { value: braid }, uSpeed: { value: speed }, uFar: { value: far } },
+        uniforms: { ...paper.uniforms, uNoise: { value: noise }, uDeep: { value: deep }, uPale: { value: pale }, uLevel: this.level, uCourse: { value: course }, uBraid: { value: braid }, uSpeed: { value: speed }, uFar: { value: far }, uStrong: { value: 0 }, uPen: { value: 1 } },
         transparent: true,
         depthWrite: false,
         side: 2,
@@ -253,7 +262,12 @@ export class Water implements SceneModule {
     this.reaches.forEach((reach, index) => {
       const points = this.bedOf(reach, frame);
       const curve = new CatmullRomCurve3(points.map(({ x, y, half }) => new Vector3(x, y, half)), false, "centripetal");
-      const { geometry } = this.meshes[index]!;
+      const { geometry, material } = this.meshes[index]!;
+      const strong = (reach.strong ?? 0) * (1 - frame.sideShare);
+      material.uniforms.uStrong!.value = strong;
+      material.uniforms.uFar!.value = (reach.far ?? 0) * (1 - strong);
+      // The plan of the dry river is drawn with a finer pen in the small strips of a standing screen.
+      material.uniforms.uPen!.value = mix(FINE_PEN, 1, frame.sideShare);
       const write = (name: keyof typeof ATTRIBUTES): BufferAttribute => geometry.getAttribute(name) as BufferAttribute;
       const scale = scaleAtDepth(home, reach.depth);
       const [start, end] = reach.course;

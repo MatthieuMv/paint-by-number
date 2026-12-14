@@ -4,7 +4,7 @@
  */
 export const ELEMENT_ORDER = [
   "range", "spring", "crag", "highLake", "valley", "mountains", "strata", "oak", "fall", "willows", "writing", "tarn",
-  "river", "marigold", "broadWater", "bridge", "boat", "canal", "blackberry", "sedge", "cage", "sittingCat", "ditch",
+  "river", "marigold", "broadWater", "bridge", "boat", "canal", "blackberry", "sittingCat", "cage", "sedge", "ditch",
 ] as const; // prettier-ignore
 
 export type ElementName = (typeof ELEMENT_ORDER)[number];

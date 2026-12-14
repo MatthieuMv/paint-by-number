@@ -341,7 +341,7 @@ def build_chimes() -> None:
     short = [Note(0.02 + index * 0.21, length, pitch, weight, place, 0.07, 0.4) for index, (pitch, length, weight, place) in enumerate(((62, 0.30, 0.62, 0.4), (67, 0.30, 0.68, 0.5), (69, 0.95, 0.74, 0.6)))]
     sound = play(short, 3.0)[: int(3.0 * RATE)]
     lay(sound, drop(random, 587, 0.5)[:, None] * np.ones(2), 0.42)
-    save(fade_edges(chapel(sound, 2.0, 0.6), 0.002, 1.0), "effects/riddle-color-finished", "anull", "96k")
+    save(fade_edges(chapel(sound, 2.0, 0.6), 0.002, 1.0), "effects/riddle-color-finished", "volume=-1.8dB", "96k")  # Heard at every color: softer than the two others.
 
     # Something wakes up: one notch of the wheel, then water finds its way.
     sound = np.zeros((int(2.6 * RATE), 2))

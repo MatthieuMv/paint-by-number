@@ -37,7 +37,7 @@ export async function loadDryValley(tools: SceneTools): Promise<SceneBuilder> {
     ) as Record<LandName, Drawing>;
 
     const reaches: Reach[] = [
-      { course: [0, 0.1], depth: 13.5, ...STREAMS.spring, braid: 0.7, speed: 0.14, far: 0.14 },
+      { course: [0, 0.1], depth: 13.5, ...STREAMS.spring, braid: 0.7, speed: 0.14, far: 0.14, strong: 1 },
       { course: [0.1, 0.24], depth: 10.9, on: land.crag, points: BEDS.highLake, portrait: STREAMS.phoneLake, far: 0.28 },
       { course: [0.24, 0.39], depth: 6.9, on: land.strata, points: BEDS.fall, swell: 2.9, braid: 1, speed: 0.22 },
       { course: [0.39, 0.46], depth: 6.92, on: land.strata, points: BEDS.pool, swell: 1.5, braid: 0.15 },

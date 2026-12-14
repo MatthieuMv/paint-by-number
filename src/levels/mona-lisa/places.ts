@@ -24,7 +24,7 @@ export const LAND = {
   oak: { depth: 1.2, portrait: { x: 5.5, y: 7.8, width: 2.3 }, landscape: { x: -7.4, y: 3.5, width: 3.6 }, flow: [-0.7, -0.5] },
   blackberry: { depth: 1.3, portrait: { x: -5.3, y: 7.6, width: 3.6 }, landscape: { x: 18.3, y: -8.9, width: 7.4 }, flow: [0.7, -0.5] },
   marigold: { depth: 0.4, portrait: { x: 4.9, y: -11.1, width: 4 }, landscape: { x: -13.8, y: -14.4, width: 8 }, flow: [-0.6, 0.6], fade: [0.06, 0.06, 0.06, 0.03] },
-  sedge: { depth: 0.38, portrait: { x: -5.3, y: -11.5, width: 2.5 }, landscape: { x: -20.6, y: -15.4, width: 8 }, flow: [0.6, 0.7] },
+  sedge: { depth: 0.38, portrait: { x: -5.2, y: -11.6, width: 2.6 }, landscape: { x: -20.6, y: -15.4, width: 8 }, flow: [0.6, 0.7] },
 } satisfies Record<string, DrawingSettings>;
 
 export type LandName = keyof typeof LAND;
@@ -57,7 +57,7 @@ export const BEDS = {
 /** Water that crosses the land by itself. */
 export const STREAMS = {
   spring: {
-    portrait: [[1.15, 10.15, 0.05], [0.92, 9.8, 0.08], [1.1, 9.45, 0.11], [0.82, 9.1, 0.15], [0.9, 8.7, 0.22]],
+    portrait: [[1.15, 10.1, 0.07], [0.9, 9.75, 0.11], [1.12, 9.4, 0.15], [0.78, 9, 0.2], [0.95, 8.3, 0.32]],
     landscape: [[7.8, 5.5, 0.04], [7.3, 4.8, 0.07], [7.7, 4.1, 0.1], [7, 3.2, 0.13], [7.4, 1.6, 0.2]],
   },
   /** Above a standing canvas it lies between the mountains and the meadow, and ends at the notch of the rock, where the fall starts. */

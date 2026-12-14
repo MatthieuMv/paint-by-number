@@ -141,7 +141,7 @@ The riddle: Charles Nicholl, *Leonardo da Vinci: The Flights of the Mind* ([chap
 
 ## Elements as built
 
-In `src/levels/mona-lisa/elements.ts`, in order: range, *spring*, crag, *high lake* (on a phone with its meadow), valley, mountains, layered rock, oak, *fall* (beside a canvas with the meadow under the rock), willows, writing, *lake behind her*, *valley river*, marsh marigolds, *broad water*, bridge, boat, *canal*, bramble, sedge, cage with its birds, cat, *water on the wheel*. In italics: the water goes further. Finale: the wheels turn, and the birds leave for the mountains.
+In `src/levels/mona-lisa/elements.ts`, in order: range, *spring*, crag, *high lake* (on a phone with its meadow), valley, mountains, layered rock, oak, *fall* (beside a canvas with the meadow under the rock), willows, writing, *lake behind her*, *valley river*, marsh marigolds, *broad water*, bridge, boat, *canal*, bramble, cat, cage with its birds, sedge, *water on the wheel*. In italics: the water goes further. Finale: the wheels turn, and the birds leave for the mountains.
 
 ## Checklist of `ART_DIRECTION.md`
 
