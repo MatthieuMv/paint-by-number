@@ -6,6 +6,7 @@ import { girlWithAPearlEarringCard } from "./girl-with-a-pearl-earring/card";
 import { greatWaveCard } from "./great-wave/card";
 import { largeBlueHorsesCard } from "./large-blue-horses/card";
 import { monaLisaCard } from "./mona-lisa/card";
+import { redBalloonCard } from "./red-balloon/card";
 import { starryNightCard } from "./starry-night/card";
 import { theKissCard } from "./the-kiss/card";
 import { theSwingCard } from "./the-swing/card";
@@ -88,6 +89,14 @@ export const MOVEMENTS: readonly [Movement, ...Movement[]] = [
       fr: { name: "Expressionnisme", dates: "1905 – 1920" },
     },
     paintings: [{ card: largeBlueHorsesCard, loadLevel: async () => (await import("./large-blue-horses/level")).largeBlueHorses }],
+  },
+  {
+    identifier: "abstract-art",
+    texts: {
+      en: { name: "Abstract Art", dates: "1906 – today" },
+      fr: { name: "Art abstrait", dates: "De 1906 à nos jours" },
+    },
+    paintings: [{ card: redBalloonCard, loadLevel: async () => (await import("./red-balloon/level")).redBalloon }],
   },
   {
     identifier: "ukiyo-e",

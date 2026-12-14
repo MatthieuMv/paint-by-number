@@ -1,11 +1,11 @@
 # Progress
 
-The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
+The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. Ten paintings are in the game, eight of them wait for the review of the user. The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
 
 ## Decisions
 
 - The game is called "Allegory" in English and "Allégorie" in French (user decision), in the game and in the stores. "Paint by number" is not part of the name. The app id is `com.allegory.paintbynumber`. The keys of the saves and a few names in the code keep the working title, "Painted Atmospheres": renaming the keys would lose the progress of the players.
-- The icon is Vermeer's Girl with a Pearl Earring, fully painted, on a background that is still bare canvas with its numbers (chosen by the user among twelve proposals, "for now"). `tools/pipeline/build_icon.py` builds all its versions. On Android she is a little smaller, so that the numbers stay inside a round icon. The painting is not in the game yet: add it before the release, or the icon promises something players cannot find.
+- The icon is Vermeer's Girl with a Pearl Earring, fully painted, on a background that is still bare canvas with its numbers (chosen by the user among twelve proposals, "for now"). `tools/pipeline/build_icon.py` builds all its versions. On Android she is a little smaller, so that the numbers stay inside a round icon. The painting is in the game, in the movement Baroque.
 - The paintings to add are listed in `PAINT_ROADMAP.md`, with their status (user's list). They only need to be free of rights in Europe; those that are not free in the United States may be disabled there later (user decision).
 - Quality over quantity: every painting has its own music and its own environment, shared with no other (user decision). AI agents build them in small runs, see `NIGHT_RUN.md`.
 - bun replaces npm and Node.js everywhere (user request). Dev server on port 3000.
@@ -70,6 +70,9 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - The Swing is an exception to the rule of reduced motion: there the garden stops swinging too, because the body feels it like the gyroscope. The user decided that the setting stops nothing else, so this one is for the user to confirm.
 - The Large Blue Horses: the hills are animals asleep, and one breath of 7 seconds goes through the whole land. Each sleeper, cut from another painting by Marc, takes the colors of the hill it lies in. Blue belongs to the horses only. The deer, the tiger and the flowers of the first plan were left out: cut or pasted on, they looked wrong.
 - The land around The Large Blue Horses keeps its colors a little lower while the player paints (`uAwake`), and gets them back with the last color: otherwise it was stronger than the canvas.
+- Red Balloon: one line, never lifted, draws a whole town around the canvas, and a unit test checks that it never jumps. The line is geometry, not a picture. Nothing around the canvas is red before the balloon, which leaves the town at the end but stays on the sheet.
+- Eight paintings were added by AI agents in the night of 13 to 14 December 2026 (`NIGHT_RUN.md`): Girl with a Pearl Earring, The Kiss, The Fighting Temeraire, Autumn, Mona Lisa, The Swing, The Large Blue Horses, Red Balloon. Each was built by one agent and judged by another on pictures. None is validated by a person. Their differences from the first plans are written in `briefs/`.
+- The Water-Lily Pond by Monet was planned for that night and set aside, because no open picture of the version of the Musée d'Orsay is large enough. The Mona Lisa took its place. The reason and the alternative are in `PAINT_ROADMAP.md`.
 
 ## Known issues
 
@@ -85,5 +88,6 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - The Fighting Temeraire: nobody has heard its music (listen to the two joins of the Adagio, at about 2:01 and 3:21), and the frame rate was not measured on a phone. Its river shader fills the whole screen: look there first if the Galaxy A34 is slow.
 - The National Gallery in London claims rights on its photographs. Confirm the one of The Fighting Temeraire before a release in the United Kingdom (see `CREDITS.md`).
 - Mona Lisa: nobody has heard its music, and the frame rate was not measured on a phone. Its textures are heavy, about 145 MB, and up to seven transparent drawings over one another above the canvas of a phone. It weighs 11.4 MB, over the budget of 10.
-- The Swing: nobody has felt the rocking of the garden for long, which could make somebody sick (`LAYERS` in `garden.ts` makes it smaller), nor heard its harpsichord. The frame rate was not measured on a phone: two transparent layers fill the screen, and it has the heaviest textures of the game, about 161 MB. It weighs 12.2 MB, over the budget of 10.
+- The Swing: nobody has felt the rocking of the garden for long, which could make somebody sick (`LAYERS` in `garden.ts` makes it smaller), nor heard its harpsichord. The frame rate was not measured on a phone: two transparent layers fill the screen, and its textures are heavy, about 161 MB. It weighs 12.2 MB, over the budget of 10.
 - The Large Blue Horses: nobody has felt its rhythm on a phone nor heard its music, and the frame rate was not measured (about 159 MB of textures; if it is slow, look first at the morning light in `landPiece.ts`). It weighs 10.4 MB, over the budget of 10.
+- Red Balloon: nobody has heard its Bach on wooden bars, nor the sound of its pen, which follows the speed of the line. The frame rate was not measured on a phone: watch the many small pieces of the line. On a standing tablet its figures are small until the finished town unfolds.

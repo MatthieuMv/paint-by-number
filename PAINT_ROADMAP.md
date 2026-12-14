@@ -26,7 +26,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 ## Paintings
 
-74 paintings: 2 human validated, 7 implemented, 53 todo, 9 license to verify, 3 not found.
+74 paintings: 2 human validated, 8 implemented, 52 todo, 9 license to verify, 3 not found.
 
 ### Before the Renaissance (prehistory to 1400)
 
@@ -59,7 +59,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| La Jeune Fille à la perle | Johannes Vermeer | `implemented` | She is also the icon of the game |
+| La Jeune Fille à la perle | Johannes Vermeer | `implemented` | `src/levels/girl-with-a-pearl-earring`. She is also the icon of the game |
 | La Laitière | Johannes Vermeer | `todo` | |
 | Le Tricheur à l'as de carreau | Georges de La Tour | `todo` | |
 | Le Triomphe de la Divine Providence | Pierre de Cortone | `license to verify` | Ceiling of the Palazzo Barberini, a public museum in Rome (Italian rule) |
@@ -121,7 +121,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Le Bassin aux nymphéas | Claude Monet | `todo` | 1899, *harmonie verte*, Musée d'Orsay |
+| Le Bassin aux nymphéas | Claude Monet | `todo` | 1899, *harmonie verte*, Musée d'Orsay. Set aside on 14 December 2026: no open picture of this version reaches 2000 pixels. The National Gallery in London has a sister painting of the same year, the same bridge, 6000 pixels wide and marked public domain on Commons: the user chooses. Its brief is ready (`briefs/water-lily-pond.md`) |
 | Le Déjeuner des canotiers | Pierre-Auguste Renoir | `todo` | |
 | Danseuses bleues | Edgar Degas | `todo` | About 1897, pastel, Pushkin Museum. The oil of the Musée d'Orsay is another work |
 | Les Raboteurs de parquet | Gustave Caillebotte | `todo` | |
@@ -176,7 +176,7 @@ When a painting has several versions, the best known is used. The notes say whic
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Les Peintures du temple : Les Dix Plus Grands, n° 7, L'Âge adulte | Hilma af Klint | `todo` | 1907, the best known of the 193 works of the series |
-| Ballon rouge | Paul Klee | `todo` | |
+| Ballon rouge | Paul Klee | `implemented` | `src/levels/red-balloon`. 10.7 MB, over the budget of 10, but a screen loads only one of its three drawings |
 | Udnie | Francis Picabia | `todo` | 1913, Centre Pompidou. An abstract work, painted before Dada |
 | Soleil, Lune | Robert Delaunay | `todo` | 1913, *Contrastes simultanés : Soleil et Lune*, MoMA |
 

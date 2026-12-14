@@ -87,7 +87,7 @@ Johann Sebastian Bach, **two-part Inventions** (about 1720-1723): two lines that
 - **Ambience:** almost nothing: the grain of a quiet studio, -52 dB. And **the sound of the line while it is being drawn**: a soft point on paper (noise from 600 to 2200 Hz, -36 dB), whose strength follows the real speed of the pen in the scene. It is silent when the pen waits. The scene drives it; it is not in the loop.
 - **Chimes**, in F: *Color finished:* four notes of the next bar of Invention 8 each time, so the player plays the piece, color after color. *Awakening:* pen on paper, then one low bar, F3. *Painting finished:* the arpeggio that opens Invention 8, `F4 A4 F4 C5 F4 F5`, and a long low F with its octave.
 
-**Closing line:** Klee, *Pädagogisches Skizzenbuch*, Bauhaus book no. 2, Munich 1925, first page: "Eine aktive Linie, die sich frei ergeht, ein Spaziergang um seiner selbst willen, ohne Ziel." (An active line that moves freely: a walk for its own sake, without a goal.) Found in the scan of the 1925 edition; check the spelling in the copy of [Heidelberg University](https://digi.ub.uni-heidelberg.de/diglit/klee1925/0007).
+**Closing line:** Klee, *Pädagogisches Skizzenbuch*, Bauhaus book no. 2, Munich 1925, first page: "Eine aktive Linie, die sich frei ergeht, ein Spaziergang um seiner selbst willen, ohne Ziel." (An active line that moves freely: a walk for its own sake, without a goal.) Read word for word on page 6 of a [scan of the first edition](https://luc.devroye.org/Bauhaus/PaulKlee-PaedagogischesSkizzenbuch-195.pdf). Its page 5 says that the book is the base of a part of his teaching at the Bauhaus in Weimar.
 
 **What to avoid:** a children's book: no smiles on houses, no balloons in the sky before the end. Clean vector lines of constant width. Any figure that is not linked to the line. Copies of one known Klee picture: take his signs, not his compositions. Red.
 
@@ -114,3 +114,50 @@ In the **United States**, works of Klee published from 1931 on may still be prot
 - **Two-part Bach is busier than the other music.** It plays 2 dB lower, with soft mallets. Plan B: numbers 14 and 11 only, 15 % slower, with 8 s of rest between them.
 - **Twenty-six figures on a phone are small.** If it is crowded, make 2, 12, 17, 19 and 22 smaller, never the bold ones; the empty chalk between figures matters more than their number.
 - **Colors that do not finish in order.** The route is always drawn in the same order; a finished color only says "go on until the next stop".
+
+## What the build changed
+
+- **The order of the figures.** The route goes where the line can really go without crossing itself too much, so a few figures swapped places. The numbers of the table above are not the numbers of `elements.ts`.
+- **Three drawings instead of two:** phone, wide, and one for standing tablets and short phones, where the strips above and below the canvas are very low. Only the one that the screen needs is loaded.
+- **The line is geometry, not a picture.** Small pieces drawn one after the other, broken against the weave of the gauze by the shader. A picture would have been blurred on a large screen and could not tremble.
+- **The balloon leaves the town, not the screen.** It rises out of the walker's hand with his hat, by more than its own width, to the torn upper edge of the sheet, and stays there. The plan let it leave the screen, and the finished scene lost its only red.
+- **The finished town unfolds.** Once the pots are gone, the low strips of a tablet take the empty part of the sheet, at the moment when the balloon leaves. While painting they cannot: an iPad leaves about one unit between the canvas and the pots.
+- **One chime for every finished color**, not the next notes of the piece each time: the game knows a single sound for it.
+- **No organ** behind the last Invention: the wooden bars alone.
+- **Never lifted, measured:** the pen moves by at most 0.05 between two points. The file of the game keeps one point out of two, so its longest step is 0.12. The script refuses a larger jump, and a unit test refuses it in the file.
+
+## State and next step
+
+Built from the scenery to the music. What is left needs a person:
+
+1. **Listen.** Nobody has heard these sounds, they were only measured. Begin with the Bach on wooden bars (8 minutes in a loop): hands 8 to 10 ms apart, each note 11 to 15 ms away from its exact place, levels spread over 11 to 13 dB, and a low note that rings five times longer than a high one. These numbers say that it is not mechanical. They do not say that it is beautiful.
+2. **Hear the pen.** Its sound is driven by the speed of the line in the scene. It was read in the code, never heard.
+3. **Hold it on the Galaxy A34:** frame rate, and how far the colors slide when the phone tilts.
+
+The picture frames of the drawing are in `~/paint-by-number-night/shots/red-balloon/try/f/`: the line at work, and the balloon.
+
+`bun run check:painting red-balloon --pictures full` passes, with one remark: 10.8 MB, for a budget of about 10. That counts the three drawings, of which a screen loads one.
+
+### After the first review
+
+- **Music:** nearly all its energy was under 400 Hz, which a phone cannot play. The lowest tones went down, and the overtones of the low and middle bars went up, in the music, in the finale and in the chimes. Measured above 500 Hz, see `notes/red-balloon/bands.py` of the night run.
+- **Balloon and tablet:** see "What the build changed".
+- **Lower right corner of the phone:** the fish swims alone between the garden and the cart, the cart has fewer planks, the bridge and the garden are narrower, and the line to the ship no longer crosses them.
+- **Wide:** the line of stars goes around the kite, and the handle of the crank is drawn with fewer strokes.
+- **Pen:** one recording stays in memory, instead of one more at each visit.
+
+## Review checklist
+
+Answered by the builder, from pictures and measurements. A box stays open where only a person or a phone can answer.
+
+- [x] Recognizable without its title: the furry line, the chalked gauze and the thin washes are Klee's.
+- [x] The signature idea is clear after two colors: the dot has drawn a house, gone up a stair, and waits at the foot of a church. Pictures taken during the drawing show the line growing and the color that follows it.
+- [x] Side by side, nobody would guess a shared toolkit: no other painting is a flat sheet, or is drawn by one line.
+- [x] Phone, wide, lying phone and tablet. The weakest is the standing tablet while painting: the figures are small and low there, until the finished town unfolds.
+- [x] Numbers are easy to read in both cuts: 15.3 px in Cosy and 9.6 px in Detailed for the smallest, at the closest zoom.
+- [x] Colorblind mode, the largest numbers and reduced motion, in pictures of a phone in Detailed. Reduced motion stops the tilt of the phone; the line is still drawn and the balloon still wanders.
+- [ ] Frame rate on a mid-range phone: not measured. The sheet is one opaque plane; the many small pieces of the line are what to watch.
+- [ ] Sounds that can be heard a hundred times: nobody has heard them, only measured them.
+- [x] Texts in French and in English, read again. The quote was read in German on the scan; both translations are ours.
+- [x] Every source and license is in `CREDITS.md`.
+- [ ] Play tested to the end: the picture tool fills the regions through the code, and taps one like a player. Nobody played it whole.

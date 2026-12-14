@@ -12,6 +12,7 @@ Source and license of every asset in the game.
 | Franz Marc, *The Large Blue Horses* (*Die großen blauen Pferde*, 1911) | Walker Art Center, Minneapolis, 1942.1. Scan of The Yorck Project (2002), through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Franz_Marc_005.jpg) (`Franz_Marc_005.jpg`) | Public domain (the artist died in 1916) |
 | J. M. W. Turner, *The Fighting Temeraire tugged to her last Berth to be broken up, 1838* (1839) | National Gallery, London, NG524, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Turner,_J._M._W._-_The_Fighting_T%C3%A9m%C3%A9raire_tugged_to_her_last_Berth_to_be_broken.jpg) (its copy 3840 pixels wide, `3840px-Turner,_J._M._W._-_The_Fighting_Téméraire_tugged_to_her_last_Berth_to_be_broken.jpg`) | Public domain (the artist died in 1851) |
 | Leonardo da Vinci, *Mona Lisa* (from about 1503) | Musée du Louvre, scanned by the C2RMF, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg) (`3840px-Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg`) | Public domain (the artist died in 1519) |
+| Paul Klee, *Red Balloon* (*Roter Ballon*, 1922, 179) | Solomon R. Guggenheim Museum, New York, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Paul_Klee,_1922,_Red_Balloon,_oil_on_chalk-primed_gauze,_mounted_on_board,_31.7_x_31.1_cm,_Solomon_R._Guggenheim_Museum.jpg) (`Paul_Klee,_1922,_Red_Balloon,_oil_on_chalk-primed_gauze,_mounted_on_board,_31.7_x_31.1_cm,_Solomon_R._Guggenheim_Museum.jpg`, in its 3840-pixel version, `3840px-Paul_Klee,_1922,_Red_Balloon,_oil_on_chalk-primed_gauze,_mounted_on_board,_31.7_x_31.1_cm,_Solomon_R._Guggenheim_Museum.jpg`) | Public domain in Europe (the artist died in 1940), and in the United States according to the notice of Commons |
 | Gustav Klimt, *The Kiss* (1907–08) | Belvedere, Vienna, scanned for the Google Cultural Institute, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg) (`3840px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg`) | Public domain (the artist died in 1918) |
 | Giuseppe Arcimboldo, *Autumn*, from *The Four Seasons* (1573) | Musée du Louvre, Paris, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Arcimboldo_-_Les_saisons_-_L%27automne.jpg) (`3840px-Arcimboldo_-_Les_saisons_-_L'automne.jpg`) | Public domain (the artist died in 1593) |
 | Jean-Honoré Fragonard, *The Swing* (*Les Hasards heureux de l'escarpolette*, about 1767) | The Wallace Collection, London, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fragonard,_The_Swing.jpg) (`3840px-Fragonard,_The_Swing.jpg`) | Public domain (the artist died in 1806) |
@@ -28,6 +29,8 @@ The `cosy` and `detailed` folders (`regions.png`, `regions.json`, `palette.json`
 
 The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain). The one of *Girl with a Pearl Earring* is from Marcel Proust's letter to Jean-Louis Vaudoyer, May 1921 (the author died in 1922, public domain), as transcribed in the [catalog of the sale of the letter](https://www.aguttes.com/en/lot/102888/12607518-proust-marcel-1871-1922-lettre-autographe-signee-adressee-a). The one of *The Fighting Temeraire* is from the draft of a letter in a sketchbook of Turner (about 1845, British Museum), as printed in the catalog of the National Gallery by Judy Egerton (2000). Turner writes "consid[eratio]ns". The one of *The Kiss* is shortened and translated from an undated typescript by Klimt kept at the Wienbibliothek im Rathaus (AT-WBR-113407; the author died in 1918, public domain). The one of *Autumn* is translated from Gregorio Comanini's poem about Arcimboldo's *Vertumnus*, in *Il Figino* (Mantua, 1591, public domain). The one of the *Mona Lisa* is translated from Giorgio Vasari's life of Leonardo, in the edition of 1568 (public domain). The one of *The Swing* is translated from the journal of Charles Collé, October 1767 (the author died in 1783, public domain), where he tells what the painter Doyen told him. The one of *The Large Blue Horses* is translated from Franz Marc’s own notes of 1911–1912 (“Wie sieht ein Pferd die Welt?”, public domain), printed in his [*Briefe, Aufzeichnungen und Aphorismen*](https://www.gutenberg.org/ebooks/53845) (Paul Cassirer, Berlin, 1920).
 
+The one of *Red Balloon* opens Paul Klee's *Pädagogisches Skizzenbuch* (Bauhaus book no. 2, Munich, 1925, page 6; public domain in Europe): "Eine aktive Linie, die sich frei ergeht, ein Spaziergang um seiner selbst willen, ohne Ziel." Read on a [scan of the first edition](https://luc.devroye.org/Bauhaus/PaulKlee-PaedagogischesSkizzenbuch-195.pdf), our own translations.
+
 ## Scenery
 
 Everything around The Starry Night is original, painted by code in `tools/pipeline/scenes/starry_night.py`. The irises, the chair, the wheat and the olive trees are nods to other paintings by Van Gogh, not copies.
@@ -40,6 +43,8 @@ Around The Great Wave, the sky, the water, the floor, the rail, the roof, the cl
 | Waitress, resting ladies, curtain, sign | *Yoshida on the Tōkaidō* | DP141007 |
 | Mount Fuji, shore, rowing boat, waves at the balcony | *Tago Bay near Ejiri on the Tōkaidō* | DP141037 |
 | Cargo ship | *At Sea off Kazusa* | DP141056 |
+
+Around *Red Balloon*, everything is original: the sheet of gauze, the line, its figures and their colors are made by code in `src/levels/red-balloon/` and `tools/pipeline/scenes/red_balloon.py`. Nothing is cut out of a picture by Klee. *The Tightrope Walker* (1923) and *Twittering Machine* (1922) were looked at for the line, the smudges and the sprayed ink, and the bird on its crank is a nod to the second one, not a copy.
 
 Around *Girl with a Pearl Earring*, the dark room, its light, the shutters, the pearls, the letter, the glass ball, the beam of light, the dust, the mill, the sails of the boat, the lid and the handle of the pitcher, and the swifts are original, made by code in `src/levels/girl-with-a-pearl-earring/` and `tools/pipeline/scenes/girl_with_a_pearl_earring.py`. Everything else is cut out of five other paintings by Johannes Vermeer by the same script:
 
@@ -180,6 +185,13 @@ Cut, joined and evened out by `tools/pipeline/build_turner_audio.py`. The same r
 
 The notes were read in Charles Nicholl, *Leonardo da Vinci: The Flights of the Mind*, and the folio in the work of Plinio Innocenzi. The viola organista is an instrument that Leonardo designed and never built: a wheel rubs strings that the keys press against it. Its sound is computed string by string in `viola_organista.py`.
 
+### Red Balloon
+
+| Track | Source | License |
+| --- | --- | --- |
+| Johann Sebastian Bach, two-part *Invention No. 8* (BWV 779), for wooden bars, title and finished painting | Notes typed by Allen Garvin from the edition of the Bach-Gesellschaft, [Mutopia](https://www.mutopiaproject.org/ftp/BachJS/BWV779/bach-invention-08/), rendered by `tools/pipeline/build_bars_audio.py` | Public-domain score, notes given to the public domain, original rendering |
+| *Inventions No. 14, 11, 5 and 2* (BWV 785, 782, 776, 773), for wooden bars, while painting | The same, [Mutopia](https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS) | The same |
+
 ### The Kiss
 
 Johannes Brahms, *Clarinet Trio in A minor*, op. 114 (1891), played by Paul Pitman (piano), Bang-Eun Lee (cello) and Michael Arnold (clarinet):
@@ -209,7 +221,7 @@ The passages are cut and softened by `tools/pipeline/build_harpsichord_audio.py`
 
 ## Sounds
 
-Every sound effect, the night ambience (wind), the surf, the quiet room, the gold room, the tide and bells of the Temeraire, the wine cellar, the thin stream and the leaves of the garden are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py`, `build_lute_audio.py`, `build_glass_audio.py`, `build_turner_audio.py`, `build_dulcimer_audio.py`, `build_riddle_audio.py` and `build_harpsichord_audio.py`. No samples are used.
+Every sound effect, the night ambience (wind), the surf, the quiet room, the gold room, the tide and bells of the Temeraire, the wine cellar, the thin stream, the leaves of the garden, the mountain air, the quiet studio and the pen on paper are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py`, `build_lute_audio.py`, `build_glass_audio.py`, `build_turner_audio.py`, `build_dulcimer_audio.py`, `build_riddle_audio.py`, `build_harpsichord_audio.py`, `build_marc_audio.py` and `build_bars_audio.py`. No samples are used.
 
 ## Fonts
 
