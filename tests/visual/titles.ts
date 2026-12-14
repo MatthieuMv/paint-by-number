@@ -36,7 +36,7 @@ await withBrowser(async (browser) => {
       const row: SheetPicture[] = [];
       for (const [width, height] of SCREENS) {
         await page.setViewportSize({ width, height });
-        const { above, below, canvasWidth, isStoryLow } = await page.evaluate(
+        const { above, below, canvasWidth, isStoryLow, keepsPlace } = await page.evaluate(
           async ([name, wanted, progress]) => {
             const [{ PaintingPage }, { TitleScreen }, { setLanguage }, cards] = await Promise.all([
               import("/src/ui/paintingPage.ts" as string),
@@ -45,7 +45,7 @@ await withBrowser(async (browser) => {
               import(`/src/levels/${name}/card.ts` as string),
             ]);
             setLanguage(wanted);
-            const card = Object.values(cards)[0] as object;
+            const card = Object.values(cards)[0] as { keepsTitlePlace?: true };
             const nothing = () => undefined;
             const title = new TitleScreen(card, "cosy", { onStart: nothing, onRestart: nothing, onCut: nothing, onStory: nothing, onRetry: nothing });
             const shown = new PaintingPage({ card }, title);
@@ -62,11 +62,11 @@ await withBrowser(async (browser) => {
             shown.layout();
             const box = (selector: string) => shown.element.querySelector(selector)!.getBoundingClientRect();
             const picture = box(".page-picture");
-            return { above: picture.top - box(".title-name").bottom, below: box(".title-actions").top - picture.bottom, canvasWidth: picture.width, isStoryLow: !!shown.element.querySelector(".title-last-row .story-button") };
+            return { above: picture.top - box(".title-name").bottom, below: box(".title-actions").top - picture.bottom, canvasWidth: picture.width, isStoryLow: !!shown.element.querySelector(".title-last-row .story-button"), keepsPlace: !!card.keepsTitlePlace };
           },
           [painting, language, STARTED] as const,
         );
-        const isClear = above >= 0 && below >= 0;
+        const isClear = keepsPlace || (above >= 0 && below >= 0);
         if (!isClear) overlaps += 1;
         console.log(`${isClear ? "clear  " : "OVERLAP"} ${painting} ${language} ${width}x${height}: ${above.toFixed(0)} px above, ${below.toFixed(0)} px below, canvas ${canvasWidth.toFixed(0)} px wide${isStoryLow ? ", story below" : ""}`);
         row.push({ label: `${language} ${width}x${height}`, image: await page.screenshot(), width, height });

@@ -96,8 +96,9 @@ export class TitleScreen {
     this.onPose?.(this.pose);
   }
 
-  /** Null while the page is not on screen. */
+  /** Null while the page is not on screen, or when the canvas must not move. */
   private freeBand(): FreeBand | null {
+    if (this.card.keepsTitlePlace) return null;
     const heading = this.heading.getBoundingClientRect();
     if (heading.height === 0) return null;
     return { top: heading.bottom, bottom: this.actions.getBoundingClientRect().top };
