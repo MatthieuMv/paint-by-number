@@ -3,6 +3,7 @@ import type { Level, MovementTexts, PaintingCard } from "./level";
 import { girlWithAPearlEarringCard } from "./girl-with-a-pearl-earring/card";
 import { greatWaveCard } from "./great-wave/card";
 import { starryNightCard } from "./starry-night/card";
+import { theKissCard } from "./the-kiss/card";
 
 export interface CatalogEntry {
   card: PaintingCard;
@@ -35,10 +36,13 @@ export const MOVEMENTS: readonly [Movement, ...Movement[]] = [
   {
     identifier: "post-impressionism",
     texts: {
-      en: { name: "Post-Impressionism", dates: "1886 – 1905" },
-      fr: { name: "Postimpressionnisme", dates: "1886 – 1905" },
+      en: { name: "Post-Impressionism and Symbolism", dates: "1875 – 1910" },
+      fr: { name: "Postimpressionnisme et symbolisme", dates: "1875 – 1910" },
     },
-    paintings: [{ card: starryNightCard, loadLevel: async () => (await import("./starry-night/level")).starryNight }],
+    paintings: [
+      { card: starryNightCard, loadLevel: async () => (await import("./starry-night/level")).starryNight },
+      { card: theKissCard, loadLevel: async () => (await import("./the-kiss/level")).theKiss },
+    ],
   },
   {
     identifier: "ukiyo-e",
