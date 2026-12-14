@@ -24,6 +24,8 @@ This is the working direction for the next round of concepts. [Art direction](AR
 
 ## What holds the picture
 
+[Selected easels on both screens](briefs/easels/selected.jpg) · Vermeer A, the oak stand · Leonardo B, the screw lift · Klimt A, the hanging meadow. The [Autumn easel](briefs/easels/choose.html#box) remains open.
+
 Give the player a place to work before the first color. Imagine pressing the brush against a corner of the paper. Show what takes that pressure, where the canvas rests and what carries its weight down to the table or floor, or up into the branches. Give the easel one detail a painter could use, such as a sliding clamp or a wet brush on the ledge. Keep the panel steady and leave its entire surface open.
 
 [Compare the easels](briefs/easels/choose.html) on both screens. Paint the support in the same pass as the room. Carry its shadow across the surface it stands on. Let a nearby object overlap one edge and soften the contours that turn away from the light. Check the smallest numbers and the last objects to arrive. In play, the parts of the room carrying the easel need to be there at the opening.

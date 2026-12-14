@@ -25,11 +25,12 @@ const paintings = {
 }
 
 const key = "allegory.easel-studies"
-const favorites = {}
+const selections = { studio: "A", tripod: "B", suspended: "A" }
+const favorites = { ...selections }
 try {
   const saved = JSON.parse(localStorage.getItem(key))
   for (const id of Object.keys(paintings)) {
-    if (letters.includes(saved?.[id])) favorites[id] = saved[id]
+    if (saved?.[id] === null || letters.includes(saved?.[id])) favorites[id] = saved[id]
   }
 } catch {
   // Comparisons still work in browsers with storage disabled.
@@ -48,7 +49,7 @@ function showPicks() {
 }
 
 function choose(letter) {
-  if (favorites[painter.value] === letter) delete favorites[painter.value]
+  if (favorites[painter.value] === letter) favorites[painter.value] = null
   else favorites[painter.value] = letter
   showPicks()
   try {
@@ -101,7 +102,7 @@ function showPainting() {
     works.append(article)
   }
   showPanel()
-  showTab(main.dataset.tab)
+  showTab(favorites[design] || "all")
   showPicks()
 }
 

@@ -1,14 +1,16 @@
 # Three easels for each painting
 
-[Compare A, B and C](choose.html) · [See the four A studies](integrated.jpg) · [Play Autumn with A](../autumn-v2/vintage/index.html)
+[Selected easels](selected.jpg) · [Compare A, B and C](choose.html) · [See the four A studies](integrated.jpg) · [Play Autumn with A](../autumn-v2/vintage/index.html)
+
+The [selected studies](selected.jpg) are Vermeer A, Leonardo B and Klimt A. Autumn remains open. Browser favorites take precedence when viewing the comparison.
 
 Choose **All three** to scroll, or switch between A, B and C to hold the portrait in place. Each painter has one optional favorite stored in this browser. Select it again to clear it. These choices have no effect on game saves.
 
 | Painting | A | B | C |
 | --- | --- | --- | --- |
-| [Girl with a Pearl Earring](choose.html#studio) | A low oak stand with worn feet | Two ebony uprights with brass fittings | A folding desk with blue velvet beneath the panel |
-| [Mona Lisa](choose.html#tripod) | A walnut easel with splayed legs | A screw lift with a painter’s scroll nearby | Two pulleys above the stone parapet |
-| [The Kiss](choose.html#suspended) | A shelf hanging from gold chains | Two olive boughs curling up from the meadow | Gold ribbons carrying a curved shelf |
+| [Girl with a Pearl Earring](choose.html#studio) | **A low oak stand with worn feet** | Two ebony uprights with brass fittings | A folding desk with blue velvet beneath the panel |
+| [Mona Lisa](choose.html#tripod) | A walnut easel with splayed legs | **A screw lift with a painter’s scroll nearby** | Two pulleys above the stone parapet |
+| [The Kiss](choose.html#suspended) | **A shelf hanging from gold chains** | Two olive boughs curling up from the meadow | Gold ribbons carrying a curved shelf |
 | [Autumn](choose.html#box) | An open paint box | A cooper’s barrel with an oak rest | Two old vines lashed together |
 
 ## Earlier studies
