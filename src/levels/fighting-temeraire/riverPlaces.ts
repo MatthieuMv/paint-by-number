@@ -9,6 +9,8 @@ export interface Spot {
 }
 
 export interface Spots {
+  /** Cut by the side of the screen: it stays there when the strip gets shorter. The others stay between the piles. */
+  holdsToEdge?: boolean;
   portrait: Spot;
   landscape: Spot;
 }
@@ -52,16 +54,16 @@ export function horizonOf(home: HomeView): number {
 }
 
 /** Turns a place written for the two model screens into a place on this one. */
-export function spotOnRiver(home: HomeView, { portrait, landscape }: Spots): Spot {
+export function spotOnRiver(home: HomeView, { portrait, landscape, holdsToEdge = false }: Spots): Spot {
   const isAbove = portrait.y > 0;
   const fit = isAbove ? roomShare(home, true) : nearShare(home);
   // Above the canvas, everything keeps its distance to the horizon.
   const portraitY = isAbove ? horizonOf(home) + (portrait.y - HORIZON.portrait) * fit : NEAR_TOP + (portrait.y - NEAR_TOP) * fit;
-  // Near things shrink with the strip, and keep their place from their own edge of the screen.
-  const fromEdge = (TALL_PHONE.width / 2 - Math.abs(portrait.x)) * fit;
+  // Near things shrink with the strip.
+  const nearX = holdsToEdge ? Math.sign(portrait.x) * (home.width / 2 - (TALL_PHONE.width / 2 - Math.abs(portrait.x)) * fit) : portrait.x * Math.sqrt(fit);
   const phone = isAbove
     ? { x: (portrait.x * home.width) / TALL_PHONE.width, y: portraitY, height: portrait.height * fit ** SIZE_POWER }
-    : { x: Math.sign(portrait.x) * (home.width / 2 - fromEdge), y: portraitY, height: portrait.height * fit };
+    : { x: nearX, y: portraitY, height: portrait.height * fit };
   const room = Math.max((home.width / 2 - HALF_CANVAS.width) / (WIDE_SCREEN.width / 2 - HALF_CANVAS.width), 0);
   const wide = {
     x: Math.sign(landscape.x) * (HALF_CANVAS.width + (Math.abs(landscape.x) - HALF_CANVAS.width) * room),

@@ -27,7 +27,7 @@ export const SHIPS: Record<ShipName, Ship> = {
   smack: { texture: "smack", veil: 0.12, portrait: { x: 3.5, y: 4.5, height: 1.45 }, landscape: { x: 9.6, y: -0.8, height: 1.5 }, drift: { reach: 0.06, seconds: 9.4 } },
 
   // One large thing, cut by the edge of the screen, and small ones that obey its size: a man is as tall on her mud as in the boat.
-  hull: { texture: "hull", veil: 0.24, isMirrored: true, portrait: { x: -2.3, y: -9.25, height: 5.75 }, landscape: { x: -8.05, y: -5.3, height: 5.2 }, hasOwnWater: true, waterline: 0.235, isNear: true },
+  hull: { texture: "hull", veil: 0.24, isMirrored: true, portrait: { x: -2.3, y: -9.25, height: 5.75 }, landscape: { x: -8.05, y: -5.3, height: 5.2 }, hasOwnWater: true, waterline: 0.235, isNear: true, holdsToEdge: true },
   buoy: { texture: "buoy", veil: 0.1, portrait: { x: 2.85, y: -7.75, height: 2.4 }, landscape: { x: 6.15, y: -3, height: 2.3 }, hasOwnWater: true, isNear: true, drift: { reach: 0.05, seconds: 9 } },
   raft: { texture: "raft", veil: 0.08, portrait: { x: -2.9, y: -9, height: 1.8 }, landscape: { x: -7.3, y: -5.75, height: 1.7 }, hasOwnWater: true, isNear: true, drift: { reach: 0.07, seconds: 13.6 } },
   loading: { texture: "loading", veil: 0.08, portrait: { x: 3.1, y: -8.5, height: 1.15 }, landscape: { x: 9.4, y: -3.7, height: 1.15 }, isNear: true, drift: { reach: 0.03, seconds: 12 } },
