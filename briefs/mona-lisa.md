@@ -147,9 +147,20 @@ In `src/levels/mona-lisa/elements.ts`, in order: range, *spring*, crag, *high la
 - **Unlike the other paintings:** yes. The only landscape drawn on colored paper, the only one that starts with its full plan visible and dry.
 - **Phone and wide, standing and lying:** seen in pictures on the four screens. A standing tablet has plain red paper on both sides of the canvas. Bramble and oak hang from the screen edge on a phone, and their cut stems are outside the view there.
 - **Numbers easy to read:** the check gives 11.8 pixels in Cosy and 11.0 in Detailed at the closest zoom. Some face regions are very small.
-- **Colorblind mode, large numbers, reduced motion:** see the state below.
+- **Colorblind mode, large numbers, reduced motion:** seen in pictures on a phone. Reduced motion only stops the lean of the camera: the water, the wheels and the birds keep their slow movement.
 - **Frame rate on a mid-range phone:** not measured. About 200 MB of textures, and on a phone up to six transparent drawings lie over one another in the upper strip. To profile on the Galaxy A34.
 - **Sounds a hundred times without fatigue:** not heard by anyone. Measured: level, peaks, highs, loops, pitch of the strings.
 - **Texts in French and English:** present and checked by the tool; they were written with the canvas.
 - **Sources and licenses:** every sheet is in `CREDITS.md` with its number.
 - **Play tested to the end:** only by the automatic pictures, never by hand.
+
+## State and next step
+
+Complete and playable: canvas, scenery, water, machine, birds, finale, title colors, music, stream, three chimes, credits, catalog entry ("Renaissance", first movement on the wall). `bun run build` and `bun run test` pass.
+
+- **Weight:** 12.2 MB with 4.7 MB of sound, above the goal of 10. The canvas files alone are 5 MB. Rendering the music at 56k would save 0.6 MB (`build_riddle_audio.py`, `finish_music`).
+- **Textures:** 200 MB on the graphics card, just at the limit of the check.
+- **Music:** plan A, the viola organista, computed string by string (`viola_organista.py`, with its loop in `rub_strings.ts`). Compared by measure with recordings of bowed strings: the fall of the harmonics is near, the sound is a little darker above 4 kHz, and steadier, because this instrument has no vibrato. Nobody has heard it. If it tires or sounds like an organ, take plan B.
+- **To look at on a real phone:** frame rate in the last third, when every drawing is there, and the thin lines in the water at 120 Hz.
+- **To build again:** `python -m scenes.mona_lisa` in `tools/pipeline` (about 3 minutes), `python build_riddle_audio.py` (about 20 minutes on a busy machine). Sources: `leonardo-*.jpg` in `tools/pipeline/source`, addresses in `CREDITS.md`.
+- **If there is time for more:** a door that opens on the cage (the birds now leave through its bars), and oxen on the ferry.
