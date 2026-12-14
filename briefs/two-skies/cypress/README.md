@@ -13,11 +13,11 @@
 
 ## What changes with space
 
-[One renderer](scene.js) places the picture first. The clamp and shelf of the same wooden stand follow opposite edges of the sheet. The central joint stays behind the paper. The leg length adjusts to reach the lower edge. The lantern hangs from the left end of the shelf at every width.
+The [renderer](scene.js) uses the approved 1280 × 720 scene as its ruler. At that size the canvas is about 591 pixels wide, the chair is 187 pixels tall and the lantern is 100 pixels tall. A single scale fits the 720-pixel height and limits the canvas to 94% of the viewport width. At 390 × 844 the same three measurements are about 367, 116 and 62 pixels. The tree grows by the same fractions at the same steps on every screen.
 
-The margin beside the picture determines how far to move the tree, chair and horizon. On a tall phone the tree is mostly out of sight behind the canvas. Its tip cuts into the wind above the paper. The chair and the lit windows sit below it. On a wide screen the full cypress stands to the left and the church rises behind the chair. Check the transition through a square viewport, where both the top and side margins are small.
+The frame changes what is visible. At narrow widths the side groups move inward and the edges crop. A tall phone reveals the feet of the easel and a longer stretch of grass. The village, haystack and ridge move together into the space above the paper. On a square screen the paper can hide part of the village or chair. Wider views continue the sky and field beyond the original edges.
 
-All views use [thirteen shared images](art/). There is one sky, aligned on the eye of its largest spiral. The field extends beyond the edges of a phone. Groups such as the chair and hat share a silhouette. Wheat, flowers and stars recur at different angles and scales. The artwork takes about 2.8 MiB before decoding. The numbered panels are separate review material.
+All views use [thirteen shared images](art/). The chair and hat share a silhouette. Wheat, flowers and stars recur at different angles and sizes, with each instance retaining its size relative to the picture. The artwork takes about 2.8 MiB before decoding. The numbered panels are separate review material.
 
 ## Progress
 

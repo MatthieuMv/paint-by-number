@@ -4,6 +4,8 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 ## Decisions
 
+- The user approved the proportions of the 1280 × 720 Cypress study. The [responsive version](briefs/two-skies/cypress/README.md) now scales the whole scene from that view. Wider screens reveal more landscape. On tall screens the village and ridge rise together above the sheet, and the easel feet come into view. The approved 1280 × 720 render matched the prior image pixel for pixel in Chromium. Other sizes await review.
+
 - The user requested a one-paint experiment to prevent artwork from diverging across layouts. [The Cypress and the Wind](briefs/two-skies/cypress/README.md) uses thirteen shared layers, one responsive composition and thirty changes spread over 18 Cosy or 30 Detailed colors. The study has its own layer inspector and uses captured game panels. Human review of this version is pending. The validated field remains unchanged.
 
 - The user requested three additional Van Gogh settings closer to the intense blues on `master`. [The Cypress and the Wind, The Orchard of Stars and The Roofs Below](briefs/two-skies/blue.jpg) join the first three studies on [Two skies](briefs/two-skies/index.html#night-blue). The user chose [D · The Cypress and the Wind](briefs/two-skies/index.html#night-d). This selection covers the concept. The original field remains the validated level.
