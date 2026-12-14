@@ -16,6 +16,7 @@ import { CUTS, type Level } from "../../src/levels/level";
 import type { RegionLayout } from "../../src/painting/regionMap";
 import { shareOut } from "../../src/scene/unfolding";
 import { FULL_COMFORT, PICTURE_SETS, takePictures, type PictureOrder } from "../../tests/visual/takePictures";
+import { measureRewards } from "../../tests/visual/rewards";
 import { checkAudio } from "./audioFiles";
 import { pictureSize } from "./pictureSize";
 import { Report } from "./report";
@@ -32,6 +33,8 @@ const MEGABYTE = 1024 * 1024;
 const REGION_COUNTS = { cosy: [100, 600], detailed: [400, 1800] } as const;
 const MOST_COLORS = 24;
 const LONGEST_STORY = 700;
+/** Pixels that a finished color should change around the canvas, on a phone of 390 by 844. Less can pass unseen. */
+const SMALLEST_REWARD = 1000;
 /** Commons puts the width before the name of a smaller copy: the credits name the file itself. */
 const COPY_WIDTH = /^\d+px-/;
 
@@ -124,6 +127,17 @@ async function checkCredits({ texts }: Level): Promise<void> {
   report.check("Credits", faults, "picture and music");
 }
 
+/** Remarks only: a small thing may be worth its color. But nobody should look for what a color brought. */
+async function checkRewards(elements: readonly string[]): Promise<void> {
+  const rewards = await measureRewards(name, CUTS, elements, values.port ? Number(values.port) : undefined);
+  for (const cut of CUTS) {
+    const weak = rewards[cut]!.filter(({ pixels }) => pixels < SMALLEST_REWARD);
+    const smallest = Math.min(...rewards[cut]!.map(({ pixels }) => pixels));
+    const describe = weak.map(({ turn, elements: brought, pixels }) => `color ${turn} (${brought.join(", ")}) ${pixels}`);
+    report.line(weak.length > 0 ? "warning" : "yes", `${cut} rewards on a phone`, weak.length > 0 ? `fewer than ${SMALLEST_REWARD} pixels change around the canvas: ${describe.join("; ")}` : `each color changes ${smallest} pixels or more around the canvas`);
+  }
+}
+
 async function takeSheets(): Promise<void> {
   const base = { painting: name, port: values.port ? Number(values.port) : undefined };
   const output = values.out ?? `${REPOSITORY}/tests/visual/pictures/${name}`;
@@ -146,7 +160,10 @@ if (entry && isComplete) {
   checkTexts(level);
   await checkCredits(level);
   await checkAudio(report, level);
-  if (wanted !== "none") await takeSheets();
+  if (wanted !== "none") {
+    await checkRewards(ELEMENT_ORDER);
+    await takeSheets();
+  }
 }
 console.log(report.isGood ? `\nYes: ${name} passes every check.` : `\nNo: ${name} is not ready.`);
 process.exit(report.isGood ? 0 : 1);
