@@ -21,7 +21,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     if (alpha < 0.004) discard;
     #ifdef PROJECTED
       // Part of the picture on the wall: only light, which the day washes away.
-      gl_FragColor = vec4(picture.rgb * PROJECTED, alpha * (1.0 - daylightAt(vPlace.x)));
+      gl_FragColor = vec4(picture.rgb * PROJECTED, alpha * (1.0 - daylightAt(vPlace.x)) * (1.0 - sideWallAt(vPlace.x)));
     #else
       gl_FragColor = vec4(inTheRoom(picture.rgb, vPlace.x), alpha);
     #endif

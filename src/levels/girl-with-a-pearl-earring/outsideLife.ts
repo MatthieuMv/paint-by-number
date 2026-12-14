@@ -1,19 +1,23 @@
 import { BufferAttribute, BufferGeometry, Mesh, ShaderMaterial, Vector3, type Object3D, type Texture } from "three";
+import { PAINTING_WIDTH } from "../../config/paintingConfig";
 import { drawInDepthOrder } from "../../scene/cutout";
 import { Entrance } from "../../scene/entrance";
-import { heightAtDepth, scaleAtDepth } from "../../scene/placement";
+import { heightAtDepth, mix, scaleAtDepth } from "../../scene/placement";
 import type { HomeView } from "../../scene/cameraRig";
 import type { SceneElement, SceneModule, SceneMoment } from "../../scene/sceneModule";
 import type { Projection } from "./projection";
 import type { RoomLight } from "./roomLight";
 import { RoomPiece } from "./roomPiece";
+import { sideShare } from "./roomPlaces";
 
 /** Just in front of the wall. Far enough apart for the order of drawing. */
 const DEPTH = { boat: 1.57, mill: 1.55, sails: 1.53, swifts: 1.5 };
 /** Compared to the light of the wall around them. */
 const BRIGHTNESS = 0.66;
 /** In shares of the View of Delft. The boat sails up the river, along the far quay. */
-const BOAT = { width: 0.13, water: 0.822, start: -0.14, end: 1.14, period: 210, firstShare: 0.6 };
+const BOAT = { width: 0.13, water: 0.822, speed: 0.0061 };
+/** Where its journey begins: on a phone, at this share of the wall above the canvas. On a wide screen, beside the canvas, on the side of the window. */
+const BOAT_START = { portraitShare: 0.6, besideCanvas: 0.4 };
 /** Part of the picture of the boat that is under the line of the water: its reflection. */
 const BOAT_REFLECTION = 0.2;
 /** A mill on the ramparts, behind the roofs. Same values as in the pipeline, which cuts the roofs out of it. */
@@ -72,6 +76,10 @@ export class OutsideLife implements SceneModule {
   private readonly swifts: Mesh<BufferGeometry, ShaderMaterial>;
   private home: HomeView | null = null;
   private boatX = 0;
+  /** From the right edge of the wall, where it comes in, to its left corner. */
+  private journey = { right: 1, length: 1, start: 0 };
+  /** The boat leaves when it is earned, so it is always seen then. */
+  private departure: number | null = null;
 
   constructor(
     pictures: { boat: Texture; mill: Texture; "mill-sails": Texture },
@@ -120,6 +128,7 @@ export class OutsideLife implements SceneModule {
     this.home = home;
     const { projection } = this;
     const boatWidth = BOAT.width * projection.width;
+    this.layoutJourney(home, boatWidth);
     // Everything is upside down here: the foot is the highest point.
     this.boat.place(home, { x: 0, y: projection.placeOf(0, BOAT.water).y + this.boat.footBelow(boatWidth, 1 - BOAT_REFLECTION), width: boatWidth }, true);
     this.mill.place(home, { ...projection.placeOf(MILL.across, MILL.ground), width: MILL.width * projection.width }, true);
@@ -131,6 +140,14 @@ export class OutsideLife implements SceneModule {
     uSize!.value = SWIFTS.size * projection.width * scale;
   }
 
+  private layoutJourney(home: HomeView, boatWidth: number): void {
+    const corner = this.light.uniforms.uCorner.value;
+    const right = home.width / 2 + boatWidth;
+    const aboveCanvas = mix(corner, home.width / 2, BOAT_START.portraitShare);
+    const besideCanvas = -(PAINTING_WIDTH / 2 + boatWidth / 2 + BOAT_START.besideCanvas);
+    this.journey = { right, length: right - corner + boatWidth, start: right - mix(aboveCanvas, besideCanvas, sideShare(home)) };
+  }
+
   update({ time }: SceneMoment): void {
     const { boat, mill, swifts } = this.elements;
     this.mill.show(mill.entrance.presence);
@@ -140,8 +157,11 @@ export class OutsideLife implements SceneModule {
     this.swifts.material.uniforms.uPresence!.value = swifts.entrance.presence;
     this.boat.show(boat.entrance.presence);
     if (!this.home) return;
-    const share = (BOAT.firstShare + time / BOAT.period) % 1;
-    this.boatX = this.projection.xOf(BOAT.start + (BOAT.end - BOAT.start) * share);
+    if (!boat.entrance.isVisible) this.departure = null;
+    else this.departure ??= time;
+    const { right, length, start } = this.journey;
+    const traveled = start + (time - (this.departure ?? time)) * BOAT.speed * this.projection.width;
+    this.boatX = right - (((traveled % length) + length) % length);
     this.boat.slide(this.home, this.boatX);
   }
 }
