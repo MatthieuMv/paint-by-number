@@ -138,6 +138,8 @@ const FRAGMENT_SHADER = /* glsl */ `
       vec2 picture = vec2(look.x / uBankSize.x + 0.46, height / uBankSize.y + 0.012);
       vec4 bank = texture2D(uBank, vec2(picture.x, min(picture.y, 0.995)), (1.0 - uBankIn) * 5.0);
       float share = bank.a * smoothstep(0.0, 0.7, uBankIn) * step(picture.y, 1.0) * (isWater ? 0.5 * exp(-down * 1.8) : 1.0);
+      // The light of the sun eats the towers in front of it.
+      share *= smoothstep(uSun.z * 0.95, uSun.z * 2.6, length(vPlace - uSun.xy));
       vec3 wash = mix(bank.rgb * uLight * 0.95, airAt(vPlace), 0.42);
       color = mix(color, wash, share);
     }

@@ -78,7 +78,7 @@ One family: what Mendelssohn brought back from his journey to Britain in 1829. H
 - **Ambience:** tide against wood. Low-passed noise under 500 Hz in slow unequal swells of 5 to 11 s, with rare soft drops on the piles (a 300 to 600 Hz blip, falling, at most 4 per minute, never at regular moments). No gulls, no creaking rope, no horn: anything recognizable gets tiring. It must not resemble the surf of The Great Wave: no breaking, no foam, no long silence.
 - **Chimes:** all made of one bronze bell, muffled, as if heard through fog (partials 0.5, 1, 1.2, 1.5, 2, low-passed at 1.8 kHz), tuned to A. *Color finished:* two strokes, A3 and E4, over a breath of steam. *Awakening:* the breath of steam alone, 1.6 s. *Painting finished:* eight bells, in four pairs, 7 s, with a soft A major chord of strings under the last pair.
 
-**Closing line:** "The flag which braved the battle and the breeze, / No longer owns her." Verses printed by Turner beside the painting in the Royal Academy catalogue of 1839, adapted from Thomas Campbell.
+**Closing line:** see the card. It is Turner's own sentence about this painting, from the draft of a letter (about 1845), and not the verses of 1839 that were planned here.
 
 **What to avoid:** storms, waves, rain, speed. A red "sunset wallpaper": the sky stays chalky, the crimson covers less than a tenth of it. Sharp cut-outs. A second Temeraire on the river: she is on the canvas, and once, as a ghost, at the end. From other paintings: the rail, boats and surf of The Great Wave (our boats have no outline and never enter from the side), the stars and lantern of The Starry Night.
 
@@ -92,7 +92,6 @@ One family: what Mendelssohn brought back from his journey to Britain in 1829. H
 | *Dort or Dordrecht: The Dort Packet-Boat from Rotterdam Becalmed*, 1818, Yale Center for British Art | `File:Joseph Mallord William Turner - Dort or Dordrecht- The Dort Packet-Boat from Rotterdam Becalmed - Google Art Project.jpg`, 8377 x 5603 | Public domain |
 | *Staffa, Fingal's Cave*, 1831-32, YCBA | `File:Joseph Mallord William Turner - Staffa, Fingal's Cave - Google Art Project.jpg`, 5259 x 3889 | Public domain |
 | *Teignmouth, Devonshire*, YCBA | `File:Joseph Mallord William Turner - Teignmouth, Devonshire - Google Art Project.jpg`, 4879 x 3307 | Public domain |
-| *Shipping*, YCBA | `File:Joseph Mallord William Turner - Shipping - Google Art Project.jpg`, 3895 x 2855 | Public domain |
 | *Off the Nore*, YCBA | `File:Joseph Mallord William Turner - Off the Nore - Google Art Project.jpg`, 5281 x 3553 | Public domain |
 | Mendelssohn, *The Hebrides*, Musopen Symphony Orchestra | `File:Mendelssohn - Hebrides Overture Fingal's Cave.ogg`, 11:23 (also as `... Op. 26 (Musopen Symphony).flac`) | Public domain, composition and recording |
 | Mendelssohn, *Symphony No. 3*, III. Adagio, Musopen Symphony Orchestra | `File:Mendelssohn - Symphony No. 3 in A minor, Op. 56 'Scottish' - III. Adagio (Musopen Symphony).flac`, 9:32 | Public domain, composition and recording |
@@ -107,3 +106,19 @@ Copies 1280 wide of every picture are in `~/paint-by-number-night/notes/briefs-w
 - **Mud instead of mist.** Too many half-transparent layers over a warm sky turn brown. Keep the mist lighter and cooler than what it covers, and the number of haze planes at two.
 - **An empty start that looks unfinished.** The pale sky must already show brushwork and scraping at full size, and the disc must be visible.
 - **The sun close to the canvas** can fight with the numbers. Its halo stops 0.4 from the edge, and the sky is never brighter than the paper of the canvas.
+
+## What was built, where it differs from the plan
+
+The order of the elements and their places are in `elements.ts` and `fleet.ts`: the table above is the plan.
+
+- **The evening** (`evening.ts`) is one object. Its hour is the share of elements that have arrived, so every color moves the sun, the sky, the water and the light on the ships. All ships read the same air as the river: that is what veils them.
+- **The river** (`river.ts`) is the only large plane, and it is opaque. Sky, clouds, sun, moon, far bank, water, path of light, red water and mist are all in it. Nothing transparent covers the whole screen.
+- **Five skies and waters from photographs, one light.** The clouds are ratios (middle gray changes nothing), so they never look pasted.
+- **6, 20:** brown sail and smack both come from *Dort*. The sail in *Shipping* kept a dark sky between its ropes.
+- **7:** the crimson bank is cut out of the painting itself.
+- **19:** golden clouds instead of the long smoke, which read as a stain.
+- **23:** a rowing boat from *Teignmouth* instead of the keelmen, who were a black blob at this size.
+- **18, 25:** the anchor lies on the same tongue of mud as the baskets. Alone, it floated.
+- **10:** the hull stands in the near water on both screens, with the mud and the dark reflection that Turner painted under it.
+- **The far bank** is the skyline of Dordrecht in one wash, not Rotherhithe.
+- **Music:** the Adagio is three parts joined on A major chords, 5 min 36 s. `flow` has no glow: it drew rings in the pale sky of the finished painting.
