@@ -303,8 +303,7 @@ Full description:
 
 ## Legal rules (must follow)
 
-- Only use paintings that are in the public domain worldwide. Prefer artists who died before 1930 and works published before 1931 (Van Gogh, Monet, Hokusai, Klimt, Seurat, Vermeer, Turner).
-- Do not use Frida Kahlo's name, likeness or works until each work's status has been verified per market. Her name is trademarked.
+- Only use paintings that are free of rights in Europe: 70 years after the death of the painter. `PAINT_ROADMAP.md` lists them, and the countries where some must be disabled. A painting marked `license to verify` is not started.
 - Use images from Wikimedia Commons or museum open-access programs (Rijksmuseum, The Met, Art Institute of Chicago).
 - A public-domain composition does not make its recording public domain. Every audio file needs a documented public-domain or CC0 source.
 - Keep `CREDITS.md` up to date with the source and license of every asset.

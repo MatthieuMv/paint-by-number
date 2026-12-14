@@ -9,45 +9,51 @@ The paintings planned for the game, by art movement. The list comes from the use
 | `todo` | Not in the game yet |
 | `implemented` | In the game, waiting for the review of a human |
 | `human validated` | Played and approved by a human. Only the user sets this status |
+| `license to verify` | Not 100% sure to be usable commercially. Do not start it |
+| `not found` | No painting was found with this title. Do not start it |
 
-Move a painting to `implemented` in the commit that adds it to `src/levels/catalog.ts`. Before starting one, read `ART_DIRECTION.md` and settle its note below.
+Move a painting to `implemented` in the commit that adds it to `src/levels/catalog.ts`. Before starting one, read `ART_DIRECTION.md`.
 
 ## Rights
 
-- The user has checked that every painting of this list can be used commercially in Europe.
-- Some may not be free in the United States. They may be disabled there later: nothing to do for now.
+- The rule is the European one: a painting is free 70 years after the death of its painter. Any doubt means `license to verify`.
+- Some paintings may not be free in the United States. They may be disabled there later: nothing to do for now.
+- **Spain** keeps 80 years for painters who died before December 1987. Russolo, Schwitters, Manguin, Picabia, Dufy, Matisse, Derain, Kahlo, Léger and Tanguy are free there only between about 2028 and 2036. Disable their paintings in Spain, like in the United States.
+- **Italy** asks for a permission and a fee for the commercial use of works held by its public museums, even very old ones. The Uffizi sued Jean Paul Gaultier over *La Naissance de Vénus*. Those works are `license to verify`.
 - The rights on a photograph or on a modern copy are separate from those on the painting. Record the source of each picture in `CREDITS.md`.
+
+When a painting has several versions, the best known is used. The notes say which one.
 
 ## Paintings
 
-76 entries: 2 human validated, 0 implemented, 74 todo. ⚠ marks a question for the user, to settle before work starts.
+74 paintings: 2 human validated, 60 todo, 9 license to verify, 3 not found.
 
-### Before the Renaissance (prehistory to 1492)
+### Before the Renaissance (prehistory to 1400)
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Grotte du Pech Merle | Unknown | `todo` | ⚠ Which panel (the spotted horses?). Needs a photograph that is free to use |
+| Grotte du Pech Merle | Unknown | `license to verify` | Panel of the spotted horses. The photographs belong to their photographers, and the cave sets conditions |
 | Papyrus mythologique de Nespakachouty | Unknown | `todo` | Choose the scene |
-| Relevé de peinture murale : bordure décorative avec génies ailés | Unknown | `todo` | ⚠ A modern copy of an ancient painting: the rights of the copyist must be checked |
-| Saint Eldrade, peinture de l'abbaye de Novalesa | Unknown | `todo` | Fresco: needs a photograph that is free to use |
+| Relevé de peinture murale : bordure décorative avec génies ailés | Unknown | `license to verify` | Probably a copy made by Lucien Cavro around 1930 (Louvre, Tell Ahmar). The date of his death was not found |
+| Saint Eldrade, peinture de l'abbaye de Novalesa | Unknown | `license to verify` | Fresco owned by a public body in Italy |
 
-### Renaissance (1492 to 1520)
+### Renaissance (1400 to 1520)
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| La Naissance de Vénus | Sandro Botticelli | `todo` | About 1485, before the dates of the movement |
+| La Naissance de Vénus | Sandro Botticelli | `license to verify` | About 1485, Uffizi, Florence (Italian rule) |
 | La Joconde | Léonard de Vinci | `todo` | |
 | La Création d'Adam | Michel-Ange | `todo` | |
-| Le Jardin des délices | Jérôme Bosch | `todo` | Triptych, very dense: choose a panel or a detail |
+| Le Jardin des délices | Jérôme Bosch | `todo` | Triptych, very dense: use the central panel |
 
 ### Mannerism (1520 to 1600)
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Les Quatre Saisons : Automne | Giuseppe Arcimboldo | `todo` | Several versions: take the four from the same set |
-| Les Quatre Saisons : Hiver | Giuseppe Arcimboldo | `todo` | Same |
-| Les Quatre Saisons : Printemps | Giuseppe Arcimboldo | `todo` | Same |
-| Les Quatre Saisons : Été | Giuseppe Arcimboldo | `todo` | Same |
+| Les Quatre Saisons : Automne | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
+| Les Quatre Saisons : Hiver | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
+| Les Quatre Saisons : Printemps | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
+| Les Quatre Saisons : Été | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
 
 ### Baroque (1600 to 1750)
 
@@ -56,7 +62,7 @@ Move a painting to `implemented` in the commit that adds it to `src/levels/catal
 | La Jeune Fille à la perle | Johannes Vermeer | `todo` | Needed before the release: she is the icon of the game |
 | La Laitière | Johannes Vermeer | `todo` | |
 | Le Tricheur à l'as de carreau | Georges de La Tour | `todo` | |
-| Le Triomphe de la Divine Providence | Pierre de Cortone | `todo` | Huge ceiling with many figures: choose a detail |
+| Le Triomphe de la Divine Providence | Pierre de Cortone | `license to verify` | Ceiling of the Palazzo Barberini, a public museum in Rome (Italian rule) |
 
 ### Classicism (1630 to 1750)
 
@@ -64,17 +70,17 @@ Move a painting to `implemented` in the commit that adds it to `src/levels/catal
 | --- | --- | --- | --- |
 | Port de mer au soleil couchant | Claude Gellée | `todo` | |
 | Paysage avec le mariage d'Isaac et Rebecca | Claude Gellée | `todo` | |
-| La Cène | Philippe de Champaigne | `todo` | Several versions: choose one |
-| L'Arrivée d'Ulysse à la cour du roi | Claude Gellée | `todo` | ⚠ Title not found. Perhaps *Ulysse remet Chryséis à son père* (1644, Louvre) |
+| La Cène | Philippe de Champaigne | `todo` | About 1652, the large version of the Louvre |
+| L'Arrivée d'Ulysse à la cour du roi | Claude Gellée | `not found` | Not found among the works of Claude Gellée |
 
 ### Rococo (1720 to 1790)
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Les Hasards heureux de l'escarpolette | Jean-Honoré Fragonard | `todo` | |
-| Les Bulles de savon | Jean Siméon Chardin | `todo` | Several versions: choose one |
+| Les Bulles de savon | Jean Siméon Chardin | `todo` | About 1733–34, The Metropolitan Museum of Art: the oldest known version |
 | Le Jardin chinois | François Boucher | `todo` | |
-| Bouquet de fleurs dans un verre d'eau | Anne Vallayer-Coster | `todo` | ⚠ Title not found: which museum? |
+| Bouquet de fleurs dans un verre d'eau | Anne Vallayer-Coster | `not found` | |
 
 ### Neoclassicism (1760 to 1830)
 
@@ -82,7 +88,6 @@ Move a painting to `implemented` in the commit that adds it to `src/levels/catal
 | --- | --- | --- | --- |
 | Napoléon Ier sur le trône impérial | Jean-Auguste-Dominique Ingres | `todo` | |
 | Le Serment des Horaces | Jacques-Louis David | `todo` | |
-| Le Serment du Jeu de paume | Jacques-Louis David | `todo` | ⚠ David never finished the canvas. Choose the ink drawing (Versailles) or the small painted version (Carnavalet) |
 | Les Licteurs rapportent à Brutus les corps de ses fils | Jacques-Louis David | `todo` | |
 
 ### Ukiyo-e
@@ -92,43 +97,44 @@ Move a painting to `implemented` in the commit that adds it to `src/levels/catal
 | La Grande Vague de Kanagawa | Katsushika Hokusai | `human validated` | `src/levels/great-wave` |
 | Takiyasha la sorcière et le spectre du squelette | Utagawa Kuniyoshi | `todo` | Triptych, very wide |
 | Le Fuji par temps clair | Katsushika Hokusai | `todo` | |
-| Les Cinquante-trois Stations du Tōkaidō | Utagawa Hiroshige | `todo` | ⚠ A series of 55 prints: choose one |
+| Les Cinquante-trois Stations du Tōkaidō : Averse soudaine à Shōno | Utagawa Hiroshige | `todo` | 1833–34, Hōeidō edition |
 
-### Romanticism (1820 to 1850)
+### Romanticism (1820 to 1855)
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Le Désespéré | Gustave Courbet | `todo` | |
 | Le Dernier Voyage du Téméraire | J.M.W. Turner | `todo` | |
 | La Liberté guidant le peuple | Eugène Delacroix | `todo` | |
-| Ophélie | John Everett Millais | `todo` | 1851–52, Pre-Raphaelite, just after the dates of the movement |
+| Ophélie | John Everett Millais | `todo` | 1851–52, Pre-Raphaelite, a late branch of Romanticism |
 
-### Realism (1855 to 1880)
+### Realism (1848 to 1880)
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Des glaneuses | Jean-François Millet | `todo` | |
-| Le Marché aux chevaux | Rosa Bonheur | `todo` | 1852–55 |
-| Labourage nivernais | Rosa Bonheur | `todo` | 1849, before the dates of the movement |
+| Le Marché aux chevaux | Rosa Bonheur | `todo` | 1852–55, The Metropolitan Museum of Art |
+| Labourage nivernais | Rosa Bonheur | `todo` | 1849 |
 | La Blanchisseuse | Honoré Daumier | `todo` | |
 
-### Impressionism (1874 to 1886)
+### Impressionism (1874 to 1900)
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Le Bassin aux nymphéas | Claude Monet | `todo` | ⚠ Many versions: choose one. The first are from 1899, after the dates of the movement |
+| Le Bassin aux nymphéas | Claude Monet | `todo` | 1899, *harmonie verte*, Musée d'Orsay |
 | Le Déjeuner des canotiers | Pierre-Auguste Renoir | `todo` | |
-| Danseuses bleues | Edgar Degas | `todo` | 1890s, after the dates of the movement. Several versions: choose one |
+| Danseuses bleues | Edgar Degas | `todo` | About 1897, pastel, Pushkin Museum. The oil of the Musée d'Orsay is another work |
 | Les Raboteurs de parquet | Gustave Caillebotte | `todo` | |
 
-### Post-Impressionism and Symbolism (1880 to 1910)
+### Post-Impressionism and Symbolism (1875 to 1910)
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | La Nuit étoilée | Vincent van Gogh | `human validated` | `src/levels/starry-night` |
-| Le Cri | Edvard Munch | `todo` | Several versions: choose one |
+| Le Cri | Edvard Munch | `todo` | 1893, National Museum, Oslo |
 | Le Baiser | Gustav Klimt | `todo` | |
-| La Fée aux griffons | Carlos Schwabe | `todo` | ⚠ The known painting with this title is by Gustave Moreau: confirm the painter |
+| La Danse de la vie | Edvard Munch | `todo` | 1899–1900, National Museum, Oslo. Same cycle as *Le Cri*, before Expressionism |
+| La Fée aux griffons | Gustave Moreau | `todo` | About 1876, Musée Gustave Moreau, Paris |
 
 ### Fauvism (1903 to 1910)
 
@@ -137,15 +143,15 @@ Move a painting to `implemented` in the commit that adds it to `src/levels/catal
 | Fenêtre ouverte, Collioure | Henri Matisse | `todo` | |
 | Bateaux dans le port de Collioure | André Derain | `todo` | |
 | Les Affiches à Trouville | Raoul Dufy | `todo` | |
-| Le Rocking-chair | Henri Manguin | `todo` | Probably *La Sieste (Le Repos, Jeanne, Le Rocking-chair)*, 1905, Villa Flora, Winterthur |
+| Le Rocking-chair | Henri Manguin | `todo` | 1905, also called *La Sieste*, Villa Flora, Winterthur |
 
-### Cubism (1907 to 1914)
+### Cubism (1907 to 1915)
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| La Tour Eiffel | Robert Delaunay | `todo` | ⚠ A series: choose one |
-| Le Petit Déjeuner | Juan Gris | `todo` | Two versions, 1914 and 1915: choose one |
-| Contrastes de formes | Fernand Léger | `todo` | ⚠ Also listed in Abstract art |
+| La Tour Eiffel | Robert Delaunay | `todo` | 1911, *Champs de Mars : La Tour rouge*, Art Institute of Chicago |
+| Le Petit Déjeuner | Juan Gris | `todo` | 1915, Centre Pompidou, all painted. The one of 1914 (MoMA) is made of pasted papers |
+| Contrastes de formes | Fernand Léger | `todo` | 1913, MoMA |
 | La Conquête de l'air | Roger de La Fresnaye | `todo` | |
 
 ### Expressionism (1905 to 1920)
@@ -154,41 +160,39 @@ Move a painting to `implemented` in the commit that adds it to `src/levels/catal
 | --- | --- | --- | --- |
 | Cinq femmes dans la rue | Ernst Ludwig Kirchner | `todo` | |
 | Les Grands Chevaux bleus | Franz Marc | `todo` | |
-| Promenade | August Macke | `todo` | Several paintings have a similar title: choose one |
-| La Danse de la vie | Edvard Munch | `todo` | 1899–1900, before the dates of the movement |
+| Promenade | August Macke | `todo` | 1913, Lenbachhaus, Munich |
 
 ### Futurism (1910 to 1920)
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Dynamisme d'un cycliste | Umberto Boccioni | `todo` | |
+| Dynamisme d'un cycliste | Umberto Boccioni | `license to verify` | Private Italian collection, lent to a public museum in Milan (Italian rule) |
 | Le Rémouleur | Kasimir Malevitch | `todo` | |
 | Dynamisme d'une automobile | Luigi Russolo | `todo` | |
-| Élasticité | Umberto Boccioni | `todo` | |
+| Élasticité | Umberto Boccioni | `license to verify` | Museo del Novecento, Milan, a public museum (Italian rule) |
 
-### Abstract art (1910 to today)
+### Abstract art (1906 to today)
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Les Peintures du temple | Hilma af Klint | `todo` | ⚠ A series of 193 works (1906–1915): choose one |
+| Les Peintures du temple : Les Dix Plus Grands, n° 7, L'Âge adulte | Hilma af Klint | `todo` | 1907, the best known of the 193 works of the series |
 | Ballon rouge | Paul Klee | `todo` | |
-| Soleil, Lune | Robert Delaunay | `todo` | |
-| Contrastes de formes | Fernand Léger | `todo` | ⚠ Also listed in Cubism. It is a series: choose a second one, or drop this line |
+| Udnie | Francis Picabia | `todo` | 1913, Centre Pompidou. An abstract work, painted before Dada |
+| Soleil, Lune | Robert Delaunay | `todo` | 1913, *Contrastes simultanés : Soleil et Lune*, MoMA |
 
 ### Dada (1916 to 1923)
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Parade amoureuse | Francis Picabia | `todo` | |
-| L'Œil cacodylate | Francis Picabia | `todo` | ⚠ Signed and written on by many friends, some still protected in Europe (Cocteau, Duchamp, Man Ray). Mostly handwriting, hard to paint by number |
-| Das Undbild | Kurt Schwitters | `todo` | Collage of printed papers |
-| Udnie | Francis Picabia | `todo` | 1913, before the dates of the movement |
+| L'Œil cacodylate | Francis Picabia | `license to verify` | Signed by many friends, some still protected (Cocteau, Duchamp, Man Ray). Mostly handwriting |
+| Das Undbild | Kurt Schwitters | `license to verify` | Collage: the printed papers may have their own authors |
 
 ### Surrealism (1919 to 1966)
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Catax | Francis Picabia | `todo` | |
-| Lydia | Francis Picabia | `todo` | No source found yet for this title |
+| Catax | Francis Picabia | `todo` | About 1929. Picabia was close to the Surrealists without joining them |
+| Lydia | Francis Picabia | `not found` | |
 | Maman, Papa est blessé ! | Yves Tanguy | `todo` | |
-| La Colonne brisée | Frida Kahlo | `todo` | ⚠ Blocked by the legal rules of `PLAN.md`: her name is a trademark, whatever the rights on the painting |
+| La Colonne brisée | Frida Kahlo | `todo` | 1944 |
