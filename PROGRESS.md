@@ -12,7 +12,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 Use the [roadmap](PAINT_ROADMAP.md) for selections and [art direction](ART_DIRECTION_V2.md#ten-individual-directions) for composition and sound. Write a new brief for each rework. Each painting has its own environment and music.
 
-- [The First Visitor](briefs/two-skies/visitor/README.md) awaits motion review.
+- [The First Visitor](briefs/two-skies/visitor/README.md) awaits review of its responsive motion study. Compare the proposed wider framing on square screens with **Game zoom**. The playable Great Wave still uses its original scene.
 - The user approved the mobile revision of The Room of Light and the motion studies for The Hanging Meadow and The Loggia of Two Horizons. Keep the brighter pearls and the more even pacing in the Loggia.
 - The [selected easels](briefs/easels/selected.jpg) belong in the original composition. The Last Vintage pilot already includes the revised Old Vine with both feet at equal depth on the tabletop.
 - The `room-study`, `loggia-study`, `meadow-study` and `vintage-study` previews isolate saves and enable the whole-color shortcut. Release builds keep the existing scenes until their replacements are ready.

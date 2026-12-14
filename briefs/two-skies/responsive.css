@@ -53,3 +53,6 @@ section .tools { margin-top:7px }
  #caption { margin:0 }
  .bar { height:24px }
 }
+@media (max-width:520px) {
+  section .tools { flex-wrap:wrap }
+}

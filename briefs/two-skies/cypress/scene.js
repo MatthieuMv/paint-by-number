@@ -1,3 +1,5 @@
+const study = { id: "starry-night", music: "gymnopedie-1", ambience: "night" }
+const colors = { 18: ["#242730","#362b23","#0e4164","#354145","#195485","#59523e","#395f74","#356a93","#587d87","#5380a1","#71897c","#9f9036","#81a0b5","#93a870","#93ab92","#e8b01d","#cbd0ae","#d7d176"], 30: ["#20222a","#292522","#3f2d23","#1a374f","#393d36","#00406f","#264c69","#364e59","#0c5088","#5d5443","#145a8d","#386074","#366585","#4f6468","#346d99","#51727c","#6f796e","#4a7da4","#578394","#6f9184","#948d42","#6692ab","#899c6f","#84a1ba","#82ad85","#94a89a","#e8ae1b","#b7c3c6","#d0cb71","#c8cea9"] }
 // One image per element, including the sky. All coordinates below are viewport pixels.
 const elements = {
   sky: "Blue sky", ground: "Hills and meadow", village: "Village", hay: "Haystack",

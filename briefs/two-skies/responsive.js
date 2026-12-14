@@ -1,12 +1,12 @@
 const get = id => document.getElementById(id)
 const root = location.protocol === "file:" ? "../../../public/" : "/"
-const painting = root + "paintings/starry-night/"
-const colors = { 18: ["#242730","#362b23","#0e4164","#354145","#195485","#59523e","#395f74","#356a93","#587d87","#5380a1","#71897c","#9f9036","#81a0b5","#93a870","#93ab92","#e8b01d","#cbd0ae","#d7d176"], 30: ["#20222a","#292522","#3f2d23","#1a374f","#393d36","#00406f","#264c69","#364e59","#0c5088","#5d5443","#145a8d","#386074","#366585","#4f6468","#346d99","#51727c","#6f796e","#4a7da4","#578394","#6f9184","#948d42","#6692ab","#899c6f","#84a1ba","#82ad85","#94a89a","#e8ae1b","#b7c3c6","#d0cb71","#c8cea9"] }
+const painting = root + "paintings/" + study.id + "/"
+const total = rewards.length - 1
 const view = get("view"), width = get("width"), step = get("step"), cut = get("cut")
 const layer = get("layer"), space = get("space"), phone = get("phone"), scene = get("scene")
 const reduce = matchMedia("(prefers-reduced-motion: reduce)")
 const art = {}, panels = new Map()
-let height = 720, full = false, playing = false, timer, frame, board, phase = 30, serial = 0
+let height = 720, full = false, playing = false, timer, frame, board, phase = total, serial = 0
 
 function load(src) {
   const img = new Image()
@@ -20,7 +20,7 @@ function failure() {
 }
 function panel(n) {
   const path = n === +cut.value ? painting + "thumbnail.webp"
-    : "panels/" + (cut.value === "18" ? "cosy" : "detailed") + "-" + n + ".webp"
+    : "panels/" + (cut.selectedIndex === 0 ? "cosy" : "detailed") + "-" + n + ".webp"
   if (!panels.has(path)) panels.set(path, load(path))
   return panels.get(path)
 }
@@ -53,7 +53,7 @@ function drawGuides(c, w, h, { palette, n }) {
 
 function draw() {
   if (!board || !space.clientHeight) return
-  const w = full ? space.clientWidth : +width.value
+  const w = full ? Math.max(1, space.clientWidth) : +width.value
   const h = full ? space.clientHeight : height
   const pair = !full && view.value === "pair"
   const scale = Math.min((space.clientWidth - (pair ? 16 : 0)) / (w / h + (pair ? 390 / 844 : 0)), space.clientHeight)
@@ -76,8 +76,8 @@ function draw() {
   get("count").textContent = step.value + " / " + cut.value
   const caption = get("caption")
   if (layer.value) caption.textContent = elements[layer.value] + " · " + art[layer.value].src.split("/").pop()
-  else if (pair && phase === 30) caption.textContent = "Drag Width to resize the right view or choose a layer to inspect both."
-  else caption.textContent = rewards[Math.round(30 * step.value / cut.value)]
+  else if (pair && phase === total) caption.textContent = "Drag Width to resize the right view or choose a layer to inspect both."
+  else caption.textContent = rewards[Math.round(total * step.value / cut.value)]
 }
 function resize() {
   if (view.value === "pair") {
@@ -96,6 +96,7 @@ width.oninput = () => {
   draw()
 }
 get("guides").onchange = draw
+if (get("home")) get("home").onchange = draw
 function fit(enabled) {
   full = enabled
   document.body.classList.toggle("full", full)
@@ -118,13 +119,14 @@ async function advance(n, animate = false) {
   step.max = count
   step.value = n
   cancelAnimationFrame(frame)
-  const target = Math.round(30 * step.value / count)
+  const target = Math.round(total * step.value / count)
   const from = phase
   if (!playing) pause()
   if (!get("status").hidden) return
   const img = await panel(+step.value).catch(failure)
   if (ticket !== serial || !img) return
   board = img
+  syncSound(+step.value, count)
   const duration = animate && !reduce.matches && target > from ? 720 : 0
   const start = performance.now()
   function tick(now) {
@@ -164,32 +166,39 @@ layer.onchange = () => {
   pause()
   advance(+cut.value)
 }
-const music = new Audio(), night = new Audio()
+const music = new Audio(), ambience = new Audio(), finale = new Audio()
 const sound = get("sound")
+function syncSound(n, count) {
+  const end = study.finale && n === count
+  if (end && finale.src && !finale.volume) finale.currentTime = 0
+  music.volume = end ? 0 : .52
+  ambience.volume = n >= (study.surfAt ?? 0) ? .2 : 0
+  finale.volume = end ? .52 : 0
+}
 sound.onclick = async () => {
+  const tracks = study.finale ? [music, ambience, finale] : [music, ambience]
   if (!music.src) {
-    music.src = root + "audio/music/gymnopedie-1.mp3"
-    night.src = root + "audio/ambience/night.mp3"
-    music.loop = night.loop = true
-    music.volume = .52
-    night.volume = .2
+    music.src = root + "audio/music/" + study.music + ".mp3"
+    ambience.src = root + "audio/ambience/" + study.ambience + ".mp3"
+    if (study.finale) finale.src = root + "audio/music/" + study.finale + ".mp3"
+    tracks.forEach(track => track.loop = true)
   }
   if (music.paused) {
     try {
-      await Promise.all([music.play(), night.play()])
+      syncSound(+step.value, +cut.value)
+      await Promise.all(tracks.map(track => track.play()))
       sound.setAttribute("aria-pressed", "true")
       return
     } catch { sound.textContent = "Unavailable" }
   }
-  music.pause()
-  night.pause()
+  tracks.forEach(track => track.pause())
   sound.setAttribute("aria-pressed", "false")
 }
 async function start() {
   if (window.innerWidth < 760) view.value = "390,844"
   resize()
   const assets = Object.keys(elements).map(async name => {
-    art[name] = await load(painting + "scene/" + name + ".webp")
+    art[name] = await load(study.asset?.(name, painting) ?? painting + "scene/" + name + ".webp")
   })
   await Promise.all(assets)
   for (const [key,label] of Object.entries(elements)) layer.add(new Option(label,key))

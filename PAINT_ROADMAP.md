@@ -95,7 +95,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| La Grande Vague de Kanagawa | Katsushika Hokusai | `to rework` | Keep [The First Visitor](briefs/two-skies/visitor/README.md) as the chosen direction. Rebuild with shared elements. |
+| La Grande Vague de Kanagawa | Katsushika Hokusai | `to rework` | [The First Visitor](briefs/two-skies/visitor/README.md) has a responsive study awaiting review. |
 | Takiyasha la sorcière et le spectre du squelette | Utagawa Kuniyoshi | `todo` | Triptych, very wide |
 | Le Fuji par temps clair | Katsushika Hokusai | `todo` | |
 | Les Cinquante-trois Stations du Tōkaidō : Averse soudaine à Shōno | Utagawa Hiroshige | `todo` | 1833–34, Hōeidō edition |
