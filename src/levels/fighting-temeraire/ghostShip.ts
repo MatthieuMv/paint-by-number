@@ -19,9 +19,9 @@ interface Step extends Spots {
  * On a phone she crosses the whole river above the canvas. On a wide screen she comes out from behind the canvas itself, and stays large beside it.
  */
 const COURSE: readonly Step[] = [
-  { at: 0, portrait: { x: -2.9, y: 4.5, height: 4.4 }, landscape: { x: 3.4, y: -0.3, height: 4.3 } },
-  { at: 0.3, portrait: { x: -1.5, y: 4.5, height: 4.4 }, landscape: { x: 8.1, y: -0.3, height: 4.3 } },
-  { at: 0.76, portrait: { x: 1.3, y: 4.6, height: 4.1 }, landscape: { x: 8.5, y: -0.1, height: 4 } },
+  { at: 0, portrait: { x: -2.9, y: 4.5, height: 4.9 }, landscape: { x: 3.4, y: -0.3, height: 4.3 } },
+  { at: 0.3, portrait: { x: -1.5, y: 4.5, height: 4.9 }, landscape: { x: 8.1, y: -0.3, height: 4.3 } },
+  { at: 0.76, portrait: { x: 1.3, y: 4.6, height: 4.6 }, landscape: { x: 8.5, y: -0.1, height: 4 } },
   { at: 1, portrait: { x: 2.35, y: 4.9, height: 2 }, landscape: { x: 7.5, y: 0.7, height: 2 } },
 ];
 /** In front of every ship, and behind what floats near the viewer. */
@@ -48,7 +48,7 @@ export class GhostShip implements SceneModule, SceneElement {
     picture: Texture,
     private readonly evening: Evening,
   ) {
-    this.piece = new FloatingPiece(picture, evening, { veil: 0.05, brightness: 1.25, isNear: true });
+    this.piece = new FloatingPiece(picture, evening, { veil: 0.05, brightness: 1.6, isNear: true });
     this.objects = [this.piece.mesh];
   }
 

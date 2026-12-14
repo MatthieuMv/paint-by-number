@@ -436,20 +436,20 @@ def build_white_ship() -> None:
     paint = paint * (1 - hidden) + np.array([0.66, 0.58, 0.45], np.float32) * hidden
     light = paint @ np.array([0.3, 0.55, 0.15], np.float32)
     fine = light - blurred(light, 22)
-    hull = smoothstep(0.2, 0.95, blurred(filled(shape, [GHOST_HULL], GHOST_BOX), 13))
+    hull = smoothstep(0.1, 1, blurred(filled(shape, [GHOST_HULL], GHOST_BOX), 22))
     # Where Turner put less paint, the evening shows through.
-    body = hull * np.clip(0.76 + fine * 3 + (blurred(light, 8) - 0.5) * 0.9, 0.3, 0.95)
+    body = hull * np.clip(0.82 + fine * 3 + (blurred(light, 8) - 0.5) * 0.9, 0.38, 0.97)
     down = np.linspace(GHOST_BOX[1], GHOST_BOX[3], shape[0], dtype=np.float32)[:, None]
-    body *= 1 - 0.75 * smoothstep(70.5, 75.9, down)
+    body *= 1 - 0.8 * smoothstep(68, 75.5, down)
     # His own strokes, warmer or paler than the sky beside them. The outlines only say where to look.
     warm = paint[..., 0] - paint[..., 2]
     stroke = np.maximum(smoothstep(0.015, 0.1, blurred(warm - blurred(warm, 16), 0.8)), smoothstep(0.02, 0.1, blurred(light - blurred(light, 16), 0.8)))
     near_spars = np.clip(np.max([blurred(filled(shape, [spar], GHOST_BOX), 3.5) for spar in GHOST_SPARS], axis=0) * 2.2, 0, 1)
     along_spars = np.max([blurred(filled(shape, [spar], GHOST_BOX), 2.4) for spar in GHOST_SPARS], axis=0)
-    spars = np.maximum(stroke * near_spars * 0.95, along_spars * 0.3)
+    spars = np.maximum(stroke * near_spars * 0.95, along_spars * 0.65)
     rigging = smoothstep(0.008, 0.05, blurred(light, 9) - blurred(light, 1.4)) * blurred(filled(shape, [GHOST_RIGGING], GHOST_BOX), 12) * 0.5
     solid = np.maximum.reduce([body, spars, rigging])
-    halo = np.maximum(blurred(hull, 62) * 0.34, blurred(filled(shape, [GHOST_RIGGING], GHOST_BOX), 60) * 0.2)
+    halo = np.maximum(blurred(hull, 62) * 0.5, blurred(filled(shape, [GHOST_RIGGING], GHOST_BOX), 60) * 0.32)
     across = np.linspace(0, 1, shape[1], dtype=np.float32)[None, :]
     halo *= smoothstep(0, 0.16, across) * smoothstep(0, 0.16, 1 - across) * smoothstep(0, 0.1, (down - GHOST_BOX[1]) / (GHOST_BOX[3] - GHOST_BOX[1]))
     alpha = solid + halo * (1 - solid)
