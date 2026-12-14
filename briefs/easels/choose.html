@@ -20,6 +20,7 @@
   .pair { display:flex; gap:1.4%; align-items:flex-start; justify-content:center }
   .scene { background-size:100% 100% }
   .scene img { box-shadow:0 1px 2px #160c0755; outline:none }
+  .earlier { margin-left:auto; height:33px; padding:0 8px }
   .harvest .scene::before { content:""; position:absolute; inset:0; background:#0002 }
   [data-layout=wide] .wide { width:100% }
   [data-layout=phone] .phone { width:min(390px,100%,max(260px, (100svh - 187px) * .462)) }
@@ -45,7 +46,10 @@
     .pair { flex-direction:column; align-items:center; gap:10px }
     [data-layout=both] .phone { width:min(100%,390px,max(240px,(100svh - 191px) * .462)) }
     [data-layout=both] .wide { width:100% }
-    .title { margin:10px 0 8px }
+    .title { margin:10px 0 8px; flex-wrap:wrap }
+    .earlier { margin-left:0 }
+    .title:has(.earlier) h2 { width:100% }
+    .choice:has(.earlier) .phone { max-width:max(235px,(100svh - 214px) * .462) }
     output { font-size:11px; margin-top:5px }
   }
 </style>

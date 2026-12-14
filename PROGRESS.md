@@ -4,6 +4,8 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 ## Decisions
 
+- The user liked the raw wood in [Autumn C, The old vine](briefs/easels/choose.html#box-c) and requested a front view. The revised phone and wide studies put both feet behind one straight table edge. The original remains available in the comparison. The choice for Autumn is still open.
+
 - The user [selected three easels](briefs/easels/selected.jpg) for the next design pass. Girl with a Pearl Earring gets A, the oak stand. Mona Lisa gets B, the screw lift. The Kiss gets A, the hanging meadow. The [Autumn easel](briefs/easels/choose.html#box) remains open. The comparison defaults to these choices and preserves browser favorites. Playable pilots are unchanged.
 
 - The user preferred the integration of the painted easels and requested [three choices per painting](briefs/easels/choose.html). A keeps the first painted version. B and C add two alternatives for each of the four paintings, each composed for wide and phone. Favorites stay in the review browser. Only Autumn A has a motion study with the easel.

@@ -13,6 +13,8 @@ Choose **All three** to scroll, or switch between A, B and C to hold the portrai
 | [The Kiss](choose.html#suspended) | **A shelf hanging from gold chains** | Two olive boughs curling up from the meadow | Gold ribbons carrying a curved shelf |
 | [Autumn](choose.html#box) | An open paint box | A cooper’s barrel with an oak rest | Two old vines lashed together |
 
+[Autumn C · The old vine](choose.html#box-c) keeps the raw branches and twine. The feet now sit at equal depth on a continuous stone tabletop. Use **See original** to compare the earlier perspective with the portrait held still.
+
 ## Earlier studies
 
 [Compare A with the first draft](index.html). The notes below describe A for each painting.
@@ -37,6 +39,6 @@ The panel rests against the open lid. Two brushes lie across a tray of ochre and
 
 ## Scope and sources
 
-The first draft used code to draw each support over an existing scene. The new studies use [24 painted views](painted/) made with the built-in OpenAI image generator. Each reference paired a phone view and a wide view with a blank rectangle marking the playable area. The first three pairs came from captures of the development pilots. The fourth used the [selected vineyard](../autumn-v2/README.md).
+The first draft used code to draw each support over an existing scene. The new studies use [24 current views and the two earlier versions of Autumn C](painted/) made with the built-in OpenAI image generator. Each reference paired a phone view and a wide view with a blank rectangle marking the playable area. The first three pairs came from captures of the development pilots. The fourth used the [selected vineyard](../autumn-v2/README.md).
 
 The new views include changes to the light and nearby objects. Each pair was split into two WebP backgrounds and aligned to the original panel bounds. The game supplies the paintings and numbered panels separately. These are review images for the painting view. A playable version needs artwork behind the panel for camera movement and separate layers for the objects that arrive during play.

@@ -38,7 +38,7 @@ try {
 
 function showPicks() {
   const current = favorites[painter.value]
-  for (const button of works.querySelectorAll("button")) {
+  for (const button of works.querySelectorAll(".pick")) {
     const letter = button.dataset.letter
     const chosen = current === letter
     button.setAttribute("aria-pressed", String(chosen))
@@ -73,7 +73,7 @@ function showPanel() {
   for (const image of works.querySelectorAll("img")) image.src = url
 }
 
-function showPainting() {
+function showPainting(tab) {
   const design = painter.value
   const {titles, width} = paintings[design]
   main.style.setProperty("--wide-panel", width + "%")
@@ -90,19 +90,39 @@ function showPainting() {
     const button = article.querySelector("button")
     button.dataset.letter = letter
     button.onclick = () => choose(letter)
+    const revised = study === "box-c"
+    function setBackground(name) {
+      for (const format of ["phone", "wide"]) {
+        article.querySelector("." + format).style.backgroundImage = "url(painted/" + name + "-" + format + ".webp)"
+      }
+    }
+    if (revised) {
+      const earlier = document.createElement("button")
+      earlier.textContent = "See original"
+      earlier.className = "earlier"
+      earlier.setAttribute("aria-pressed", "false")
+      earlier.onclick = () => {
+        const original = earlier.getAttribute("aria-pressed") === "false"
+        setBackground(original ? study : study + "-front")
+        earlier.setAttribute("aria-pressed", String(original))
+        earlier.textContent = original ? "See revision" : "See original"
+        button.disabled = original
+      }
+      button.before(earlier)
+    }
     for (const format of ["phone", "wide"]) {
       const scene = document.createElement("div")
       scene.className = "scene " + format
-      scene.style.backgroundImage = "url(painted/" + study + "-" + format + ".webp)"
       const image = new Image()
       image.alt = painter.selectedOptions[0].text + " · " + title + " · " + format
       scene.append(image)
       article.querySelector(".pair").append(scene)
     }
+    setBackground(revised ? study + "-front" : study)
     works.append(article)
   }
   showPanel()
-  showTab(favorites[design] || "all")
+  showTab(tab || favorites[design] || "all")
   showPicks()
 }
 
@@ -116,5 +136,6 @@ layout.onchange = () => {
   window.scrollTo(0, 0)
 }
 panel.onchange = showPanel
-if (Object.hasOwn(paintings, location.hash.slice(1))) painter.value = location.hash.slice(1)
-showPainting()
+const [initial, variant] = location.hash.slice(1).split("-")
+if (Object.hasOwn(paintings, initial)) painter.value = initial
+showPainting(letters.find(letter => letter.toLowerCase() === variant))
