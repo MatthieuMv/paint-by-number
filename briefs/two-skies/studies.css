@@ -90,7 +90,7 @@ footer { padding-top: 15px; line-height: 1.6 }
   .pair { margin-top: 10px }
   article { padding-top: 16px }
 }
-#visitor { color: var(--gold); padding-block: 6px }
+#visitor, #cypress { color: var(--gold); padding-block: 6px }
 article:is(.cypress,.olive,.roofs) .plate { filter: brightness(.87) saturate(.90) }
 @media(max-width: 850px) {
   #series { min-width: 0; max-width: 100% }

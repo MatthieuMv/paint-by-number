@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cypress and the Wind · Allegory</title>
+<link rel="stylesheet" href="study.css">
+<main>
+  <header>
+    <div><a href="../index.html#night-d">‹ &nbsp; The Starry Night</a><h1>The Cypress and the Wind</h1></div>
+    <div class="tools">
+      <select id="view" aria-label="View">
+        <option value="pair">Compare</option><option value="390,844">Phone</option>
+        <option value="768,1024">Tablet</option><option value="844,390">Landscape</option>
+        <option value="1280,720">Desktop</option><option value="custom">Custom</option>
+      </select>
+      <select id="layer" aria-label="Inspect a shared layer"><option value="">All layers</option></select>
+      <button id="expand" title="Use the entire viewport">Fit screen</button>
+    </div>
+  </header>
+  <div id="space">
+    <canvas id="phone" role="img" aria-label="Phone reference"></canvas>
+    <canvas id="scene" role="img" aria-label="Responsive painting environment"></canvas>
+    <p role="status" id="status">Mixing the blues…</p>
+  </div>
+  <button id="exit" hidden>× &nbsp; Back</button>
+  <section>
+    <label class="bar">Width <input type="range" min="320" max="1920" value="1280" id="width"><output for="width" id="size"></output></label>
+    <label class="bar">Colors <input type="range" min="0" max="18" value="18" id="step"><output for="step" id="count"></output></label>
+    <div class="tools">
+      <button id="prev" aria-label="Previous color">‹</button><button id="play" disabled>Replay</button>
+      <button id="next" aria-label="Next color">›</button>
+      <select id="cut" aria-label="Palette"><option value="18">Cosy</option><option value="30">Detailed</option></select>
+      <label><input id="guides" type="checkbox"> Controls</label>
+      <button id="sound" aria-pressed="false">Sound</button>
+    </div>
+    <p id="caption"></p>
+  </section>
+</main>
+<script src="scene.js"></script>
+<script src="study.js"></script>
+</html>

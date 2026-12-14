@@ -112,6 +112,7 @@ function draw() {
   get("series").hidden = work !== "night"
   get("series").value = settings === blues ? "blue" : "early"
   get("visitor").hidden = work !== "wave"
+  get("cypress").hidden = work !== "night"
   get("choices").querySelectorAll(".letter").forEach((button, index) => {
     button.value = settings[index]
   })

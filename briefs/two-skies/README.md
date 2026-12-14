@@ -2,7 +2,7 @@
 
 [Compare Van Gogh](index.html#night) · [Compare Hokusai](index.html#wave) · [Original field](../starry-night.md) · [Original tea house](../great-wave.md)
 
-Both validated levels remain in the game. Compare the completed settings here and [play the selected motion study for The Great Wave](visitor/index.html).
+Both validated levels remain in the game. Compare the completed settings here, [resize The Starry Night](cypress/index.html) and [play the selected motion study for The Great Wave](visitor/index.html).
 
 Select **Original** to see a finished game capture. Compare the three options in each set at the same size, first with a blank support and then with the numbered paper. Check the phone again with **Controls** on. The stars remember one favorite for each work in this browser.
 
@@ -14,7 +14,7 @@ The user asked for the intensity of the original sky on `master`. These studies 
 
 ### D · The Cypress and the Wind · Selected
 
-[View the selected composition](index.html#night-d) · [Phone](art/night-cypress-phone.webp) · [Wide](art/night-cypress-wide.webp)
+[Try the shared layers](cypress/index.html) · [Layout and timing](cypress/README.md) · [View the selected composition](index.html#night-d) · [Phone](art/night-cypress-phone.webp) · [Wide](art/night-cypress-wide.webp)
 
 The closest to the original. The cypress cuts across the wind on the left. The lantern below makes the white strokes in the sky feel colder. On the phone, keep the first star in the open part of the sky. The two upper corners are clear for controls.
 

@@ -4,6 +4,8 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 ## Decisions
 
+- The user requested a one-paint experiment to prevent artwork from diverging across layouts. [The Cypress and the Wind](briefs/two-skies/cypress/README.md) uses thirteen shared layers, one responsive composition and thirty changes spread over 18 Cosy or 30 Detailed colors. The study has its own layer inspector and uses captured game panels. Human review of this version is pending. The validated field remains unchanged.
+
 - The user requested three additional Van Gogh settings closer to the intense blues on `master`. [The Cypress and the Wind, The Orchard of Stars and The Roofs Below](briefs/two-skies/blue.jpg) join the first three studies on [Two skies](briefs/two-skies/index.html#night-blue). The user chose [D · The Cypress and the Wind](briefs/two-skies/index.html#night-d). This selection covers the concept. The original field remains the validated level.
 - The user selected A, [The First Visitor](briefs/two-skies/visitor/README.md), for The Great Wave. The motion study pairs 20 entrances with 12 Cosy and 20 Detailed colors. The koto, surf and Sakura follow the visitors. Motion review is pending. Both validated levels remain unchanged.
 
