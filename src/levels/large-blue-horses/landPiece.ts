@@ -74,10 +74,11 @@ const FRAGMENT_SHADER = /* glsl */ `
     if (alpha < 0.004) discard;
     vec3 color = picture.rgb;
     #ifdef CREST
-      // The morning: warm light that rests on the back of a form. A blurred copy of its shape gives a soft border.
-      float outside = smoothstep(0.15, 0.85, 1.0 - texture2D(uPicture, vPicture + vec2(0.0, uCrest), 4.0).a);
-      float strokes = texture2D(uNoise, vPlace * vec2(0.05, 0.12)).r;
-      color += outside * uMorning * smoothstep(0.3, 0.7, strokes) * vec3(0.5, 0.34, 0.16);
+      // The morning: warm light that rests on the back of a form. Four looks upward, farther and farther, give it a soft border.
+      float outside = 0.0;
+      for (float look = 0.25; look <= 1.0; look += 0.25) outside += 0.25 - 0.25 * texture2D(uPicture, vPicture + vec2(0.0, uCrest * look), 1.0).a;
+      float strokes = texture2D(uNoise, vPlace * vec2(0.02, 0.05)).r;
+      color += outside * uMorning * smoothstep(0.3, 0.6, strokes) * vec3(0.62, 0.44, 0.22);
     #endif
     #ifdef SHADED
       // The canvas leans on the body: a soft night-blue shadow, longer below.

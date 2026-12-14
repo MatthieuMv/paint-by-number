@@ -74,7 +74,7 @@ At the end of 1911 Kandinsky, Marc's companion in the Blue Rider, published *Con
 - **Ambience:** mountain air: very low noise under 200 Hz that follows the breath of the land at a quarter of its strength, and every 40 to 90 s one far bell, dark (350 to 700 Hz, 4 s), as from another valley. No birds, no hooves, no animal sounds: a recorded breath would be unpleasant.
 - **Chimes:** in A, low strings plucked by a finger (double bass, Karplus-Strong, long and dark) and a wooden bar. *Color finished:* `A2`, then `E3` and `C#4` together. *Awakening:* a breath of air and a soft low drum skin (55 Hz). *Painting finished:* `A2 E3 A3 C#4 E4` rising in one breath of 2.6 s, held, and let go in 4 s.
 
-**Closing line:** from Marc's letters or aphorisms, for example his question of how a horse sees the world (*How does a horse see the world, or an eagle, a deer, or a dog?*, notes of 1911-1912). The builder checks the German text in the edition of his *Schriften* before quoting. Not the letter about the three colors: one of its sentences has aged badly.
+**Closing line:** from Marc's notes, his question of how a horse sees the world (*How does a horse see the world, or an eagle, a deer, or a dog?*, notes of 1911-1912). Checked in the edition of 1920: “Wie sieht ein Pferd die Welt? oder ein Adler, ein Reh oder ein Hund?” ([Project Gutenberg](https://www.gutenberg.org/ebooks/53845)). Not the letter about the three colors: one of its sentences has aged badly.
 
 **What to avoid:** cute sleepers: no "z", no smile. Hills that jump like jelly: the breath is slow and small. Blue used anywhere else than in horses (and one line in the rainbow). Sharp cubist splinters from Marc's last years. The thick parallel strokes and the swirls of The Starry Night: here strokes are wide, smooth and follow a body.
 
@@ -104,3 +104,18 @@ Mp3 versions made by Commons are already in `~/paint-by-number-night/notes/brief
 - **Animals from different years do not match.** Repaint their edge with the same broken dark line, and shift the darks of *Deer II* and *The Tiger* toward violet.
 - **Too colorful beside the canvas.** The scene keeps 80 % of the saturation of the canvas, and the strip that touches it is always the dark blue hill or the violet mountain.
 - **Breathing that gives seasickness.** The horizon line itself, the water and the canvas never move.
+
+## What was built, where it differs from the plan
+
+The order of the elements is in `elements.ts`, their places in `land.ts`: the table above is the plan.
+
+- **The brush** (`tools/pipeline/scenes/marc_brush.py`) models a form from its edge inward, lays bristle strokes that wrap it, melts them, and adds the threads of a real canvas, taken from the photograph of *Blue Horse I*. Every hill, the clouds and the body of the horse come from it.
+- **Every cut-out gets the same dark line melting inward** as the hills, so that animals from five different years belong to one painting.
+- **The great horse** is one drawing for a phone and another for a wide screen. Its head is the head of a horse in *The Little Blue Horses*, turned to one blue. It comes in two steps: a mane in the middle of the painting, the sleeping head with the last color.
+- **The canvas leans in front of the body.** It is not held by the two slopes: on a phone there was no room for them.
+- **Added:** a plum hill under the dog, a fir hill under the cow, a rose hill under the deer, two clouds. What carries always comes before what it carries.
+- **Left out:** stones and water (both looked pasted on the land), flowers, bird, tiger (angles too sharp for this land), family of deer, replaced by one fawn.
+- **Red deer:** from *Red Deer II*, which reads at once. *Deer in the Forest II* did not.
+- **Finale:** the two heads stay. Sending them away again after the last color felt like a loss. The left one is *Blue Horse I*, the right one comes from *Grazing Horses IV*, its orange turned into blue.
+- **Closing line:** the question about the horse and the world, not the letter about the colors.
+- **Glow of the finished canvas:** none. It draws waves in broad areas of one color.

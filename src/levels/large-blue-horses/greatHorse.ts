@@ -95,7 +95,7 @@ const EDGE_FRAGMENT = /* glsl */ `
   uniform sampler2D uNoise;
   void main() {
     float weave = texture2D(uNoise, vPicture * vec2(7.0, 4.0)).r;
-    gl_FragColor = vec4(vec3(0.74, 0.65, 0.53) * (0.72 + 0.4 * weave), 1.0);
+    gl_FragColor = vec4(vec3(0.74, 0.65, 0.53) * (0.84 + 0.2 * weave), 1.0);
   }
 `;
 

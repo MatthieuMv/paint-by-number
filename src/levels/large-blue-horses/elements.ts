@@ -3,8 +3,8 @@
  * Hills first, then what sleeps on them; large and small take turns, near and far. The great horse comes last.
  */
 export const ELEMENT_ORDER = [
-  "yellowHill", "redHill", "plumHill", "violetMountain", "dog", "trunk", "fox", "roseSky", "blades", "deer", "orangeHill", "cow", "emeraldHill",
-  "mane", "firHill", "bluePair", "agave", "disc", "roseHill", "fawn", "peaks", "thinTrunk", "clouds", "rainbow", "morning", "horse",
+  "yellowHill", "redHill", "plumHill", "violetMountain", "dog", "trunk", "fox", "roseSky", "blades", "roseHill", "deer", "orangeHill", "firHill",
+  "cow", "mane", "emeraldHill", "bluePair", "agave", "disc", "fawn", "peaks", "thinTrunk", "clouds", "rainbow", "morning", "horse",
 ] as const; // prettier-ignore
 
 export type ElementName = (typeof ELEMENT_ORDER)[number];
