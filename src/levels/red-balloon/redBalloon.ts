@@ -12,7 +12,7 @@ const STORY = { fillStart: 0.25, fillEnd: 2.1, liftOff: 3.1, free: 16 };
 const WANDER = {
   phone: { x: -1, y: 0, reachX: 0.8, reachY: 0.35 },
   short: { x: 0, y: 0, reachX: 0.3, reachY: 0.08 },
-  wide: { x: 0.35, y: 0, reachX: 0.5, reachY: 0.45 },
+  wide: { x: 0.33, y: 0, reachX: 0.25, reachY: 0.45 },
 } as const;
 const WANDER_SPEED = 0.16;
 
