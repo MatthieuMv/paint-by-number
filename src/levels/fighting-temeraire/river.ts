@@ -93,7 +93,7 @@ const FRAGMENT_SHADER = /* glsl */ `
 
     // The disc: lost in the mist at first, then clear.
     float fromSun = length(whole - uSun.xy);
-    float spread = 1.0 + 0.7 * uSunset * smoothstep(0.45, 0.0, place.y);
+    float spread = 1.0 + 0.16 * uSunset * smoothstep(0.35, 0.0, place.y);
     float edge = mix(0.5, 0.2, smoothstep(0.0, 0.25, uHour));
     float disc = (1.0 - smoothstep(uSun.z * (1.0 - edge), uSun.z * (1.0 + edge * 0.4), length((whole - uSun.xy) * vec2(1.0 / spread, 1.0)))) * sunShare;
     color += uGlow * exp(-fromSun * 1.5 / uSun.z) * 0.22;
