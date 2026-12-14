@@ -4,7 +4,7 @@
 
 *Girl with a Pearl Earring* · Johannes Vermeer · about 1665 · [Original concepts](../README.md)
 
-[Open the study locally](index.html) · [See the four stages together](study.jpg) · [Current game brief](../../girl-with-a-pearl-earring.md)
+[Open the study locally](index.html) · [See the four stages together](study.jpg) · [Current level](../../../src/levels/girl-with-a-pearl-earring/level.ts)
 
 **One window explains the light on her face.** The player finds it high on the left, again on the curved glaze of a jug, and finally in the tiny white stroke of the earring. Keep the rest of the room still enough to see the direction of that light.
 

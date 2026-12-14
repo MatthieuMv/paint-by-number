@@ -2,7 +2,7 @@
 
 The user chose **B · The Hanging Meadow**. [Play the study](meadow/index.html) · [Review the pacing](meadow/README.md)
 
-[Compare the compositions](index.html) · [See the full sheet](comparison.jpg) · [Current level](../the-kiss.md) · [Collection direction](../../ART_DIRECTION_V2.md)
+[Compare the compositions](index.html) · [See the full sheet](comparison.jpg) · [Current level](../../src/levels/the-kiss/level.ts) · [Collection direction](../../ART_DIRECTION_V2.md)
 
 Use **Scene only** to follow the shapes around the square. Switch to **6 colors** and then **Finished**. The numbered canvases show real game progress. The surrounding paintings hold still for this comparison.
 

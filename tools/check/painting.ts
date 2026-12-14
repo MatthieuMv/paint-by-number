@@ -52,7 +52,6 @@ function checkFiles(): boolean {
     ...["painting.webp", "thumbnail.webp", "gallery.webp", "flow.png", ...CUTS.flatMap((cut) => ["regions.png", "regions.json", "palette.json"].map((file) => `${cut}/${file}`))].map((file) => `public/paintings/${name}/${file}`),
     ...["card.ts", "level.ts", "scene.ts", "elements.ts"].map((file) => `src/levels/${name}/${file}`),
     `tools/pipeline/paintings/${name}.json`,
-    `briefs/${name}.md`,
   ];
   const missing = needed.filter((file) => !existsSync(`${REPOSITORY}/${file}`));
   report.check("Files", missing.map((file) => `${file} is missing`), `${needed.length} files`);

@@ -2,7 +2,7 @@
 
 **Selected · [The Loggia of Two Horizons](loggia/README.md)** · [Play the motion study](loggia/index.html) · [Four moments](loggia/study.jpg)
 
-[Compare the compositions](index.html) · [Full size sheet](comparison.jpg) · [Current level](../mona-lisa.md) · [Collection direction](../../ART_DIRECTION_V2.md)
+[Compare the compositions](index.html) · [Full size sheet](comparison.jpg) · [Current level](../../src/levels/mona-lisa/level.ts) · [Collection direction](../../ART_DIRECTION_V2.md)
 
 Use **Scene only** to see where each eye path goes. Then try **6 colors** and **Finished**. These are studies of the finished scenery with interchangeable canvases. The entrances below are proposals for the next study.
 

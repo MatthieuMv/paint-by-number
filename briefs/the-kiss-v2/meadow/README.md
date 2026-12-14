@@ -1,6 +1,6 @@
 # The Kiss · The Hanging Meadow
 
-[Play the motion study](index.html) · [Four moments](study.jpg) · [Compare the three original settings](../index.html) · [Current level](../../the-kiss.md)
+[Play the motion study](index.html) · [Four moments](study.jpg) · [Compare the three original settings](../index.html) · [Current level](../../../src/levels/the-kiss/level.ts)
 
 The couple kneels at the edge of a field. In the first two colors a ledge grows out from the left and a gold thread drops into empty space. The flowers make the shelf seem substantial. The chains underneath show how little is holding it up.
 
@@ -12,7 +12,7 @@ Pick a color out of order and complete it. Leave after a few colors and reopen t
 
 The [scene](../../../src/levels/the-kiss/hangingMeadow.ts) reads [22 entrances](../../../src/levels/the-kiss/elements.ts). The last spark lands below the flowers. The closing chime starts a separate three-second clock for the moon, so its two ends can meet at the chord even while the spark is travelling. The camera pulls back within the painted field for the inscription.
 
-The [shader](../../../src/levels/the-kiss/meadowShader.ts) uses the original study paintings at full detail. To regenerate the two small mask sheets after changing the drawing, run `bun tools/review/meadowMasks.ts`. The masks store stroke coverage and timing, with the glint applied separately at runtime.
+The [shader](../../../src/levels/the-kiss/meadowShader.ts) uses the original study paintings at full detail. To regenerate the two small mask sheets after changing the drawing, run `bun tools/studies/meadowMasks.ts`. The masks store stroke coverage and timing, with the glint applied separately at runtime.
 
 ## Review the standalone motion study
 

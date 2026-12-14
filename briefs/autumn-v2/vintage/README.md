@@ -21,7 +21,7 @@ In the study, choose **Sound** and **Play** to follow a whole cut. Step forward 
 
 The [sequence](study.js) groups 23 arrivals by completed color. The [drawing](vineyard.js) follows the vine, leaves and sill on each canvas. The upright view brings the knot and the landscape above the panel closer. The wide view opens out to the basket and copper ewer. The bird flies in opposite directions in the two layouts. Reduced motion goes straight to the settled image.
 
-After editing the strokes in `vineyard.js`, run `bun tools/review/vineyardMasks.ts` at the repository root. This records the opening and every color in the two PNGs used by the game. Keep the [reward positions](../../../src/levels/autumn/vintageLayout.ts) and [painted details](../../../src/levels/autumn/vintageShader.ts) aligned with the study.
+After editing the strokes in `vineyard.js`, run `bun tools/studies/vineyardMasks.ts` at the repository root. This records the opening and every color in the two PNGs used by the game. Keep the [reward positions](../../../src/levels/autumn/vintageLayout.ts) and [painted details](../../../src/levels/autumn/vintageShader.ts) aligned with the study.
 
 The pilot keeps the existing dulcimer arrangement of *Innsbruck, ich muss dich lassen*. With the first leaf, quiet rustling replaces the old cellar ambience. The dance begins as the swallow crosses. The bird has no sound effect.
 

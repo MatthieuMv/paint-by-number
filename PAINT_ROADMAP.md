@@ -43,7 +43,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | La Naissance de Vénus | Sandro Botticelli | `license to verify` | About 1485, Uffizi, Florence (Italian rule) |
-| La Joconde | Léonard de Vinci | `to rework` | [Loggia pilot](briefs/mona-lisa-v2/loggia/README.md) predates the shared artwork method. Dry valley release at 11.4 MB, over the budget of 10 |
+| La Joconde | Léonard de Vinci | `to rework` | [The Loggia of Two Horizons](briefs/mona-lisa-v2/loggia/README.md) with the screw lift |
 | La Création d'Adam | Michel-Ange | `todo` | |
 | Le Jardin des délices | Jérôme Bosch | `todo` | Triptych, very dense: use the central panel |
 
@@ -51,7 +51,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Les Quatre Saisons : Automne | Giuseppe Arcimboldo | `to rework` | `src/levels/autumn`. 1573, Louvre: the only complete set. 10.5 MB, over the budget of 10. [Vineyard pilot](briefs/autumn-v2/vintage/README.md) in development and `vintage-study` |
+| Les Quatre Saisons : Automne | Giuseppe Arcimboldo | `to rework` | 1573, Louvre. [The Last Vintage](briefs/autumn-v2/vintage/README.md) with the front-facing Old Vine easel |
 | Les Quatre Saisons : Hiver | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
 | Les Quatre Saisons : Printemps | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
 | Les Quatre Saisons : Été | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
@@ -60,7 +60,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| La Jeune Fille à la perle | Johannes Vermeer | `to rework` | [The Room of Light](briefs/vermeer-v2/light/README.md) was approved under the earlier method. Keep the oak stand. Also the game icon |
+| La Jeune Fille à la perle | Johannes Vermeer | `to rework` | [The Room of Light](briefs/vermeer-v2/light/README.md) with the oak stand. Also the game icon |
 | La Laitière | Johannes Vermeer | `todo` | |
 | Le Tricheur à l'as de carreau | Georges de La Tour | `todo` | |
 | Le Triomphe de la Divine Providence | Pierre de Cortone | `license to verify` | Ceiling of the Palazzo Barberini, a public museum in Rome (Italian rule) |
@@ -78,7 +78,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Les Hasards heureux de l'escarpolette | Jean-Honoré Fragonard | `to rework` | `src/levels/the-swing`. 12.2 MB, over the budget of 10 |
+| Les Hasards heureux de l'escarpolette | Jean-Honoré Fragonard | `to rework` |  |
 | Les Bulles de savon | Jean Siméon Chardin | `todo` | About 1733–34, The Metropolitan Museum of Art: the oldest known version |
 | Le Jardin chinois | François Boucher | `todo` | |
 | Bouquet de fleurs dans un verre d'eau | Anne Vallayer-Coster | `not found` | |
@@ -105,7 +105,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Le Désespéré | Gustave Courbet | `todo` | |
-| Le Dernier Voyage du Téméraire | J.M.W. Turner | `to rework` | `src/levels/fighting-temeraire`. 10.2 MB, over the budget of 10 |
+| Le Dernier Voyage du Téméraire | J.M.W. Turner | `to rework` |  |
 | La Liberté guidant le peuple | Eugène Delacroix | `todo` | |
 | Ophélie | John Everett Millais | `todo` | 1851–52, Pre-Raphaelite, a late branch of Romanticism |
 
@@ -122,7 +122,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Le Bassin aux nymphéas | Claude Monet | `todo` | 1899, *harmonie verte*, Musée d'Orsay. Set aside on 14 December 2026: no open picture of this version reaches 2000 pixels. The National Gallery in London has a sister painting of the same year, the same bridge, 6000 pixels wide and marked public domain on Commons: the user chooses. Its brief is ready (`briefs/water-lily-pond.md`) |
+| Le Bassin aux nymphéas | Claude Monet | `todo` | 1899, *harmonie verte*, Musée d'Orsay |
 | Le Déjeuner des canotiers | Pierre-Auguste Renoir | `todo` | |
 | Danseuses bleues | Edgar Degas | `todo` | About 1897, pastel, Pushkin Museum. The oil of the Musée d'Orsay is another work |
 | Les Raboteurs de parquet | Gustave Caillebotte | `todo` | |
@@ -133,7 +133,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 | --- | --- | --- | --- |
 | La Nuit étoilée | Vincent van Gogh | `human reviewed` | [The Cypress and the Wind](briefs/starry-night.md) is the reference for the nine reworks. |
 | Le Cri | Edvard Munch | `todo` | 1893, National Museum, Oslo |
-| Le Baiser | Gustav Klimt | `to rework` | [Hanging Meadow pilot](briefs/the-kiss-v2/meadow/README.md) predates the shared artwork method. Golden trees release at 11.6 MB with the full Adagio |
+| Le Baiser | Gustav Klimt | `to rework` | [The Hanging Meadow](briefs/the-kiss-v2/meadow/README.md) with the suspended support |
 | La Danse de la vie | Edvard Munch | `todo` | 1899–1900, National Museum, Oslo. Same cycle as *Le Cri*, before Expressionism |
 | La Fée aux griffons | Gustave Moreau | `todo` | About 1876, Musée Gustave Moreau, Paris |
 
@@ -160,7 +160,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Cinq femmes dans la rue | Ernst Ludwig Kirchner | `todo` | |
-| Les Grands Chevaux bleus | Franz Marc | `to rework` | `src/levels/large-blue-horses`. 10.4 MB, over the budget of 10 |
+| Les Grands Chevaux bleus | Franz Marc | `to rework` |  |
 | Promenade | August Macke | `todo` | 1913, Lenbachhaus, Munich |
 
 ### Futurism (1910 to 1920)
@@ -177,7 +177,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Les Peintures du temple : Les Dix Plus Grands, n° 7, L'Âge adulte | Hilma af Klint | `todo` | 1907, the best known of the 193 works of the series |
-| Ballon rouge | Paul Klee | `to rework` | `src/levels/red-balloon`. 10.7 MB, over the budget of 10, but a screen loads only one of its three drawings |
+| Ballon rouge | Paul Klee | `to rework` |  |
 | Udnie | Francis Picabia | `todo` | 1913, Centre Pompidou. An abstract work, painted before Dada |
 | Soleil, Lune | Robert Delaunay | `todo` | 1913, *Contrastes simultanés : Soleil et Lune*, MoMA |
 

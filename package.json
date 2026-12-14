@@ -13,7 +13,6 @@
     "check:painting": "bun tools/check/painting.ts",
     "check:assets": "bun tools/check/assets.ts",
     "check:loading": "bun tests/visual/loading.ts",
-    "review": "bun tools/review/serve.ts",
     "check:titles": "bun tests/visual/titles.ts",
     "deploy:android": "bun tools/android/deploy.ts",
     "profile:android": "bun tools/android/profile.ts"

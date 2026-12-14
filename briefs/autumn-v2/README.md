@@ -2,7 +2,7 @@
 
 The user selected **C · The Last Vintage**. [Play the study](vintage/index.html) · [Read the staging notes](vintage/README.md)
 
-[Compare the compositions](index.html) · [See the full sheet](comparison.jpg) · [Current level](../autumn.md) · [Collection direction](../../ART_DIRECTION_V2.md)
+[Compare the compositions](index.html) · [See the full sheet](comparison.jpg) · [Current level](../../src/levels/autumn/level.ts) · [Collection direction](../../ART_DIRECTION_V2.md)
 
 Use **Scene only** first, then compare **6 colors** and **Finished**. The Cosy panels show real game progress. These are still studies of the finished environments. Each has a separate painting for phone and wide screens.
 
