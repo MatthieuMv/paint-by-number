@@ -15,7 +15,7 @@ const ARRIVAL_SECONDS = 4.2;
 const TRAVEL = 0.25;
 
 /** Thickness of the morning light on a crest, in painting units. */
-const CREST_REACH = 0.09;
+const CREST_REACH = 0.16;
 
 const VERTEX_SHADER = /* glsl */ `
   varying vec2 vPicture;
@@ -74,10 +74,10 @@ const FRAGMENT_SHADER = /* glsl */ `
     if (alpha < 0.004) discard;
     vec3 color = picture.rgb;
     #ifdef CREST
-      // The morning: short strokes of warm cream where a form meets the sky.
-      float outside = 1.0 - texture2D(uPicture, vPicture + vec2(0.0, uCrest)).a;
-      float strokes = texture2D(uNoise, vPlace * vec2(0.11, 0.5)).r;
-      color = mix(color, vec3(0.96, 0.86, 0.7), outside * uMorning * smoothstep(0.42, 0.66, strokes) * 0.75);
+      // The morning: warm light that rests on the back of a form. A blurred copy of its shape gives a soft border.
+      float outside = smoothstep(0.15, 0.85, 1.0 - texture2D(uPicture, vPicture + vec2(0.0, uCrest), 4.0).a);
+      float strokes = texture2D(uNoise, vPlace * vec2(0.05, 0.12)).r;
+      color += outside * uMorning * smoothstep(0.3, 0.7, strokes) * vec3(0.5, 0.34, 0.16);
     #endif
     #ifdef SHADED
       // The canvas leans on the body: a soft night-blue shadow, longer below.
@@ -170,7 +170,6 @@ export class LandPiece implements SceneElement {
       },
       transparent: true,
       depthWrite: false,
-      depthTest: false,
     });
     this.mesh = new Mesh(geometry, material);
     this.mesh.frustumCulled = false;

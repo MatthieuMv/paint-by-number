@@ -1,0 +1,13 @@
+/* Deep blue ink on the first wash of the morning, and pure yellow for the one main button. */
+[data-painting="large-blue-horses"] {
+  --gold: #f3cf62;
+  --shade: 30 32 84;
+  --depth: 18 20 58;
+  --heading: #1a2056;
+  --heading-quiet: rgb(26 32 86 / 0.88);
+  --heading-shadow: 0 0 18px rgb(236 214 182 / 0.9);
+  --title-veil: radial-gradient(110% 32% at 50% 11%, rgb(232 211 180 / 0.94) 30%, rgb(232 211 180 / 0.6) 60%, transparent), linear-gradient(to top, rgb(22 26 74 / 0.78), transparent 32%);
+  --button: #f0c23c;
+  --button-text: #1a2056;
+  --button-shadow: 0 10px 28px rgb(24 28 80 / 0.4), inset 0 2px 0 rgb(255 255 255 / 0.4), inset 0 -3px 0 rgb(176 112 24 / 0.35);
+}

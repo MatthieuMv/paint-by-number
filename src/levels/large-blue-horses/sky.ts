@@ -56,7 +56,6 @@ export class Sky implements SceneModule, SceneElement {
       fragmentShader: FRAGMENT_SHADER,
       uniforms: { uBare: { value: bare }, uRose: { value: rose }, uNoise: { value: noise }, uPresence: { value: 0 }, uAspect: { value: this.aspect } },
       depthWrite: false,
-      depthTest: false,
       // Drawn with the other layers, which are sorted by their order.
       transparent: true,
     });

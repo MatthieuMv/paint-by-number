@@ -1,4 +1,5 @@
 import type { PaintingCard } from "../level";
+import "./theme.css";
 
 export const largeBlueHorsesCard: PaintingCard = {
   identifier: "large-blue-horses",

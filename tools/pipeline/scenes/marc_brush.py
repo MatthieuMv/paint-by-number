@@ -14,6 +14,8 @@ from build_painting import PIPELINE_FOLDER
 
 # The threads of Marc's own canvas: a pale and even corner of Blue Horse I, without its colors. Left, top, right, bottom in pixels.
 LINEN = ("marc-blue-horse-1.jpg", (3330, 2830, 3830, 4130), 0.55)
+# Side of a patch of that canvas, in pixels.
+PATCH = 72
 PIXELS_PER_UNIT = 112
 SUBPIXEL_BITS = 4
 STEPS_PER_STROKE = 9
@@ -48,17 +50,30 @@ _linen: list[np.ndarray] = []
 
 
 def linen(height: int, width: int) -> np.ndarray:
-    """Threads of a real canvas, about -1 to 1. Copies in a mirror have no seam."""
+    """
+    Threads of a real canvas, about -1 to 1. The photograph also holds lines of paint: only its calmest pieces are kept,
+    and laid side by side like patches whose borders melt into each other.
+    """
     if not _linen:
         Image.MAX_IMAGE_PIXELS = None
         name, box, scale = LINEN
         corner = Image.open(PIPELINE_FOLDER / "source" / name).convert("L").crop(box)
         gray = np.asarray(corner.resize((round(corner.width * scale), round(corner.height * scale)), Image.Resampling.LANCZOS)).astype(np.float32)
-        threads = gray - cv2.GaussianBlur(gray, (0, 0), 5)
-        _linen.append((threads / (2 * threads.std())).clip(-1, 1))
-    rows, columns = _linen[0].shape
-    mirrored = np.pad(_linen[0], ((0, height), (0, width)), mode="symmetric") if height > rows or width > columns else _linen[0]
-    return mirrored[:height, :width]
+        threads = gray - cv2.GaussianBlur(gray, (0, 0), 3)
+        lines = np.abs(cv2.GaussianBlur(threads, (0, 0), 2.5))
+        starts = [(row, column) for row in range(0, gray.shape[0] - PATCH, PATCH // 4) for column in range(0, gray.shape[1] - PATCH, PATCH // 4)]
+        worst = [np.percentile(lines[row : row + PATCH, column : column + PATCH], 99) for row, column in starts]
+        calm = [starts[index] for index in np.argsort(worst)[: max(12, len(starts) // 8)]]
+        _linen.extend(threads[row : row + PATCH, column : column + PATCH] / threads[row : row + PATCH, column : column + PATCH].std() for row, column in calm)
+    step = PATCH // 2
+    window = np.sin((np.arange(PATCH) + 0.5) / PATCH * np.pi).astype(np.float32)
+    window = window[:, None] * window[None, :]
+    cloth = np.zeros((height + 2 * PATCH, width + 2 * PATCH), np.float32)
+    random = np.random.default_rng(3)
+    for row in range(0, height + PATCH, step):
+        for column in range(0, width + PATCH, step):
+            cloth[row : row + PATCH, column : column + PATCH] += _linen[random.integers(len(_linen))] * window
+    return (cloth[step : step + height, step : step + width] / 2).clip(-1, 1)
 
 
 def smoothstep(start: float, end: float, value: np.ndarray) -> np.ndarray:

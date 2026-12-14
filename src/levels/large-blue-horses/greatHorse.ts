@@ -11,14 +11,14 @@ import { roomShare, sideShare } from "./landPlaces";
 
 /** The two drawings of the body, in the units of the pipeline: the box of the picture, then the body that breathes. */
 const BODY: Record<"tall" | "wide", { box: Box; body: Box }> = {
-  tall: { box: [-7.85, -11, 15.9, 15.35], body: [1.2, -9.5, 8.5, 13.4] },
-  wide: { box: [-13.65, -7.4, 27.1, 9.4], body: [0, -6, 12, 7.6] },
+  tall: { box: [-7.85, -14.5, 15.9, 18.85], body: [1.2, -9.5, 8.5, 13.4] },
+  wide: { box: [-13.65, -8.4, 27.1, 10.4], body: [0, -6, 12, 7.6] },
 };
 /** Drawn in front of every hill behind the canvas. */
 const ORDER = { tall: -22, wide: -21, head: -20, canvasEdge: -1 };
 const REACH = { tall: 0.02, wide: 0.032 };
 /** Left edge, top edge and height of the head. On a phone its mane starts behind the canvas. */
-const HEAD = { portrait: { left: -5.15, top: -1.35, height: 7.5 }, landscape: { left: -8.75, top: 1.75, height: 6.1 } };
+const HEAD = { portrait: { left: -5.0, top: -1.5, height: 6.5 }, landscape: { left: -7.9, top: 1.5, height: 5.7 } };
 /** From this share of the way between both layouts, the wide drawing takes over. */
 const WIDE_FROM = 0.5;
 const ARRIVAL_SECONDS = { mane: 4.5, head: 6 };
@@ -140,7 +140,6 @@ export class GreatHorse implements SceneModule {
       },
       transparent: true,
       depthWrite: false,
-      depthTest: false,
     });
     this.head = new Mesh(new PlaneGeometry(1, 1, 16, 24), material);
     this.head.frustumCulled = false;
