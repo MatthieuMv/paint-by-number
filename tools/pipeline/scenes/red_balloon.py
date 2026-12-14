@@ -255,7 +255,7 @@ def short_walk() -> Pen:
     pen.curve((-1.7, 5.6), (-1.55, 5.98))
     hat = draw.walker(pen, -1.75, 6.02, 0.55, 0.95)
     pen.end_figure()
-    pen.balloon = balloon_walk(hat, (0.45, 7.0), 0.42)
+    pen.balloon = balloon_walk(hat, (-1.0, 7.65), 0.37)
     return pen
 
 

@@ -11,7 +11,7 @@ const STORY = { fillStart: 0.25, fillEnd: 2.1, liftOff: 3.1, free: 13 };
 /** Once free it stays over the town, at the torn edge of the sheet or above it, and never comes back to the walker. Middle and reach of its way, from where it was drawn. */
 const WANDER = {
   phone: { x: -0.35, y: 1.8, reachX: 0.6, reachY: 0.12 },
-  short: { x: 0, y: 0.95, reachX: 0.35, reachY: 0.06 },
+  short: { x: 0.15, y: 0.42, reachX: 0.3, reachY: 0.05 },
   wide: { x: 0.1, y: 2.2, reachX: 0.4, reachY: 0.14 },
 } as const;
 const WANDER_SPEED = 0.16;
