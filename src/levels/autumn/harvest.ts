@@ -95,13 +95,15 @@ export const GIANT: readonly Fruit[] = [
 
 /** Their feet are hidden by the front of the vat. The canvas stands behind them: none of them reaches its lower edge. */
 export const IN_THE_VAT: readonly Fruit[] = [
-  { element: "artichoke", picture: "artichoke", phone: { at: [2.95, -7.42, 1.9], turn: -0.1 }, wide: { at: [13.7, -8.5, 4.6], turn: -0.15 } },
+  { element: "savoy", picture: "pale_cabbage", wide: { at: [10.2, -11.4, 7.6], turn: 0.06 }, delay: 0.35 },
+  { element: "savoy", picture: "savoy", wide: { at: [15.4, -11.9, 7.4], turn: -0.08 }, delay: 0.5, isMirrored: true },
+  { element: "artichoke", picture: "artichoke", phone: { at: [2.95, -7.42, 1.9], turn: -0.1 }, wide: { at: [14.6, -6.9, 4.8], turn: -0.15 } },
   { element: "squash", picture: "squash", phone: { at: [4.55, -7.12, 1.75], turn: -1.05 }, motion: "rollFromRight" },
   { element: "squash", picture: "turnip", phone: { at: [1.75, -6.97, 1.25] }, delay: 0.3 },
   { element: "savoy", picture: "savoy", phone: { at: [-4.0, -7.47, 2.7] }, wide: { at: [-7.2, -9.9, 5.4] } },
   { element: "onions", picture: "onions", phone: { at: [1.45, -7.27, 2.1] }, motion: "rollFromRight" },
-  { element: "apples", picture: "red_apple", phone: { at: [0.1, -7.07, 1.62] }, wide: { at: [10.7, -9.3, 3.1] }, delay: 0.3 },
-  { element: "apples", picture: "apple", phone: { at: [-1.3, -7.12, 1.7] }, wide: { at: [8.1, -9, 3.4] } },
+  { element: "apples", picture: "red_apple", phone: { at: [0.1, -7.07, 1.62] }, wide: { at: [12.3, -8.3, 3.8] }, delay: 0.3 },
+  { element: "apples", picture: "apple", phone: { at: [-1.3, -7.12, 1.7] }, wide: { at: [9.1, -7.7, 4.2] } },
 ]; // prettier-ignore
 
 export const OVER_THE_RIM: readonly Fruit[] = [

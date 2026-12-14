@@ -35,7 +35,7 @@ In this order (24, the detailed cut has 23 colors). One color brings one or two 
 | --- | --- | --- | --- | --- |
 | 1 | **Ribbed melon**, rolls in from the left | forehead | head | head, and the gourd of his chest |
 | 2 | Two apples | | in the vat | at the foot of the sheaf |
-| 3 | Savoy cabbage | shoulder | in the vat | great leaf, pale cabbage, savoy |
+| 3 | Savoy cabbage | shoulder | in the vat | great leaf, pale cabbage, savoy; two more carry the fruits at the right |
 | 4 | **Black grapes**, two bunches | hair on both temples | head | head |
 | 5 | Squash, celery, turnip, pale onion | neck | in the vat | neck |
 | 6 | **Golden millet** | hair on the brow | head | head |

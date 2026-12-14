@@ -15,7 +15,7 @@ import { GIANT, IN_THE_VAT, OVER_THE_RIM, type Fruit, type Place, type Support }
 const LIFTS: { element: ElementName; raises: Support[]; beside: number; above: number }[] = [
   { element: "cheeks", raises: ["crown"], beside: 11, above: 8 },
   { element: "artichoke", raises: ["crown", "face"], beside: 13, above: 0 },
-  { element: "squash", raises: ["crown", "face", "beard"], beside: 12, above: 0 },
+  { element: "squash", raises: ["crown", "face", "beard"], beside: 17, above: 0 },
 ];
 /** Distance behind the canvas of the first piece of each layer. The next ones come a little nearer. */
 const LAYERS = [
