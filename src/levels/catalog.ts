@@ -2,6 +2,7 @@ import type { Language } from "../i18n/language";
 import type { Level, MovementTexts, PaintingCard } from "./level";
 import { girlWithAPearlEarringCard } from "./girl-with-a-pearl-earring/card";
 import { greatWaveCard } from "./great-wave/card";
+import { largeBlueHorsesCard } from "./large-blue-horses/card";
 import { starryNightCard } from "./starry-night/card";
 
 export interface CatalogEntry {
@@ -47,6 +48,14 @@ export const MOVEMENTS: readonly [Movement, ...Movement[]] = [
       fr: { name: "Ukiyo-e", dates: "XVIIᵉ – XIXᵉ siècle" },
     },
     paintings: [{ card: greatWaveCard, loadLevel: async () => (await import("./great-wave/level")).greatWave }],
+  },
+  {
+    identifier: "expressionism",
+    texts: {
+      en: { name: "Expressionism", dates: "1905 – 1920" },
+      fr: { name: "Expressionnisme", dates: "1905 – 1920" },
+    },
+    paintings: [{ card: largeBlueHorsesCard, loadLevel: async () => (await import("./large-blue-horses/level")).largeBlueHorses }],
   },
 ];
 

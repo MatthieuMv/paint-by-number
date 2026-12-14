@@ -9,6 +9,7 @@ Source and license of every asset in the game.
 | Vincent van Gogh, *The Starry Night* (June 1889) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_Starry_Night.jpg) | Public domain (the artist died in 1890) |
 | Katsushika Hokusai, *Under the Wave off Kanagawa*, known as *The Great Wave* (about 1830–32) | [The Metropolitan Museum of Art, JP1847](https://www.metmuseum.org/art/collection/search/45434), through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg) | Public domain (the artist died in 1849), open access |
 | Johannes Vermeer, *Girl with a Pearl Earring* (about 1665) | Mauritshuis, The Hague, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg) (`1665_Girl_with_a_Pearl_Earring.jpg`) | Public domain (the artist died in 1675) |
+| Franz Marc, *The Large Blue Horses* (*Die großen blauen Pferde*, 1911) | Walker Art Center, Minneapolis, 1942.1. Scan of The Yorck Project (2002), through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Franz_Marc_005.jpg) (`Franz_Marc_005.jpg`) | Public domain (the artist died in 1916) |
 
 The icon of the game is made from *Girl with a Pearl Earring* by `tools/pipeline/build_icon.py`.
 
@@ -16,7 +17,7 @@ The website of the Mauritshuis asks for non-commercial use of the photos that it
 
 The `cosy` and `detailed` folders (`regions.png`, `regions.json`, `palette.json`), `flow.png`, `thumbnail.webp` and `painting.webp` are computed from these images by `tools/pipeline/build_painting.py`.
 
-The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain). The one of *Girl with a Pearl Earring* is from Marcel Proust's letter to Jean-Louis Vaudoyer, May 1921 (the author died in 1922, public domain), as transcribed in the [catalog of the sale of the letter](https://www.aguttes.com/en/lot/102888/12607518-proust-marcel-1871-1922-lettre-autographe-signee-adressee-a).
+The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain). The one of *Girl with a Pearl Earring* is from Marcel Proust's letter to Jean-Louis Vaudoyer, May 1921 (the author died in 1922, public domain), as transcribed in the [catalog of the sale of the letter](https://www.aguttes.com/en/lot/102888/12607518-proust-marcel-1871-1922-lettre-autographe-signee-adressee-a). The one of *The Large Blue Horses* is translated from Franz Marc’s own notes of 1911–1912 (“Wie sieht ein Pferd die Welt?”, public domain), printed in his [*Briefe, Aufzeichnungen und Aphorismen*](https://www.gutenberg.org/ebooks/53845) (Paul Cassirer, Berlin, 1920).
 
 ## Scenery
 
@@ -40,6 +41,21 @@ Around *Girl with a Pearl Earring*, the dark room, its light, the shutters, the 
 | Pitcher, jewelry box, map, carpet, window | *Young Woman with a Water Pitcher* (about 1662) | [The Metropolitan Museum of Art, 89.15.21](https://www.metmuseum.org/art/collection/search/437881) | CC0, open access |
 | White jug, fruit and cloth | *A Maid Asleep* (about 1656–57) | [The Metropolitan Museum of Art, 14.40.611](https://www.metmuseum.org/art/collection/search/437878) | CC0, open access |
 | Curtain, blue ribbon | *Allegory of the Catholic Faith* (about 1670–72) | [The Metropolitan Museum of Art, 32.100.18](https://www.metmuseum.org/art/collection/search/437877) | CC0, open access |
+
+Around *The Large Blue Horses*, the hills, the sky, the clouds, the tree trunks, the rainbow and the body of the great horse are original, painted by code in `tools/pipeline/scenes/large_blue_horses.py` and `marc_brush.py`; the threads of the canvas under their paint come from the photograph of *Blue Horse I*. The sleepers and the plants are cut out of other paintings by Franz Marc (who died in 1916), by the same script:
+
+| Piece | Painting | Source | License |
+| --- | --- | --- | --- |
+| Head and mane of the great horse | *The Little Blue Horses* (1911), Staatsgalerie Stuttgart | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marc_die-kleinen-blauen-pferde.jpg) | Public domain |
+| Green blades, first horse of the finale, threads of the canvas | *Blue Horse I* (1911), Lenbachhaus, Munich | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marc%2C_Franz_-_Blue_Horse_I_-_Google_Art_Project.jpg) | Public domain |
+| Second horse of the finale, with its orange turned into blue | *Grazing Horses IV* (*The Red Horses*, 1911), Busch-Reisinger Museum | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Franz_Marc_-_Grazing_Horses_IV_-_2014.301_-_Busch%E2%80%93Reisinger_Museum.jpg) | Public domain |
+| White dog | *Dog Lying in the Snow* (about 1911), Städel Museum, Frankfurt | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dog_Lying_in_the_Snow_by_Franz_Marc_%28SM_2085%29.png) | Public domain |
+| Two deer | *Red Deer II* (1912) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marc_rote-rehe-ii.jpg) | Public domain |
+| Fox | *Three Animals (Dog, Fox and Cat)* (1912), Kunsthalle Mannheim | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Franz_Marc_Drei_Tiere.jpg) | Public domain |
+| Two blue horses lying down | *Two Blue Horses before a Red Rock* (1913), Lenbachhaus, Munich | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Franz_Marc_-_Zwei_blaue_Pferde_vor_rotem_Felsen.jpg) | Public domain |
+| Red cow | *The World Cow* (1913), Museum of Modern Art, New York | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_World_Cow_by_Franz_Marc.jpg) | Public domain |
+| Fawn | *Deer in the Forest I* (1913), The Phillips Collection, Washington | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Franz_Marc_-_Deer_in_the_Forest_I_-_Google_Art_Project.jpg) | Public domain |
+| Gray peaks, dark plant | *The Yellow Cow* (1911), Solomon R. Guggenheim Museum, New York | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Marc_die-gelbe-kuh.jpg) | Public domain |
 
 ## Music
 
@@ -69,6 +85,15 @@ Musopen asks to be credited and that its recordings are not sold on their own.
 | *Engels Nachtegaeltje*, for lute, finished painting | The same | The same |
 
 The notes of the three tunes were read from the editions on [flutetunes.com](https://www.flutetunes.com/tunes.php?id=4873). The arrangement and the sound are ours: nothing else of these editions is in the game.
+
+### The Large Blue Horses
+
+| Track | Performer | Source | License |
+| --- | --- | --- | --- |
+| Alexander Borodin, *String Quartet No. 2*, III. *Notturno* (1881), while painting | Musopen String Quartet | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Borodin_-_String_Quartet_No._2_in_D_major_-_III._Notturno._Andante_%28Musopen_String_Quartet%29.flac) | Public domain, composition and recording |
+| Alexander Borodin, *String Quartet No. 1*, II. *Andante con moto* (1879), its opening for the title and its last page for the finished painting | Musopen String Quartet | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Borodin_-_String_Quartet_No._1_in_A_major_-_II._Andante_con_moto_%28Musopen_String_Quartet%29.flac) | Public domain, composition and recording |
+
+The mp3 copies made by Wikimedia Commons were cut, evened out a little and made less bright by `tools/pipeline/build_marc_audio.py`. Its mountain air, far bell and plucked double bass are synthesized.
 
 ## Sounds
 
