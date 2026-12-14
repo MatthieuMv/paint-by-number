@@ -2,7 +2,7 @@ import { Group, Mesh, PlaneGeometry, ShaderMaterial, type Object3D, type Texture
 import { aspectOf } from "../../scene/cutout";
 import type { HomeView } from "../../scene/cameraRig";
 import type { SceneModule, SceneMoment } from "../../scene/sceneModule";
-import { GardenLayer, SWAY, SWING_SECONDS, LAYERS, type Garden } from "./garden";
+import { GardenLayer, SHADE, SWAY, SWING_SECONDS, LAYERS, type Garden } from "./garden";
 import { settle } from "./gardenPlaces";
 
 /** Her hands on the ropes, from the middle of her picture, in shares of its height. */
@@ -19,11 +19,13 @@ const LATE = 0.5;
 
 const VERTEX_SHADER = /* glsl */ `
   varying vec2 vPicture;
+  varying vec2 vPlace;
   ${SWAY}
   uniform mat4 uTurned;
   void main() {
     vPicture = uv;
     vec2 place = (uTurned * vec4(position, 1.0)).xy;
+    vPlace = place;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(swayed(place, ${LAYERS.statues.reach.toFixed(2)}), 0.0, 1.0);
   }
 `;
@@ -31,11 +33,14 @@ const VERTEX_SHADER = /* glsl */ `
 const LADY_FRAGMENT = /* glsl */ `
   precision highp float;
   varying vec2 vPicture;
+  varying vec2 vPlace;
   uniform sampler2D uPicture;
+  uniform float uFinale;
+  ${SHADE}
   void main() {
     vec4 picture = texture2D(uPicture, vPicture);
     if (picture.a < 0.01) discard;
-    gl_FragColor = vec4(picture.rgb * 0.96, picture.a);
+    gl_FragColor = vec4(picture.rgb * 0.96 * shadeAt(vPlace), picture.a);
   }
 `;
 

@@ -5,9 +5,9 @@ import { OPENINGS } from "./elements";
 import { GardenLayer, LAYERS, SWAY, type Garden } from "./garden";
 
 /** Larger than the framed view: the title and the last picture are seen from further away. */
-const OVERSIZE = { width: 1.75, height: 1.7 };
+const OVERSIZE = { width: 1.75, height: 2.1 };
 /** Fine enough for the holes: what happens between two corners is a straight line. */
-const GRID = { columns: 128, rows: 96 };
+const GRID = { columns: 128, rows: 118 };
 /** Painting units covered by the picture, which repeats without a seam. */
 const TILE = { narrow: 15, wide: 21 };
 

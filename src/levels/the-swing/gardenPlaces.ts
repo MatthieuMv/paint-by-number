@@ -6,6 +6,8 @@ export interface Spot {
   x: number;
   y: number;
   width: number;
+  /** On a shorter screen it comes lower. For each unit, it also moves this far to the side, away from its neighbor. */
+  aside?: number;
 }
 
 /** A hole in the leaves: its middle, and half its width and height. */
@@ -72,12 +74,12 @@ export const TALL_PLAN: GardenPlan = {
     lover: { x: 3.65, y: -9.95, width: 1.75 },
     urn: { x: 1.8, y: -10.7, width: 1.45 },
     "pink-roses": { x: -4.2, y: -11.6, width: 2.6 },
-    "white-roses": { x: 5, y: 8.2, width: 1.6 },
-    "golden-twig": { x: 3, y: 8.5, width: 3.2 },
-    letter: { x: -1.7, y: 6, width: 1.15 },
-    spaniel: { x: 2.4, y: 6.2, width: 1.5 },
-    "red-flowers": { x: -0.5, y: -10.4, width: 1.9 },
-    slipper: { x: 1.15, y: 7.8, width: 1.35 },
+    "white-roses": { x: 4.7, y: -9.5, width: 1.25 },
+    "golden-twig": { x: 1.4, y: 8.2, width: 3.2 },
+    letter: { x: -1.7, y: 5.73, width: 1.15 },
+    spaniel: { x: 2.4, y: 6.04, width: 1.5 },
+    "red-flowers": { x: -0.5, y: -9.8, width: 1.9 },
+    slipper: { x: 1.15, y: 7.8, width: 1.35, aside: -0.45 },
   },
   lady: { x: -0.5, y: 7.6, height: 1.3, branch: { x: -1.9, y: 10.6 } },
   window: { width: 5.4, height: 10.9, y: 0.8 },
@@ -95,7 +97,7 @@ export const WIDE_PLAN: GardenPlan = {
     fountain: { x: -15.6, y: -4.3, width: 1.9, height: 3.4 },
     rock: { x: 12.4, y: -3.4, width: 2.4, height: 1.5 },
     lady: { x: 7.9, y: -3.7, width: 2, height: 2 },
-    players: { x: -10.9, y: -5.9, width: 2.3, height: 1.8 },
+    players: { x: -11.4, y: -5.9, width: 2.1, height: 1.8 },
     tallTree: { x: -7.2, y: 3.4, width: 2.2, height: 3.6 },
     venus: { x: 15.7, y: -3.4, width: 1.7, height: 2.9 },
     storm: { x: 11.4, y: 2.1, width: 3.3, height: 2.1 },
@@ -110,10 +112,10 @@ export const WIDE_PLAN: GardenPlan = {
     "pink-roses": { x: -14.6, y: -11, width: 4.6 },
     "white-roses": { x: 16.3, y: 1.6, width: 3 },
     "golden-twig": { x: 12.6, y: 5.9, width: 5.2 },
-    letter: { x: -2.6, y: 5.9, width: 1.7 },
-    spaniel: { x: 2.3, y: 6.15, width: 2 },
+    letter: { x: -2.6, y: 5.44, width: 1.7 },
+    spaniel: { x: 2.3, y: 5.95, width: 2 },
     "red-flowers": { x: 6, y: -8.9, width: 3 },
-    slipper: { x: 0.1, y: 7.1, width: 2 },
+    slipper: { x: -7.5, y: 5, width: 2 },
   },
   lady: { x: 7.9, y: -3.9, height: 2, branch: { x: 5, y: 0.6 } },
   window: { width: 16.2, height: 9.4, y: 1 },

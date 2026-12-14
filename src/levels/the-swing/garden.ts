@@ -19,6 +19,12 @@ const FINALE_SWING = 0.9;
 const OPENING_SECONDS = 1.9;
 const FINALE_SECONDS = 5;
 const SETTINGS_CHECK_SECONDS = 1;
+/** When the player asks for less motion, the garden comes to rest in this time instead of jumping. */
+const REST_SECONDS = 1;
+/** Half the width of the canvas, in painting units. */
+const CANVAS_HALF_WIDTH = 5;
+/** Light that stays on the park at the border of the finished canvas. A wide screen shows much more sky around it than a phone. */
+const LIGHT_AT_CANVAS = { tall: 0.8, wide: 0.6 };
 
 /** Distance behind the canvas, order of drawing, and how far it swings, in painting units. The canvas and its swing do not move. */
 export const LAYERS = {
@@ -30,6 +36,8 @@ export const LAYERS = {
   light: { depth: 1.1, order: -40, reach: 0.2 },
   frame: { depth: 0.9, order: -30, reach: 0.4 },
   swing: { depth: 0.25, order: -20, reach: 0 },
+  // Leans on the upper edge of the canvas: any further back, it would slip along the edge when the view moves.
+  tucked: { depth: 0.04, order: -15, reach: 0 },
   petals: { depth: 0.15, order: -10, reach: 0 },
 } as const;
 export type LayerName = keyof typeof LAYERS;
@@ -63,16 +71,27 @@ export const SWAY = /* glsl */ `
   }
 `;
 
+/** At the end, the canvas is the brightest place: the garden is in its shade, and in full sun far away. Needs `uFinale`, and a place around the canvas. */
+export const SHADE = /* glsl */ `
+  uniform vec3 uShade;
+  const float SHADE_REACH = 8.0;
+  float shadeAt(vec2 place) {
+    float distance = length(max(abs(place) - uShade.xy, 0.0));
+    return mix(1.0, mix(uShade.z, 1.0, smoothstep(0.0, SHADE_REACH, distance)), uFinale);
+  }
+`;
+
 type SharedName = "uTime" | "uFinale" | "uAwake";
 
 /** The swing of the whole garden, and the holes in its leaves: read by everything else in the scene. */
 export class Garden implements SceneModule {
   readonly objects: Object3D[] = [];
-  readonly shared: Record<SharedName, IUniform<number>> & { uSway: IUniform<Vector2> } = {
+  readonly shared: Record<SharedName, IUniform<number>> & { uSway: IUniform<Vector2>; uShade: IUniform<Vector3> } = {
     uTime: { value: 0 },
     uFinale: { value: 0 },
     uAwake: { value: 0 },
     uSway: { value: new Vector2() },
+    uShade: { value: new Vector3(CANVAS_HALF_WIDTH, 1, 1) },
   };
   readonly uHoles: IUniform<Vector4[]> = { value: OPENINGS.map(() => new Vector4(0, 0, 1, 1)) };
   readonly uPresence: IUniform<number[]> = { value: OPENINGS.map(() => 0) };
@@ -83,9 +102,13 @@ export class Garden implements SceneModule {
   fit: GardenFit | null = null;
   private readonly saves = SaveSystem.forBrowser();
   private isStill = false;
+  /** From 0, at rest, to 1. Unknown until the settings are read: the garden of a player who wants no motion never starts. */
+  private liveliness: number | null = null;
+  private lastTime = 0;
   private nextCheck = 0;
 
-  constructor() {
+  constructor(canvasHeight: number) {
+    this.shared.uShade.value.y = canvasHeight / 2;
     this.openings = Object.fromEntries(
       OPENINGS.map((name, index): [OpeningName, SceneElement] => [
         name,
@@ -106,6 +129,7 @@ export class Garden implements SceneModule {
       this.uHoles.value[index]!.set(place.x, place.y, width * fit.scale, height * fit.scale);
     });
     const { width, height, y } = fit.plan.window;
+    this.shared.uShade.value.z = fit.isWide ? LIGHT_AT_CANVAS.wide : LIGHT_AT_CANVAS.tall;
     this.uWindow.value.set(width * fit.scale, height * fit.scale, settle(fit, 0, y).y);
   }
 
@@ -122,7 +146,11 @@ export class Garden implements SceneModule {
 
     const closeness = Math.min(Math.max((zoom - CALM_ZOOM.start) / (CALM_ZOOM.end - CALM_ZOOM.start), 0), 1);
     const wider = 1 + FINALE_SWING * Math.sin(finale * Math.PI);
-    const strength = this.isStill ? 0 : (1 - closeness) * wider;
+    const wanted = this.isStill ? 0 : 1;
+    const step = Math.max(time - this.lastTime, 0) / REST_SECONDS;
+    this.lastTime = time;
+    this.liveliness = this.liveliness === null ? wanted : Math.min(Math.max(wanted, this.liveliness - step), this.liveliness + step);
+    const strength = this.liveliness * (1 - closeness) * wider;
     const way = Math.sin((time / SWING_SECONDS) * Math.PI * 2);
     this.shared.uSway.value.set(way * strength, way * way * RISE * strength);
   }
@@ -130,7 +158,7 @@ export class Garden implements SceneModule {
   /** The place of the foot and the width of a thing, on this screen. */
   spotOf(name: ThingName): { x: number; y: number; width: number } {
     const fit = this.fit!;
-    const { x, y, width } = fit.plan.things[name];
-    return { ...settle(fit, x, y), width: width * fit.scale };
+    const { x, y, width, aside = 0 } = fit.plan.things[name];
+    return { ...settle(fit, x + aside * fit.drop, y), width: width * fit.scale };
   }
 }

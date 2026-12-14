@@ -1,7 +1,7 @@
 import { Mesh, PlaneGeometry, ShaderMaterial, Vector4, type Object3D, type Texture } from "three";
 import type { HomeView } from "../../scene/cameraRig";
 import type { SceneModule } from "../../scene/sceneModule";
-import { GardenLayer, LAYERS, SWAY, type Garden } from "./garden";
+import { GardenLayer, LAYERS, SHADE, SWAY, type Garden } from "./garden";
 import { settle } from "./gardenPlaces";
 
 /** More light on the lower half of the park. On a phone it is a small strip, and it must be read at once. */
@@ -10,11 +10,13 @@ const LOW_LIGHT = { tall: 0.24, wide: 0.12 };
 const VERTEX_SHADER = /* glsl */ `
   varying vec2 vPicture;
   varying vec2 vPark;
+  varying vec2 vPlace;
   uniform vec4 uPark;
   uniform float uDrop;
   ${SWAY}
   void main() {
     vPicture = uv;
+    vPlace = position.xy;
     // Heights of the plan, before the part above the canvas comes closer to it.
     vPark = vec2(uPark.x + uv.x * uPark.z, uPark.y - (1.0 - uv.y) * uPark.w);
     gl_Position = projectionMatrix * modelViewMatrix * vec4(swayed(position.xy, ${LAYERS.park.reach.toFixed(2)}), 0.0, 1.0);
@@ -25,6 +27,7 @@ const FRAGMENT_SHADER = /* glsl */ `
   precision highp float;
   varying vec2 vPicture;
   varying vec2 vPark;
+  varying vec2 vPlace;
   uniform sampler2D uPicture;
   uniform sampler2D uNoise;
   uniform vec4 uPark;
@@ -33,6 +36,7 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform float uLowLight;
   uniform float uTime;
   uniform float uFinale;
+  ${SHADE}
   void main() {
     vec2 place = vPicture;
     place.y += uDrop / uPark.w * smoothstep(-3.0, 3.0, vPark.y);
@@ -46,7 +50,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     color = mix(vec3(dot(color, vec3(0.3, 0.59, 0.11))), color, 1.22) * vec3(0.97, 1.0, 1.07);
     color *= 1.0 + uLowLight * smoothstep(2.0, -6.0, vPark.y);
     // Quieter than the canvas until it is finished.
-    color *= mix(0.84, 1.04, uFinale);
+    color *= mix(0.84, 1.04, uFinale) * shadeAt(vPlace);
     gl_FragColor = vec4(color, 1.0);
   }
 `;

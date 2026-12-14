@@ -26,8 +26,10 @@ Everything around the canvas is paint by Fragonard himself, from nine other pict
 - **The sprays** (`sprays.ts`), larger branches in front: five around each hole, which bend and turn back one after the other and then draw back from the holes, and a frame that never opens.
 - **The swing of the canvas** (`swing.ts`): velvet seat, two ropes. It never moves.
 - **The swing of the garden** (`garden.ts`): one clock of 8 seconds for all. Way to each side, in painting units: park 0.05, statues 0.12, thicket 0.26, sprays 0.31, frame 0.40, with a rise of a quarter at both ends, so it is an arc and not a slide. There is no rotation.
+- **The shade of the canvas** (`SHADE` in `garden.ts`). The park is in full sun and this painting is dark. At the end, the garden keeps 60 % of its light at the border of the canvas (80 % on a phone), and all of it 8 units away: the canvas is the lit place, and the sun stays at both sides.
+- **The edge of the canvas.** The bouquet hides its paper behind it, and the spaniel puts one paw over it, in front of the canvas, with a small shadow. The slipper flies: above the canvas on a phone, towards the Cupid on a wide screen.
 
-**Comfort.** The garden holds still as soon as the player zooms in (it fades out between 1.3 and 2). With "reduced motion" the garden does not swing at all. `PROGRESS.md` says that the setting only stops the scene from moving with the gyroscope and that other animations stay: here the whole world around the player moves together, which the body feels exactly like the gyroscope, so it stops too. Leaves, water, the far lady and the petals stay.
+**Comfort.** The garden holds still as soon as the player zooms in (it fades out between 1.3 and 2). With "reduced motion" the garden does not swing at all; when the player turns it on while painting, the garden comes to rest in about one second. `PROGRESS.md` says that the setting only stops the scene from moving with the gyroscope and that other animations stay: here the whole world around the player moves together, which the body feels exactly like the gyroscope, so it stops too. Leaves, water, the far lady and the petals stay.
 
 ## Elements
 
@@ -70,7 +72,7 @@ François Couperin, *L'Art de toucher le clavecin* (1716): pieces that he wrote 
 
 - **Painting:** the first five pieces, 0:00 to 5:42, with the silences between them, then the loop.
 - **Title:** 12:27 to 14:00, the last and most tender one. **Finale:** 10:00 to 12:24.
-- **Treatment:** the recording is bright. Gentle low-pass at 2.9 kHz, 2.5 dB less around 2.5 kHz, a short soft room, and 2 dB quieter than the other paintings: a harpsichord is heard more than it measures. Its spectrum is now close to the lute of *Girl with a Pearl Earring*.
+- **Treatment:** the recording is bright. Gentle low-pass at 2.9 kHz, 2.5 dB less around 2.5 kHz, a shelf above 1.8 kHz for the two long pieces, a short soft room, and 2 dB quieter than the other paintings: a harpsichord is heard more than it measures. Measured between 2 and 5 kHz, compared with the whole: painting -18.5 dB, finale -20.1, title -18.8. It stays the brightest instrument of the game (koto -19.4, lute -21.1), as a harpsichord is.
 - **Ambience:** leaves between 500 and 1800 Hz, loudest when the garden passes the middle of its arc. No birds, no crickets, no creaking rope.
 - **Chimes:** harpsichord strings with the buff stop, at the pitch of the instrument (A near 416 Hz, measured). *Color finished:* a bare fifth on D, which fits the keys of all five pieces. *Awakening:* a rustle of leaves from left to right. *Painting finished:* a chord of B flat up and down, the key of the last prelude, then small round bells.
 

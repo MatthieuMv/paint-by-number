@@ -79,6 +79,7 @@ export class Swing implements SceneModule {
   private readonly presences: { entrance: Entrance; uniform: IUniform<number>; mesh: Mesh }[] = [];
   private readonly roses: InstancedMesh<PlaneGeometry, ShaderMaterial>;
   private readonly top: number;
+  private grown = -1;
 
   constructor(
     pictures: SwingPictures,
@@ -158,7 +159,8 @@ export class Swing implements SceneModule {
   private growRoses(): void {
     const { presence, isVisible } = this.garland.entrance;
     this.roses.visible = isVisible;
-    if (!isVisible) return;
+    if (!isVisible || presence === this.grown) return;
+    this.grown = presence;
     const random = createRandom(7);
     const [matrix, turn, up] = [new Matrix4(), new Quaternion(), new Vector3(0, 0, 1)];
     for (let index = 0; index < ROSES_PER_ROPE * 2; index++) {

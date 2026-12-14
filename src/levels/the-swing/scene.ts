@@ -24,9 +24,9 @@ export async function loadGarden(tools: SceneTools): Promise<SceneBuilder> {
     load(Object.keys(THINGS) as ThingName[], (name) => THINGS[name].texture),
   ]);
   return (paintingHeight) => {
-    const garden = new Garden();
+    const garden = new Garden(paintingHeight);
     const park = new Park({ tall: pictures["park-tall"], wide: pictures["park-wide"] }, tools.noise, garden);
-    const stood = new Things(things, pictures["thicket-turn"], garden);
+    const stood = new Things(things, pictures["thicket-turn"], garden, paintingHeight);
     const lady = new FarLady(pictures.lady, garden);
     const thicket = new Thicket(pictures.thicket, pictures["thicket-turn"], garden);
     const sunlight = new Sunlight(tools.noise, garden);
