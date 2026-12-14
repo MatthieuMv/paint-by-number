@@ -47,7 +47,7 @@ const VERTEX_SHADER = /* glsl */ `
         covers = max(covers, min(uPresence[index], 1.0) * exp(-dot(away, away)));
       }
     }
-    float size = place.z * (1.0 - 0.75 * leaving) * (1.0 - 0.4 * min(opened, 1.0)) * (1.0 - smoothstep(0.2, 0.42, covers));
+    float size = place.z * (1.0 - 0.75 * leaving) * (1.0 - 0.4 * min(opened, 1.0)) * (1.0 - smoothstep(0.17, 0.29, covers));
     float along = position.x;
     float rustle = sin(uTime * 1.3 + move.w + along * 2.0) * 0.022 + sin(uTime * 2.1 + move.w * 1.7) * 0.012;
     float angle = place.w + move.x * (opened + leaving * 0.6);
