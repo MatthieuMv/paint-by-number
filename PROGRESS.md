@@ -73,6 +73,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - Red Balloon: one line, never lifted, draws a whole town around the canvas, and a unit test checks that it never jumps. The line is geometry, not a picture. Nothing around the canvas is red before the balloon, which leaves the town at the end but stays on the sheet.
 - Eight paintings were added by AI agents in the night of 13 to 14 December 2026 (`NIGHT_RUN.md`): Girl with a Pearl Earring, The Kiss, The Fighting Temeraire, Autumn, Mona Lisa, The Swing, The Large Blue Horses, Red Balloon. Each was built by one agent and judged by another on pictures. None is validated by a person. Their differences from the first plans are written in `briefs/`.
 - The Water-Lily Pond by Monet was planned for that night and set aside, because no open picture of the version of the Musée d'Orsay is large enough. The Mona Lisa took its place. The reason and the alternative are in `PAINT_ROADMAP.md`.
+- After that night, The Starry Night and The Great Wave were compared with pictures of the code from before it (`references.ts`, phone and wide, Cosy): nothing changed, except the arrow to The Kiss on the title of The Starry Night.
 
 ## Known issues
 
