@@ -10,14 +10,14 @@ export const girlWithAPearlEarring: Level = {
   },
   loadScene: loadDarkRoom,
   music: {
-    menu: "/audio/music/recorder-prelude.mp3",
-    painting: "/audio/music/recorder-garden.mp3",
-    completion: "/audio/music/recorder-daphne.mp3",
+    menu: "/audio/music/lute-daphne-slow.mp3",
+    painting: "/audio/music/lute-daphne.mp3",
+    completion: "/audio/music/lute-nightingale.mp3",
   },
   ambience: "/audio/ambience/quiet-room.mp3",
   chimes: {
     colorFinished: "/audio/effects/lute-color-finished.mp3",
-    awakening: "/audio/effects/shutters.mp3",
+    awakening: "/audio/effects/lute-shutters.mp3",
     paintingFinished: "/audio/effects/lute-painting-finished.mp3",
   },
 };
