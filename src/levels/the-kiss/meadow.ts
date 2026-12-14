@@ -1,0 +1,136 @@
+import { Mesh, PlaneGeometry, RepeatWrapping, ShaderMaterial, Vector3, type IUniform, type Object3D, type Texture } from "three";
+import { Entrance } from "../../scene/entrance";
+import type { HomeView } from "../../scene/cameraRig";
+import type { SceneElement, SceneModule } from "../../scene/sceneModule";
+import { FlatLayer } from "./flatLayer";
+import { PLACE_VERTEX } from "./goldLight";
+import { layoutFor, placerFor } from "./scenePlacer";
+
+/** Painting units covered by one copy of the picture of the meadow. */
+const PICTURE = { width: 14.2, height: 4.99 };
+const DEPTHS = { behind: 0.5, front: 0.35 };
+/** Ground line at the left edge, in the middle and at the cliff, then the place of the cliff. The front strip hides the feet of the trees. */
+const GROUND = {
+  landscape: { behind: [-4.75, -5.35, -5.6], front: [-6.9, -7.05, -6.85], cliff: 11.2 },
+  portrait: { behind: [-4.9, -5.75, -5.95], front: [-7.45, -7.75, -7.35], cliff: 4.75 },
+} as const;
+const OVERSIZE = 1.9;
+const HEIGHT = 9;
+const TOP = -4;
+
+const FRAGMENT_SHADER = /* glsl */ `
+  precision highp float;
+  varying vec2 vPlace;
+  uniform sampler2D uMeadow;
+  uniform sampler2D uGrass;
+  uniform sampler2D uFlowers;
+  uniform vec3 uGround;
+  uniform float uCliff;
+  uniform float uEdge;
+  uniform float uPresence;
+  uniform vec3 uBloom;
+
+  float dice(vec2 cell) {
+    vec3 mixed = fract(vec3(cell.xyx) * 0.1031);
+    mixed += dot(mixed, mixed.yzx + 33.33);
+    return fract((mixed.x + mixed.y) * mixed.z);
+  }
+
+  /** How far this place is inside a row of upright dabs of the brush, whose tops follow the line. */
+  float dabs(vec2 place, float line, float width, float uneven, float seed) {
+    float column = floor(place.x / width);
+    float across = abs(fract(place.x / width) - 0.5) * 2.0;
+    float top = line + (dice(vec2(column, seed)) - 0.5) * uneven - across * across * across * width * 0.9;
+    return top - place.y;
+  }
+
+  void main() {
+    float toCliff = uCliff - vPlace.x;
+    float leftward = clamp(-vPlace.x / uEdge, 0.0, 1.0);
+    float line = mix(uGround.y, vPlace.x < 0.0 ? uGround.x : uGround.z, vPlace.x < 0.0 ? leftward * leftward * 0.4 + leftward * 0.6 : smoothstep(0.0, uCliff, vPlace.x));
+    float inside = max(dabs(vPlace, line, 0.10, 0.34, 1.0), dabs(vPlace + vec2(0.04, 0.0), line - 0.05, 0.075, 0.42, 2.0));
+    // At the cliff the dabs hang over the edge, and then there is nothing.
+    float row = floor((vPlace.y + 0.13 * dice(vec2(floor(vPlace.x / 0.11), 5.0))) / 0.2);
+    inside = min(inside, toCliff + 0.16 * sin(vPlace.y * 1.7) + (dice(vec2(row, 3.0)) - 0.5) * 0.26);
+    float soft = fwidth(vPlace.y) * 0.8 + 0.006;
+    float shape = smoothstep(0.0, soft * 2.0, inside);
+
+    // It is painted dab after dab, from both trees toward the canvas.
+    vec2 dab = floor(vPlace / vec2(0.13, 0.3) + vec2(0.0, dice(vec2(floor(vPlace.x / 0.13), 9.0))));
+    float when = 0.55 * (1.0 - min(abs(vPlace.x) / uEdge, 1.0)) + 0.35 * dice(dab);
+    shape *= smoothstep(when, when + 0.1, uPresence);
+    if (shape < 0.004) discard;
+
+    vec2 uv = vec2(vPlace.x / PICTURE_WIDTH + PICTURE_SHIFT, (vPlace.y + 4.6) / PICTURE_HEIGHT + 1.0);
+    vec3 order = texture2D(uFlowers, uv).rgb;
+    vec3 opened = smoothstep(order - 0.14, order, uBloom) * step(0.12, order);
+    float bloom = max(opened.r, max(opened.g, opened.b));
+    vec3 color = mix(texture2D(uGrass, uv).rgb, texture2D(uMeadow, uv).rgb, bloom);
+
+    // Evening on the meadow: the canvas keeps the brightest greens. Deeper in the grass it is darker.
+    float deep = clamp((line - vPlace.y) / 3.2, 0.0, 1.0);
+    vec3 dusk = mix(vec3(0.60, 0.585, 0.50), vec3(0.27, 0.25, 0.24), deep);
+    color *= mix(dusk * 0.80, dusk * 1.12, bloom);
+    // A dark line of soil along the cliff, and the edge of the grass against the void.
+    color *= mix(0.45, 1.0, smoothstep(0.0, 0.12, inside));
+    gl_FragColor = vec4(color, shape);
+  }
+`;
+
+type Sheet = keyof typeof DEPTHS;
+type Flowers = "blueFlowers" | "yellowFlowers" | "violetFlowers";
+
+/** The meadow of the painting, sewn from its own paint. It stops at a cliff on the right, like in the painting. */
+export class Meadow implements SceneModule {
+  readonly objects: Object3D[];
+  readonly elements: Record<"meadow" | Flowers, SceneElement>;
+  private readonly sheets: Record<Sheet, { layer: FlatLayer; mesh: Mesh<PlaneGeometry, ShaderMaterial>; ground: IUniform<readonly number[]> }>;
+  private readonly shared = { uPresence: { value: 0 }, uBloom: { value: [0, 0, 0] }, uCliff: { value: 1 }, uEdge: { value: 1 } };
+  private middle = new Vector3();
+
+  constructor(pictures: { meadow: Texture; grass: Texture; flowers: Texture }) {
+    for (const picture of Object.values(pictures)) picture.wrapS = picture.wrapT = RepeatWrapping;
+    const createSheet = (name: Sheet): Meadow["sheets"][Sheet] => {
+      const ground = { value: [0, 0, 0] as readonly number[] };
+      const material = new ShaderMaterial({
+        vertexShader: PLACE_VERTEX.replace("position.xy", "(modelMatrix * vec4(position, 1.0)).xy"),
+        fragmentShader: FRAGMENT_SHADER,
+        defines: { PICTURE_WIDTH: PICTURE.width.toFixed(2), PICTURE_HEIGHT: PICTURE.height.toFixed(2), PICTURE_SHIFT: name === "front" ? "0.37" : "0.0" },
+        uniforms: { ...this.shared, uGround: ground, uMeadow: { value: pictures.meadow }, uGrass: { value: pictures.grass }, uFlowers: { value: pictures.flowers } },
+        transparent: true,
+        depthWrite: false,
+      });
+      const layer = new FlatLayer(DEPTHS[name]);
+      const mesh = new Mesh(new PlaneGeometry(1, 1), material);
+      layer.add(mesh);
+      return { layer, mesh, ground };
+    };
+    this.sheets = { behind: createSheet("behind"), front: createSheet("front") };
+    this.objects = Object.values(this.sheets).map(({ layer }) => layer.group);
+    const flower = (seconds: number): SceneElement => ({ entrance: new Entrance(seconds, "none"), destination: () => this.middle.clone() });
+    this.elements = { meadow: flower(4.5), blueFlowers: flower(4), yellowFlowers: flower(4), violetFlowers: flower(4) };
+  }
+
+  layout(home: HomeView): void {
+    const ground = GROUND[layoutFor(home)];
+    this.shared.uCliff.value = placerFor(home).point(ground.cliff, 0).x;
+    this.shared.uEdge.value = home.width / 2;
+    for (const name of Object.keys(this.sheets) as Sheet[]) {
+      const { layer, mesh, ground: uniform } = this.sheets[name];
+      layer.layout(home);
+      uniform.value = ground[name];
+      const width = home.width * OVERSIZE;
+      const top = Math.max(...ground[name]) + 0.5;
+      mesh.scale.set(width, HEIGHT, 1);
+      mesh.position.y = top - HEIGHT / 2;
+    }
+    this.middle = new Vector3(0, TOP - 2, -DEPTHS.front);
+  }
+
+  update(): void {
+    const { meadow, blueFlowers, yellowFlowers, violetFlowers } = this.elements;
+    this.shared.uPresence.value = meadow.entrance.presence;
+    this.shared.uBloom.value = [blueFlowers, yellowFlowers, violetFlowers].map(({ entrance }) => entrance.presence * 1.14);
+    for (const { mesh } of Object.values(this.sheets)) mesh.visible = meadow.entrance.isVisible;
+  }
+}
