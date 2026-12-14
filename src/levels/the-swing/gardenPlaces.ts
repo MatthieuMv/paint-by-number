@@ -79,7 +79,7 @@ export const TALL_PLAN: GardenPlan = {
     letter: { x: -1.7, y: 5.9, width: 1.15 },
     spaniel: { x: 2.4, y: 6.04, width: 1.5 },
     "red-flowers": { x: -0.5, y: -9.65, width: 1.9 },
-    slipper: { x: 1.15, y: 7.8, width: 1.35, aside: -0.3 },
+    slipper: { x: 1.3, y: 7.8, width: 1.65, aside: -0.3 },
   },
   lady: { x: -0.5, y: 7.6, height: 1.3, branch: { x: -1.9, y: 10.6 } },
   window: { width: 5.4, height: 10.9, y: 0.8 },
