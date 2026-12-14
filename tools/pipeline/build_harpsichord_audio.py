@@ -24,6 +24,8 @@ HIGHEST_PEAK = 0.84
 # The quills of the harpsichord are sharp after an hour: a gentle slope above this, a little less of what the ear hears best.
 MUSIC_BRIGHTNESS = 2900
 HARSH = {"center": 2500, "width": 1.1, "cut": 2.5}
+# What stays sharp in the music that is heard for an hour: a shelf above this, measured against the lute and the koto of the game.
+QUILLS = {"above": 1800, "cut": 14}
 # The player raised the bass of his recording by 11 dB: a little of that is taken back below this.
 BOOM = {"below": 130, "cut": 3}
 # The first pieces were recorded more quietly than the next ones. Each one moves this share of the way to the same level.
@@ -55,12 +57,13 @@ def passage(recording: np.ndarray, start: float, end: float) -> np.ndarray:
     return fade_edges(piece, 0.15, 1.2)
 
 
-def softened(signal: np.ndarray) -> np.ndarray:
-    """Takes the edge off the quills, and puts the instrument in the next room of the house."""
+def softened(signal: np.ndarray, quills: float = 0) -> np.ndarray:
+    """Takes the edge off the quills, by `quills` more decibels if asked, and puts the instrument in the next room of the house."""
     band = filtered(signal, (HARSH["center"] / 2 ** (HARSH["width"] / 2), HARSH["center"] * 2 ** (HARSH["width"] / 2)), "bandpass", 1)
     quieter = signal - band * (1 - 10 ** (-HARSH["cut"] / 20))
     quieter -= filtered(quieter, BOOM["below"], "lowpass", 1) * (1 - 10 ** (-BOOM["cut"] / 20))
     low = filtered(quieter, MUSIC_BRIGHTNESS, "lowpass", 2)
+    low -= filtered(low, QUILLS["above"], "highpass", 1) * (1 - 10 ** (-quills / 20))
     return reverb(low, 1.1, 0.16, 2600)
 
 
@@ -91,12 +94,12 @@ def build_painting() -> None:
     breath = np.zeros((int(1.2 * RATE), 2))
     joined = np.concatenate([part for piece in pieces for part in (piece, breath)][:-1])
     # The loop starts again during its last seconds: they are silent.
-    save(np.concatenate([softened(joined), np.zeros((int(2 * RATE), 2))]), "music/couperin-preludes", MUSIC_LOUDNESS, "72k")
+    save(np.concatenate([softened(joined, QUILLS["cut"]), np.zeros((int(2 * RATE), 2))]), "music/couperin-preludes", MUSIC_LOUDNESS, "72k")
 
 
 def build_finale() -> None:
     recording = read(RECORDING)
-    save(softened(passage(recording, *LAST_PRELUDE)), "music/couperin-last-prelude", MUSIC_LOUDNESS + 2, "80k")
+    save(softened(passage(recording, *LAST_PRELUDE), QUILLS["cut"]), "music/couperin-last-prelude", MUSIC_LOUDNESS + 2, "80k")
 
 
 def build_ambience() -> None:
