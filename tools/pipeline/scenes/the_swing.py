@@ -488,6 +488,9 @@ SLIPPER_SOLE = [(0.085, 0.385), (0.16, 0.43), (0.28, 0.5), (0.42, 0.61), (0.56, 
 SLIPPER_HEEL = [(0.1, 0.4), (0.2, 0.46), (0.31, 0.54), (0.27, 0.62), (0.235, 0.71), (0.235, 0.8), (0.265, 0.88), (0.275, 0.925), (0.15, 0.925), (0.155, 0.87), (0.155, 0.77), (0.135, 0.66), (0.105, 0.54)]
 SLIPPER_TOP = [(0.43, 0.6), (0.435, 0.5), (0.46, 0.4), (0.505, 0.33), (0.56, 0.345), (0.65, 0.44), (0.76, 0.545), (0.88, 0.62), (0.97, 0.69), (0.95, 0.735), (0.84, 0.775), (0.7, 0.775), (0.56, 0.715)]
 
+#: A part of "The Love Letter" with nothing on it but paint and canvas.
+SLIPPER_CLOTH = (0.1, 0.2, 0.34, 0.345)
+
 
 def curve(points: list[tuple[float, float]], size: tuple[int, int]) -> np.ndarray:
     """A round line through all the points (Catmull-Rom)."""
@@ -542,17 +545,17 @@ def paint_slipper() -> None:
             pressed = np.sin(np.pi * (place + 0.6) / len(whole)) ** 0.6
             cv2.line(picture, tuple(int(v) for v in start), tuple(int(v) for v in end), color, max(round(thickness * pressed), 1), cv2.LINE_AA)
 
-    # Light that slides on the satin, then the braid around the opening.
+    # Three thick touches of light, each put down once, and one of shade. Then the braid around the opening, in pieces.
     for points, color, thickness in (
-        ([(0.53, 0.39), (0.62, 0.48), (0.74, 0.585), (0.86, 0.655)], (255, 214, 202), 13),
-        ([(0.55, 0.44), (0.63, 0.53), (0.73, 0.61)], (255, 240, 230), 7),
-        ([(0.5, 0.5), (0.54, 0.58), (0.62, 0.66), (0.74, 0.71)], (196, 92, 88), 12),
-        ([(0.44, 0.585), (0.447, 0.5), (0.47, 0.41), (0.505, 0.345)], (250, 222, 196), 13),
-        ([(0.12, 0.35), (0.2, 0.375), (0.32, 0.445), (0.43, 0.52)], (255, 244, 222), 9),
-        ([(0.205, 0.55), (0.185, 0.68), (0.195, 0.8), (0.215, 0.9)], (255, 224, 206), 11),
+        ([(0.5, 0.52), (0.55, 0.61), (0.65, 0.69)], (190, 86, 84), 26),
+        ([(0.55, 0.415), (0.6, 0.47), (0.665, 0.535)], (255, 226, 212), 30),
+        ([(0.75, 0.6), (0.8, 0.635), (0.85, 0.66)], (255, 214, 202), 24),
+        ([(0.19, 0.57), (0.18, 0.66), (0.19, 0.75)], (252, 216, 198), 24),
+        ([(0.445, 0.57), (0.45, 0.5), (0.465, 0.44)], (250, 222, 196), 18),
+        ([(0.15, 0.365), (0.21, 0.385), (0.29, 0.425)], (255, 244, 222), 15),
     ):
         stroke(points, color, thickness)
-    picture = cv2.GaussianBlur(picture, (0, 0), 2.2)
+    picture = cv2.GaussianBlur(picture, (0, 0), 2.6)
 
     # A rosette of ribbon on top, loop by loop.
     heart = np.array([0.525, 0.335])
@@ -569,8 +572,17 @@ def paint_slipper() -> None:
             cv2.polylines(picture, [outline[48:70]], False, tuple(float(v) for v in np.minimum(tint * 1.2, 255)), 4, cv2.LINE_AA)
     cv2.circle(picture, tuple(int(v) for v in heart * (width, height)), 15, (255, 236, 214), -1, cv2.LINE_AA)
 
-    grain = cv2.GaussianBlur(generator.normal(0, 1, (height, width)).astype(np.float32), (0, 0), 1.2) * 12
-    save_piece("slipper", (cv2.GaussianBlur(picture, (0, 0), 1) + grain[..., None]).clip(0, 255), cv2.GaussianBlur(alpha, (0, 0), 1.2), 384)
+    # Nothing painted by hand has an even border: the whole shape trembles, and its edge breaks on the canvas.
+    tremble = [cv2.GaussianBlur(generator.normal(0, 1, (height, width)).astype(np.float32), (0, 0), 16) * 250 for _ in range(2)]
+    down, across = np.mgrid[0:height, 0:width].astype(np.float32)
+    picture, alpha = (cv2.remap(layer, across + tremble[0], down + tremble[1], cv2.INTER_LINEAR) for layer in (picture, alpha))
+
+    # The canvas of "The Love Letter", with the cracks and the ridges of its paint: the spaniel and the bouquet have it too.
+    cloth = cv2.cvtColor(cv2.resize(part(load("love-letter", 3164), *SLIPPER_CLOTH), (width, height), interpolation=cv2.INTER_AREA).astype(np.float32), cv2.COLOR_RGB2GRAY)
+    weave = cloth - cv2.GaussianBlur(cloth, (0, 0), 5)
+    weave = weave / weave.std() * 13
+    broken = np.clip((cv2.GaussianBlur(alpha, (0, 0), 5) - 0.42 + weave / 110) * 6, 0, 1) * (alpha > 0.02)
+    save_piece("slipper", (picture + weave[..., None]).clip(0, 255), cv2.GaussianBlur(broken, (0, 0), 1.2).astype(np.float32), 384)
 
 
 def lit_tube(v: np.ndarray) -> np.ndarray:
