@@ -16,13 +16,15 @@ SEED = 1908
 # The clarinet and the cello are dark already. This only rounds the hiss of the recording.
 SOFT = "highpass=f=32,lowpass=f=9000:poles=1"
 
+TRIM = "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-42dB,afade=t=in:d=0.6,areverse"
+
 
 def build_music() -> None:
     """Title, painting and finale: one movement each, so that nobody hears the same theme twice."""
     # The cello alone, then the clarinet answers. It fades before the first loud entry, at 0:45.
     encode(SOURCE / "brahms-clarinet-trio-1.oga", OUTPUT / "music" / "brahms-trio-allegro.mp3", f"atrim=0:44,{SOFT},afade=t=in:d=0.05,afade=t=out:st=39:d=5,loudnorm=I={MUSIC_LOUDNESS}:TP=-3:LRA=11", "80k")
-    # The whole slow movement. It ends by itself; a breath of silence, then it starts again.
-    encode(SOURCE / "brahms-clarinet-trio-2.oga", OUTPUT / "music" / "brahms-trio-adagio.mp3", f"{SOFT},loudnorm=I={MUSIC_LOUDNESS}:TP=-3:LRA=11,apad=pad_dur=3", "72k")
+    # The whole slow movement. It dies away by itself: without the silence of the recording, its first bars come back under the last chord.
+    encode(SOURCE / "brahms-clarinet-trio-2.oga", OUTPUT / "music" / "brahms-trio-adagio.mp3", f"{TRIM},{SOFT},loudnorm=I={MUSIC_LOUDNESS}:TP=-3:LRA=11", "64k")
     encode(SOURCE / "brahms-clarinet-trio-3.oga", OUTPUT / "music" / "brahms-trio-andantino.mp3", f"atrim=0:73,{SOFT},afade=t=in:d=0.05,afade=t=out:st=67:d=6,loudnorm=I={MUSIC_LOUDNESS}:TP=-3:LRA=11", "96k")
 
 

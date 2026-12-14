@@ -134,7 +134,8 @@ def build_void() -> None:
     seam = 90
     void = quilt(part, np.ones(part.shape[:2], bool), (VOID_SIZE + seam, VOID_SIZE + seam), 230, 70, SEED)
     void = joined(joined(void, seam).transpose(1, 0, 2), seam).transpose(1, 0, 2)
-    save("void", void / 255)
+    # It stays in the dark behind everything: its grain hides a strong compression.
+    Image.fromarray(np.clip(void, 0, 255).round().astype(np.uint8)).save(FOLDER / "void.webp", quality=48, method=6)
 
 
 # --- The meadow ---
