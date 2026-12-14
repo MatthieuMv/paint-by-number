@@ -37,13 +37,21 @@ function removeFilters(data: Uint8Array, rowLength: number, height: number): voi
     const rowStart = row * stride + 1;
     const filter = data[rowStart - 1]!;
     if (filter === 0) continue;
+    // The pipeline uses Up. Keep the general path for older maps.
+    if (filter === 2) {
+      if (row > 0) {
+        for (let position = rowStart; position < rowStart + rowLength; position++) {
+          data[position] = data[position]! + data[position - stride]!;
+        }
+      }
+      continue;
+    }
     for (let column = 0; column < rowLength; column++) {
       const position = rowStart + column;
       const left = column >= SOURCE_CHANNELS ? data[position - SOURCE_CHANNELS]! : 0;
       const above = row > 0 ? data[position - stride]! : 0;
       let prediction = 0;
       if (filter === 1) prediction = left;
-      else if (filter === 2) prediction = above;
       else if (filter === 3) prediction = (left + above) >> 1;
       else {
         const aboveLeft = row > 0 && column >= SOURCE_CHANNELS ? data[position - stride - SOURCE_CHANNELS]! : 0;

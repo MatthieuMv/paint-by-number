@@ -5,8 +5,8 @@ import type { Level } from "../levels/level";
 const FOLDER = "/audio/effects";
 const RATE_VARIATION = 0.12;
 
-function createSound(file: string, volume: number): Howl {
-  return new Howl({ src: [`${FOLDER}/${file}`], volume });
+function createSound(file: string, volume: number, preload = true): Howl {
+  return new Howl({ src: [`${FOLDER}/${file}`], volume, preload });
 }
 
 function vary(amount = RATE_VARIATION): number {
@@ -15,16 +15,19 @@ function vary(amount = RATE_VARIATION): number {
 
 /** Short sounds, the same in the whole game, except the melodic ones: each painting brings its own. */
 export class SoundEffects {
-  private readonly brushes = Array.from({ length: BRUSH.variantCount }, (_, index) => createSound(`brush-${index + 1}.wav`, BRUSH.volume));
+  private readonly brushes = Array.from({ length: BRUSH.variantCount }, (_, index) => createSound(`brush-${index + 1}.wav`, BRUSH.volume, false));
   private lastBrush = 0;
 
-  private readonly wrongSound = createSound("wrong.wav", EFFECT_VOLUMES.wrong);
+  private readonly wrongSound = createSound("wrong.wav", EFFECT_VOLUMES.wrong, false);
   private readonly selectSound = createSound("select.wav", EFFECT_VOLUMES.select);
   private readonly whooshSound = createSound("whoosh.wav", EFFECT_VOLUMES.whoosh);
   private chimes: Record<keyof Level["chimes"], Howl> | null = null;
 
   /** Tunes the rewards to a painting, and forgets those of the one before. */
   useChimes({ colorFinished, awakening, paintingFinished }: Level["chimes"]): void {
+    for (const effect of [...this.brushes, this.wrongSound]) {
+      if (effect.state() === "unloaded") effect.load();
+    }
     if (this.chimes) for (const chime of Object.values(this.chimes)) chime.unload();
     this.chimes = {
       colorFinished: new Howl({ src: [colorFinished], volume: EFFECT_VOLUMES.colorFinished }),

@@ -6,7 +6,7 @@ import { setLanguage } from "../i18n/language";
 import { haptics } from "../juice/haptics";
 import { MOVEMENTS, movementOf, paintingToOpen, type CatalogEntry, type Movement } from "../levels/catalog";
 import { CUTS, type Cut } from "../levels/level";
-import { Stage } from "../scene/stage";
+import { loadStage } from "../scene/loadStage";
 import { CornerButtons } from "../ui/cornerButtons";
 import { createElement, focusWhenShown } from "../ui/elements";
 import { FrameCounter } from "../ui/frameCounter";
@@ -18,7 +18,7 @@ import type { Sheet } from "../ui/sheet";
 import { StorySheet } from "../ui/storySheet";
 import { TitleScreen } from "../ui/titleScreen";
 import { deviceReducesMotion, type PlayerSettings } from "./comfort";
-import { Game } from "./game";
+import type { Game } from "./game";
 import type { SaveSystem } from "./saveSystem";
 import { listenToSystemBack } from "./systemBack";
 
@@ -43,13 +43,14 @@ export class Exhibition {
   private game: { player: Game; page: PaintingPage } | null = null;
   /** Its scene is loading. */
   private awaited: PaintingPage | null = null;
-  /** Counts the paintings asked for: a scene that arrives after the player has moved on is thrown away. */
-  private visitCount = 0;
+  private visit: AbortController | null = null;
+  private flight: Promise<void> | null = null;
   private isBetweenRooms = false;
 
   constructor(
     container: HTMLElement,
     private readonly saves: SaveSystem,
+    linked?: CatalogEntry,
   ) {
     this.wall = new MovementWall(MOVEMENTS, {
       progressOf: (painting) => saves.bestProgress(painting),
@@ -89,6 +90,8 @@ export class Exhibition {
     window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => this.applySettings());
     window.addEventListener("keydown", (event) => this.pressKey(event));
     listenToSystemBack(() => this.goBack());
+    this.wall.setVisible(!linked);
+    if (linked) this.openPainting(linked);
   }
 
   /** Opens a movement on the painting where the player left it. */
@@ -100,19 +103,20 @@ export class Exhibition {
     this.sounds.whoosh();
     haptics.select();
     const page = this.showMovement(movement, entry);
-    const flight = page.openFrom(frame);
+    this.flight = page.openFrom(frame);
+    if (this.game?.page !== page) void this.bringToLife(page);
     if (entry === movement.paintings[0]) this.wall.takeDown(movement);
-    await flight;
+    await this.flight;
+    this.flight = null;
     this.wall.setVisible(false);
     this.isBetweenRooms = false;
-    this.arriveAt(page);
+    this.arriveAt(page, true);
   }
 
   /** Straight to a painting, without the wall. */
-  openPainting(entry: CatalogEntry): void {
+  private openPainting(entry: CatalogEntry): void {
     const movement = movementOf(entry.card.identifier)!;
     const page = this.showMovement(movement, entry);
-    this.wall.setVisible(false);
     this.arriveAt(page);
   }
 
@@ -157,30 +161,32 @@ export class Exhibition {
     }
   }
 
-  private arriveAt(page: PaintingPage): void {
+  private arriveAt(page: PaintingPage, startedDuringFlight = false): void {
     this.dressRoom(page.entry);
     this.saves.saveSettings({ painting: page.entry.card.identifier });
     this.turner.setArrowsVisible(true);
     if (this.game?.page === page) {
       this.game.player.resume();
       page.revealScene();
-    } else if (this.awaited !== page) void this.bringToLife(page);
+    } else if (!startedDuringFlight && this.awaited !== page) void this.bringToLife(page);
   }
 
   private async bringToLife(page: PaintingPage): Promise<void> {
     this.freePainting();
-    const visit = ++this.visitCount;
-    const isOver = (): boolean => visit !== this.visitCount;
+    const start = performance.now();
+    const visit = new AbortController();
+    this.visit = visit;
+    const { signal } = visit;
+    const { cut } = this.saves.loadSettings();
+    let player: Game | undefined;
     this.awaited = page;
     page.title.setLoading();
     try {
-      const level = await page.entry.loadLevel();
-      if (isOver()) return;
       const canvas = page.createCanvas();
-      const stage = await Stage.load(canvas, level, this.saves.loadSettings().cut);
-      if (isOver()) return stage.dispose();
+      const [{ level, stage }, { Game }] = await Promise.all([loadStage(canvas, page.entry, cut, signal), import("./game")]);
+      if (signal.aborted) return stage.dispose();
       this.sounds.useChimes(level.chimes);
-      const player = new Game(level, stage, {
+      player = new Game(level, stage, {
         title: page.title,
         saves: this.saves,
         sounds: this.sounds,
@@ -193,18 +199,23 @@ export class Exhibition {
           this.turner.setArrowsVisible(isAtTitle);
         },
       });
-      await player.resize();
-      if (isOver()) return player.dispose();
+      await Promise.all([player.resize(), this.flight]);
+      if (signal.aborted) return player.dispose();
       this.game = { player, page };
       this.awaited = null;
       player.applyComfort(this.playerSettings());
       player.open();
+      requestAnimationFrame(() => {
+        if (!signal.aborted) performance.measure("painting-first-frame", { start });
+      });
       page.revealScene();
       // Lets automated play sessions find regions. Removed from production builds.
       if (import.meta.env.DEV) Object.assign(window, { paintedAtmospheres: { game: player, stage, gsap } });
     } catch (error) {
+      player?.dispose();
+      if (signal.aborted) return;
+      visit.abort();
       console.error(error);
-      if (isOver()) return;
       this.awaited = null;
       page.removeCanvas();
       page.title.showError();
@@ -212,7 +223,8 @@ export class Exhibition {
   }
 
   private freePainting(): void {
-    this.visitCount += 1;
+    this.visit?.abort();
+    this.visit = null;
     this.awaited?.removeCanvas();
     this.awaited = null;
     if (!this.game) return;

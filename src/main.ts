@@ -11,7 +11,6 @@ import { findPainting } from "./levels/catalog";
 const saves = SaveSystem.forBrowser();
 setLanguage(saves.loadSettings().language ?? preferredLanguage(navigator.languages));
 
-const exhibition = new Exhibition(document.querySelector<HTMLElement>("#interface")!, saves);
 // The address can name a painting, for links and for automated play sessions.
 const linked = findPainting(new URLSearchParams(location.search).get("painting"));
-if (linked) exhibition.openPainting(linked);
+new Exhibition(document.querySelector<HTMLElement>("#interface")!, saves, linked);

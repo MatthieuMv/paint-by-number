@@ -133,6 +133,7 @@ export class Game {
   }
 
   applyComfort(settings: PlayerSettings): void {
+    this.music.setEnabled(settings.sound);
     this.stage.setComfort(settings);
     this.lean.setFollowsTilt(!settings.reducedMotion);
     this.corners.setWholeColorVisible(settings.developerMode && this.moment === "painting");
@@ -178,7 +179,11 @@ export class Game {
       onHover: (x, y) => this.lean.pointAt(x, y),
     });
     const { signal } = this.ending;
-    window.addEventListener("resize", () => this.resize(), { signal });
+    window.addEventListener("resize", () => {
+      void this.resize().catch((error) => {
+        if (!signal.aborted) console.error(error);
+      });
+    }, { signal });
     window.addEventListener("keydown", (event) => event.key === "0" && this.moment === "painting" && rig.showWhole(), { signal });
   }
 
@@ -297,8 +302,8 @@ export class Game {
       }
       this.saves.saveSettings({ cut });
     } catch (error) {
-      console.error(error);
       if (this.wantedCut !== cut || this.ending.signal.aborted) return;
+      console.error(error);
       this.wantedCut = this.cut;
       this.title.showCut(this.cut);
       this.sounds.wrong();
