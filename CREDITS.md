@@ -9,6 +9,7 @@ Source and license of every asset in the game.
 | Vincent van Gogh, *The Starry Night* (June 1889) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_Starry_Night.jpg) | Public domain (the artist died in 1890) |
 | Katsushika Hokusai, *Under the Wave off Kanagawa*, known as *The Great Wave* (about 1830–32) | [The Metropolitan Museum of Art, JP1847](https://www.metmuseum.org/art/collection/search/45434), through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg) | Public domain (the artist died in 1849), open access |
 | Johannes Vermeer, *Girl with a Pearl Earring* (about 1665) | Mauritshuis, The Hague, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg) (`1665_Girl_with_a_Pearl_Earring.jpg`) | Public domain (the artist died in 1675) |
+| Leonardo da Vinci, *Mona Lisa* (from about 1503) | Musée du Louvre, scanned by the C2RMF, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg) | Public domain (the artist died in 1519) |
 
 The icon of the game is made from *Girl with a Pearl Earring* by `tools/pipeline/build_icon.py`.
 
@@ -16,7 +17,7 @@ The website of the Mauritshuis asks for non-commercial use of the photos that it
 
 The `cosy` and `detailed` folders (`regions.png`, `regions.json`, `palette.json`), `flow.png`, `thumbnail.webp` and `painting.webp` are computed from these images by `tools/pipeline/build_painting.py`.
 
-The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain). The one of *Girl with a Pearl Earring* is from Marcel Proust's letter to Jean-Louis Vaudoyer, May 1921 (the author died in 1922, public domain), as transcribed in the [catalog of the sale of the letter](https://www.aguttes.com/en/lot/102888/12607518-proust-marcel-1871-1922-lettre-autographe-signee-adressee-a).
+The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain). The one of *Girl with a Pearl Earring* is from Marcel Proust's letter to Jean-Louis Vaudoyer, May 1921 (the author died in 1922, public domain), as transcribed in the [catalog of the sale of the letter](https://www.aguttes.com/en/lot/102888/12607518-proust-marcel-1871-1922-lettre-autographe-signee-adressee-a). The one of the *Mona Lisa* is translated from Giorgio Vasari's life of Leonardo, in the edition of 1568 (public domain).
 
 ## Scenery
 
@@ -40,6 +41,24 @@ Around *Girl with a Pearl Earring*, the dark room, its light, the shutters, the 
 | Pitcher, jewelry box, map, carpet, window | *Young Woman with a Water Pitcher* (about 1662) | [The Metropolitan Museum of Art, 89.15.21](https://www.metmuseum.org/art/collection/search/437881) | CC0, open access |
 | White jug, fruit and cloth | *A Maid Asleep* (about 1656–57) | [The Metropolitan Museum of Art, 14.40.611](https://www.metmuseum.org/art/collection/search/437878) | CC0, open access |
 | Curtain, blue ribbon | *Allegory of the Catholic Faith* (about 1670–72) | [The Metropolitan Museum of Art, 32.100.18](https://www.metmuseum.org/art/collection/search/437877) | CC0, open access |
+
+Around the *Mona Lisa*, the landscape, the plants, the cats and the writing are the strokes of Leonardo da Vinci himself, taken from his sheets in the Royal Collection, Windsor, by `tools/pipeline/scenes/mona_lisa.py`. The scans come from Wikimedia Commons, which marks them as public domain (the artist died in 1519). The colors are ours. The water, the machine, the bridge, the cage and the birds are original, made by code in `src/levels/mona-lisa/` and `tools/pipeline/scenes/leonardo_machine.py`.
+
+| Piece | Sheet | Scan |
+| --- | --- | --- |
+| Blue range, and the grain of the red paper | *The Alps seen from Milan* (about 1510–12) | [RCIN 912410](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912410%2C_The_Alps_seen_from_Milan_c.1510-12.jpg) |
+| Rocky mountains | *A mountainous landscape* (about 1506–10) | [RCIN 912406](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912406%2C_A_mountainous_landscape_c.1506-10.jpg) |
+| Crag | *A mountain landscape* (about 1505–10) | [RCIN 912405](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912405%2C_A_mountain_landscape_c.1505-10.jpg) |
+| Valley | *A view of the Adda river valley* (about 1511–13) | [RCIN 912398](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912398%2C_A_view_of_the_Adda_river_valley_c.1511-13.jpg) |
+| Ferry | *A river landscape* (about 1511–13) | [RCIN 912400](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912400%2C_A_river_landscape_c.1511-13.jpg) |
+| Layers of rock with the fall | *A hillside with an outcrop of stratified rock* (about 1510–13) | [RCIN 912394](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912394%2C_A_hillside_with_an_outcrop_of_stratified_rock_c.1510-13.jpg) |
+| Willows | *Two willow trees (Salix sp.)* (about 1511–13) | [RCIN 912402](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912402%2C_Two_willow_trees_%28Salix_sp.%29_c.1511-13.jpg) |
+| Oak with acorns | *Sprigs of oak and dyer's greenweed* (about 1506–12) | [RCIN 912422](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912422%2C_Sprigs_of_oak_and_dyer%27s_greenweed_c.1506-12.jpg) |
+| Bramble | *A branch of blackberry* (about 1506–12) | [RCIN 912419](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912419%2C_A_branch_of_blackberry_c.1506-12.jpg) |
+| Marsh marigold | *Marsh marigold (Caltha palustris) and wood anemone (Anemone nemorosa)* (about 1505–10) | [RCIN 912423](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912423%2C_Marsh_marigold_%28Caltha_palustris%29_and_wood_anemone_%28Anemone_nemorosa%29_c.1505-10.jpg) |
+| Sedge | *Studies of two sedges* (about 1510–15) | [RCIN 912427](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912427%2C_Studies_of_two_sedges_c.1510-15.jpg) |
+| Both cats | *Cats, lions, and a dragon* (about 1517–18) | [RCIN 912363](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912363%2C_Cats%2C_lions%2C_and_a_dragon_c.1517-18.jpg) |
+| Writing | *A note on the sky* (about 1503–4) | [RCIN 912327](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912327%2C_Verso_A_note_on_the_sky_c.1503-4.jpg) |
 
 ## Music
 
@@ -70,9 +89,17 @@ Musopen asks to be credited and that its recordings are not sold on their own.
 
 The notes of the three tunes were read from the editions on [flutetunes.com](https://www.flutetunes.com/tunes.php?id=4873). The arrangement and the sound are ours: nothing else of these editions is in the game.
 
+### Mona Lisa
+
+| Track | Source | License |
+| --- | --- | --- |
+| The musical riddle of Leonardo da Vinci, for a viola organista, title, painting and finished painting | The notes D G A E F D E and A G E F G, which Leonardo wrote in a picture riddle (about 1490, Windsor, folio 12697), with their mirror and with voices of our own, rendered by `tools/pipeline/build_riddle_audio.py` | Public-domain melody, original arrangement and rendering |
+
+The notes were read in Charles Nicholl, *Leonardo da Vinci: The Flights of the Mind*, and the folio in the work of Plinio Innocenzi. The viola organista is an instrument that Leonardo designed and never built: a wheel rubs strings that the keys press against it. Its sound is computed string by string in `viola_organista.py`.
+
 ## Sounds
 
-Every sound effect, the night ambience (wind), the surf and the quiet room are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py` and `build_lute_audio.py`. No samples are used.
+Every sound effect, the night ambience (wind), the surf, the quiet room and the thin stream are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py`, `build_lute_audio.py` and `build_riddle_audio.py`. No samples are used.
 
 ## Fonts
 

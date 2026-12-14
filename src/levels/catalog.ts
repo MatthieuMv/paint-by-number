@@ -2,6 +2,7 @@ import type { Language } from "../i18n/language";
 import type { Level, MovementTexts, PaintingCard } from "./level";
 import { girlWithAPearlEarringCard } from "./girl-with-a-pearl-earring/card";
 import { greatWaveCard } from "./great-wave/card";
+import { monaLisaCard } from "./mona-lisa/card";
 import { starryNightCard } from "./starry-night/card";
 
 export interface CatalogEntry {
@@ -19,6 +20,14 @@ export interface Movement {
 
 /** Every art movement of the game, in the order of the wall. */
 export const MOVEMENTS: readonly [Movement, ...Movement[]] = [
+  {
+    identifier: "renaissance",
+    texts: {
+      en: { name: "Renaissance", dates: "1400 – 1520" },
+      fr: { name: "Renaissance", dates: "1400 – 1520" },
+    },
+    paintings: [{ card: monaLisaCard, loadLevel: async () => (await import("./mona-lisa/level")).monaLisa }],
+  },
   {
     identifier: "baroque",
     texts: {
