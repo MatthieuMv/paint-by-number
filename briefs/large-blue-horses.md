@@ -119,3 +119,24 @@ The order of the elements is in `elements.ts`, their places in `land.ts`: the ta
 - **Finale:** the two heads stay. Sending them away again after the last color felt like a loss. The left one is *Blue Horse I*, the right one comes from *Grazing Horses IV*, its orange turned into blue.
 - **Closing line:** the question about the horse and the world, not the letter about the colors.
 - **Glow of the finished canvas:** none. It draws waves in broad areas of one color.
+- **Music:** cut, evened out and made less bright by `tools/pipeline/build_marc_audio.py`: the Notturno whole while painting (9:07, loop joined in a silence), the opening of the Andante for the title, its last page for the finished painting.
+
+## Review checklist of `ART_DIRECTION.md`
+
+- [x] **Recognizable without its title.** Marc's own animals, his hills with a dark line melting into a light core, his birches and his rainbow.
+- [ ] **Signature idea clear after two colors.** Two hills swell out of the ground and go on breathing with the blue one. Judged from still pictures at several times: somebody must feel the rhythm of seven seconds on a phone.
+- [x] **No shared toolkit visible.** No wall, easel or rail. The canvas leans against a body.
+- [x] **Phone and wide, standing and lying.** Seen in pictures only, with a tablet too.
+- [ ] **Numbers easy to read.** 15.8 px (Cosy) and 9.6 px (Detailed) at the closest zoom. Nobody has played it on a phone.
+- [ ] **Colorblind, largest numbers, reduced motion.** Seen in pictures, not tried by hand.
+- [ ] **Frame rate on a mid-range phone.** Not measured. About 25 flat pieces with one cheap shader; the sky and the great body are the only large ones. 154 MB of textures. If the Galaxy A34 is slow, look first at the crest light in `landPiece.ts` (four reads of the picture per pixel).
+- [ ] **Sounds heard a hundred times.** Only measured (level, peaks, highs, loops). Listen first to the loop of the Notturno, the far bell and the three chimes of plucked bass.
+- [x] **Texts in French and English.** The closing line was read in the German edition of 1920.
+- [x] **Sources and licenses in `CREDITS.md`.**
+- [ ] **Play tested to the end.** Only by the picture tool, not by a person.
+
+## State and next step
+
+Built and complete on the branch `night/large-blue-horses`. Next: a person plays it on the phone, listens to it, and measures `bun run profile:android`.
+
+Known limits: on a wide screen the deer and the two small horses are crowded in the upper right corner, and partly under the settings button. The two deer are cut from a larger herd: the back of the second one ends against the hill. On a very large screen the great body is a little soft (2000 pixels for 32 units). Weight: 10.5 MB, with 6.9 MB of sound.

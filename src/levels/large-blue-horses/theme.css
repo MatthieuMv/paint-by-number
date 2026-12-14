@@ -11,3 +11,8 @@
   --button-text: #1a2056;
   --button-shadow: 0 10px 28px rgb(24 28 80 / 0.4), inset 0 2px 0 rgb(255 255 255 / 0.4), inset 0 -3px 0 rgb(176 112 24 / 0.35);
 }
+
+/* The last words leave both sides of a wide screen clear: the great horse shows its face there at that very moment. */
+[data-painting="large-blue-horses"] .completion-card {
+  background: radial-gradient(34em 100% at 50% 100%, rgb(var(--depth) / 0.92) 40%, transparent);
+}
