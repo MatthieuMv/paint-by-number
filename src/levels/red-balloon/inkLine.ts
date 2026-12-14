@@ -103,9 +103,9 @@ const FRAGMENT_SHADER = /* glsl */ `
     float width = uWidth * (0.55 + 0.5 * vPressure);
     float pixel = fwidth(vPiece.y);
     // The core takes nearly everywhere. Around it, the pressure of the hand leaves scattered grains, as in a transfer drawing.
-    float core = (1.0 - smoothstep(width * 0.55, width * 1.25 + pixel * 0.5, distance_)) * (0.62 + 0.55 * vPressure);
-    float fur = 0.5 * vPressure * exp(-distance_ * distance_ / (width * width * 4.2)) + 0.13 * exp(-distance_ / (width * 1.5));
-    float ink = smoothstep(grain - 0.13, grain + 0.13, max(core, fur));
+    float core = (1.0 - smoothstep(width * 0.55, width * 1.25 + pixel * 0.5, distance_)) * (0.5 + 0.62 * vPressure);
+    float fur = 0.56 * vPressure * exp(-distance_ * distance_ / (width * width * 6.0)) + 0.15 * exp(-distance_ / (width * 2.0));
+    float ink = smoothstep(grain - 0.1, grain + 0.1, max(core, fur));
     gl_FragColor = vec4(mix(vec3(1.0), ${INK}, ink * 0.95), 1.0);
   }
 `;
@@ -139,8 +139,8 @@ const SMUDGE_FRAGMENT = /* glsl */ `
     // The shape of the blot is torn by larger grain, its ink by the threads.
     float torn = texture2D(uGauze, gauze * 0.31 + 0.17).b;
     float blot = 1.0 - smoothstep(0.1, 1.0, length(vBlot) + (torn - 0.5) * 0.9);
-    float grain = texture2D(uGauze, gauze * 0.8).b;
-    float ink = smoothstep(grain - 0.09, grain + 0.09, blot * vStrength * 0.95);
+    float grain = 0.5 * texture2D(uGauze, gauze * 1.35).b + 0.5 * texture2D(uGauze, gauze).g;
+    float ink = smoothstep(grain - 0.09, grain + 0.09, blot * vStrength * 0.8);
     gl_FragColor = vec4(mix(vec3(1.0), ${INK}, ink * 0.88), 1.0);
   }
 `;

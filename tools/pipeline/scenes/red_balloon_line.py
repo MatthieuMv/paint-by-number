@@ -515,14 +515,14 @@ def scribble(pen: Pen, left_foot: Point, right_top: Point, strokes: int) -> None
 
 
 @figure
-def garden(pen: Pen, x: float, y: float, width: float, height: float) -> None:
+def garden(pen: Pen, x: float, y: float, width: float, height: float, hatches: int = 4) -> None:
     """Three beds, hatched, each with its own plant."""
     at = box(x, y, width, height)
     pen.line(at(0, 0))
     for left, right, color, plant in ((0.0, 0.31, MOSS, "ball"), (0.345, 0.655, ROSE, "fork"), (0.69, 1.0, OCHER, "leaf")):
         pen.line(at(left, 0.0), at(left, 0.46), at(right, 0.45), at(right, 0.0), at(left, 0.01))
-        for step in range(6):
-            across = left + (right - left) * (step + 0.5) / 6
+        for step in range(hatches):
+            across = left + (right - left) * (step + 0.5) / hatches
             pen.line(at(across, 0.44 if step % 2 == 0 else 0.02), at(across + 0.02, 0.02 if step % 2 == 0 else 0.44))
         middle = (left + right) / 2
         pen.line(at(middle, 0.45), at(middle, 0.78))

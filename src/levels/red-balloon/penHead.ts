@@ -2,7 +2,7 @@ import { Mesh, PlaneGeometry, ShaderMaterial } from "three";
 import { fitPlace, type Fit } from "./sheetPlaces";
 import type { WalkData } from "./walkData";
 
-const SIZE = { phone: 0.13, wide: 0.12 };
+const SIZE = { phone: 0.115, short: 0.07, wide: 0.12 };
 /** Between two colors the drop of ink waits, and swells a little. */
 const SWELL = { amount: 0.09, seconds: 3 };
 

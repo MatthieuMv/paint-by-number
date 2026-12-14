@@ -23,7 +23,7 @@ WASH_DEPTH = 1.4
 WHITE_LIGHT = 0.3
 MOST_LIGHT = 1.3
 
-UMBER_STAIN, CHALK, OLD_GAUZE = np.array([112, 88, 62.0]), np.array([203, 189, 150.0]), np.array([168, 149, 108.0])
+UMBER_STAIN, CHALK, OLD_GAUZE = np.array([122, 98, 70.0]), np.array([216, 202, 164.0]), np.array([184, 165, 124.0])
 
 
 def cloud(random: np.random.Generator, shape: tuple[int, int], sizes: tuple[float, ...], mode: str = "reflect") -> np.ndarray:
@@ -114,9 +114,9 @@ def build_sheet(folder: Path, layout: str, place: tuple[float, float, float, flo
     color *= (1 - 0.5 * np.exp(-beyond / 0.07))[..., None]
     # Sprayed ink, as on The Tightrope Walker: heavy at the top and at the foot of the sheet, light in the middle.
     up, down = bottom + height - y, y - bottom
-    reach = 3.4 if layout == "phone" else 2.1
+    reach = 2.3 if layout == "phone" else 1.35
     sides = np.minimum(x - left, left + width - x)
-    spray = 0.95 * np.exp(-((up / reach) ** 1.6)) + 1.0 * np.exp(-((down / (reach * 1.25)) ** 1.6)) + 0.55 * np.exp(-((sides / (0.5 if layout == "phone" else 1.6)) ** 1.3)) + 0.05
+    spray = 0.9 * np.exp(-((up / reach) ** 1.7)) + 0.95 * np.exp(-((down / (reach * 1.35)) ** 1.8)) + 0.5 * np.exp(-((sides / (1.0 if layout == "wide" else 0.4)) ** 1.3)) + 0.015
     spray = np.clip(spray * (1 + 0.16 * cloud(random, shape, (60, 130))) + 0.02 * cloud(random, shape, (50,)), 0, 0.97)
     save_picture(folder / f"sheet-{layout}.webp", np.clip(color, 0, 255).astype(np.uint8), to_bytes(LOWEST_ALPHA + (1 - LOWEST_ALPHA) * spray))
 

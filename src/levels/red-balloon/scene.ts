@@ -1,94 +1,124 @@
-import { RepeatWrapping, Vector3, type Texture } from "three";
+import { Group, RepeatWrapping, Vector3, type Object3D, type Texture } from "three";
 import type { HomeView } from "../../scene/cameraRig";
 import type { SceneBuilder, SceneModule, SceneMoment, SceneTools } from "../../scene/sceneModule";
+import { loadDrawing, type Drawing } from "./drawing";
 import { ELEMENT_ORDER } from "./elements";
-import { createLineMesh, createSmudgeMesh, type InkUniforms } from "./inkLine";
+import type { InkUniforms } from "./inkLine";
 import { PenHead } from "./penHead";
 import { PenSound } from "./penSound";
 import { RedBalloon } from "./redBalloon";
-import { Sheet, type LayoutPictures } from "./sheet";
-import { applyFit, createFitUniforms, fitOf, fitPlace, LAYOUTS, type Fit, type LayoutName } from "./sheetPlaces";
+import { Sheet } from "./sheet";
+import { applyFit, createFitUniforms, fitOf, fitPlace, type Fit, type LayoutName } from "./sheetPlaces";
 import { Sway } from "./sway";
 import { Walk } from "./walk";
-import { piecesOf, type WalkData } from "./walkData";
 
-const LAYOUT_NAMES = Object.keys(LAYOUTS) as LayoutName[];
 /** Just under the canvas. Everything here is flat: only the order of drawing counts. */
 const SHEET_DEPTH = 0.02;
 const ORDER = { sheet: -10, smudges: -9, line: -8, disc: -7, floatingLine: -6, pen: -5 };
 /** Half of the width of the line, in painting units. */
-const LINE_WIDTH: Record<LayoutName, number> = { phone: 0.03, wide: 0.032 };
+const LINE_WIDTH: Record<LayoutName, number> = { phone: 0.024, short: 0.016, wide: 0.028 };
 /** A hand at its usual speed, for the sound. */
 const USUAL_SPEED = 4;
 const LONGEST_FRAME = 0.1;
 
 /** A sheet of chalked gauze, where one line goes for a walk around the canvas. */
 class KleeSheet implements SceneModule {
-  readonly objects;
+  readonly objects: Object3D[];
   readonly elements;
   readonly balloon: RedBalloon;
   private readonly walk = new Walk();
   private readonly ink: InkUniforms;
   private readonly sheet: Sheet;
-  private readonly drawings;
-  private readonly sway: Sway;
+  private readonly sway = new Sway();
   private readonly pen = new PenHead();
   private readonly sound = new PenSound();
-  private fit: Fit = { layout: LAYOUTS.phone, sides: [1, 1], across: 1 };
+  private readonly paper = new Group();
+  private readonly drawings = new Map<LayoutName, Promise<Drawing>>();
+  private shown: { drawing: Drawing; fit: Fit } | null = null;
   private lastTime: number | null = null;
   private lastPlace: [number, number] = [0, 0];
 
   constructor(
-    private readonly walks: Record<LayoutName, WalkData>,
-    pictures: Record<LayoutName, LayoutPictures>,
+    private readonly tools: SceneTools,
     gauze: Texture,
-    noise: Texture,
   ) {
     gauze.wrapS = gauze.wrapT = RepeatWrapping;
-    this.sway = new Sway();
-    this.ink = { ...createFitUniforms(), uPen: { value: 0 }, uTime: { value: 0 }, uGauze: { value: gauze }, uSway: { value: this.sway.values }, uPivots: { value: this.sway.pivots }, uBoil: { value: this.sway.boil }, uWidth: { value: 0.03 } };
-    this.sheet = new Sheet(pictures, noise, this.ink);
-    this.drawings = LAYOUT_NAMES.map((name) => {
-      const data = walks[name];
-      return { name, line: createLineMesh(piecesOf(data, 0, data.floatsFrom), this.ink), smudges: createSmudgeMesh(data.smudges, this.ink) };
-    });
-    this.balloon = new RedBalloon(LAYOUT_NAMES.map((name) => walks[name]), this.ink);
-    this.sheet.mesh.renderOrder = ORDER.sheet;
-    for (const { line, smudges } of this.drawings) [line.renderOrder, smudges.renderOrder] = [ORDER.line, ORDER.smudges];
-    this.balloon.objects.forEach((object, index) => (object.renderOrder = index === 0 ? ORDER.disc : ORDER.floatingLine));
-    this.pen.mesh.renderOrder = ORDER.pen;
-    this.objects = [this.sheet.mesh, ...this.drawings.flatMap(({ line, smudges }) => [line, smudges]), ...this.balloon.objects, this.pen.mesh];
-    for (const object of this.objects) object.position.z = -SHEET_DEPTH;
+    this.ink = {
+      ...createFitUniforms(),
+      uPen: { value: 0 },
+      uTime: { value: 0 },
+      uGauze: { value: gauze },
+      uSway: { value: this.sway.values },
+      uPivots: { value: this.sway.pivots },
+      uBoil: { value: this.sway.boil },
+      uWidth: { value: LINE_WIDTH.phone },
+    };
+    this.sheet = new Sheet(tools.noise, this.ink);
+    this.balloon = new RedBalloon(this.ink);
+    this.paper.position.z = -SHEET_DEPTH;
+    this.lay(this.sheet.mesh, ORDER.sheet);
+    this.lay(this.balloon.disc, ORDER.disc);
+    this.lay(this.pen.mesh, ORDER.pen);
+    this.objects = [this.paper];
     this.elements = ELEMENT_ORDER.map((_, figure) => ({
       entrance: this.walk.entrances[figure]!,
       destination: () => {
-        const [x, y] = fitPlace(this.fit, this.data.middles[figure]!);
+        const [x, y] = this.shown ? fitPlace(this.shown.fit, this.shown.drawing.data.middles[figure]!) : [0, 0];
         return new Vector3(x, y, 0);
       },
     }));
   }
 
-  private get data(): WalkData {
-    return this.walks[this.fit.layout.name];
+  private lay(object: Object3D, order: number): void {
+    object.renderOrder = order;
+    this.paper.add(object);
   }
 
-  layout(home: HomeView): void {
-    this.fit = fitOf(home);
-    const { name } = this.fit.layout;
-    applyFit(this.ink, this.fit);
+  private drawingFor(name: LayoutName): Promise<Drawing> {
+    let drawing = this.drawings.get(name);
+    if (!drawing) {
+      drawing = loadDrawing(this.tools, name, this.ink).then((loaded) => {
+        this.lay(loaded.smudges, ORDER.smudges);
+        this.lay(loaded.line, ORDER.line);
+        this.lay(this.balloon.lineOf(loaded), ORDER.floatingLine);
+        for (const object of this.linesOf(loaded)) object.visible = false;
+        return loaded;
+      });
+      // Forgets a failed download, so the next attempt starts again.
+      drawing.catch(() => this.drawings.delete(name));
+      this.drawings.set(name, drawing);
+    }
+    return drawing;
+  }
+
+  private linesOf(drawing: Drawing): Object3D[] {
+    return [drawing.line, drawing.smudges, this.balloon.lineOf(drawing)];
+  }
+
+  async layout(home: HomeView): Promise<void> {
+    const fit = fitOf(home);
+    const { name } = fit.layout;
+    const drawing = await this.drawingFor(name);
+    if (this.shown) for (const object of this.linesOf(this.shown.drawing)) object.visible = false;
+    for (const object of this.linesOf(drawing)) object.visible = true;
+    this.shown = { drawing, fit };
+    const { data, pictures } = drawing;
+    applyFit(this.ink, fit);
     this.ink.uWidth.value = LINE_WIDTH[name];
-    for (const drawing of this.drawings) drawing.line.visible = drawing.smudges.visible = drawing.name === name;
-    this.walk.setEnds(this.data.ends);
-    this.sway.setPivots(this.data.pivots);
+    this.walk.setEnds(data.ends);
+    this.sway.setPivots(data.pivots);
     this.sheet.layout(
       home,
-      this.fit.layout,
-      this.data.middles.map((middle) => fitPlace(this.fit, middle)),
+      fit.layout,
+      pictures,
+      data.middles.map((middle) => fitPlace(fit, middle)),
     );
-    this.balloon.layout(this.data, this.fit);
+    this.balloon.layout(drawing, fit);
   }
 
   update({ time }: SceneMoment): void {
+    if (!this.shown) return;
+    const { drawing, fit } = this.shown;
     const elapsed = Math.min(Math.max(time - (this.lastTime ?? time), 0), LONGEST_FRAME);
     this.lastTime = time;
     this.walk.update(elapsed);
@@ -100,7 +130,7 @@ class KleeSheet implements SceneModule {
     // Once the balloon has gone, the line is finished: there is no pen any more.
     this.pen.mesh.visible = this.balloon.joy === 0;
     const isDrawing = this.walk.speed > 0 || (afterWalk > 0 && !this.balloon.isLineClosed);
-    const place = this.pen.update(this.data, this.fit, this.walk.moment, afterWalk, time, isDrawing ? 1 : 0);
+    const place = this.pen.update(drawing.data, fit, this.walk.moment, afterWalk, time, isDrawing ? 1 : 0);
     const travelled = Math.hypot(place[0] - this.lastPlace[0], place[1] - this.lastPlace[1]);
     this.lastPlace = place;
     if (elapsed > 0) this.sound.update(isDrawing ? travelled / elapsed : 0, USUAL_SPEED, elapsed);
@@ -108,18 +138,9 @@ class KleeSheet implements SceneModule {
 }
 
 export async function loadKleeSheet(tools: SceneTools): Promise<SceneBuilder> {
-  const load = async (name: LayoutName): Promise<{ walk: WalkData; pictures: LayoutPictures }> => {
-    const [walk, sheet, washes, times] = await Promise.all([
-      tools.loadData<WalkData>(`line-${name}.json`),
-      tools.loadTexture(`sheet-${name}.webp`),
-      tools.loadTexture(`washes-${name}.webp`),
-      tools.loadTexture(`washes-${name}-times.webp`),
-    ]);
-    return { walk, pictures: { sheet, washes, times } };
-  };
-  const [gauze, phone, wide] = await Promise.all([tools.loadTexture("gauze.webp"), load("phone"), load("wide")]);
+  const gauze = await tools.loadTexture("gauze.webp");
   return () => {
-    const sheet = new KleeSheet({ phone: phone.walk, wide: wide.walk }, { phone: phone.pictures, wide: wide.pictures }, gauze, tools.noise);
+    const sheet = new KleeSheet(tools, gauze);
     return { modules: [sheet], elements: sheet.elements, finale: [sheet.balloon] };
   };
 }

@@ -1,6 +1,6 @@
 """The world around Red Balloon: one line that goes for a walk, the colors that follow it, and the sheet it walks on.
 
-    python -m scenes.red_balloon [--preview folder] [--only line|sheet]
+    python -m scenes.red_balloon [--preview folder] [gauze] [sheet] [washes] [line]
 """
 
 import argparse
@@ -22,11 +22,12 @@ EDGE, TOP = 5.0, 5.217
 # The two parts of the sheet that can be seen around the canvas, in painting units: left, bottom, width, height.
 # Also in `sheetPlaces.ts` of the level.
 PANELS = {
+    "short": ((-5.45, 5.1, 10.9, 5.45), (-5.45, -10.55, 10.9, 5.45)),
     "phone": ((-5.45, 5.1, 10.9, 5.45), (-5.45, -10.55, 10.9, 5.45)),
     "wide": ((-13.9, -8.0, 9.0, 18.0), (4.9, -8.0, 9.0, 18.0)),
 }
 # The whole sheet: left, bottom, width, height.
-SHEETS = {"phone": (-6.0, -12.9, 12.0, 25.5), "wide": (-15.3, -8.95, 30.6, 17.1)}
+SHEETS = {"short": (-6.0, -8.9, 12.0, 17.1), "phone": (-6.0, -12.9, 12.0, 25.5), "wide": (-15.3, -8.95, 30.6, 17.1)}
 
 # The hand: units per second on long lines, and in seconds the stop at a corner.
 HAND_SPEED, HIDDEN_SPEED, CORNER_STOP = 5.2, 34.0, 0.035
@@ -66,7 +67,7 @@ def phone_walk() -> Pen:
     pen.curve((-3.25, 5.9), (-2.9, 7.4), (-3.15, 8.3))
     draw.sun(pen, -3.95, 8.05, 0.83)
     pen.end_figure()
-    pen.curve((-3.3, 7.4), (-2.6, 7.0), (-1.75, 6.95))
+    pen.curve((-4.6, 7.0), (-3.9, 6.95), (-2.6, 7.1), (-1.75, 6.95))
     draw.telegraph(pen, -1.75, 5.42, 3.1, 1.6)
     pen.end_figure()
     pen.curve((-2.3, 7.3), (-1.2, 7.75), (0.2, 7.5), (1.05, 7.95))
@@ -110,7 +111,7 @@ def phone_walk() -> Pen:
     pen.curve((-5.05, 5.25))
     chimney = draw.town(pen, -5.0, 5.42, 2.75, 1.45)
     pen.end_figure()
-    pen.curve((-5.1, 5.7), (-5.1, 6.6), (-4.2, 7.12), (chimney[0] - 0.02, chimney[1] + 0.02))
+    pen.curve((-5.12, 5.7), (-5.05, 6.5), (-4.4, 6.75), (chimney[0] - 0.02, chimney[1] + 0.02))
     draw.smoke(pen, (-2.1, 8.45), 0.5)
     pen.end_figure()
     pen.curve((-1.75, 8.6), (-1.5, 9.1))
@@ -146,7 +147,114 @@ def phone_walk() -> Pen:
     pen.curve((-0.95, 5.6), (-0.75, 6.3), (-0.5, 6.72))
     hat = draw.walker(pen, -0.95, 6.76, 1.0, 1.75)
     pen.end_figure()
-    pen.balloon = balloon_walk(hat, (-0.3, 9.95), 0.62)
+    pen.balloon = balloon_walk(hat, (-0.25, 9.95), 0.74)
+    return pen
+
+
+def short_walk() -> Pen:
+    """For standing tablets and short phones: two low strips, where every figure stands on the same ground."""
+    ground = -6.9
+    pen = Pen(-4.9, -5.75, seed=33)
+    pen.curve((-5.12, -6.1), (-5.1, -6.7))
+    draw.house(pen, -4.95, ground, 1.05, 1.05)
+    pen.end_figure()
+    draw.stair(pen, -3.75, ground, 0.55, 0.5, 5)
+    pen.end_figure()
+    draw.church(pen, -3.0, ground, 1.0, 1.65)
+    pen.end_figure()
+    pen.line((-1.85, ground))
+    draw.bridge(pen, -1.85, ground, 1.25, 0.5)
+    pen.end_figure()
+    pen.curve((1.0, ground - 0.05), (4.0, ground))
+    draw.fir(pen, 4.2, ground, 0.75, 1.55)
+    pen.end_figure()
+
+    pen.line((5.02, ground))
+    pen.curve((5.12, -6.2), (4.95, -5.4))
+    pen.under((4.7, -5.1), (-3.5, 5.1))
+    pen.curve((-3.35, 5.8), (-3.6, 6.5))
+    draw.sun(pen, -4.15, 6.75, 0.46)
+    pen.end_figure()
+    pen.curve((-3.5, 6.4), (-2.8, 6.1), (-2.3, 6.2))
+    draw.telegraph(pen, -2.3, 5.42, 2.5, 0.9)
+    pen.end_figure()
+    pen.curve((-2.6, 6.45), (-1.0, 6.5), (0.5, 6.2), (1.45, 5.75))
+    draw.kite(pen, 1.45, 5.75, 1.0, 1.35)
+    pen.end_figure()
+    draw.kite_tail(pen, [(1.75, 5.5), (2.1, 5.65), (2.5, 5.5)], 4, 0.085)
+    pen.end_figure()
+    pen.curve((2.7, 5.42), (3.6, 5.45), (4.4, 5.9), (4.7, 6.9))
+    draw.ladder(pen, (4.95, 5.45), (4.75, 7.05), 0.3, 6)
+    pen.end_figure()
+
+    pen.curve((5.12, 6.9), (5.1, 5.6))
+    pen.under((4.7, 5.1), (0.95, -5.1))
+    pen.curve((0.9, -5.6), (0.75, -6.15))
+    draw.ship(pen, -0.45, -6.5, 1.2, 1.2)
+    pen.curve((-0.5, -6.45))
+    draw.wave(pen, (1.3, -6.5), 0.4, 0.035)
+    pen.end_figure()
+    pen.curve((1.75, -6.4), (1.75, -6.1))
+    draw.fish(pen, 1.3, -5.95, 0.75, 0.32)
+    pen.end_figure()
+    pen.curve((0.85, -6.15), (1.1, -6.55), (1.7, -6.88))
+    draw.wheel(pen, 1.7, -6.7, 0.2)
+    pen.end_figure()
+    draw.horse_and_cart(pen, 1.6, ground, 1.15, 0.72, (1.7, -6.7), 0.2)
+    pen.end_figure()
+    pen.curve((2.8, -6.5))
+    draw.flag(pen, (2.8, -6.5), 1.2, 0.42)
+    pen.end_figure()
+
+    pen.curve((2.95, -5.6))
+    pen.under((3.0, -5.1), (2.75, 5.1))
+    pen.curve((2.8, 5.5))
+    draw.bird(pen, 2.75, 5.6, 1.1, 1.2)
+    pen.end_figure()
+    draw.crank(pen, 3.65, 5.6, 0.95, 0.36)
+    pen.end_figure()
+    pen.curve((4.6, 5.6))
+    pen.under((4.5, 5.1), (-4.9, 5.1))
+    pen.curve((-5.05, 5.25))
+    chimney = draw.town(pen, -5.0, 5.42, 2.2, 1.0)
+    pen.end_figure()
+    pen.curve((-4.9, 5.8), (-4.6, 6.2), (chimney[0] - 0.02, chimney[1]))
+    draw.smoke(pen, (-2.95, 6.95), 0.27)
+    pen.end_figure()
+    pen.curve((-2.6, 7.0), (-2.35, 7.1))
+    for x, y, radius, color, turn in ((-2.2, 6.95, 0.14, None, 0.25), (-0.1, 7.05, 0.15, draw.YELLOW, 0.2), (2.25, 6.95, 0.14, None, 0.3), (3.95, 6.8, 0.18, draw.YELLOW, 0.22), (4.3, 6.45, 0.11, None, 0.1)):
+        pen.curve((x + radius * np.cos(2 * np.pi * turn), y + radius * np.sin(2 * np.pi * turn)))
+        draw.star(pen, x, y, radius, color, turn)
+    pen.end_figure()
+
+    pen.curve((4.5, 5.9), (4.2, 5.4))
+    pen.under((4.1, 5.1), (-4.0, -5.1))
+    pen.curve((-4.2, -5.4), (-4.65, -5.6))
+    draw.cat(pen, -4.75, -5.86, 0.5, 0.54)
+    pen.end_figure()
+    pen.curve((-4.0, -6.0), (-3.7, -6.2))
+    draw.lamp(pen, (-3.42, -6.4), 1.12, 0.2)
+    pen.end_figure()
+    pen.curve((-3.1, -5.4))
+    pen.under((-3.0, -5.1), (-1.5, -5.1))
+    pen.curve((-1.6, -5.5), (-1.65, -6.1))
+    draw.fermata(pen, -1.65, -6.15, 0.72, 0.66)
+    pen.end_figure()
+    pen.curve((-0.75, -5.7))
+    pen.under((-0.7, -5.1), (3.2, -5.1))
+    pen.curve((3.15, -5.5), (3.0, -6.4))
+    draw.garden(pen, 3.0, ground, 1.15, 0.95)
+    pen.end_figure()
+    pen.curve((4.2, -6.2), (4.1, -5.5))
+    draw.hem(pen, ((5.12, 5.33), (5.2, 5.4)), 2)
+    pen.end_figure()
+
+    pen.curve((4.9, -5.2))
+    pen.under((4.7, -5.1), (-1.6, 5.1))
+    pen.curve((-1.7, 5.6), (-1.55, 5.98))
+    hat = draw.walker(pen, -1.75, 6.02, 0.55, 0.95)
+    pen.end_figure()
+    pen.balloon = balloon_walk(hat, (0.45, 7.0), 0.42)
     return pen
 
 
@@ -240,7 +348,7 @@ def wide_walk() -> Pen:
     pen.curve((-5.5, -2.5))
     pen.under((-4.9, -2.3), (-4.9, 4.7))
     pen.curve((-5.6, 5.3), (-6.4, 6.9), (-10.0, 7.0), (-13.4, 6.5), (-13.45, 4.7))
-    draw.garden(pen, -13.45, 4.65, 2.95, 1.85)
+    draw.garden(pen, -13.45, 4.65, 2.95, 1.85, 6)
     pen.end_figure()
     pen.curve((-10.0, 5.0), (-9.9, 6.6), (-7.0, 6.8), (-5.3, 5.5))
     draw.hem(pen, ((5.14, 5.35), (5.26, 5.48)), 0)
@@ -251,7 +359,7 @@ def wide_walk() -> Pen:
     pen.curve((5.6, 0.9), (7.0, 1.3), (8.6, 1.5), (9.0, 1.98))
     hat = draw.walker(pen, 8.15, 2.02, 1.25, 2.1)
     pen.end_figure()
-    pen.balloon = balloon_walk(hat, (9.35, 5.75), 0.82)
+    pen.balloon = balloon_walk(hat, (9.4, 5.75), 0.95)
     return pen
 
 
@@ -359,7 +467,10 @@ def walk_data(pen: Pen) -> dict:
     middles = []
     for start, end in zip([0, *pen.figure_ends], pen.figure_ends):
         seen = points[start:end][~np.array(pen.hidden[start:end])]
-        middles.append(seen[len(seen) // 2 :].mean(axis=0).round(2).tolist())
+        middle = seen[len(seen) // 2 :].mean(axis=0)
+        # The middle of the hem would be behind the canvas: its reward goes where it ends.
+        is_hidden = abs(middle[0]) < EDGE and abs(middle[1]) < TOP
+        middles.append((seen[-1] if is_hidden else middle).round(2).tolist())
     flat = lambda values, scale: (np.asarray(values) * scale).round().astype(int).tolist()  # noqa: E731
     kept = kept_points(pen)
     figures = np.searchsorted(pen.figure_ends, np.arange(len(points)), side="left")
@@ -389,23 +500,29 @@ def preview(pen: Pen, data: dict, path: Path, scale: int = 70) -> None:
     image.save(path)
 
 
-def build_line(preview_folder: Path | None) -> None:
+def build_line(parts: list[str], preview_folder: Path | None) -> None:
     folder = scene_folder(IDENTIFIER)
-    for layout, walk in (("phone", phone_walk), ("wide", wide_walk)):
+    for layout, walk in (("phone", phone_walk), ("short", short_walk), ("wide", wide_walk)):
         pen = walk()
         assert len(pen.figure_ends) == len(ELEMENT_ORDER), f"{layout}: {len(pen.figure_ends)} figures"
         data = walk_data(pen)
         (folder / f"line-{layout}.json").write_text(json.dumps(data, separators=(",", ":")))
-        build_washes(folder, layout, pen.washes, PANELS[layout])
-        build_sheet(folder, layout, SHEETS[layout], (EDGE, TOP))
+        if "washes" in parts:
+            build_washes(folder, layout, pen.washes, PANELS[layout])
+        if "sheet" in parts:
+            build_sheet(folder, layout, SHEETS[layout], (EDGE, TOP))
         print(layout, "seconds", np.diff([0, *data["ends"]]).round(-2) / 1000)
         if preview_folder:
             preview(pen, data, preview_folder / f"{layout}.png")
 
 
+PARTS = ("gauze", "sheet", "washes", "line")
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--preview", type=Path)
+    parser.add_argument("parts", nargs="*", default=PARTS, help="the line is always written, because it takes no time")
     arguments = parser.parse_args()
-    build_gauze(scene_folder(IDENTIFIER))
-    build_line(arguments.preview)
+    if "gauze" in arguments.parts:
+        build_gauze(scene_folder(IDENTIFIER))
+    build_line(arguments.parts, arguments.preview)

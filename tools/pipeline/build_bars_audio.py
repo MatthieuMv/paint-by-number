@@ -126,11 +126,12 @@ def strike(pitch: int, force: float, softness: float, random: np.random.Generato
     bright = force**1.5 * (1.25 - softness)
     # The mallet never falls twice on the same place, and that changes the overtones more than the tone.
     place = random.normal(0, 1)
-    fast, slow = np.exp(-time * 0.693 / nature["ring"]), np.exp(-time * 0.693 / (nature["ring"] * 2.1))
+    ring = nature["ring"] * random.uniform(0.9, 1.08)
+    fast, slow = np.exp(-time * 0.693 / ring), np.exp(-time * 0.693 / (ring * 2.1))
     # The tube answers a few milliseconds after the bar, then both exchange their sound: a tone that is alive.
     tube = 1 - np.exp(-time / (0.9 / tone + 0.002))
     sound = np.sin(2 * np.pi * tone * time) * (0.72 * fast + 0.28 * slow * tube)
-    sound += 0.16 * tube * slow * np.sin(2 * np.pi * (tone + nature["warble"]) * time + 0.9)
+    sound += 0.16 * tube * slow * np.sin(2 * np.pi * (tone + nature["warble"]) * time + random.uniform(0.2, 1.8))
     levels = (0.30 * bright * (1 + 0.28 * place) + 0.02, 0.15 * bright**1.3 * (1 - 0.35 * place), 0.035 * abs(place) * bright)
     for ratio, ring, level in zip(nature["ratios"], nature["rings"], levels):
         if tone * ratio < 9000:
@@ -174,7 +175,7 @@ def tempo_map(reading: Reading, length: float, random: np.random.Generator) -> t
     pulse = 1 + 0.028 * np.sin(np.pi * share) - 0.065 * np.clip((share - 0.86) / 0.14, 0, 1) ** 1.6 - 0.02 * np.clip((0.06 - share) / 0.06, 0, 1)
     # Nobody keeps a metronome: a slow drift, larger than what one notices.
     drift = gaussian_filter1d(random.normal(size=len(beats)), 2.2 / step) + 0.5 * gaussian_filter1d(random.normal(size=len(beats)), 0.6 / step)
-    pulse *= 1 + 0.014 * drift / drift.std()
+    pulse *= 1 + 0.019 * drift / drift.std()
     pulse *= 1 - reading.slowing * np.clip((beats - (length - 1.5 * reading.beats_per_bar)) / (1.5 * reading.beats_per_bar), 0, 1) ** 1.5
     moments = np.concatenate([[0], np.cumsum(step * 60 / (reading.tempo * pulse[:-1]))])
     return beats, moments
@@ -205,12 +206,12 @@ def perform(reading: Reading, seed: int) -> tuple[list[tuple[float, int, float, 
         accent = np.where(in_bar < 0.01, 0.075, np.where(np.abs(in_bar % 1) < 0.01, 0.04, np.where(np.abs(in_bar % 0.5) < 0.01, 0.0, -0.045)))
         wander = gaussian_filter1d(random.normal(size=len(own)), 3)
         wander /= max(wander.std(), 1e-6)
-        force = 0.56 + 0.011 * (pitches - around) + 0.007 * rising + 0.08 * arch + accent + 0.035 * wander + random.normal(0, 0.028, len(own))
+        force = 0.50 + 0.016 * (pitches - around) + 0.011 * rising + 0.15 * arch + 1.5 * accent + 0.06 * wander + random.normal(0, 0.045, len(own))
         # A voice that comes back after a silence announces itself: the ear must know who leads.
-        force += 0.09 * (pause > 0.4)
+        force += 0.13 * (pause > 0.4)
         # Each hand has its own small delays, which follow each other, as in a body. Weak notes come a hair late.
         sway = gaussian_filter1d(random.normal(size=len(own)), 2)
-        delay = 0.006 * sway / max(sway.std(), 1e-6) + random.normal(0, 0.0042, len(own)) + 0.004 * voice - 0.02 * (force - 0.56)
+        delay = 0.006 * sway / max(sway.std(), 1e-6) + random.normal(0, 0.0042, len(own)) + 0.004 * voice - 0.02 * (force - 0.55)
         # Fast notes lean on the first of each pair, very little.
         uneven = np.where(np.isclose(starts % 0.5, 0.25), 0.012, 0.0)
         for index, note in enumerate(own):

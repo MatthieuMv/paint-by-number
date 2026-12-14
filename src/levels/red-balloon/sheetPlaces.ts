@@ -3,7 +3,8 @@ import type { HomeView } from "../../scene/cameraRig";
 /** Left, bottom, width and height, in painting units. The same numbers as in `tools/pipeline/scenes/red_balloon.py`. */
 export type Box = readonly [number, number, number, number];
 
-export type LayoutName = "phone" | "wide";
+/** "short" is for standing tablets and short phones: two low strips. */
+export type LayoutName = "phone" | "short" | "wide";
 
 export interface Layout {
   name: LayoutName;
@@ -22,6 +23,7 @@ export interface Layout {
 
 export const LAYOUTS: Record<LayoutName, Layout> = {
   phone: { name: "phone", isStanding: true, sheet: [-6, -12.9, 12, 25.5], panels: [[-5.45, 5.1, 10.9, 5.45], [-5.45, -10.55, 10.9, 5.45]], edge: 5.217, reach: [10.6, 9.1], axis: 0 },
+  short: { name: "short", isStanding: true, sheet: [-6, -8.9, 12, 17.1], panels: [[-5.45, 5.1, 10.9, 5.45], [-5.45, -10.55, 10.9, 5.45]], edge: 5.217, reach: [7.25, 6.95], axis: 0 },
   wide: { name: "wide", isStanding: false, sheet: [-15.3, -8.95, 30.6, 17.1], panels: [[-13.9, -8, 9, 18], [4.9, -8, 9, 18]], edge: 5, reach: [14, 14], axis: 0.4 },
 };
 
@@ -31,6 +33,10 @@ const SMALLEST_SHARE = 0.35;
 /** The palette is this many times higher than what it moves the middle of the view by. */
 const PALETTE_SHARE = 4.86;
 const MARGIN = 0.3;
+/** Room on each side of the canvas, in painting units, from which the drawing stands beside it. */
+const SMALLEST_SIDE = 3.5;
+/** Under this share of its height, the drawing of a tall phone would look flat. */
+const SMALLEST_TALL_SHARE = 0.68;
 
 /** How the drawing is squeezed to fit this screen: on each side of the canvas, and across. */
 export interface Fit {
@@ -39,13 +45,19 @@ export interface Fit {
   across: number;
 }
 
-export function fitOf(home: HomeView): Fit {
-  const layout = home.width / 2 - LAYOUTS.wide.edge > 3.5 ? LAYOUTS.wide : LAYOUTS.phone;
-  const { edge, reach } = layout;
+/** Room on each side of the canvas, compared to what this drawing needs. */
+function sharesOf({ isStanding, edge, reach }: Layout, home: HomeView): [number, number] {
   const above = home.centerY + home.height / 2;
   const below = home.height / 2 + home.centerY * (PALETTE_SHARE - 1);
-  const rooms = layout.isStanding ? [above, below] : [home.width / 2, home.width / 2];
-  const sides = rooms.map((room, side) => Math.min(Math.max((room - MARGIN - edge) / (reach[side]! - edge), SMALLEST_SHARE), 1)) as [number, number];
+  const rooms = isStanding ? [above, below] : [home.width / 2, home.width / 2];
+  return rooms.map((room, side) => Math.min(Math.max((room - MARGIN - edge) / (reach[side]! - edge), SMALLEST_SHARE), 1)) as [number, number];
+}
+
+export function fitOf(home: HomeView): Fit {
+  const hasSideRoom = home.width / 2 - LAYOUTS.wide.edge > SMALLEST_SIDE;
+  const isTall = Math.min(...sharesOf(LAYOUTS.phone, home)) > SMALLEST_TALL_SHARE;
+  const layout = hasSideRoom ? LAYOUTS.wide : isTall ? LAYOUTS.phone : LAYOUTS.short;
+  const sides = sharesOf(layout, home);
   return { layout, sides, across: Math.min(...sides) ** CROSS_POWER };
 }
 

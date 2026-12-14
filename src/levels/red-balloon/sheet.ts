@@ -10,6 +10,8 @@ const MESH_STEPS = 56;
 const FIGURE_COUNT = ELEMENT_ORDER.length;
 /** Levels between two figures in the picture of the times, see `FIGURE_STEP` in the pipeline. */
 const FIGURE_STEP = 9;
+/** The sheet stays a little darker than the canvas. */
+const RESTING_LIGHT = 0.93;
 
 /** Large stains of very wet color that some figures leave in the gauze around them, as in Twittering Machine. They stain the light. */
 const STAINS: Partial<Record<ElementName, { color: [number, number, number]; radius: number }>> = {
@@ -29,6 +31,8 @@ const STAINS: Partial<Record<ElementName, { color: [number, number, number]; rad
   cat: { color: [0.86, 0.76, 0.86], radius: 1.7 },
   garden: { color: [0.8, 0.92, 0.68], radius: 1.9 },
 };
+/** The drawing of a wide screen is larger, and so are its stains. */
+const STAIN_GROWTH: Record<Layout["name"], number> = { phone: 1, short: 0.75, wide: 1.5 };
 const STAIN_NAMES = Object.keys(STAINS) as ElementName[];
 
 const VERTEX_SHADER = /* glsl */ `
@@ -136,26 +140,16 @@ export interface LayoutPictures {
 export class Sheet {
   readonly mesh: Mesh<PlaneGeometry, ShaderMaterial>;
 
-  constructor(
-    private readonly pictures: Record<Layout["name"], LayoutPictures>,
-    noise: Texture,
-    ink: InkUniforms,
-  ) {
-    for (const { washes, times } of Object.values(pictures)) {
-      for (const texture of [washes, times]) texture.wrapS = texture.wrapT = ClampToEdgeWrapping;
-      // A smaller copy would mix the moments of two figures.
-      times.generateMipmaps = false;
-      times.minFilter = times.magFilter = LinearFilter;
-    }
+  constructor(noise: Texture, ink: InkUniforms) {
     const material = new ShaderMaterial({
       vertexShader: VERTEX_SHADER,
       fragmentShader: FRAGMENT_SHADER,
       uniforms: {
         ...ink,
         uNoise: { value: noise },
-        uSheet: { value: pictures.phone.sheet },
-        uWashes: { value: pictures.phone.washes },
-        uWashTimes: { value: pictures.phone.times },
+        uSheet: { value: null },
+        uWashes: { value: null },
+        uWashTimes: { value: null },
         uMiddle: { value: [0, 0] },
         uSize: { value: [1, 1] },
         uSheetBox: { value: [0, 0, 1, 1] },
@@ -174,19 +168,21 @@ export class Sheet {
   }
 
   /** `middles`: where each figure stands on the sheet. */
-  layout(home: HomeView, { name, sheet, panels }: Layout, middles: readonly (readonly [number, number])[]): void {
+  layout(home: HomeView, { name, sheet, panels }: Layout, { sheet: picture, washes, times }: LayoutPictures, middles: readonly (readonly [number, number])[]): void {
     const { uniforms } = this.mesh.material;
     uniforms.uMiddle!.value = [0, home.centerY];
     uniforms.uSize!.value = [home.width * OVERSIZE, home.height * OVERSIZE];
     uniforms.uSheetBox!.value = sheet;
     [uniforms.uFirstPanel!.value, uniforms.uSecondPanel!.value] = panels;
-    const { sheet: picture, washes, times } = this.pictures[name];
+    for (const texture of [washes, times]) texture.wrapS = texture.wrapT = ClampToEdgeWrapping;
+    // A smaller copy would mix the moments of two figures.
+    times.generateMipmaps = false;
+    times.minFilter = times.magFilter = LinearFilter;
     uniforms.uSheet!.value = picture;
     uniforms.uWashes!.value = washes;
     uniforms.uWashTimes!.value = times;
     const stains = uniforms.uStains!.value as Float32Array;
-    // The drawing of a wide screen is larger, and so are its stains.
-    const growth = name === "wide" ? 1.5 : 1;
+    const growth = STAIN_GROWTH[name];
     STAIN_NAMES.forEach((stain, index) => stains.set([...middles[ELEMENT_ORDER.indexOf(stain)]!, STAINS[stain]!.radius * growth], index * 4));
   }
 
@@ -194,8 +190,8 @@ export class Sheet {
   update(washes: readonly number[], joy: number): void {
     const { uniforms } = this.mesh.material;
     uniforms.uWashed!.value = washes;
-    uniforms.uBrightness!.value = 1 + joy * 0.1;
+    uniforms.uBrightness!.value = RESTING_LIGHT + joy * 0.08;
     const stains = uniforms.uStains!.value as Float32Array;
-    STAIN_NAMES.forEach((stain, index) => (stains[index * 4 + 3] = washes[ELEMENT_ORDER.indexOf(stain)]! * (0.85 + 0.15 * joy)));
+    STAIN_NAMES.forEach((stain, index) => (stains[index * 4 + 3] = washes[ELEMENT_ORDER.indexOf(stain)]! * (0.58 + 0.2 * joy)));
   }
 }
