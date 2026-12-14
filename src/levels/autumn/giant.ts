@@ -4,6 +4,7 @@ import type { HomeView } from "../../scene/cameraRig";
 import { Entrance } from "../../scene/entrance";
 import type { SceneElement, SceneModule, SceneMoment } from "../../scene/sceneModule";
 import { AWAKENING, faceAt, type FaceState } from "./awakening";
+import { WAKING_LIGHT } from "./cellarLight";
 import { ELEMENT_ORDER, type ElementName } from "./elements";
 import { displacementOf, MOTION_TIMING, pushedUp, yieldingTo, type Motion } from "./falling";
 import { FruitPiece, type PieceData, type PiecePlace } from "./fruitPiece";
@@ -106,6 +107,7 @@ export class Giant implements SceneModule {
   update({ time }: SceneMoment): void {
     if (!this.home) return;
     const face = faceAt(this.awakening.entrance.presence * AWAKENING.seconds, time);
+    WAKING_LIGHT.value = face.rise;
     const landings = ELEMENT_ORDER.map((element) => this.harvests[element]).filter(({ entrance }) => entrance.presence > 0 && entrance.presence < 1);
     const loose = this.hanging[Math.floor(Math.abs(Math.sin(Math.floor(time / GIVING_WAY.every) * 12.9898)) * this.hanging.length)];
     for (const thing of this.things) {
@@ -150,11 +152,12 @@ export class Giant implements SceneModule {
     if (!part) return;
     const unit = this.frame.width / 100;
     if (part === "podLeft" || part === "podRight") {
-      moving.y -= (1 - face.open) * AWAKENING.lidDrop * unit;
+      moving.y += (face.open * AWAKENING.lidRise - (1 - face.open) * AWAKENING.lidDrop) * unit;
       moving.turn += (1 - face.open) * (part === "podLeft" ? -1 : 1) * AWAKENING.lidTurn;
       piece.bend = (face.open - 1) * AWAKENING.lidCurve;
     } else if (part === "eye") {
       const look = this.frame.isBeside ? AWAKENING.lookBeside : AWAKENING.lookBelow;
+      moving.width *= AWAKENING.eyeSize;
       moving.x += face.look * look.x * unit;
       moving.y += face.look * look.y * unit;
     } else if (part === "cheek") moving.y += face.smile * AWAKENING.cheekRise * unit;

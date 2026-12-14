@@ -20,7 +20,7 @@ PIXELS_PER_UNIT = 146
 # Same values as in src/levels/autumn/vat.ts
 HALF_WIDTH = 7.0
 TOP, BOTTOM = -5.95, -14.95
-RIM = {"y": -6.8, "radius": 6.3, "height": 0.62}
+RIM = {"y": -7.05, "radius": 6.3, "height": 0.62}
 STAVES = 13
 # How much wider the vat is one unit lower.
 SPLAY = 0.017

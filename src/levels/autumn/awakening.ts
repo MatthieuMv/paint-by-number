@@ -3,6 +3,9 @@ export const AWAKENING = {
   seconds: 7.5,
   /** The pea pods hang over his eyes while he sleeps. */
   lidDrop: 2.3,
+  /** Wide awake, they are a little higher than in the portrait. */
+  lidRise: 0.45,
+  eyeSize: 1.12,
   lidTurn: 0.02,
   lidCurve: 0.12,
   lookBelow: { x: 0, y: -0.55 },

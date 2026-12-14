@@ -3,7 +3,7 @@
  * First a heap of fruit, in front of the painting and behind it. Nobody is there before the two cheeks and the nose.
  */
 export const ELEMENT_ORDER = [
-  "melon", "apples", "blackGrapes", "squash", "millet", "savoy", "pomegranate", "artichoke", "greenGrapes", "onions", "cheeks", "sheaf",
+  "melon", "apples", "savoy", "blackGrapes", "squash", "millet", "pomegranate", "artichoke", "greenGrapes", "onions", "cheeks", "sheaf",
   "maize", "leafyGrapes", "whiteGrapes", "leeks", "pods", "olives", "crown", "peppers", "eyebrows", "cherries", "fig", "ivy",
 ] as const; // prettier-ignore
 

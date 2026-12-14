@@ -29,8 +29,8 @@ const HALF_CANVAS = 5;
 const SMALLEST_SIDE = 5;
 /** The wide screen that places are written for: 1280 by 720. */
 const WIDE_SIDE = 11.45;
-const PHONE = { width: 12.5, rise: 2.45 };
-const WIDE = { width: 16.4, x: -10.7, y: 1.35, tilt: -0.09, nod: -0.075, rise: 0.35 };
+const PHONE = { width: 12.1, rise: 2.35 };
+const WIDE = { width: 16.4, x: -10.7, y: 1.35, tilt: -0.09, nod: -0.075, rise: 0.12 };
 const SMALLEST_SIZE = 0.62;
 
 /** Share of the size and of the distances written for a wide screen. */

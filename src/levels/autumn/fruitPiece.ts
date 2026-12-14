@@ -2,7 +2,7 @@ import { Mesh, PlaneGeometry, ShaderMaterial, type IUniform, type Texture } from
 import type { HomeView } from "../../scene/cameraRig";
 import { drawInDepthOrder } from "../../scene/cutout";
 import { heightAtDepth, scaleAtDepth } from "../../scene/placement";
-import { CELLAR_LIGHT } from "./cellarLight";
+import { CELLAR_LIGHT, WAKING_LIGHT } from "./cellarLight";
 
 const VERTEX_SHADER = /* glsl */ `
   varying vec2 vPicture;
@@ -73,7 +73,7 @@ export class FruitPiece {
     const material = new ShaderMaterial({
       vertexShader: VERTEX_SHADER,
       fragmentShader: FRAGMENT_SHADER,
-      uniforms: { uPicture: { value: picture }, uCell: { value: isMirrored ? [left + width, bottom, -width, height] : [left, bottom, width, height] }, uPlace: this.place, uBend: this.bending },
+      uniforms: { uWaking: WAKING_LIGHT, uPicture: { value: picture }, uCell: { value: isMirrored ? [left + width, bottom, -width, height] : [left, bottom, width, height] }, uPlace: this.place, uBend: this.bending },
       transparent: true,
       depthWrite: false,
     });

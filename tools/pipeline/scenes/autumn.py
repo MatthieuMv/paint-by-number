@@ -138,6 +138,15 @@ def repaint(picture: np.ndarray, hidden: np.ndarray, generator: np.random.Genera
     return picture * (1 - share) + filled * share
 
 
+def shade_below(rgb: np.ndarray, alpha: np.ndarray, start: int) -> np.ndarray:
+    above = (alpha > 200) & (np.arange(len(rgb))[:, None] < start)
+    foot = np.where(alpha > 200)[0].max()
+    share = np.clip((np.arange(len(rgb)) - start) / (foot - start), 0, 1)[:, None, None]
+    shaded = np.median(rgb[above], axis=0) * (0.72 - 0.5 * share) * (0.75 + 0.25 * rgb.mean(2, keepdims=True) / 60).clip(0.8, 1.15)
+    blend = np.clip(share * 5, 0, 1)
+    return rgb * (1 - blend) + shaded * blend
+
+
 def spread_colors(rgb: np.ndarray, alpha: np.ndarray) -> np.ndarray:
     """Continues the colors outside the piece, or its small copies would get a dark border."""
     weight = (alpha > 200).astype(np.float32)
@@ -199,12 +208,19 @@ def cut_out(piece: Piece, pieces: dict[str, Piece]) -> Cut:
         # Colors come from the piece only, never from what is beside it.
         own = spread_colors(rgb, np.where(wide > 8, 0, alpha))
         rgb = repaint(own, wide, generator)
+    if piece.shade_from:
+        rgb = shade_below(rgb, alpha, round(piece.shade_from * height / 100) - top)
     rgb = spread_colors(rgb, alpha)
     rgb = 255 * (np.clip(rgb, 0, 255) / 255) ** (1 / piece.gamma) * np.array(piece.tint, np.float32)
     gray = rgb.mean(2, keepdims=True)
     rgb = gray + (rgb - gray) * piece.saturation
     if piece.dye:
         rgb = dye(rgb, piece.dye)
+    for x, y, radius in piece.glints:
+        center = (round((x * width / 100 - left) * 16), round((y * height / 100 - top) * 16))
+        glint = cv2.circle(np.zeros(alpha.shape, np.uint8), center, round(radius * width / 100 * 16), 255, -1, cv2.LINE_AA, 4)
+        share = cv2.GaussianBlur(glint, (0, 0), radius * width / 300)[..., None].astype(np.float32) / 255
+        rgb = rgb * (1 - share) + np.array([255, 248, 230], np.float32) * share
     alpha = cv2.GaussianBlur(alpha, (0, 0), 0.8).astype(np.float32) / 255
 
     pad = margin

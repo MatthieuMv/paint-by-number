@@ -34,11 +34,13 @@ const native = "native";
 /** From back to front, in three layers: the giant, the fruits inside the vat, the ones that hang over its rim. */
 export const GIANT: readonly Fruit[] = [
   { element: "ivy", picture: "ivy", phone: { on: [58, 2.5, 25], turn: -0.5 }, wide: { on: [57, 2, 24], turn: -0.5 }, motion: "float", support: "crown" },
-  { element: "sheaf", picture: "small_sheaf", phone: { on: [19, 4, 17], turn: 2.55 }, motion: "float", support: "crown" },
-  { element: "sheaf", picture: "sheaf", wide: { at: [11.6, -6.4, 11.4], turn: 0.2 }, support: "body" },
-  { element: "savoy", picture: "great_leaf", wide: { on: [15, 92, 27] }, motion: "float", delay: 0.25, support: "body" },
+  { element: "sheaf", picture: "small_sheaf", phone: { on: [24, 2, 17], turn: -2.5 }, motion: "float", support: "crown" },
+  { element: "sheaf", picture: "sheaf", wide: { at: [10.1, -6.6, 11.8], turn: 0.28 }, support: "body" },
+  { element: "savoy", picture: "great_leaf", wide: { on: [23, 89, 34], turn: -0.05 }, motion: "float", delay: 0.25, support: "body", isMirrored: true },
+  { element: "savoy", picture: "pale_cabbage", wide: { on: [26, 106, 32], turn: 0.05 }, delay: 0.5, support: "body", isMirrored: true },
   { element: "melon", picture: "chest", wide: { on: native }, support: "body" },
   { element: "leeks", picture: "leeks", wide: { on: native }, support: "body" },
+  { element: "squash", picture: "black_grapes", wide: { on: [47.5, 68, 24], turn: -0.6 }, support: "body" },
   { element: "squash", picture: "celery", wide: { on: native }, support: "body", delay: 0.18 },
   { element: "squash", picture: "squash", wide: { on: native }, support: "body" },
   { element: "squash", picture: "pale_onion", wide: { on: native }, support: "body", delay: 0.3 },
@@ -46,9 +48,9 @@ export const GIANT: readonly Fruit[] = [
   { element: "squash", picture: "turnip", wide: { on: native }, support: "body", delay: 0.42 },
 
   { element: "crown", picture: "ear_long", phone: { on: [67.5, 2.5, 21], turn: 0.95 }, wide: { on: [67.5, 2.5, 21], turn: 0.95 }, motion: "dart", support: "crown", hangs: true, delay: 0.1 },
-  { element: "crown", picture: "ear_high", phone: { on: [31, -1.5, 14], turn: -1.05 }, wide: { on: [31, -1.5, 14], turn: -1.05 }, motion: "dart", support: "crown", delay: 0.2 },
-  { element: "crown", picture: "ear_left", phone: { on: [41, -3.5, 14], turn: -1.45 }, wide: { on: [41, -3.5, 14], turn: -1.45 }, motion: "dart", support: "crown", delay: 0.3 },
-  { element: "crown", picture: "ear_long", phone: { on: [53, -4, 18], turn: 1.45 }, wide: { on: [53, -4, 18], turn: 1.45 }, motion: "dart", support: "crown", delay: 0.4 },
+  { element: "crown", picture: "ear_high", phone: { on: [33, 2.5, 14], turn: -1.05 }, wide: { on: [33, 2.5, 14], turn: -1.05 }, motion: "dart", support: "crown", delay: 0.2 },
+  { element: "crown", picture: "ear_left", phone: { on: [42, 0, 15], turn: -1.5 }, wide: { on: [42, 0, 15], turn: -1.5 }, motion: "dart", support: "crown", delay: 0.3 },
+  { element: "crown", picture: "ear_long", phone: { on: [51.5, -0.5, 18], turn: 1.4 }, wide: { on: [51.5, -0.5, 18], turn: 1.4 }, motion: "dart", support: "crown", delay: 0.4 },
   { element: "crown", picture: "ear_high", phone: native, wide: native, motion: "dart", support: "crown", hangs: true, delay: 0.5 },
   { element: "crown", picture: "ear_left", phone: native, wide: native, motion: "dart", support: "crown", hangs: true, delay: 0.6 },
   { element: "crown", picture: "ear_low", phone: native, wide: native, motion: "dart", support: "crown", delay: 0.7 },
@@ -58,6 +60,7 @@ export const GIANT: readonly Fruit[] = [
   { element: "blackGrapes", picture: "black_grapes", phone: { on: [28.6, 29.5, 16], turn: -0.5 }, wide: { on: [28.6, 29.5, 16], turn: -0.5 }, support: "crown", isMirrored: true, delay: 0.25 },
   { element: "whiteGrapes", picture: "black_grapes", phone: { on: [51, 11, 15], turn: 0.9 }, wide: { on: [51, 11, 15], turn: 0.9 }, support: "crown" },
   { element: "maize", picture: "maize", phone: native, wide: native, support: "crown" },
+  { element: "maize", picture: "ear_front", phone: native, wide: native, motion: "dart", support: "crown", hangs: true, delay: 0.6 },
   { element: "fig", picture: "fig", phone: native, wide: native, support: "face", hangs: true },
   { element: "olives", picture: "yellow_grapes", phone: native, wide: native, support: "crown", hangs: true },
   { element: "melon", picture: "melon", phone: native, wide: native, motion: "rollFromLeft", support: "crown", delay: 0.1 },
@@ -92,17 +95,17 @@ export const GIANT: readonly Fruit[] = [
 
 /** Their feet are hidden by the front of the vat. The canvas stands behind them: none of them reaches its lower edge. */
 export const IN_THE_VAT: readonly Fruit[] = [
-  { element: "artichoke", picture: "artichoke", phone: { at: [2.95, -7.3, 1.9], turn: -0.1 }, wide: { at: [13.9, -6.8, 4.2], turn: -0.15 } },
-  { element: "squash", picture: "squash", phone: { at: [4.55, -7.0, 1.75], turn: -1.05 }, motion: "rollFromRight" },
-  { element: "squash", picture: "turnip", phone: { at: [1.75, -6.85, 1.25] }, delay: 0.3 },
-  { element: "savoy", picture: "savoy", phone: { at: [-4.0, -7.35, 2.7] }, wide: { at: [-6.9, -8.3, 5] } },
-  { element: "onions", picture: "onions", phone: { at: [1.45, -7.15, 2.1] }, motion: "rollFromRight" },
-  { element: "apples", picture: "red_apple", phone: { at: [0.1, -6.95, 1.62] }, wide: { at: [10.9, -8.6, 3] }, delay: 0.3 },
-  { element: "apples", picture: "apple", phone: { at: [-1.3, -7.0, 1.7] }, wide: { at: [8.2, -8.3, 3.2] } },
+  { element: "artichoke", picture: "artichoke", phone: { at: [2.95, -7.42, 1.9], turn: -0.1 }, wide: { at: [13.7, -8.5, 4.6], turn: -0.15 } },
+  { element: "squash", picture: "squash", phone: { at: [4.55, -7.12, 1.75], turn: -1.05 }, motion: "rollFromRight" },
+  { element: "squash", picture: "turnip", phone: { at: [1.75, -6.97, 1.25] }, delay: 0.3 },
+  { element: "savoy", picture: "savoy", phone: { at: [-4.0, -7.47, 2.7] }, wide: { at: [-7.2, -9.9, 5.4] } },
+  { element: "onions", picture: "onions", phone: { at: [1.45, -7.27, 2.1] }, motion: "rollFromRight" },
+  { element: "apples", picture: "red_apple", phone: { at: [0.1, -7.07, 1.62] }, wide: { at: [10.7, -9.3, 3.1] }, delay: 0.3 },
+  { element: "apples", picture: "apple", phone: { at: [-1.3, -7.12, 1.7] }, wide: { at: [8.1, -9, 3.4] } },
 ]; // prettier-ignore
 
 export const OVER_THE_RIM: readonly Fruit[] = [
-  { element: "leeks", picture: "leeks", phone: { at: [4.1, -8.05, 2.5], turn: -0.75 }, motion: "float" },
-  { element: "leafyGrapes", picture: "leafy_grapes", phone: { at: [-2.6, -7.75, 1.75], turn: 0.1 }, wide: { at: [-14.4, -4.4, 3.6] }, hangs: true },
-  { element: "peppers", picture: "peppers", phone: { at: [2.5, -8.15, 1.05] }, wide: { at: [7.35, 0.4, 1.7] }, hangs: true },
+  { element: "leeks", picture: "leeks", phone: { at: [4.1, -8.17, 2.5], turn: -0.75 }, motion: "float" },
+  { element: "leafyGrapes", picture: "leafy_grapes", phone: { at: [-2.6, -7.87, 1.75], turn: 0.1 }, wide: { at: [-14.4, -4.4, 3.6] }, hangs: true },
+  { element: "peppers", picture: "peppers", phone: { at: [2.5, -8.27, 1.05] }, wide: { at: [7.6, -0.4, 1.6] }, hangs: true },
 ]; // prettier-ignore

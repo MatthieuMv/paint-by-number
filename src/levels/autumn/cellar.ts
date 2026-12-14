@@ -3,7 +3,7 @@ import type { HomeView } from "../../scene/cameraRig";
 import { aspectOf, drawInDepthOrder } from "../../scene/cutout";
 import { heightAtDepth, scaleAtDepth } from "../../scene/placement";
 import type { SceneModule } from "../../scene/sceneModule";
-import { CELLAR_LIGHT } from "./cellarLight";
+import { CELLAR_LIGHT, WAKING_LIGHT } from "./cellarLight";
 
 const PLACED_VERTEX = /* glsl */ `
   varying vec2 vPicture;
@@ -69,7 +69,7 @@ interface Plane {
 
 export const CELLAR_DEPTH = { ground: 7, vatInside: 0.95, plank: 0.62, vat: 0.5, shadow: 0.1 };
 /** Sizes written in the scenery script, `autumn_vat.py`. */
-const VAT = { width: 14, top: -5.95, insideTop: -5.98 };
+const VAT = { width: 14, top: -5.95, insideTop: -6.23 };
 const PLANK = { width: 11.9, thickness: 0.42 };
 /** Wide enough for the title, where the view is larger. */
 const OVERSIZE = 2.1;
@@ -85,7 +85,7 @@ export class Cellar implements SceneModule {
     pictures.ground.needsUpdate = true;
     const bottom = -paintingHeight / 2;
     const create = (depth: number, fragmentShader: string, uniforms: ShaderMaterial["uniforms"], isOpaque = false): Mesh<PlaneGeometry, ShaderMaterial> => {
-      const material = new ShaderMaterial({ vertexShader: PLACED_VERTEX, fragmentShader, uniforms: { ...uniforms, uPlace: { value: [0, 0, 1, 1] } }, transparent: !isOpaque, depthWrite: false });
+      const material = new ShaderMaterial({ vertexShader: PLACED_VERTEX, fragmentShader, uniforms: { ...uniforms, uWaking: WAKING_LIGHT, uPlace: { value: [0, 0, 1, 1] } }, transparent: !isOpaque, depthWrite: false });
       const mesh = new Mesh(new PlaneGeometry(1, 1), material);
       mesh.frustumCulled = false;
       mesh.position.z = -depth;
