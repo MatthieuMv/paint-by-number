@@ -55,13 +55,18 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - What passes in the town outside must be known by its outline, because it is upside down: a boat under sail and a mill. A long barge looked like a rifle.
 - A standing tablet counts as a phone for a tall canvas (`roomPlaces.ts` of this level): things stay above and below it.
 - The lute is computed string by string. Its tunes were printed by Jacob van Eyck in Vermeer's youth.
+- The wall hangs the movements of the West in chronological order, then Ukiyo-e last, because the art of Japan has a history of its own. Post-Impressionism thus stays before Ukiyo-e, as before. The Starry Night stays the first painting of its movement, so it keeps its place on the wall.
+- The Kiss belongs to the movement "Post-Impressionism and Symbolism", renamed for it as in `PAINT_ROADMAP.md`.
+- The scene of The Kiss performs the kiss: his golden tree and hers grow from both sides, and touch only when the painting is finished. The light moves, not the things, and gold is laid leaf by leaf. Nothing moves on the finished canvas: `glow` draws waves on large bright surfaces.
+- The gold background of The Kiss is cut into large calm patches drawn by a rule: the real one is only specks, with no shape to follow.
 
 ## Known issues
 
-- Each movement has a single painting, so players cannot see the swipe and the arrows yet. They were tested in a browser with a catalog changed for the test, not on a real phone.
+- Only Post-Impressionism and Symbolism has two paintings, so the swipe and the arrows can be seen only there. They were not tested on a real phone.
 - Vibration has not been checked on a real phone. The gyroscope was tested by the user on an Android phone and works.
 - The sound was checked by measurement (levels, pitch, crossfades), not by ear.
 - The French closing quote (letter 638 to Theo) was not checked word for word against the published transcription.
 - iOS asks for motion permission on the first tap. Refusing it only disables the tilt effect.
 - Girl with a Pearl Earring: the frame rate was not measured on a phone, and nobody has heard the lute yet.
 - The website of the Mauritshuis asks for non-commercial use of its photos. The files of the game come from Wikimedia Commons, which marks them as public domain (see `CREDITS.md`).
+- The Kiss: nobody has heard its sounds, and the frame rate and the glints of the gold under a tilted phone were not checked on a phone. It weighs 11.6 MB, over the budget of 10 MB, because its Adagio is played whole (3.7 MB): shortening it is a choice for the user.
