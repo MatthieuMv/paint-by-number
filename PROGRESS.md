@@ -4,6 +4,8 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 ## Decisions
 
+- The user preferred the integration of the painted easels and requested [three choices per painting](briefs/easels/choose.html). A keeps the first painted version. B and C add two alternatives for each of the four paintings, each composed for wide and phone. Favorites stay in the review browser. The studies await selection and only Autumn A has a motion study with the easel.
+
 - For Autumn the user selected C, [The Last Vintage](briefs/autumn-v2/vintage/README.md). The motion study has a switchable folding box easel, a separate vineyard composition for each layout and 23 entrances for 18 Cosy and 23 Detailed colors. The study pairs the existing dulcimer with rustling leaves and the final dance. The game still uses the harvest giant.
 
 - The user clarified that a working easel is what places the painter inside the scene. The [four easel proposals](briefs/easels/README.md) supersede the [frame studies](briefs/frames/README.md). Vermeer has a table stand, Leonardo a splayed walnut easel, Klimt a hanging cradle and Arcimboldo a folding paint box. The user found that the first set of easels looked pasted on. The [revised comparison](briefs/easels/index.html) shows the first draft alongside eight views with the easels painted into the settings. The Autumn study uses the new box from the opening. The proposals are under review. The playable pilots and saves are unchanged.
