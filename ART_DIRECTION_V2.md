@@ -1,0 +1,54 @@
+# Allegory · Art direction for the second pass
+
+**The first question at a review is where your eye goes.** Look at the empty setting, the numbered canvas, a half-painted canvas and the finished work. Each view needs a reason to linger. While painting, the eye should return easily to the next small patch of paper.
+
+[First study · Three rooms for Vermeer](briefs/vermeer-v2/README.md) · [Open the comparison locally](briefs/vermeer-v2/index.html)
+
+This is the working direction for the next round of concepts. [Art direction](ART_DIRECTION.md) still describes the production brief and play checks. The current levels remain the references until a replacement earns its place.
+
+## How to compose a room
+
+1. **Start with the painter’s decisions.** Pick one relationship visible in the work, such as a cool half-tone next to a warm shadow. Make that relationship do something outside the canvas. Write down what to leave out. If a level needs a paragraph of history to explain its first gesture, simplify the gesture.
+2. **Paint the whole field.** Sketch the finished environment alone in three values. A dark mass, a middle tone and a restricted light should carry the composition at thumbnail size. Set the painting back in. Check first with the white paper, then with the finished picture. Break any line that appears to grow out of a face, a hand or a corner of the canvas.
+3. **Design the phone and the wide view together.** Put the indispensable action in the bands above and below the phone canvas. Use the sides to deepen the story on wide screens. Give each format its own positions, scale and overlaps. Leave room for controls, the palette and the final words. Keep the existing painting size and touch area.
+4. **Choose an edge and a material.** Decide where a contour vanishes, where it stays hard and which surface earns the sharpest touch. One little white mark on a pot can say more about a window than another window. Keep large gestures readable at arm’s length.
+5. **Leave space for time.** Use one dominant rhythm. Let a player see the result of a missed entrance when they next zoom out. Keep the camera under the player’s control and the picture steady during work. Test movement both close up and with the whole painting visible.
+
+## A score for the player's progress
+
+Design backward from the final image. Make these studies for the selected direction and add a separate two-color check. Use completed colors for scene beats, since the player can choose them in any order. Region counts tell us how long a particular path might feel.
+
+| Moment | What the image should do | What to listen for |
+| --- | --- | --- |
+| Opening | Establish the space with a single silhouette and a source of light. Give bare paper a home. | A short title phrase leaves room for the first brush. |
+| Two colors | Show the distinctive idea through cause and effect. Check in both cuts. | A reply to the action is short enough for another color to follow immediately. |
+| About 25% | Connect near and far. One small detail explains the scale of the larger one. | Test the level's main instrument against the ambience on a phone speaker. |
+| About 60% | Let one area become rich and deliberately leave another quiet. | Keep an interval of rest in the arrangement. Listen through a full loop. |
+| Completion | Resolve the relationship established at the start. Let the player contemplate the result after the transient effect ends. | Give the decisive gesture to one voice. Compare the last tap with the ordinary color sounds omitted. |
+
+Keep a list of distinct changes long enough for the larger palette. Check the actual grouping in [Unfolding](src/scene/unfolding.ts). A reflection, the object it describes and a change of illumination can each be a reward if they make visibly different pictures. Both cuts finish in the same world. Keep repeated fills quiet, with the current brush variants and no pitched note per region.
+
+## Ten individual directions
+
+These are proposals to explore. The order lets the first three studies test different artistic problems before the next batch.
+
+| Work | Composition and gesture | Sound and restraint |
+| --- | --- | --- |
+| Girl with a Pearl Earring | A room understood through reflected light. Compare window, merchant’s table and inverted Delft. Echo the shape of one highlight in two different materials. | Plucked lute and room air. Reserve the high harmonics for one discovery. |
+| Mona Lisa | A stone loggia opens to a winding river. Lose the edges of successive ridges in blue air until the view seems to continue behind her shoulders. Keep her face still. | Let the mirrored melody answer from farther away. Leave the mechanical clicks out of the loggia study. |
+| The Kiss | Two fields of gold approach across a dark ground. Rectangles travel one way, small circles the other. The last gap closes above the couple. | Let the glass voices meet at contact. Preserve the long Brahms movement while painting. |
+| Autumn | Fruit and oak staves surround a wedge of darkness. A profile becomes legible in that gap when a pear and a leaf complete the contour. Keep it a still life. | A dulcimer tune acquires supporting voices, then the melody drops out as the face appears. |
+| The Swing | An oval of pale atmosphere opens through cool foliage. A pink slipper crosses that opening. The ropes and seat anchor the view. | Keep the harpsichord light. Let the leaves settle with the garden at close zoom and under reduced motion. |
+| The Large Blue Horses | End one arc as a hill and begin the same arc as a sleeping animal. Reveal this by the second color. Hold the strongest blue for the horses. | One long breath passes through several slopes. Keep the quartet free of that pulse. |
+| The Fighting Temeraire | Consolidate the fleet into mist and silhouettes around a clear path of reflected light. Preserve the solitary ship’s departure. | Leave space under the eight bells for the quiet beginning of the orchestra. |
+| Red Balloon | Follow one continuous ink line across translucent, uneven blocks of color. Give the smallest figures room above the pots. Keep the last red disc alone. | Let a short scrape of the pen emerge between phrases on wooden bars. |
+| The Starry Night | Keep the easel and lantern steady under the moving sky. Deepen the quiet ground and separate the first bright star from the controls. | Keep the piano and wind. Test a slower entrance for the strings. |
+| The Great Wave | Keep the tea house and its spectators. Use the first visitor’s lean and a gap in the railing to point back to the sheet. Keep the sea clear of the print. | Leave air between koto phrases. Check that the surf carries the return of the final song. |
+
+## From study to game
+
+- **Choose the concept.** Compare two or three distinct paintings of the setting with the same canvas. Name the strongest image, the weakest moment and one thing to remove. A concept choice and human validation of a playable level are separate decisions.
+- **Prepare the selected study.** Paint the four stages for both layouts. Specify support, depth, occlusion, lighting, entrances, motion and sound in the level brief. Resolve the first two rewards and the last transition before building. Keep concept images outside the app. Document production sources and rights in [Credits](CREDITS.md).
+- **Build one pilot at a time.** Make independent layers for moving elements. Check saved progress and nonsequential color choices. Respect the current region IDs while testing scenery. Treat any recut as a separate save-compatibility decision. Update both languages if the setting changes the story.
+- **Review in play.** Compare the old and new versions at the same progress, including a busy unfinished passage. Check phone, sideways phone, tablet and wide, both cuts, Large numbers, colorblind contrast and reduced motion. Test a quick run of colors, the quote, re-entry and a full audio loop. Measure frame rate during reveals on the Galaxy A34 against [the project budget](PLAN.md#performance-budget).
+- **Review the collection.** Lay out ten openings together, then ten endings. Listen to transitions between adjacent gallery entries. If two paintings share the same reveal, rhythm or silhouette, keep it where it means more. The two validated levels keep their references for comparison.

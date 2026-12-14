@@ -4,6 +4,8 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 ## Decisions
 
+- [Art direction for the second pass](ART_DIRECTION_V2.md) and [three Vermeer room studies](briefs/vermeer-v2/README.md) are ready for a concept choice. The comparison uses the current Cosy canvas. The game, saves, sound and validation statuses are unchanged.
+
 - The gallery uses 480 px previews and fetches them as frames come into view. The 920 px covers still open each painting. Three.js, gameplay, region decoding and painting assets start together on selection. A muted player can browse without loading the music or ambience.
 - Both cuts use lossless RGB PNGs with the Up filter. All 20 maps decode to the previous bytes, keeping region IDs, borders and existing saves intact. Larger savings from WebP would need another decoder to guarantee exact channel values. Artwork, scene textures and sound recordings keep their original quality.
 

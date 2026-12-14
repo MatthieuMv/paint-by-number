@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three rooms for Vermeer · Allegory</title>
+<style>
+  * { box-sizing:border-box }
+  :root { color-scheme:dark; --gold:#dfbd82; --line:#47443a; --muted:#bbb8ae }
+  body { margin:0; color:#f4f0e5; background:#141715; font:15px/1.5 system-ui,sans-serif }
+  main { width:min(94%,1220px); margin:auto; padding:24px 0 42px }
+  header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--line); padding-bottom:18px }
+  h1,h2 { font:normal clamp(27px,3vw,42px)/1.1 Georgia,serif; margin:4px 0 }
+  h2 { font-size:clamp(20px,2vw,27px); margin:0 0 12px }
+  small, b { color:var(--gold); font:600 11px/1.5 system-ui; letter-spacing:.16em; text-transform:uppercase }
+  b { padding-right:10px; vertical-align:middle }
+  nav, .choices { display:flex; flex-wrap:wrap; align-items:center; gap:6px }
+  nav { padding:16px 0 22px; justify-content:space-between; gap:12px }
+  button,select { color:#ded9ce; background:transparent; font:inherit; font-size:14px; padding:8px 13px; border:1px solid var(--line); border-radius:6px; cursor:pointer }
+  button:hover,select:hover { border-color:var(--gold) }
+  button[aria-pressed=true] { color:#211d14; background:#e9d3ac; border-color:#e9d3ac }
+  select,option { background:#20231f }
+  section { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px; margin:auto }
+  article { min-width:0 }
+  p, footer { color:var(--muted); margin:12px 0 0 }
+  footer { margin-top:26px; padding:16px 0; border-top:1px solid var(--line); font-size:13px }
+  a { color:var(--gold) }
+  .scene { position:relative; isolation:isolate; overflow:hidden; background:#16120f; box-shadow:0 6px 18px #0005; container-type:inline-size }
+  .wall, .table, .canvas, .shade { position:absolute; width:100%; height:100%; inset:0 }
+  .table { display:none }
+  .canvas { inset:auto; left:50%; transform:translate(-50%,-50%); height:auto; box-shadow:0.1cqw 0.25cqw 0.35cqw #080401a3,0.65cqw 0.75cqw 1.8cqw #1007018f; outline:0.12cqw solid #2a1e12 }
+  .shade { background:#0b0b0d; opacity:var(--dim); mask-image:radial-gradient(ellipse at var(--source),#0003 0%,#000a 38%,black 78%) }
+  [data-stage="0"] { --dim:.91 }
+  [data-stage="2"] { --dim:.74 }
+  [data-stage="5"] { --dim:.52 }
+  [data-stage="11"] { --dim:.28 }
+  [data-stage="18"],[data-stage="room"] { --dim:0 }
+  [data-stage="room"] .canvas { display:none }
+  #light { --source:12% 9% }
+  #atelier { --source:77% 84% }
+  #obscura { --source:74% 8% }
+  [data-layout="phone"] section { max-width:min(100%, 1020px, max(760px,96vh)) }
+  [data-layout="phone"] .scene { aspect-ratio:390/844 }
+  [data-layout="phone"] .canvas { top:47.27%; width:94% }
+  /* Reposition the foreground below the game's canvas, preserving the proportions of the jug and globe. */
+  [data-layout="phone"] .table { display:block; top:5.8%; mask-image:linear-gradient(transparent 46%, black 57%) }
+  [data-layout="phone"] #atelier .table { top:8.5% }
+  [data-layout="wide"] section { grid-template-columns:1fr; max-width:1100px }
+  [data-layout="wide"] article { display:grid; align-items:center; grid-template-columns:1fr 23%; gap:0 26px }
+  [data-layout="wide"] h2 { align-self:end }
+  [data-layout="wide"] p { align-self:start; margin:0 }
+  [data-layout="wide"] .scene { grid-area:1/1/3/2; aspect-ratio:16/9 }
+  [data-layout="wide"] .canvas { top:46.8%; width:30.78% }
+  [data-layout="wide"][data-focus="one"] article { display:block }
+  [data-layout="wide"][data-focus="one"] p { margin-top:12px }
+  [data-layout="phone"][data-focus="one"] section { grid-template-columns:1fr; max-width:390px }
+  article[hidden] { display:none !important }
+  @media(min-width:681px) {
+    [data-layout="phone"] article { display:grid; grid-template-rows:subgrid; grid-row:span 3; gap:0 }
+    [data-layout="phone"] h2 { align-self:end }
+    [data-layout="phone"] section { row-gap:0 }
+  }
+  @media(max-width:850px) {
+    main { width:92% }
+    [data-layout="wide"] article { display:block }
+    [data-layout="wide"] p { margin-top:10px }
+    [data-layout="phone"] section { gap:14px }
+    h2 { font-size:19px }
+    button,select { padding:9px 10px }
+  }
+  @media(max-width:680px) {
+    [data-layout="phone"] section { grid-template-columns:1fr; max-width:390px; gap:32px }
+    header { gap:14px }
+    nav { padding:14px 0 }
+    .choices { gap:4px }
+    button { font-size:13px; padding:9px 7px }
+  }
+</style>
+<main data-layout="phone" data-stage="18">
+  <header>
+    <div><small>Allegory &nbsp; / &nbsp; Environment study 01</small><h1>Three rooms for Vermeer</h1></div>
+    <div class="choices" role="group" aria-label="Screen shape">
+      <button data-layout="phone" aria-pressed="true">Phone</button>
+      <button data-layout="wide" aria-pressed="false">Wide</button>
+    </div>
+  </header>
+  <nav aria-label="Compare the studies">
+    <div class="choices" role="group" aria-label="Cosy colors completed">
+      <button data-stage="0">Start</button>
+      <button data-stage="2">2 colors</button>
+      <button data-stage="5">5 colors</button>
+      <button data-stage="11">11 colors</button>
+      <button data-stage="18">Finished</button>
+      <button data-stage="room">Room only</button>
+    </div>
+    <select aria-label="Room to inspect">
+      <option value="all">Compare all three</option>
+      <option value="light">A · The Room of Light</option>
+      <option value="atelier">B · The Pearl Merchant’s Atelier</option>
+      <option value="obscura">C · The Camera Obscura</option>
+    </select>
+  </nav>
+  <section aria-label="Concept paintings" aria-live="polite">
+    <article id="light">
+      <h2><b>A</b>The Room of Light</h2>
+      <div class="scene" role="img" aria-label="Sun through leaded glass falls on a pewter lid, linen and a string of pearls."></div>
+      <p>Follow the window from the wall to the jug, then into the tiny white stroke on her earring.</p>
+    </article>
+    <article id="atelier">
+      <h2><b>B</b>The Pearl Merchant’s Atelier</h2>
+      <div class="scene" role="img" aria-label="Crimson velvet and blue silk surround an open jewel box with a spilling necklace."></div>
+      <p>Follow the strand across the cloth. Which pearl holds your eye when the last color is in place?</p>
+    </article>
+    <article id="obscura">
+      <h2><b>C</b>The Camera Obscura</h2>
+      <div class="scene" role="img" aria-label="An inverted tower of Delft on the upper wall reappears upright in a small glass globe."></div>
+      <p>Find the same tower twice, once upside down on the wall and once upright inside the globe.</p>
+    </article>
+  </section>
+  <footer>
+    <strong>Girl with a Pearl Earring</strong> · Johannes Vermeer · Cosy, 18 colors.
+    The canvas follows palette order. Light and framing are studies. The individual reveals, game controls and sound are omitted.
+    <a href="README.md">Read the art notes</a>
+  </footer>
+</main>
+<script>
+  const main = document.querySelector("main")
+  const selection = document.querySelector("select")
+  const rooms = [...document.querySelectorAll("article")]
+  const finished = "../../public/paintings/girl-with-a-pearl-earring/thumbnail.webp"
+  for (const room of rooms) {
+    const scene = room.querySelector(".scene")
+    for (const layer of ["wall", "table", "shade", "canvas"]) {
+      const element = document.createElement(layer === "shade" ? "div" : "img")
+      element.className = layer
+      if (layer !== "shade") element.alt = ""
+      scene.append(element)
+    }
+  }
+  function display() {
+    const {layout, stage} = main.dataset
+    main.dataset.focus = selection.value === "all" ? "all" : "one"
+    for (const room of rooms) {
+      room.hidden = selection.value !== "all" && selection.value !== room.id
+      for (const image of room.querySelectorAll(".wall, .table")) {
+        image.src = room.id + "-" + layout + ".webp"
+      }
+      room.querySelector(".canvas").src = ["18","room"].includes(stage) ? finished : "paint-" + stage + ".webp"
+    }
+    for (const button of document.querySelectorAll("button")) {
+      const key = Object.keys(button.dataset)[0]
+      button.setAttribute("aria-pressed", main.dataset[key] === button.dataset[key])
+    }
+  }
+  for (const button of document.querySelectorAll("button")) {
+    button.addEventListener("click", () => {
+      Object.assign(main.dataset, button.dataset)
+      display()
+    })
+  }
+  selection.addEventListener("change", display)
+  display()
+</script>
+</html>
