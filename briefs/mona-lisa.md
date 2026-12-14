@@ -139,3 +139,17 @@ The riddle: Charles Nicholl, *Leonardo da Vinci: The Flights of the Mind* ([chap
 ## Elements as built
 
 In `src/levels/mona-lisa/elements.ts`, in order: range, *spring*, crag, *high lake*, mountains, oak, layered rock, *fall*, *lake behind her*, writing, willows, valley, *valley river*, bridge, marsh marigolds, *broad water*, ferry boat, bramble, sitting cat, *canal*, sedge, cage with its birds, sleeping cat, *water on the wheel*. In italics: the water goes further. Finale: the wheels turn, and the birds leave for the mountains.
+
+## Checklist of `ART_DIRECTION.md`
+
+- **Recognizable without its title:** she is on the canvas, and the red chalk, the mirror writing and the wooden wheels say Leonardo. Judged on pictures by the builder only.
+- **Signature idea clear after two finished colors:** yes on a phone and on a standing tablet (blue range, a stream, the first water of the lake). On a phone lying down the water is hardly seen before the fall, at about the fifth color.
+- **Unlike the other paintings:** yes. The only landscape drawn on colored paper, the only one that starts with its full plan visible and dry.
+- **Phone and wide, standing and lying:** seen in pictures on the four screens. A standing tablet has plain red paper on both sides of the canvas. Bramble and oak hang from the screen edge on a phone, and their cut stems are outside the view there.
+- **Numbers easy to read:** the check gives 11.8 pixels in Cosy and 11.0 in Detailed at the closest zoom. Some face regions are very small.
+- **Colorblind mode, large numbers, reduced motion:** see the state below.
+- **Frame rate on a mid-range phone:** not measured. About 200 MB of textures, and on a phone up to six transparent drawings lie over one another in the upper strip. To profile on the Galaxy A34.
+- **Sounds a hundred times without fatigue:** not heard by anyone. Measured: level, peaks, highs, loops, pitch of the strings.
+- **Texts in French and English:** present and checked by the tool; they were written with the canvas.
+- **Sources and licenses:** every sheet is in `CREDITS.md` with its number.
+- **Play tested to the end:** only by the automatic pictures, never by hand.

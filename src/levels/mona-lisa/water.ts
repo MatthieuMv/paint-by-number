@@ -76,6 +76,7 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform vec3 uDeep;
   uniform vec3 uPale;
   uniform float uLevel;
+  uniform float uStart;
   uniform float uRush;
   uniform float uFar;
   uniform float uTime;
@@ -98,9 +99,10 @@ const FRAGMENT_SHADER = /* glsl */ `
     // Distance to the bank, in painting units. Wide water has calm banks, a brook has nervous ones.
     float wander = soft(vPlace * 0.0070) * 1.15 + soft(vPlace * 0.021 + 0.4) * 0.34;
     float bank = (1.0 - abs(vAcross)) * vHalf + wander * min(vHalf * 1.1, 0.55);
-    float ends = smoothstep(0.0, 0.05, vCourse) * 1.0;
     float shape = smoothstep(0.0, 0.035, bank);
-    float reached = smoothstep(0.0, 0.016, uLevel - vCourse + (soft(vPlace * 0.012) + 0.5) * 0.03);
+    float reached = smoothstep(0.0, 0.016, uLevel - vCourse + 0.012 + (soft(vPlace * 0.012) + 0.5) * 0.03);
+    // A dry stretch stays dry until its own color.
+    reached *= smoothstep(0.0, 0.02, uLevel - uStart);
     float water = shape * reached;
 
     // The empty bed, as he drew it: two thin lines.
@@ -162,7 +164,7 @@ export class Water implements SceneModule {
     const deep = new Color().setStyle("#2a5c7c", "srgb-linear");
     const pale = new Color().setStyle("#86adb0", "srgb-linear");
     this.centers = reaches.map(() => new Vector3());
-    this.meshes = reaches.map(({ depth, rush = 0, far = 0 }) => {
+    this.meshes = reaches.map(({ course, depth, rush = 0, far = 0 }) => {
       const geometry = new BufferGeometry();
       const count = (SAMPLES + 1) * 2;
       for (const [name, size] of Object.entries({ position: 3, aPlace: 2, aCourse: 1, aAcross: 1, aAlong: 1, aHalf: 1 })) {
@@ -172,7 +174,7 @@ export class Water implements SceneModule {
       const material = new ShaderMaterial({
         vertexShader: VERTEX_SHADER,
         fragmentShader: FRAGMENT_SHADER,
-        uniforms: { ...paper.uniforms, uNoise: { value: noise }, uDeep: { value: deep }, uPale: { value: pale }, uLevel: this.level, uRush: { value: rush }, uFar: { value: far } },
+        uniforms: { ...paper.uniforms, uNoise: { value: noise }, uDeep: { value: deep }, uPale: { value: pale }, uLevel: this.level, uStart: { value: course[0] }, uRush: { value: rush }, uFar: { value: far } },
         transparent: true,
         depthWrite: false,
         side: 2,
@@ -185,11 +187,6 @@ export class Water implements SceneModule {
     });
     this.objects = this.meshes;
     this.stages = steps.map(({ reach }) => ({ entrance: new Entrance(STAGE_SECONDS, "power1.inOut"), destination: () => this.centers[reach]! }));
-  }
-
-  /** From 0, dry, to 1. */
-  get share(): number {
-    return this.level.value;
   }
 
   layout(home: HomeView): void {
@@ -248,6 +245,6 @@ export class Water implements SceneModule {
       filled += (until - before) * entrance.presence;
       before = until;
     });
-    this.level.value = filled > 0 ? filled + 0.02 : 0;
+    this.level.value = filled;
   }
 }
