@@ -76,7 +76,7 @@
 - **Painting** (D dorian, free tempo around 44 beats per minute, 2 beats per note, rest of 3 beats after each half): eight verses, about 6 min 30.
   1. The tune alone, one octave lower.
   2. The tune and its mirror, note against note.
-  3. The same over slow basses: `D3 G2 F3 C3 D3 Bb2 A2 | D3 E3 C3 D3 C3`.
+  3. The same over slow basses: `D3 G2 F2 C3 D3 F2 C3 | D3 E3 C3 D3 C3` (no dissonance with either voice).
   4. The mirror alone, high and soft, each note held by a fifth below.
   5. The tune in the bass, very long notes (4 beats); above it, the mirror twice as fast, twice.
   6. As 3, with a plain middle voice in thirds under the upper one.
