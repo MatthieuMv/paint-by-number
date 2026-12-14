@@ -115,6 +115,11 @@ export class RedBalloon implements SceneElement {
     return (this.data?.balloon.moment.at(-1) ?? 0) / 1000;
   }
 
+  /** The painting is finished. */
+  get isAsked(): boolean {
+    return this.entrance.presence > 0;
+  }
+
   get isLineClosed(): boolean {
     return this.age >= this.lineSeconds;
   }
