@@ -17,15 +17,17 @@ SEED = 1908
 SOFT = "highpass=f=32,lowpass=f=9000:poles=1"
 
 TRIM = "silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-42dB,afade=t=in:d=0.6,areverse"
+# The recordings begin with two seconds of silence: a breath before the first note is enough.
+START = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,asetpts=N/SR/TB"
 
 
 def build_music() -> None:
     """Title, painting and finale: one movement each, so that nobody hears the same theme twice."""
     # The cello alone, then the clarinet answers. It fades before the first loud entry, at 0:45.
-    encode(SOURCE / "brahms-clarinet-trio-1.oga", OUTPUT / "music" / "brahms-trio-allegro.mp3", f"atrim=0:44,{SOFT},afade=t=in:d=0.05,afade=t=out:st=39:d=5,loudnorm=I={MUSIC_LOUDNESS}:TP=-3:LRA=11", "80k")
+    encode(SOURCE / "brahms-clarinet-trio-1.oga", OUTPUT / "music" / "brahms-trio-allegro.mp3", f"atrim=0:44,{START},{SOFT},afade=t=in:d=0.02,afade=t=out:st=36.9:d=4.8,loudnorm=I={MUSIC_LOUDNESS}:TP=-3:LRA=11", "80k")
     # The whole slow movement. It dies away by itself: without the silence of the recording, its first bars come back under the last chord.
     encode(SOURCE / "brahms-clarinet-trio-2.oga", OUTPUT / "music" / "brahms-trio-adagio.mp3", f"{TRIM},{SOFT},loudnorm=I={MUSIC_LOUDNESS}:TP=-3:LRA=11", "64k")
-    encode(SOURCE / "brahms-clarinet-trio-3.oga", OUTPUT / "music" / "brahms-trio-andantino.mp3", f"atrim=0:73,{SOFT},afade=t=in:d=0.05,afade=t=out:st=67:d=6,loudnorm=I={MUSIC_LOUDNESS}:TP=-3:LRA=11", "96k")
+    encode(SOURCE / "brahms-clarinet-trio-3.oga", OUTPUT / "music" / "brahms-trio-andantino.mp3", f"atrim=0:73,{START},{SOFT},afade=t=in:d=0.02,afade=t=out:st=64.6:d=6,loudnorm=I={MUSIC_LOUDNESS}:TP=-3:LRA=11", "64k")
 
 
 def save(name: str, sound: np.ndarray, peak: float, filters: str = "anull", bitrate: str = "96k") -> None:
@@ -62,7 +64,7 @@ def build_ambience() -> None:
         place, start = random.uniform(0.25, 0.75), int(moment * RATE)
         sound[start : start + len(rustle)] += rustle[:, None] / np.abs(rustle).max() * 0.34 * np.array([1 - place, place])
         moment += random.uniform(9, 25)
-    save("ambience/gold-room", fade_edges(sound, 0.3, 0.3), 0.6, "loudnorm=I=-37:TP=-9:LRA=12", "80k")
+    save("ambience/gold-room", fade_edges(sound, 0.3, 0.3), 0.6, "loudnorm=I=-37:TP=-9:LRA=12,aformat=channel_layouts=mono", "32k")
 
 
 def glass(note: str, length: float, attack: float = 0.11, level: float = 1.0) -> np.ndarray:
