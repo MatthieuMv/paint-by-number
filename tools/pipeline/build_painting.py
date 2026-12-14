@@ -9,6 +9,7 @@ import json
 import urllib.request
 from pathlib import Path
 
+import cv2
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -21,6 +22,7 @@ from veil import lift_veil
 PIPELINE_FOLDER = Path(__file__).parent
 OUTPUT_FOLDER = PIPELINE_FOLDER.parent.parent / "public" / "paintings"
 USER_AGENT = "paint-by-number-build/1.0"
+GALLERY_WIDTH = 480
 THUMBNAIL_WIDTH = 920
 # Larger pictures cost download time and memory that no phone screen can show.
 LARGEST_WIDTH = 3072
@@ -48,6 +50,16 @@ def load_source(settings: dict) -> Image.Image:
     return Image.fromarray(lift_veil(np.asarray(picture), figures, **veil))
 
 
+def save_regions(encoded: np.ndarray, path: Path) -> None:
+    # Rows of a region map usually repeat the row above. Predicting from it also
+    # saves the browser the more expensive per-pixel Paeth filter.
+    options = [cv2.IMWRITE_PNG_COMPRESSION, 9, cv2.IMWRITE_PNG_FILTER, cv2.IMWRITE_PNG_FILTER_UP]
+    success, data = cv2.imencode(".png", cv2.cvtColor(encoded, cv2.COLOR_RGB2BGR), options)
+    if not success:
+        raise ValueError(f"Could not encode {path}")
+    path.write_bytes(data.tobytes())
+
+
 def build_cut(pixels: np.ndarray, cut: Cut, guidance: Guidance, areas: list[Area], output: Path) -> None:
     region_map = build_region_map(pixels, cut, guidance, areas)
     identifiers = region_map.identifiers
@@ -70,7 +82,7 @@ def build_cut(pixels: np.ndarray, cut: Cut, guidance: Guidance, areas: list[Area
     distance = np.round(border_distance(identifiers) * BORDER_DISTANCE_SCALE / BORDER_DISTANCE_STEP) * BORDER_DISTANCE_STEP
     distance = np.clip(distance, 0, 252)
     encoded = np.dstack([identifiers % 256, identifiers // 256, distance]).astype(np.uint8)
-    Image.fromarray(encoded).save(output / "regions.png", optimize=True)
+    save_regions(encoded, output / "regions.png")
 
     # A saved game is only valid for the exact region map it was played on.
     version = hashlib.sha256(identifiers.tobytes()).hexdigest()[:12]
@@ -92,12 +104,20 @@ def areas_of(settings: dict, cut: str) -> list[Area]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("settings", type=Path)
-    parser.add_argument("--cut", help="build only this region map")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--cut", help="build only this region map")
+    mode.add_argument("--gallery", action="store_true", help="only rebuild the small gallery image")
     arguments = parser.parse_args()
     settings = json.loads(arguments.settings.read_text())
     painting = load_source(settings)
-    pixels = np.asarray(painting)
     output = OUTPUT_FOLDER / settings["identifier"]
+    if not arguments.cut:
+        output.mkdir(parents=True, exist_ok=True)
+        size = (GALLERY_WIDTH, round(GALLERY_WIDTH * painting.height / painting.width))
+        painting.resize(size, Image.LANCZOS).save(output / "gallery.webp", quality=78, method=6)
+    if arguments.gallery:
+        return
+    pixels = np.asarray(painting)
 
     guidance = Guidance(**{name: settings[name] for name in ("retouches", "emphasis", "accents") if name in settings})
     for name, values in settings["cuts"].items():

@@ -4,6 +4,9 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 ## Decisions
 
+- The gallery uses 480 px previews and fetches them as frames come into view. The 920 px covers still open each painting. Three.js, gameplay, region decoding and painting assets start together on selection. A muted player can browse without loading the music or ambience.
+- Both cuts use lossless RGB PNGs with the Up filter. All 20 maps decode to the previous bytes, keeping region IDs, borders and existing saves intact. Larger savings from WebP would need another decoder to guarantee exact channel values. Artwork, scene textures and sound recordings keep their original quality.
+
 - The game is called "Allegory" in English and "Allégorie" in French (user decision), in the game and in the stores. "Paint by number" is not part of the name. The app id is `com.allegory.paintbynumber`. The keys of the saves and a few names in the code keep the working title, "Painted Atmospheres": renaming the keys would lose the progress of the players.
 - The icon is Vermeer's Girl with a Pearl Earring, fully painted, on a background that is still bare canvas with its numbers (chosen by the user among twelve proposals, "for now"). `tools/pipeline/build_icon.py` builds all its versions. On Android she is a little smaller, so that the numbers stay inside a round icon. The painting is in the game, in the movement Baroque.
 - The paintings to add are listed in `PAINT_ROADMAP.md`, with their status (user's list). They only need to be free of rights in Europe; those that are not free in the United States may be disabled there later (user decision).

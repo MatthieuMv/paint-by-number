@@ -9,6 +9,12 @@ bun run build    # type check and production build
 bun run test
 ```
 
+## Loading checks
+
+- `bun run check:assets` reports packaged bytes by painting and asset type and checks the 400 kB budget for all wall previews.
+- `bun run check:loading` checks gallery requests, audio, direct links and both cuts of every painting in Chromium. To test a production build, run `bun run build && bun run preview --port 4173` and use `GAME_URL=http://localhost:4173/ bun run check:loading` in another terminal.
+- In the browser Performance panel, `gallery-ready` marks the first visible gallery previews. `painting-first-frame` measures loading through the first frame. `painting-assets`, `regions-decode` and `graphics-warm-up` show where time goes. They can overlap.
+
 ## Android
 
 Needs JDK 21 and the Android SDK (platform 36 and platform tools) in `~/Android/Sdk`; the build downloads the rest. The phones are reached through Tailscale, so they can be on any Wi-Fi.
@@ -47,6 +53,7 @@ The generated files are in the repository. To build them again (Python 3):
 cd tools/pipeline
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python build_painting.py paintings/starry-night.json   # regions, palettes, textures
+.venv/bin/python build_painting.py paintings/starry-night.json --gallery   # only the wall preview
 .venv/bin/python -m scenes.starry_night                           # scenery, one script per painting
 .venv/bin/python -m scenes.great_wave && .venv/bin/python -m scenes.hokusai_views && .venv/bin/python -m scenes.cargo_ship
 .venv/bin/python -m scenes.girl_with_a_pearl_earring

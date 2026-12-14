@@ -18,11 +18,13 @@ export class GraphicsWarmUp {
   async prepare(objects: readonly Object3D[]): Promise<void> {
     const textures = new Set(objects.flatMap((object) => texturesOf(object)).filter((texture) => !this.ready.has(texture)));
     if (textures.size === 0) return;
+    // Give the driver the shaders while we upload the pictures.
+    const compiling = objects.map((object) => this.renderer.compileAsync(object, this.camera, this.scene));
     for (const texture of textures) {
       this.renderer.initTexture(texture);
       this.ready.add(texture);
     }
-    await Promise.all(objects.map((object) => this.renderer.compileAsync(object, this.camera, this.scene)));
+    await Promise.all(compiling);
     this.drawHidden();
   }
 

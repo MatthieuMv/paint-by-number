@@ -1,6 +1,5 @@
 import type { Object3D } from "three";
-import type { Cut, Level } from "../levels/level";
-import { loadPainting, type PaintingData } from "./loadPainting";
+import type { PaintingData } from "./loadPainting";
 import { NumberLabels } from "./numberLabels";
 import { PaintingSurface } from "./paintingSurface";
 
@@ -16,11 +15,6 @@ export class Board {
   ) {
     this.labels = new NumberLabels(data.regionMap.layout.regions, data.palette.length, surface);
     this.labels.mesh.renderOrder = LABEL_ORDER;
-  }
-
-  static async loadData(level: Level, cut: Cut): Promise<PaintingData> {
-    const [data] = await Promise.all([loadPainting(`${level.folder}/${cut}`), NumberLabels.loadFont()]);
-    return data;
   }
 
   get objects(): Object3D[] {

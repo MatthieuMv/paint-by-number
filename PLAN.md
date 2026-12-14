@@ -71,7 +71,8 @@ Input: a high-resolution public-domain image. Output, per painting:
 - `regions.png`: every pixel encodes a region identifier
 - `regions.json`: for each region, its palette color index, label position, area and bounding box
 - `palette.json`: the reduced color palette (12–30 colors, tuned per painting and per cut)
-- `thumbnail.webp`: the finished painting, for the wall and the title screen
+- `gallery.webp` is the small picture in the frame on the wall.
+- `thumbnail.webp` is the larger cover for title screens and transitions.
 
 Steps: downscale → k-means color reduction → connected regions → merge regions
 below a minimum area → compute label position (pole of inaccessibility) → export.

@@ -9,6 +9,7 @@ export class MusicManager {
   private readonly tracks: Record<Mood, LoopingTrack>;
   private readonly ambience: LoopingTrack;
   private mood: Mood | null = null;
+  private enabled = true;
 
   constructor(level: Level) {
     this.tracks = {
@@ -19,8 +20,17 @@ export class MusicManager {
     this.ambience = new LoopingTrack(level.ambience, AUDIO.ambienceVolume, AUDIO.ambienceOverlap);
   }
 
+  setEnabled(enabled: boolean): void {
+    if (this.enabled === enabled) return;
+    this.enabled = enabled;
+    if (!this.mood) return;
+    if (enabled) this.start(this.mood);
+    else this.stop();
+  }
+
   /** Unpacking minutes of music freezes the game for a few frames: better before the camera moves. */
   preload(mood: Mood): void {
+    if (!this.enabled) return;
     this.tracks[mood].preload();
     this.ambience.preload();
   }
@@ -29,15 +39,23 @@ export class MusicManager {
     if (this.mood === mood) return;
     if (this.mood) this.tracks[this.mood].stop(AUDIO.musicFadeOut);
     this.mood = mood;
+    if (this.enabled) this.start(mood);
+  }
+
+  private start(mood: Mood): void {
     this.tracks[mood].start(AUDIO.musicFadeIn);
     this.ambience.start(AUDIO.musicFadeIn);
   }
 
   /** Between two paintings. The next `play` starts again from silence. */
   silence(): void {
+    this.stop();
+    this.mood = null;
+  }
+
+  private stop(): void {
     if (this.mood) this.tracks[this.mood].stop(AUDIO.musicFadeOut);
     this.ambience.stop(AUDIO.musicFadeOut);
-    this.mood = null;
   }
 
   dispose(): void {

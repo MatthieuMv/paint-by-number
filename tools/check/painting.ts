@@ -49,7 +49,7 @@ const folder = `${REPOSITORY}/public/paintings/${name}`;
 
 function checkFiles(): boolean {
   const needed = [
-    ...["painting.webp", "thumbnail.webp", "flow.png", ...CUTS.flatMap((cut) => ["regions.png", "regions.json", "palette.json"].map((file) => `${cut}/${file}`))].map((file) => `public/paintings/${name}/${file}`),
+    ...["painting.webp", "thumbnail.webp", "gallery.webp", "flow.png", ...CUTS.flatMap((cut) => ["regions.png", "regions.json", "palette.json"].map((file) => `${cut}/${file}`))].map((file) => `public/paintings/${name}/${file}`),
     ...["card.ts", "level.ts", "scene.ts", "elements.ts"].map((file) => `src/levels/${name}/${file}`),
     `tools/pipeline/paintings/${name}.json`,
     `briefs/${name}.md`,
@@ -70,7 +70,7 @@ async function checkTextures(level: Level): Promise<void> {
     const { width, height } = pictureSize(content);
     const limit = file === "painting.webp" ? LARGEST.painting : file.endsWith("regions.png") ? LARGEST.regions : LARGEST.scene;
     if (Math.max(width, height) > limit) faults.push(`${file} is ${width} x ${height}, more than ${limit}`);
-    if (!file.startsWith("detailed/") && file !== "thumbnail.webp") pixels += width * height;
+    if (!file.startsWith("detailed/") && file !== "thumbnail.webp" && file !== "gallery.webp") pixels += width * height;
   }
   const sounds = [...Object.values(level.music), level.ambience, ...Object.values(level.chimes)].map((sound) => `${REPOSITORY}/public${sound}`).filter(existsSync);
   const soundBytes = sounds.reduce((sum, sound) => sum + Bun.file(sound).size, 0);

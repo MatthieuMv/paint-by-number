@@ -11,7 +11,7 @@ interface WallHandlers {
 interface Hanging {
   movement: Movement;
   button: HTMLButtonElement;
-  picture: HTMLElement;
+  picture: HTMLImageElement;
   isFinished: boolean;
   write(): void;
 }
@@ -20,6 +20,12 @@ interface Hanging {
 export class MovementWall {
   readonly element = createElement("main", "wall");
   private readonly hangings: Hanging[];
+  private readonly observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || this.element.inert) continue;
+      this.loadPicture(target as HTMLImageElement);
+    }
+  }, { root: this.element });
 
   constructor(
     movements: readonly Movement[],
@@ -44,7 +50,7 @@ export class MovementWall {
     const frame = createElement("span", "frame");
     frame.style.setProperty("--aspect", String(card.aspect));
     const picture = createElement("img", "frame-picture");
-    picture.src = `${card.folder}/thumbnail.webp`;
+    picture.dataset.source = `${card.folder}/gallery.webp`;
     picture.alt = "";
     picture.draggable = false;
     frame.append(createElement("span", "moulding is-wood"), createElement("span", "moulding is-gilt"), picture);
@@ -73,6 +79,23 @@ export class MovementWall {
 
   setVisible(isVisible: boolean): void {
     setVisible(this.element, isVisible);
+    if (!isVisible) return this.observer.disconnect();
+    const visible: Promise<void>[] = [];
+    for (const { picture } of this.hangings) {
+      const bounds = picture.getBoundingClientRect();
+      if (bounds.top < innerHeight && bounds.bottom > 0) {
+        this.loadPicture(picture);
+        visible.push(picture.decode());
+      } else if (!picture.src) this.observer.observe(picture);
+    }
+    if (!performance.getEntriesByName("gallery-ready").length) {
+      void Promise.allSettled(visible).then(() => performance.mark("gallery-ready"));
+    }
+  }
+
+  private loadPicture(picture: HTMLImageElement): void {
+    this.observer.unobserve(picture);
+    if (!picture.src) picture.src = picture.dataset.source!;
   }
 
   /** Where the painting of a movement hangs now. */

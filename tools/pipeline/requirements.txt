@@ -1,6 +1,6 @@
 numpy
 scikit-learn
-opencv-python-headless
+opencv-python-headless>=5.1.0
 Pillow
 scipy
 imageio-ffmpeg

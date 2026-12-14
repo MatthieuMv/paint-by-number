@@ -84,6 +84,11 @@ export class PaintingPage {
 
   /** The painting leaves its frame on the wall, and the rest of the page appears around it. */
   async openFrom(frame: DOMRect): Promise<void> {
+    // Keep the already decoded wall image in the frame until the larger cover arrives.
+    if (!this.picture.complete) {
+      this.picture.style.background = `url("${this.entry.card.folder}/gallery.webp") center / cover`;
+      this.picture.onload = () => { this.picture.style.background = ""; };
+    }
     this.hideScene();
     this.title.setVisible(false);
     this.setCanvasVisible(false);

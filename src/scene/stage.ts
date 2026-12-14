@@ -1,20 +1,35 @@
-import { Scene, TextureLoader, WebGLRenderer, type Texture } from "three";
+import { Scene, Texture, WebGLRenderer } from "three";
 import { NUMBER_SCALE } from "../config/paintingConfig";
 import { PARTICLES } from "../config/sceneConfig";
 import { AdaptiveResolution } from "../core/adaptiveResolution";
 import type { Comfort } from "../core/comfort";
 import type { Cut, Level } from "../levels/level";
 import { Board } from "../painting/board";
-import { fetchChecked, type PaintingData } from "../painting/loadPainting";
+import { fetchChecked, loadPainting, type PaintingData } from "../painting/loadPainting";
 import { createNoiseTexture } from "../painting/noiseTexture";
+import { NumberLabels } from "../painting/numberLabels";
 import { PaintingSurface } from "../painting/paintingSurface";
 import { CameraRig } from "./cameraRig";
 import { GraphicsWarmUp } from "./graphicsWarmUp";
 import { ParticlePool } from "./paintParticles";
-import type { SceneModule, SceneMoment } from "./sceneModule";
+import { loadImage } from "./loadImage";
+import type { SceneBuilder, SceneModule, SceneMoment } from "./sceneModule";
 import { Unfolding } from "./unfolding";
 
 const PARTICLE_ORDER = 10;
+
+interface StageAssets {
+  painting: HTMLImageElement;
+  flow: HTMLImageElement;
+  noise: ReturnType<typeof createNoiseTexture>;
+  buildScene: SceneBuilder;
+}
+
+function textureOf(image: HTMLImageElement): Texture {
+  const texture = new Texture(image);
+  texture.needsUpdate = true;
+  return texture;
+}
 
 /** Owns the renderer and everything that is drawn. Knows nothing about the rules, nor about what the scene shows. */
 export class Stage {
@@ -57,37 +72,41 @@ export class Stage {
     return this.board.surface;
   }
 
-  static async load(canvas: HTMLCanvasElement, level: Level, cut: Cut): Promise<Stage> {
+  static async prepare(level: Level, signal: AbortSignal) {
+    signal.throwIfAborted();
+    const folder = `${level.folder}/scene`;
+    const noise = createNoiseTexture();
+    const loading = new Map<string, Promise<Texture>>();
+    const [buildScene] = await Promise.all([
+      level.loadScene({
+        noise,
+        loadTexture: (path) => {
+          const texture = loading.get(path) ?? loadImage(`${folder}/${path}`, signal).then(textureOf);
+          loading.set(path, texture);
+          return texture;
+        },
+        loadData: async (path) => (await fetchChecked(`${folder}/${path}`, signal)).json(),
+      }),
+      NumberLabels.loadFont(),
+    ]);
+    return { noise, buildScene };
+  }
+
+  static create(canvas: HTMLCanvasElement, level: Level, cut: Cut, firstData: PaintingData, assets: StageAssets, signal: AbortSignal): Stage {
+    const { noise, buildScene } = assets;
+    const painting = textureOf(assets.painting);
+    const flow = textureOf(assets.flow);
     const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
     renderer.setClearColor(level.background);
     // Asking for the errors of a shader waits until it is compiled.
     renderer.debug.checkShaderErrors = import.meta.env.DEV;
-    const textureLoader = new TextureLoader();
-    const loading = new Map<string, Promise<Texture>>();
-    // A picture used twice is loaded, and kept on the graphics card, only once.
-    const loadTexture = (path: string): Promise<Texture> => {
-      const texture = loading.get(path) ?? textureLoader.loadAsync(`${level.folder}/${path}`);
-      loading.set(path, texture);
-      return texture;
-    };
-    const noise = createNoiseTexture();
-    const [painting, flow, firstData, buildScene] = await Promise.all([
-      loadTexture("painting.webp"),
-      loadTexture("flow.png"),
-      Board.loadData(level, cut),
-      level.loadScene({
-        noise,
-        loadTexture: (path) => loadTexture(`scene/${path}`),
-        loadData: async (path) => (await fetchChecked(`${level.folder}/scene/${path}`)).json(),
-      }),
-    ]);
     painting.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 4);
     const textures = { painting, flow, noise };
     const firstSurface = new PaintingSurface(firstData, textures, level.look);
     const { modules, elements, finale } = buildScene(firstSurface.height);
     const firstBoard = new Board(firstData, firstSurface);
     const createBoard = async (wanted: Cut): Promise<Board> => {
-      const data = await Board.loadData(level, wanted);
+      const data = await loadPainting(`${level.folder}/${wanted}`, signal);
       return new Board(data, new PaintingSurface(data, textures, level.look));
     };
     const sparkles = new ParticlePool(PARTICLES.sparkleCapacity, level.look.sparkles.kind);
@@ -123,7 +142,9 @@ export class Stage {
     this.rig.resize(width, height, top, bottom);
     const { home } = this.rig;
     await Promise.all(this.modules.map((module) => module.layout(home)));
+    const start = performance.now();
     await this.warmUp.prepare(this.scene.children);
+    performance.measure("graphics-warm-up", { start });
   }
 
   setComfort(comfort: Comfort): void {
