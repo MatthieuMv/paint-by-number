@@ -68,6 +68,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 bun run pictures <name>                    # phone and wide, start and finished, on one sheet
 bun run pictures <name> --set story        # the phone after 0, 2, 6 and 12 colors, then finished
 bun run check:painting <name>              # yes or no, with a line per check; --pictures quick|full|none
+bun run check:titles                       # every title on five screens in both languages: is the canvas clear of the texts?
 ```
 
 The first lines of `tests/visual/pictures.ts` list every option. These commands start their own server, find the browser, and take turns with the other sessions of the machine (two browsers at most, locks in `BROWSER_LOCKS`).

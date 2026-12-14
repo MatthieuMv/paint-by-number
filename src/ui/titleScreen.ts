@@ -1,5 +1,7 @@
+import type { CameraPose } from "../config/cameraConfig";
 import { currentLanguage, texts, whenTranslated } from "../i18n/language";
 import { CUTS, type Cut, type PaintingCard } from "../levels/level";
+import { isBandTooSmall, titlePose, type FreeBand } from "../scene/titleView";
 import { Choice } from "./choice";
 import { createButton, createElement, setVisible } from "./elements";
 import { ICONS } from "./icons";
@@ -20,7 +22,16 @@ export class TitleScreen {
   private readonly mainButton: HTMLButtonElement;
   private readonly restartButton: HTMLButtonElement;
   private readonly cutChoice: Choice<Cut>;
+  private readonly heading = createElement("div", "title-name");
+  private readonly storyButton: HTMLButtonElement;
   private readonly actions = createElement("div", "title-actions");
+  /** Under the main button. Holds the story button too when there is no room for it above the canvas. */
+  private readonly lastRow = createElement("div", "title-last-row");
+  private isStoryLow = false;
+  /** Where the camera stands while this title is on screen. */
+  pose: CameraPose;
+  /** Told when the place of the canvas changes: the screen was turned, or the texts changed. */
+  onPose: ((pose: CameraPose) => void) | null = null;
   private progress = 0;
   private isReady = false;
   private hasFailed = false;
@@ -28,24 +39,24 @@ export class TitleScreen {
   private askingTimer = 0;
 
   constructor(
-    card: PaintingCard,
+    private readonly card: PaintingCard,
     cut: Cut,
     private readonly handlers: TitleHandlers,
   ) {
-    const heading = createElement("div", "title-name");
     const name = createElement("h1", "title-heading");
     const artist = createElement("p", "title-artist");
     const storyLabel = createElement("span", "");
-    const storyButton = createButton("story-button", "", () => handlers.onStory());
-    storyButton.innerHTML = ICONS.story;
-    storyButton.append(storyLabel);
-    heading.append(name, artist, storyButton);
+    this.storyButton = createButton("story-button", "", () => handlers.onStory());
+    this.storyButton.innerHTML = ICONS.story;
+    this.storyButton.append(storyLabel);
+    this.heading.append(name, artist, this.storyButton);
     this.cutChoice = new Choice("cut-choice", CUTS, (chosen) => handlers.onCut(chosen));
     this.cutChoice.select(cut);
     this.mainButton = createButton("main-button", "", () => this.start());
     this.restartButton = createButton("quiet-button", "", () => this.askRestart());
     this.showActions();
-    this.element.append(heading, this.actions);
+    this.element.append(this.heading, this.actions);
+    this.pose = titlePose(window.innerWidth, window.innerHeight, card.aspect, null);
     this.element.addEventListener("click", () => this.start());
 
     whenTranslated(() => {
@@ -60,7 +71,36 @@ export class TitleScreen {
   }
 
   private showActions(): void {
-    this.actions.replaceChildren(this.cutChoice.element, this.mainButton, this.restartButton);
+    if (this.isStoryLow) this.lastRow.replaceChildren(this.restartButton, this.storyButton);
+    this.actions.replaceChildren(this.cutChoice.element, this.mainButton, this.isStoryLow ? this.lastRow : this.restartButton);
+  }
+
+  private setStoryLow(isLow: boolean): void {
+    if (isLow === this.isStoryLow) return;
+    this.isStoryLow = isLow;
+    if (!isLow) this.heading.append(this.storyButton);
+    if (!this.hasFailed) this.showActions();
+  }
+
+  /** Finds the place of the canvas between the texts. One that would touch them is moved. The story button makes room for one that is too tall. */
+  arrange(): void {
+    const { innerWidth: width, innerHeight: height } = window;
+    const { aspect } = this.card;
+    this.setStoryLow(false);
+    let band = this.freeBand();
+    if (band && !this.hasFailed && width < height && isBandTooSmall(width, height, aspect, band)) {
+      this.setStoryLow(true);
+      band = this.freeBand();
+    }
+    this.pose = titlePose(width, height, aspect, band);
+    this.onPose?.(this.pose);
+  }
+
+  /** Null while the page is not on screen. */
+  private freeBand(): FreeBand | null {
+    const heading = this.heading.getBoundingClientRect();
+    if (heading.height === 0) return null;
+    return { top: heading.bottom, bottom: this.actions.getBoundingClientRect().top };
   }
 
   showCut(cut: Cut): void {
