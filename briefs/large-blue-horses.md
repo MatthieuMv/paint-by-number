@@ -129,7 +129,7 @@ The order of the elements is in `elements.ts`, their places in `land.ts`: the ta
 - [x] **Phone and wide, standing and lying.** Seen in pictures only, with a tablet too.
 - [ ] **Numbers easy to read.** 15.8 px (Cosy) and 9.6 px (Detailed) at the closest zoom. Nobody has played it on a phone.
 - [ ] **Colorblind, largest numbers, reduced motion.** Seen in pictures, not tried by hand.
-- [ ] **Frame rate on a mid-range phone.** Not measured. About 25 flat pieces with one cheap shader; the sky and the great body are the only large ones. 154 MB of textures. If the Galaxy A34 is slow, look first at the morning light in `landPiece.ts` (five more reads of the picture per pixel, only once the morning has come).
+- [ ] **Frame rate on a mid-range phone.** Not measured. About 25 flat pieces with one cheap shader; the sky and the great body are the only large ones. 159 MB of textures. If the Galaxy A34 is slow, look first at the morning light in `landPiece.ts` (five more reads of the picture per pixel, only once the morning has come).
 - [ ] **Sounds heard a hundred times.** Only measured (level, peaks, highs, loops). Listen first to the loop of the Notturno, the far bell and the three chimes. Wooden bars two octaves above the bass carry them on a small speaker (-20 LUFS above 300 Hz).
 - [x] **Texts in French and English.** The closing line was read in the German edition of 1920.
 - [x] **Sources and licenses in `CREDITS.md`.**
@@ -139,4 +139,4 @@ The order of the elements is in `elements.ts`, their places in `land.ts`: the ta
 
 Built and complete on the branch `night/large-blue-horses`. Next: a person plays it on the phone, listens to it, and measures `bun run profile:android`.
 
-Known limits: On a very large screen the great body is a little soft (2000 pixels for 32 units). Weight: 10.5 MB, with 6.9 MB of sound.
+Known limits: on a tablet the great body hides the lower half of the fox and of the cat. On a very large screen the great body is a little soft (2000 pixels for 32 units). Weight: 10.4 MB, with 6.9 MB of sound.
