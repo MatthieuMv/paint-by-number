@@ -41,7 +41,7 @@ export async function loadDryValley(tools: SceneTools): Promise<SceneBuilder> {
       { course: [0.1, 0.24], depth: 10.9, on: land.crag, points: BEDS.highLake, portrait: STREAMS.phoneLake, far: 0.28 },
       { course: [0.24, 0.39], depth: 6.9, on: land.strata, points: BEDS.fall, swell: 2.9, braid: 1, speed: 0.22 },
       { course: [0.39, 0.46], depth: 6.92, on: land.strata, points: BEDS.pool, swell: 1.5, braid: 0.15 },
-      { course: [0.46, 0.54], depth: 9.9, on: land.mountains, points: BEDS.tarn, swell: 2.6, far: 0.16 },
+      { course: [0.46, 0.54], depth: 9.9, on: land.mountains, points: BEDS.tarn, portrait: STREAMS.phoneTarn, far: 0.16 },
       { course: [0.54, 0.72], depth: 7.4, on: land.valley, points: BEDS.river, portrait: STREAMS.phoneRiver, isAtMachine: true, braid: 0.8, far: 0.08 },
       { course: [0.72, 0.84], depth: 5, ...STREAMS.broadWater, isAtMachine: true, braid: 0.45, speed: 0.03 },
       { course: [0.84, 0.92], depth: 0.68, ...STREAMS.canal, isAtMachine: true, braid: 0.6, speed: 0.12 },

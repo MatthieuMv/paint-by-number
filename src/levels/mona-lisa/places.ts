@@ -10,7 +10,7 @@ export const LAND = {
   mountains: { depth: 10, portrait: { x: -3.9, y: 6.7, width: 4.8 }, landscape: { x: -14.5, y: -2.7, width: 19 }, isLand: true, far: 0.24, flow: [0.8, -0.2], fade: [0.1, 0, 0.12, 0.05] },
   /** The same hills, far behind the crag: the land goes on past the edge of the view. */
   hillsRight: { depth: 12, portrait: { x: 30, y: 6.4, width: 4 }, landscape: { x: 29.5, y: -4.5, width: 21 }, isMirrored: true, far: 0.4, flow: [0.8, -0.2], fade: [0.1, 0.1, 0.12, 0] },
-  valley: { depth: 8, portrait: { x: -0.4, y: -14.6, width: 16 }, landscape: { x: -14.6, y: -9.6, width: 21 }, isLand: true, flow: [0.8, -0.3], fade: [0.1, 0.06, 0.16, 0.2], quiet: [0.75, 0.1] },
+  valley: { depth: 8, portrait: { x: -0.2, y: -14.9, width: 18 }, landscape: { x: -14.6, y: -9.6, width: 21 }, isLand: true, flow: [0.8, -0.3], fade: [0.1, 0.06, 0.16, 0.2], quiet: [0.75, 0.1] },
   /** The near shore of the high lake on a phone. Beside the canvas, the land under the layered rock. */
   meadow: { depth: 8.5, portrait: { x: 0.2, y: 5.65, width: 5.6 }, landscape: { x: 22.5, y: -14.3, width: 29 }, isLand: true, isMirrored: true, flow: [0.6, -0.6], fade: [0.16, 0.16, 0.05, 0.14], quiet: [0.4, 0.35] },
   bridge: { depth: 7.3, portrait: { x: -3.95, y: -9.1, width: 2.5 }, landscape: { x: -12.3, y: -3.4, width: 4.4 }, isAtMachine: true, flow: [-0.7, 0.2] },
@@ -57,11 +57,12 @@ export const BEDS = {
 /** Water that crosses the land by itself. */
 export const STREAMS = {
   spring: {
-    portrait: [[1.2, 10, 0.06], [0.85, 9.65, 0.09], [1.15, 9.35, 0.12], [0.65, 9.05, 0.15], [0.8, 8.7, 0.22]],
+    portrait: [[1.15, 10.15, 0.05], [0.92, 9.8, 0.08], [1.1, 9.45, 0.11], [0.82, 9.1, 0.15], [0.9, 8.7, 0.22]],
     landscape: [[7.8, 5.5, 0.04], [7.3, 4.8, 0.07], [7.7, 4.1, 0.1], [7, 3.2, 0.13], [7.4, 1.6, 0.2]],
   },
   /** Above a standing canvas it lies between the mountains and the meadow, and ends at the notch of the rock, where the fall starts. */
   phoneLake: [[2.85, 8.86, 0.03], [2.2, 8.76, 0.14], [1.2, 8.68, 0.22], [0, 8.64, 0.24], [-1.2, 8.62, 0.22], [-2, 8.6, 0.16], [-2.7, 8.6, 0.03]],
+  phoneTarn: [[-0.9, 7.92, 0.1], [-1.8, 7.95, 0.17], [-2.7, 7.97, 0.19], [-3.5, 8, 0.14], [-4.3, 8.03, 0.02]],
   /** Under a standing canvas the river leaves on the left, before the wheels: only the last water touches them. */
   phoneRiver: [[-4.7, -7.8, 0.09], [-4.5, -8.2, 0.12], [-3.75, -8.5, 0.18], [-3.75, -8.85, 0.26], [-4.4, -9.2, 0.35], [-4.4, -9.65, 0.45]],
   broadWater: {

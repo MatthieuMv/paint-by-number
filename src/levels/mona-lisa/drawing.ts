@@ -65,14 +65,15 @@ const FRAGMENT_SHADER = /* glsl */ `
     float body = chalk.a * caught;
     // A landscape has no border: his hand became lighter, and stopped.
     vec4 inside = vec4(vPicture.x, 1.0 - vPicture.x, vPicture.y, 1.0 - vPicture.y) / max(uFade, vec4(0.001));
-    float edge = min(min(inside.x, inside.y), min(inside.z, inside.w)) + (texture2D(uPaper, vPlace * 0.037).r - 0.5) * 1.1;
+    float nearest = min(min(inside.x, inside.y), min(inside.z, inside.w));
+    float edge = nearest + (texture2D(uPaper, vPlace * 0.037).r - 0.5) * 1.1;
     // Far away it melts. Near, the last strokes of the chalk are loose, and the paper shows between them.
     vec2 loose = looseStrokes(vPlace);
     float nearness = clamp(1.0 - uFar * 2.5, 0.0, 1.0);
     float kept = mix(smoothstep(0.25, 1.0, edge), smoothstep(loose.x - 0.16, loose.x + 0.24, edge - 0.12), nearness);
     body *= kept;
     dark *= smoothstep(-0.1, 0.75, edge) * (1.0 - uQuiet * 0.72);
-    dark = max(dark, loose.y * smoothstep(loose.x - 0.45, loose.x - 0.3, edge - 0.12) * smoothstep(1.0, 0.6, edge) * chalk.a * caught * 0.42 * nearness);
+    dark = max(dark, loose.y * smoothstep(loose.x - 0.45, loose.x - 0.3, edge - 0.12) * smoothstep(1.0, 0.6, edge) * smoothstep(0.12, 0.45, nearest) * chalk.a * caught * 0.42 * nearness);
     white *= kept * (1.0 - uQuiet * 0.5);
     if (body + dark < 0.004) discard;
 
