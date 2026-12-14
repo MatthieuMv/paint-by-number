@@ -8,7 +8,6 @@ import { Celebrations } from "../juice/celebrations";
 import { haptics } from "../juice/haptics";
 import { CUTS, type Cut, type Level } from "../levels/level";
 import type { Stage } from "../scene/stage";
-import { titlePose } from "../scene/titleView";
 import { CompletionCard } from "../ui/completionCard";
 import type { CornerButtons } from "../ui/cornerButtons";
 import type { FrameCounter } from "../ui/frameCounter";
@@ -89,6 +88,10 @@ export class Game {
     this.palette = new PaletteBar((color) => this.chooseColor(color), this.ending.signal);
     this.card = new CompletionCard(level, () => this.card.setVisible(false), this.ending.signal);
     container.append(this.palette.element, this.card.element);
+
+    title.onPose = (pose) => {
+      if (this.moment === "title") Object.assign(stage.rig.pose, pose);
+    };
 
     this.openBoard();
     this.listen(canvas);
@@ -196,7 +199,7 @@ export class Game {
     const { innerWidth: width, innerHeight: height } = window;
     const { top, bottom } = interfaceInsets(height);
     await this.stage.resize(width, height, top, bottom);
-    if (this.moment === "title") Object.assign(this.stage.rig.pose, titlePose(width / height));
+    if (this.moment === "title") Object.assign(this.stage.rig.pose, this.title.pose);
   }
 
   /** The scene is on screen for the first time. */
@@ -223,6 +226,7 @@ export class Game {
   /** Frees the painting for good. */
   dispose(): void {
     this.ending.abort();
+    this.title.onPose = null;
     this.pause();
     this.clearFinishTimers();
     this.music.dispose();
@@ -318,7 +322,7 @@ export class Game {
     this.sounds.whoosh();
     this.stage.rig.showWhole();
     this.stage.surface.selectColor(null);
-    this.celebrations.movePose(titlePose(window.innerWidth / window.innerHeight), TIMING.returnDuration);
+    this.celebrations.movePose(this.title.pose, TIMING.returnDuration);
     this.celebrations.setLight(TITLE_LIGHT, TIMING.returnDuration);
     this.corners.setWholeColorVisible(false);
     this.palette.setVisible(false);

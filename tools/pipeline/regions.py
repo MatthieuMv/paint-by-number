@@ -36,6 +36,8 @@ READABLE_RADIUS = 2.4
 # What counts as the surroundings of a pixel when the relief is raised, in pixels of the small copy.
 RELIEF_SIGMA = 60.0
 SHORTEST_STROKE_REACH = 4
+# Pixels of the working copy over which a contrast drawn by hand fades out.
+CONTRAST_FADE = 24.0
 # Old blacks are full of cracks and dust. Below the first lightness they are calmed completely, above the second not at all.
 CALM_SHADOWS = (12.0, 26.0)
 CALM_SHADOWS_SIGMA = 4.0
@@ -88,7 +90,7 @@ class Guidance:
     """What a human eye adds to the whole painting, the same for both cuts. Everything is optional."""
 
     retouches: list[dict] = field(default_factory=list)
-    # {"relief", "chroma", "shadows"}: how much a hazy, brown or dark painting is strengthened before its colors are reduced.
+    # {"relief", "chroma", "shadows", "black"}: how much a hazy, brown or dark painting is strengthened before its colors are reduced.
     emphasis: dict | None = None
     # Rare colors that must keep a number of their own: {"color", "reach"}, inside a "shape" or everywhere.
     # "pot" is the color to show, when the average of the specks is duller than what the eye sees.
@@ -107,21 +109,26 @@ def resize_to_width(image: np.ndarray, width: int, interpolation: int) -> np.nda
     return cv2.resize(image, (width, height), interpolation=interpolation)
 
 
-def open_shadows(image_rgb: np.ndarray, shadows: float) -> np.ndarray:
-    """Bring back the shapes hidden in the blacks: folds, a chair, leaves. The smaller the exponent, the lighter they get."""
+def open_shadows(image_rgb: np.ndarray, shadows: float, black: float) -> np.ndarray:
+    """Bring back the shapes hidden in the blacks: folds, a chair, leaves. The smaller the exponent, the lighter they get.
+
+    `black` is the lightness of the darkest black of the photograph, rarely a real zero: nothing is hidden below it.
+    """
     lab = cv2.cvtColor(image_rgb.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
     calm_rgb = cv2.GaussianBlur(cv2.medianBlur(image_rgb, 9), (0, 0), CALM_SHADOWS_SIGMA)
     calm = cv2.cvtColor(calm_rgb.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
     darkest, lightest = CALM_SHADOWS
     share = np.clip((lightest - calm[..., :1]) / (lightest - darkest), 0, 1)
     lab = lab * (1 - share) + calm * share
+    if black:
+        lab[..., 0] = 100 * np.clip(lab[..., 0] - black, 0, 100) / (100 - black)
     lab[..., 0] = 100 * (np.clip(lab[..., 0], 0, 100) / 100) ** (1 - (1 - shadows) * np.clip(1 - lab[..., 0] / 60, 0, 1))
     return lab
 
 
-def emphasize(image_rgb: np.ndarray, relief: float = 1, chroma: float = 1, shadows: float = 1) -> np.ndarray:
+def emphasize(image_rgb: np.ndarray, relief: float = 1, chroma: float = 1, shadows: float = 1, black: float = 0) -> np.ndarray:
     """Move every color away from its surroundings, so a soft painting gives clear shapes and a palette without mud."""
-    lab = open_shadows(image_rgb, shadows) if shadows < 1 else cv2.cvtColor(image_rgb.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
+    lab = open_shadows(image_rgb, shadows, black) if shadows < 1 else cv2.cvtColor(image_rgb.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
     surroundings = cv2.GaussianBlur(lab, (0, 0), RELIEF_SIGMA)
     lab = surroundings + (lab - surroundings) * relief
     lab[..., 0] = np.clip(lab[..., 0], 0, 100)
@@ -148,7 +155,7 @@ def retouch(image_rgb: np.ndarray, retouches: list[dict]) -> np.ndarray:
     "shift" moves the color of a shape (lightness, green to red, blue to yellow), so it gets its own number.
     "flatten" gives a shape one single color, which removes stains and wear.
     "paper" does the same, only for what is at least this light: bare paper that aged unevenly.
-    "contrast" moves the colors of a shape away from their middle: pale skin gets its shadows back.
+    "contrast" spreads the lightness of a shape around its middle, more in the darks than in the lights, and fades out at its border.
     "paint" covers a shape with a given color, for what is too thin or too faint to be found by itself. Points go from 0 to 1.
     """
     lab = cv2.cvtColor(image_rgb.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
@@ -157,8 +164,11 @@ def retouch(image_rgb: np.ndarray, retouches: list[dict]) -> np.ndarray:
         if "paint" in correction:
             lab[inside] = hex_to_lab(correction["paint"])
         if "contrast" in correction:
-            middle = np.median(lab[inside], axis=0)
-            lab[inside] = np.clip(middle + (lab[inside] - middle) * correction["contrast"], (0, -127, -127), (100, 127, 127))
+            middle = np.median(lab[inside][:, 0])
+            away = lab[..., 0] - middle
+            spread = np.clip(middle + away * np.where(away < 0, correction["contrast"], correction["contrast"] ** 0.5), 0, 100)
+            share = cv2.GaussianBlur(inside.astype(np.float32), (0, 0), CONTRAST_FADE)
+            lab[..., 0] += (spread - lab[..., 0]) * share
         if correction.get("flatten"):
             lab[inside] = np.median(lab[inside], axis=0)
         if "paper" in correction:
@@ -245,18 +255,25 @@ def set_accents_apart(lab: np.ndarray, labels: np.ndarray, centers: np.ndarray, 
     return labels, centers, pots
 
 
-def join_twins(labels: np.ndarray, centers: np.ndarray, distinct: float, kept: list[int]) -> np.ndarray:
-    """Join the two closest colors, again and again, until all of them can be told apart. The kept ones were chosen by hand."""
+def join_twins(labels: np.ndarray, centers: np.ndarray, distinct: float, kept: list[int], apart: list[int]) -> np.ndarray:
+    """Join the two closest colors, again and again, until all of them can be told apart.
+
+    The kept ones were chosen by hand: they take others in, and do not change. The ones apart join nothing.
+    """
     counts = np.bincount(labels.ravel(), minlength=len(centers)).astype(float)
     centers = centers.copy()
     number_of = np.arange(len(centers))
     distances = np.linalg.norm(centers[:, None] - centers[None], axis=2)
-    ignored = [*kept, *np.flatnonzero(counts == 0)]
+    ignored = [*apart, *np.flatnonzero(counts == 0)]
     distances[ignored] = distances[:, ignored] = np.inf
+    distances[np.ix_(kept, kept)] = np.inf
     np.fill_diagonal(distances, np.inf)
     while distances.min() < distinct:
         stays, leaves = np.unravel_index(int(np.argmin(distances)), distances.shape)
-        centers[stays] = np.average(centers[[stays, leaves]], axis=0, weights=counts[[stays, leaves]])
+        if leaves in kept:
+            stays, leaves = leaves, stays
+        if stays not in kept:
+            centers[stays] = np.average(centers[[stays, leaves]], axis=0, weights=counts[[stays, leaves]])
         counts[stays] += counts[leaves]
         number_of[number_of == leaves] = stays
         distances[leaves] = distances[:, leaves] = np.inf
@@ -455,7 +472,7 @@ def build_region_map(painting_rgb: np.ndarray, cut: Cut, guidance: Guidance, are
         # Measured on the painting itself: a speck of red has already faded once the strokes have melted.
         labels, palette_lab, pots = set_accents_apart(cv2.cvtColor(small.astype(np.float32) / 255, cv2.COLOR_RGB2LAB), labels, palette_lab, guidance.accents)
     if cut.distinct:
-        labels = join_twins(labels, palette_lab, cut.distinct, [*exact, *pots])
+        labels = join_twins(labels, palette_lab, cut.distinct, exact, list(pots))
     color_count = len(palette_lab)
     labels = smooth_areas(labels, color_count, cut.label_smoothing, masks)
     identifiers, region_colors = connect_regions(labels, color_count)

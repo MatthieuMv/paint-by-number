@@ -36,6 +36,8 @@ interface RoomPieceOptions {
   /** Belongs to the projected town: brightness on the wall. */
   projected?: number;
   stretch?: number;
+  /** Placed by its middle instead of its foot: something that turns. */
+  isCentered?: boolean;
 }
 
 /** A thing cut out of a painting, that arrives out of focus. Its origin is the middle of its foot. */
@@ -51,7 +53,7 @@ export class RoomPiece {
   ) {
     this.aspect = aspectOf(picture) / (options.stretch ?? 1);
     const geometry = new PlaneGeometry(1, 1);
-    geometry.translate(0, 0.5, 0);
+    if (!options.isCentered) geometry.translate(0, 0.5, 0);
     const material = new ShaderMaterial({
       vertexShader: PLACED_VERTEX,
       fragmentShader: FRAGMENT_SHADER,
@@ -71,13 +73,28 @@ export class RoomPiece {
     this.mesh.visible = presence > 0;
   }
 
+  /** How far its foot is below the line at this share of the picture, counted from the top. */
+  footBelow(width: number, share: number): number {
+    return (width * (1 + 2 * MARGIN) * (1 - share)) / this.aspect - MARGIN * width;
+  }
+
+  /** Moves sideways only. */
+  slide(home: HomeView, x: number): void {
+    this.mesh.position.x = x * scaleAtDepth(home, this.options.depth);
+    this.mesh.material.uniforms.uPlace!.value[0] = x;
+  }
+
+  spin(angle: number): void {
+    this.mesh.rotation.z = angle;
+  }
+
   place(home: HomeView, { x, y, width }: Spot, isUpsideDown = false): void {
     const { depth } = this.options;
     const scale = scaleAtDepth(home, depth);
     const full = width * (1 + 2 * MARGIN);
     const height = full / this.aspect;
     const turn = isUpsideDown ? -1 : 1;
-    const foot = y - MARGIN * width * turn;
+    const foot = this.options.isCentered ? y : y - MARGIN * width * turn;
     this.mesh.position.x = x * scale;
     this.mesh.position.y = heightAtDepth(home, depth, foot);
     this.mesh.rotation.z = isUpsideDown ? Math.PI : 0;
