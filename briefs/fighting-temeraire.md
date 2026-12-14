@@ -62,7 +62,7 @@ Phone places as `x, y, height`, y is the foot of the thing. Nothing crosses the 
 
 Draw order follows depth. Where a ship and the forest of masts meet, the mist of each depth keeps them apart.
 
-**The finished painting:** the sun touches the water and spreads along the horizon. Then, far behind the canvas, a white three-master made of nothing but light crosses the river from left to right, all sails set (the white ship of *Whalers*, Met, 34-57 %, 50-72 %). On the canvas she is towed to her end; here she leaves the other way, toward the open sea, alone and without smoke. She takes 40 seconds and thins out in the sun. Eight bells ring once: on a ship, the end of the watch.
+**The finished painting:** the sun touches the water and spreads along the horizon. Then, far behind the canvas, a pale three-master made of nothing but light crosses the river from left to right: the Temeraire herself, cut out of the painting without her tug. On the canvas she is towed to her end; here she leaves the other way, toward the open sea, alone and without smoke. She takes 40 seconds and thins out in the sun. Eight bells ring once: on a ship, the end of the watch.
 
 **What moves, and how:** drift. Everything that floats moves sideways by 0.03 to 0.08, in 9 to 14 seconds, each in its own time, and turns by less than half a degree. Mist slides from right to left, 0.1 unit per second. Smoke leans with it. Still: canvas, piles, hull, bank, mud.
 
@@ -78,7 +78,7 @@ One family: what Mendelssohn brought back from his journey to Britain in 1829. H
 - **Ambience:** tide against wood. Low-passed noise under 500 Hz in slow unequal swells of 5 to 11 s, with rare soft drops on the piles (a 300 to 600 Hz blip, falling, at most 4 per minute, never at regular moments). No gulls, no creaking rope, no horn: anything recognizable gets tiring. It must not resemble the surf of The Great Wave: no breaking, no foam, no long silence.
 - **Chimes:** all made of one bronze bell, muffled, as if heard through fog (partials 0.5, 1, 1.2, 1.5, 2, low-passed at 1.8 kHz), tuned to A. *Color finished:* two strokes, A3 and E4, over a breath of steam. *Awakening:* the breath of steam alone, 1.6 s. *Painting finished:* eight bells, in four pairs, 7 s, with a soft A major chord of strings under the last pair.
 
-**Closing line:** "The flag which braved the battle and the breeze, / No longer owns her." Verses printed by Turner beside the painting in the Royal Academy catalogue of 1839, adapted from Thomas Campbell.
+**Closing line:** see the card. It is Turner's own sentence about this painting, from the draft of a letter (about 1845), and not the verses of 1839 that were planned here.
 
 **What to avoid:** storms, waves, rain, speed. A red "sunset wallpaper": the sky stays chalky, the crimson covers less than a tenth of it. Sharp cut-outs. A second Temeraire on the river: she is on the canvas, and once, as a ghost, at the end. From other paintings: the rail, boats and surf of The Great Wave (our boats have no outline and never enter from the side), the stars and lantern of The Starry Night.
 
@@ -92,7 +92,6 @@ One family: what Mendelssohn brought back from his journey to Britain in 1829. H
 | *Dort or Dordrecht: The Dort Packet-Boat from Rotterdam Becalmed*, 1818, Yale Center for British Art | `File:Joseph Mallord William Turner - Dort or Dordrecht- The Dort Packet-Boat from Rotterdam Becalmed - Google Art Project.jpg`, 8377 x 5603 | Public domain |
 | *Staffa, Fingal's Cave*, 1831-32, YCBA | `File:Joseph Mallord William Turner - Staffa, Fingal's Cave - Google Art Project.jpg`, 5259 x 3889 | Public domain |
 | *Teignmouth, Devonshire*, YCBA | `File:Joseph Mallord William Turner - Teignmouth, Devonshire - Google Art Project.jpg`, 4879 x 3307 | Public domain |
-| *Shipping*, YCBA | `File:Joseph Mallord William Turner - Shipping - Google Art Project.jpg`, 3895 x 2855 | Public domain |
 | *Off the Nore*, YCBA | `File:Joseph Mallord William Turner - Off the Nore - Google Art Project.jpg`, 5281 x 3553 | Public domain |
 | Mendelssohn, *The Hebrides*, Musopen Symphony Orchestra | `File:Mendelssohn - Hebrides Overture Fingal's Cave.ogg`, 11:23 (also as `... Op. 26 (Musopen Symphony).flac`) | Public domain, composition and recording |
 | Mendelssohn, *Symphony No. 3*, III. Adagio, Musopen Symphony Orchestra | `File:Mendelssohn - Symphony No. 3 in A minor, Op. 56 'Scottish' - III. Adagio (Musopen Symphony).flac`, 9:32 | Public domain, composition and recording |
@@ -107,3 +106,41 @@ Copies 1280 wide of every picture are in `~/paint-by-number-night/notes/briefs-w
 - **Mud instead of mist.** Too many half-transparent layers over a warm sky turn brown. Keep the mist lighter and cooler than what it covers, and the number of haze planes at two.
 - **An empty start that looks unfinished.** The pale sky must already show brushwork and scraping at full size, and the disc must be visible.
 - **The sun close to the canvas** can fight with the numbers. Its halo stops 0.4 from the edge, and the sky is never brighter than the paper of the canvas.
+
+## What was built, where it differs from the plan
+
+The order of the elements and their places are in `elements.ts` and `fleet.ts`: the table above is the plan.
+
+- **The evening** (`evening.ts`) is one object. Its hour is the share of elements that have arrived, so every color moves the sun, the sky, the water and the light on the ships. All ships read the same air as the river: that is what veils them.
+- **The river** (`river.ts`) is the only large plane, and it is opaque. Sky, clouds, sun, moon, far bank, water, path of light, red water and mist are all in it. Nothing transparent covers the whole screen.
+- **Five skies and waters from photographs, one light.** The clouds are ratios (middle gray changes nothing), so they never look pasted.
+- **6, 20:** brown sail and smack both come from *Dort*. The sail in *Shipping* kept a dark sky between its ropes.
+- **7:** the crimson bank is cut out of the painting itself.
+- **19:** golden clouds instead of the long smoke, which read as a stain.
+- **18, 23, 25 are gone:** baskets, keelmen and anchor were small and scattered. 24 elements remain, one for each color of Detailed.
+- **The near water obeys one large thing (10):** the hull, seen close, cut by the left edge of the screen. The men on her mud, in the boat and on the raft are all about 0.4 to 0.9 units tall. The boat ends at its keel and gets the reflection of the game.
+- **Near things hang from the lower spar**, so a tablet shrinks them together and the spar never cuts them.
+- **The finale:** the mist takes the far ships back, then the Temeraire of the canvas itself, free of her tug, passes in front of where they were, whole for two thirds of 44 s. Her masts and yards are Turner's own strokes turned into light. The sails of *Whalers*, tried first, looked cut out of paper. On a phone she crosses above the canvas. On a wide screen she comes out from behind the canvas itself, as if she left the painting.
+- **Bells:** one octave higher than planned (A4 and E5), so the small speaker of a phone can play them.
+- **The far bank** is the skyline of Dordrecht in one wash, not Rotherhithe.
+- **Music:** the Adagio is three parts joined on A major chords, 5 min 36 s. `flow` has no glow: it drew rings in the pale sky of the finished painting.
+
+## Review checklist of `ART_DIRECTION.md`
+
+- [x] **Recognizable without its title.** The steam tug, the pale three-master, the low sun and Turner's own skies. On the first pearl screen, before any color, it is only "a Turner".
+- [x] **Signature idea clear after two colors.** The mist turns gold, then a ship takes shape in it.
+- [x] **No shared toolkit visible.** No wall, easel, rail or clothes-peg: a sail laced between two piles, in the water.
+- [x] **Phone and wide, standing and lying.** Seen in pictures only.
+- [ ] **Numbers easy to read.** The tool measures 14 px (Cosy) and 11 px (Detailed) at the closest zoom, and they look clear in the pictures. Nobody has played it on a phone.
+- [ ] **Colorblind, largest numbers, reduced motion.** Seen in pictures, not tried by hand.
+- [ ] **Frame rate on a mid-range phone.** Not measured. One opaque screen-wide shader, then 11 pieces, 9 small lights, gulls and the sail. The shader reads up to about a dozen textures per pixel of water: look there first if the Galaxy A34 is slow.
+- [ ] **Sounds heard a hundred times.** Only measured (level, peaks, highs, loops). Listen to the two joins of the Adagio, at about 2:01 and 3:21, and to the bells.
+- [x] **Texts in French and English.** Read on a phone-sized screen.
+- [x] **Sources and licenses in `CREDITS.md`.** One point for a human: the National Gallery claims rights on its photographs.
+- [ ] **Play tested to the end.** Only by a script, which painted every region of both cuts through the same code as a tap. Not by a person.
+
+## State and next step
+
+Built and complete on the branch `night/fighting-temeraire`. Next: a person plays it on the phone, listens to it, and measures `bun run profile:android`.
+
+Known limits: on a wide screen the great ship is cut by the left edge while painting, and is whole only in the last view. Weight: 10.2 MB, with 5.1 MB of sound.

@@ -1,0 +1,13 @@
+/* The gray of wet evening mist behind the words, and old gold for the one main button. */
+[data-painting="fighting-temeraire"] {
+  --gold: #ecc06a;
+  --shade: 52 46 52;
+  --depth: 34 28 32;
+  --heading: #fbf1dc;
+  --heading-quiet: rgb(251 241 220 / 0.9);
+  --heading-shadow: 0 1px 3px rgb(52 38 34 / 0.55), 0 2px 26px rgb(52 38 34 / 0.7);
+  --title-veil: radial-gradient(105% 34% at 50% 11%, rgb(74 58 54 / 0.78), rgb(74 58 54 / 0.5) 45%, transparent), linear-gradient(to top, rgb(40 32 38 / 0.78), transparent 34%);
+  --button: #e8bd68;
+  --button-text: #35240f;
+  --button-shadow: 0 10px 30px rgb(84 52 24 / 0.35), inset 0 2px 0 rgb(255 255 255 / 0.4), inset 0 -3px 0 rgb(140 88 24 / 0.35);
+}
