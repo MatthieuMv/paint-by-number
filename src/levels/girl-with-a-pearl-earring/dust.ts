@@ -9,7 +9,7 @@ import { PLACED_VERTEX } from "./lens";
 import type { RoomLight } from "./roomLight";
 import { sideShare, topOf } from "./roomPlaces";
 
-const COUNT = 34;
+const COUNT = 40;
 const SEED = 1632;
 /** In front of the wall, behind the canvas: nothing passes over the picture that the player paints. */
 const DEPTH = { beam: 0.76, specks: 0.72 };
@@ -55,13 +55,18 @@ const SPECK_VERTEX = /* glsl */ `
     drift += 0.012 * vec2(sin(uTime * 0.13 + speck.z * 40.0), cos(uTime * 0.11 + speck.w * 40.0));
     vec2 place = fract(speck.xy + drift);
     vec2 toEdge = smoothstep(0.0, 0.12, place) * smoothstep(1.0, 0.88, place);
+    // Dust is seen where the light is strong: near the hole. Over the bright sky there is none.
+    float along = 0.03 + 0.8 * pow(place.x, 1.5);
+    float inLight = 1.0 - smoothstep(0.25, 0.75, along);
     // A speck shines only while it turns the right side to the light.
     float shine = pow(0.5 + 0.5 * sin(uTime * (0.25 + 0.5 * speck.z) + speck.w * 50.0), 2.0);
-    vSoft = speck.z;
-    vLight = toEdge.x * toEdge.y * (0.3 + 0.7 * shine) * uPresence * mix(0.85, 0.36, uDay);
-    vec2 inBeam = vec2(mix(uBeam.x, uBeam.z, place.x), mix(uBeam.y, uBeam.w, place.x) + (place.y * 2.0 - 1.0) * mix(0.06, uHalf, place.x));
+    // A few are close to the eye: large, and almost nothing.
+    vSoft = smoothstep(0.90, 0.92, speck.z);
+    float few = mix(1.0, step(speck.w, 0.4), smoothstep(0.1, 0.6, uDay));
+    vLight = toEdge.x * toEdge.y * inLight * few * (0.25 + 0.75 * shine) * uPresence * mix(0.55, 0.16, uDay);
+    vec2 inBeam = vec2(mix(uBeam.x, uBeam.z, along), mix(uBeam.y, uBeam.w, along) + (place.y * 2.0 - 1.0) * 0.8 * mix(0.06, uHalf, along));
     gl_Position = projectionMatrix * modelViewMatrix * vec4(inBeam, 0.0, 1.0);
-    gl_PointSize = uPixels * mix(0.09, 0.26, speck.z * speck.z);
+    gl_PointSize = uPixels * mix(mix(0.07, 0.13, speck.z * speck.z), 0.3, vSoft);
   }
 `;
 
@@ -71,9 +76,8 @@ const SPECK_FRAGMENT = /* glsl */ `
   varying float vSoft;
   void main() {
     float radius = length(gl_PointCoord - 0.5) * 2.0;
-    // The largest are out of focus: pale discs.
-    float disc = 1.0 - smoothstep(mix(0.1, 0.7, vSoft), 1.0, radius);
-    gl_FragColor = vec4(vec3(1.0, 0.95, 0.86) * disc * vLight * mix(1.0, 0.34, vSoft), 1.0);
+    float glow = max(exp(-radius * radius * 4.5) - 0.011, 0.0);
+    gl_FragColor = vec4(vec3(1.0, 0.95, 0.86) * glow * vLight * mix(1.0, 0.3, vSoft), 1.0);
   }
 `;
 

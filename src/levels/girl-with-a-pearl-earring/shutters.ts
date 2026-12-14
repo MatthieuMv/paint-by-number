@@ -56,13 +56,11 @@ export class Shutters implements SceneModule {
   private readonly mesh: Mesh<PlaneGeometry, ShaderMaterial>;
   private readonly aspect: number;
   private middle = { x: 0, y: 0 };
-  /** Where the side wall with the window meets the wall behind the canvas. */
-  corner = 0;
   readonly hole = { x: 0, y: 0 };
 
   constructor(
     pictures: { window: Texture; shutter: Texture; cracks: Texture },
-    light: RoomLight,
+    private readonly light: RoomLight,
     private readonly paintingHeight: number,
   ) {
     this.aspect = aspectOf(pictures.window);
@@ -94,7 +92,7 @@ export class Shutters implements SceneModule {
     const width = spot.width * (1 + 2 * MARGIN);
     const height = (width / this.aspect) / mix(WIDENING.portrait, WIDENING.landscape, sideShare(home));
     this.middle = { x: spot.x, y: spot.y + height / 2 };
-    this.corner = spot.x + spot.width * (0.5 + CORNER_GAP);
+    this.light.uniforms.uCorner.value = spot.x + spot.width * (0.5 + CORNER_GAP);
     this.hole.x = spot.x + spot.width * (HOLE.across - 0.5);
     this.hole.y = spot.y + height * mix(HOLE.up.portrait, HOLE.up.landscape, sideShare(home));
     const scale = scaleAtDepth(home, DEPTH);

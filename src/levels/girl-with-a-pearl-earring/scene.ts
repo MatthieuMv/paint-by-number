@@ -25,7 +25,7 @@ export async function loadDarkRoom(tools: SceneTools): Promise<SceneBuilder> {
     const light = new RoomLight();
     const projection = new Projection(paintingHeight);
     const shutters = new Shutters(pictures, light, paintingHeight);
-    const wall = new ProjectedWall({ ...pictures, townLight: pictures["town-light"] }, tools.noise, light, projection, paintingHeight, () => shutters.corner);
+    const wall = new ProjectedWall({ ...pictures, townLight: pictures["town-light"] }, tools.noise, light, projection, paintingHeight);
     const outside = new OutsideLife(pictures, light, projection);
     const table = new Table(pictures.carpet, tools.noise, light, paintingHeight);
     const stillLife = new StillLife(THINGS, things, light, paintingHeight);

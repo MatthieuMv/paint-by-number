@@ -10,6 +10,7 @@ Source and license of every asset in the game.
 | Katsushika Hokusai, *Under the Wave off Kanagawa*, known as *The Great Wave* (about 1830–32) | [The Metropolitan Museum of Art, JP1847](https://www.metmuseum.org/art/collection/search/45434), through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg) | Public domain (the artist died in 1849), open access |
 | Johannes Vermeer, *Girl with a Pearl Earring* (about 1665) | Mauritshuis, The Hague, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg) (`1665_Girl_with_a_Pearl_Earring.jpg`) | Public domain (the artist died in 1675) |
 | Leonardo da Vinci, *Mona Lisa* (from about 1503) | Musée du Louvre, scanned by the C2RMF, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg) (`3840px-Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg`) | Public domain (the artist died in 1519) |
+| Gustav Klimt, *The Kiss* (1907–08) | Belvedere, Vienna, scanned for the Google Cultural Institute, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg) (`3840px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg`) | Public domain (the artist died in 1918) |
 
 The icon of the game is made from *Girl with a Pearl Earring* by `tools/pipeline/build_icon.py`.
 
@@ -17,7 +18,7 @@ The website of the Mauritshuis asks for non-commercial use of the photos that it
 
 The `cosy` and `detailed` folders (`regions.png`, `regions.json`, `palette.json`), `flow.png`, `thumbnail.webp` and `painting.webp` are computed from these images by `tools/pipeline/build_painting.py`.
 
-The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain). The one of *Girl with a Pearl Earring* is from Marcel Proust's letter to Jean-Louis Vaudoyer, May 1921 (the author died in 1922, public domain), as transcribed in the [catalog of the sale of the letter](https://www.aguttes.com/en/lot/102888/12607518-proust-marcel-1871-1922-lettre-autographe-signee-adressee-a). The one of the *Mona Lisa* is translated from Giorgio Vasari's life of Leonardo, in the edition of 1568 (public domain).
+The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain). The one of *Girl with a Pearl Earring* is from Marcel Proust's letter to Jean-Louis Vaudoyer, May 1921 (the author died in 1922, public domain), as transcribed in the [catalog of the sale of the letter](https://www.aguttes.com/en/lot/102888/12607518-proust-marcel-1871-1922-lettre-autographe-signee-adressee-a). The one of the *Mona Lisa* is translated from Giorgio Vasari's life of Leonardo, in the edition of 1568 (public domain). The one of *The Kiss* is shortened and translated from an undated typescript by Klimt kept at the Wienbibliothek im Rathaus (AT-WBR-113407; the author died in 1918, public domain).
 
 ## Scenery
 
@@ -36,7 +37,7 @@ Around *Girl with a Pearl Earring*, the dark room, its light, the shutters, the 
 
 | Piece | Painting | Source | License |
 | --- | --- | --- | --- |
-| Town, river, sky, barge, two women, and the picture in the glass ball | *View of Delft* (about 1660–61) | Mauritshuis, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg) | Public domain |
+| Town, river, sky, hull of the boat, and the picture in the glass ball | *View of Delft* (about 1660–61) | Mauritshuis, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_View_of_Delft_-_92_-_Mauritshuis.jpg) | Public domain |
 | Bread basket, rolls, blue jug, pot, blue cloth, plaster of the wall | *The Milkmaid* (about 1660) | [Rijksmuseum, SK-A-2344](https://www.rijksmuseum.nl/en/collection/SK-A-2344) | Public domain |
 | Pitcher, jewelry box, map, carpet, window | *Young Woman with a Water Pitcher* (about 1662) | [The Metropolitan Museum of Art, 89.15.21](https://www.metmuseum.org/art/collection/search/437881) | CC0, open access |
 | White jug, fruit and cloth | *A Maid Asleep* (about 1656–57) | [The Metropolitan Museum of Art, 14.40.611](https://www.metmuseum.org/art/collection/search/437878) | CC0, open access |
@@ -59,6 +60,16 @@ Around the *Mona Lisa*, the landscape, the plants, the cat and the writing are t
 | Sedge | *Studies of two sedges* (about 1510–15) | [RCIN 912427](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912427%2C_Studies_of_two_sedges_c.1510-15.jpg) |
 | The cat | *Cats, lions, and a dragon* (about 1517–18) | [RCIN 912363](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912363%2C_Cats%2C_lions%2C_and_a_dragon_c.1517-18.jpg) |
 | Writing | *A note on the sky* (about 1503–4) | [RCIN 912327](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912327%2C_Verso_A_note_on_the_sky_c.1503-4.jpg) |
+
+Around *The Kiss*, the two trees, their gold leaf, the band of hammered brass, the dust and the loose leaves are original, made by code in `src/levels/the-kiss/`. The dark wall and the meadow are sewn together from small pieces of the painting itself, and the ornaments are cut out of five working drawings by Gustav Klimt for the dining room of the Stoclet Palace in Brussels (about 1910–11), by `tools/pipeline/scenes/the_kiss.py`. The drawings belong to the MAK – Museum of Applied Arts, Vienna, and were scanned for Google Arts & Culture. All are in the public domain:
+
+| Drawing | Source |
+| --- | --- |
+| *Expectation* | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Klimt_-_Expectation.jpg) |
+| *Fulfilment* | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:KlimtDieUmarmung.jpg) |
+| *Rosebush* | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:KlimtRosebush.jpg) |
+| *Knight* | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Klimt_-_Ritter_Design.jpg) |
+| *Tree of Life, part 4* | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Klimt_-_Nine_Cartoons_for_the_Stoclet_Frieze-_Part_4,_Part_of_the_tree_of_life_(1910-11).jpg) |
 
 ## Music
 
@@ -97,9 +108,19 @@ The notes of the three tunes were read from the editions on [flutetunes.com](htt
 
 The notes were read in Charles Nicholl, *Leonardo da Vinci: The Flights of the Mind*, and the folio in the work of Plinio Innocenzi. The viola organista is an instrument that Leonardo designed and never built: a wheel rubs strings that the keys press against it. Its sound is computed string by string in `viola_organista.py`.
 
+### The Kiss
+
+Johannes Brahms, *Clarinet Trio in A minor*, op. 114 (1891), played by Paul Pitman (piano), Bang-Eun Lee (cello) and Michael Arnold (clarinet):
+
+| Track | Source | License |
+| --- | --- | --- |
+| I. Allegro, opening, title | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brahms_Clarinet_Trio_1.oga) | Public-domain score, CC0 recording |
+| II. Adagio, while painting | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brahms_Clarinet_Trio_2.oga) | The same |
+| III. Andantino grazioso, opening, finished painting | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brahms_Clarinet_Trio_3.oga) | The same |
+
 ## Sounds
 
-Every sound effect, the night ambience (wind), the surf, the quiet room and the thin stream are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py`, `build_lute_audio.py` and `build_riddle_audio.py`. No samples are used.
+Every sound effect, the night ambience (wind), the surf, the quiet room, the thin stream and the gold room are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py`, `build_lute_audio.py`, `build_riddle_audio.py` and `build_glass_audio.py`. No samples are used.
 
 ## Fonts
 
