@@ -122,3 +122,23 @@ The order of the elements and their places are in `elements.ts` and `fleet.ts`: 
 - **10:** the hull stands in the near water on both screens, with the mud and the dark reflection that Turner painted under it.
 - **The far bank** is the skyline of Dordrecht in one wash, not Rotherhithe.
 - **Music:** the Adagio is three parts joined on A major chords, 5 min 36 s. `flow` has no glow: it drew rings in the pale sky of the finished painting.
+
+## Review checklist of `ART_DIRECTION.md`
+
+- [x] **Recognizable without its title.** The steam tug, the pale three-master, the low sun and Turner's own skies. On the first pearl screen, before any color, it is only "a Turner".
+- [x] **Signature idea clear after two colors.** The mist turns gold, then a ship takes shape in it.
+- [x] **No shared toolkit visible.** No wall, easel, rail or clothes-peg: a sail laced between two piles, in the water.
+- [x] **Phone and wide, standing and lying.** Seen in pictures only.
+- [ ] **Numbers easy to read.** The tool measures 14 px (Cosy) and 11 px (Detailed) at the closest zoom, and they look clear in the pictures. Nobody has played it on a phone.
+- [ ] **Colorblind, largest numbers, reduced motion.** Seen in pictures, not tried by hand.
+- [ ] **Frame rate on a mid-range phone.** Not measured. One opaque screen-wide shader, then 14 pieces, 8 small lights, gulls and the sail. The shader reads up to about a dozen textures per pixel of water: look there first if the Galaxy A34 is slow.
+- [ ] **Sounds heard a hundred times.** Only measured (level, peaks, highs, loops). Listen to the two joins of the Adagio, at about 2:01 and 3:21, and to the bells.
+- [x] **Texts in French and English.** Read on a phone-sized screen.
+- [x] **Sources and licenses in `CREDITS.md`.** One point for a human: the National Gallery claims rights on its photographs.
+- [ ] **Play tested to the end.** Only by a script, which painted every region of both cuts through the same code as a tap. Not by a person.
+
+## State and next step
+
+Built and complete on the branch `night/fighting-temeraire`. Next: a person plays it on the phone, listens to it, and measures `bun run profile:android`.
+
+Known limits: on a wide screen the great ship is cut by the left edge while painting, and is whole only in the last view. The anchor and the mud are partly under the pots there. Weight: 10.2 MB, with 5.1 MB of sound.

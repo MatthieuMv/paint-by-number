@@ -25,12 +25,12 @@ export const SHIPS: Record<ShipName, Ship> = {
   smack: { texture: "smack", veil: 0.12, portrait: { x: 3.95, y: 4.25, height: 1.25 }, landscape: { x: 6.4, y: -0.8, height: 1.5 }, drift: { reach: 0.06, seconds: 9.4 } },
   rowers: { texture: "rowing-boat", veil: 0.1, portrait: { x: 1.3, y: 4.22, height: 0.36 }, landscape: { x: 7.1, y: -2.35, height: 0.44 }, drift: { reach: 0.08, seconds: 11.6 } },
 
-  hull: { texture: "hull", veil: 0.12, portrait: { x: -1.2, y: -7.05, height: 3.05 }, landscape: { x: -8.8, y: -4.5, height: 3.3 }, hasOwnWater: true },
+  hull: { texture: "hull", veil: 0.12, portrait: { x: -1.2, y: -7.35, height: 2.95 }, landscape: { x: -8.8, y: -4.5, height: 3.3 }, hasOwnWater: true },
   buoy: { texture: "buoy", veil: 0.05, portrait: { x: 2.75, y: -7.3, height: 2.5 }, landscape: { x: 9.1, y: -3.2, height: 2.2 }, hasOwnWater: true, drift: { reach: 0.05, seconds: 9 } },
   raft: { texture: "raft", veil: 0.04, portrait: { x: -3, y: -8.1, height: 1.6 }, landscape: { x: 8.6, y: -6, height: 1.6 }, hasOwnWater: true, drift: { reach: 0.07, seconds: 13.6 } },
   loading: { texture: "loading", veil: 0.02, portrait: { x: 2, y: -9.1, height: 2.25 }, landscape: { x: 7.7, y: -4.6, height: 2 }, hasOwnWater: true, drift: { reach: 0.03, seconds: 12 } },
   baskets: { texture: "baskets", veil: 0.02, portrait: { x: -2.7, y: -9.6, height: 1.15 }, landscape: { x: -8.3, y: -6, height: 1.25 }, hasOwnWater: true },
-  anchor: { texture: "anchor", veil: 0, portrait: { x: -0.7, y: -9.75, height: 1.1 }, landscape: { x: -6.8, y: -6.15, height: 1.15 }, hasOwnWater: true },
+  anchor: { texture: "anchor", veil: 0, portrait: { x: -1.6, y: -9.75, height: 1.1 }, landscape: { x: -6.8, y: -6.15, height: 1.15 }, hasOwnWater: true },
 }; // prettier-ignore
 
 /** Nothing slides in and nothing grows: the mist lets go of what was there. */
