@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two skies · Allegory</title>
+<link rel="stylesheet" href="studies.css">
+<main>
+  <header>
+    <div><small>Allegory &nbsp; / &nbsp; Environment studies</small><h1>Two skies</h1></div>
+    <div id="works" role="group" aria-label="Painting">
+      <button value="night">The Starry Night</button><button value="wave">The Great Wave</button>
+    </div>
+  </header>
+  <p id="premise"></p>
+  <nav aria-label="Compare studies">
+    <div id="choices" role="group" aria-label="Setting">
+      <button value="all">All three</button><button value="a">A</button><button value="b">B</button><button value="c">C</button><button value="original">Original</button>
+    </div>
+    <div class="tools">
+      <select aria-label="Screen" id="layout"><option value="both">Both screens</option><option value="phone">Phone</option><option value="wide">Wide</option></select>
+      <select aria-label="Palette" id="cut"><option value="cosy">Cosy</option><option value="detailed">Detailed</option></select>
+      <select aria-label="Canvas" id="phase"></select>
+      <label><input id="guides" type="checkbox"> Controls</label>
+    </div>
+  </nav>
+  <aside>
+    <p id="note">The setting stays complete as you change the canvas. Each caption describes a proposed reveal.</p>
+    <div id="listen" role="group" aria-label="Listen to the score"><button value="painting">♪ Painting</button><button value="finale">♪ Finale</button></div>
+    <span role="status" id="status"></span>
+  </aside>
+  <section id="gallery" aria-label="Studies"></section>
+  <footer>
+    <p>Use A, B and C to switch in place. The original shows the completed game scene. Stars save a favorite on this device.</p>
+    <p id="credit"></p>
+  </footer>
+</main>
+<script src="studies.js"></script>
+</html>

@@ -1,5 +1,9 @@
 # The Starry Night, Vincent van Gogh, 1889
 
+[Compare three new settings](two-skies/index.html#night) · [Second pass notes](two-skies/README.md#the-starry-night)
+
+## Validated game
+
 **In one sentence:** alone in a field at night, you paint the sky you are standing under, and it answers.
 
 **Mood and time of day:** deep night, warm and safe. Awe, not sadness.

@@ -4,6 +4,8 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 ## Decisions
 
+- The user requested a second pass for the two validated opening paintings. [Two skies](briefs/two-skies/README.md) compares three painted settings for each against the original, with the supports included from the start. The board uses real Cosy and Detailed panels, music and ambience. The settings are still studies. Concept choices and motion reviews are pending. Both validated levels remain unchanged.
+
 - The user chose the revised, front-facing [Old Vine easel](briefs/easels/choose.html#box-c) for [The Last Vintage](briefs/autumn-v2/vintage/README.md). Both feet stand at equal depth on one straight tabletop. The support stays under the painting from the opening. The vineyard builds in 23 entrances shared across 18 Cosy and 23 Detailed colors. Leaves join the dulcimer after the second color. A swallow crosses the sky on the last color.
 - Autumn now has a playable pilot in development and the separate `vintage-study` build with isolated saves and a whole-color shortcut. Browser checks cover both cuts, re-entry and reduced motion. The standard release keeps the harvest giant pending human play validation, source review and Galaxy A34 measurements.
 - The [four selected easels](briefs/easels/selected.jpg) are the oak stand for Girl with a Pearl Earring, the screw lift for Mona Lisa, the hanging meadow for The Kiss and the old vine for Autumn. The [comparison](briefs/easels/choose.html) respects local favorites. Only Autumn has its selected support in the playable pilot so far.

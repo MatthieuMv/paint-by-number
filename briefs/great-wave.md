@@ -1,5 +1,9 @@
 # The Great Wave off Kanagawa, Katsushika Hokusai, about 1831
 
+[Compare three new settings](two-skies/index.html#wave) · [Second pass notes](two-skies/README.md#the-great-wave)
+
+## Validated game
+
 **In one sentence:** your sheet hangs on the balcony of a tea house by the sea, and people walk out of Hokusai's other prints to come and look at it.
 
 **Mood and time of day:** clear early morning, fresh and open. A quiet place that slowly fills with company.

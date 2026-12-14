@@ -25,6 +25,8 @@ The National Gallery claims rights on its photographs. Wikimedia Commons marks t
 
 The picture of *Autumn* was photographed at Louvre-Lens by the Commons user JackyM59 after the restoration of 2024. The reflection of the room on its varnish was removed by `tools/pipeline/veil.py`.
 
+The six [Two skies concepts](briefs/two-skies/README.md) were made with the built-in OpenAI image generator using [original layout guides and prompts](briefs/two-skies/prompts.md). The game supplied the original scene captures, numbered panels, finished paintings and existing audio. The new studies remain outside the game pending selection and source review.
+
 The six [Autumn concept paintings](briefs/autumn-v2/README.md) were created for the project using the built-in OpenAI image generator. The [prompts](briefs/autumn-v2/prompts.md) identify each image. These comparison studies remain outside the game.
 
 The [painted easel studies](briefs/easels/README.md) were made using the built-in OpenAI image generator with the existing pilot scenes and Autumn vineyard studies as references. The game panels are separate. The first easel designs, [earlier frames](briefs/frames/README.md) and animated swallow in [The Last Vintage](briefs/autumn-v2/vintage/README.md) are original drawings made in code. The motion study and playable pilot use the front-facing Old Vine compositions, the dulcimer arrangements and the garden leaf ambience. The generated images remain under review for release.
