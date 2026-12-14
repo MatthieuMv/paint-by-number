@@ -26,7 +26,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 ## Paintings
 
-74 paintings: 2 human validated, 8 implemented, 52 todo, 9 license to verify, 3 not found.
+74 paintings: 3 human validated, 7 implemented, 52 todo, 9 license to verify, 3 not found.
 
 ### Before the Renaissance (prehistory to 1400)
 
@@ -59,7 +59,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| La Jeune Fille à la perle | Johannes Vermeer | `implemented` | `src/levels/girl-with-a-pearl-earring`. She is also the icon of the game |
+| La Jeune Fille à la perle | Johannes Vermeer | `human validated` | [The Room of Light](briefs/vermeer-v2/light/README.md) approved by the user. Also the game icon |
 | La Laitière | Johannes Vermeer | `todo` | |
 | Le Tricheur à l'as de carreau | Georges de La Tour | `todo` | |
 | Le Triomphe de la Divine Providence | Pierre de Cortone | `license to verify` | Ceiling of the Palazzo Barberini, a public museum in Rome (Italian rule) |

@@ -1,6 +1,6 @@
 # Girl with a Pearl Earring, Johannes Vermeer, about 1665
 
-The development pilot has a separate brief for [The Room of Light](vermeer-v2/light/README.md). This page describes the camera obscura in release builds.
+The user approved the development pilot described in the separate brief for [The Room of Light](vermeer-v2/light/README.md). This page describes the camera obscura in release builds.
 
 **In one sentence:** you paint her in a closed, dark room where the town outside appears upside down on the wall, and at the very end you open the shutters.
 

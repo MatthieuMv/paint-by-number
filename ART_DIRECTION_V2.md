@@ -2,7 +2,7 @@
 
 **The first question at a review is where your eye goes.** Look at the empty setting, the numbered canvas, a half-painted canvas and the finished work. Each view needs a reason to linger. While painting, the eye should return easily to the next small patch of paper.
 
-[Selected study · The Room of Light](briefs/vermeer-v2/light/README.md) · [Open the stages locally](briefs/vermeer-v2/light/index.html) · [Three original concepts](briefs/vermeer-v2/README.md)
+[Human validated · The Room of Light](briefs/vermeer-v2/light/README.md) · [Open the stages locally](briefs/vermeer-v2/light/index.html) · [Three original concepts](briefs/vermeer-v2/README.md)
 
 This is the working direction for the next round of concepts. [Art direction](ART_DIRECTION.md) still describes the production brief and play checks. The current levels remain the references until a replacement earns its place.
 
@@ -51,4 +51,4 @@ These are proposals to explore. The order lets the first three studies test diff
 - **Prepare the selected study.** Paint the four stages for both layouts. Specify support, depth, occlusion, lighting, entrances, motion and sound in the level brief. Resolve the first two rewards and the last transition before building. Keep concept images outside the app. Document production sources and rights in [Credits](CREDITS.md).
 - **Build one pilot at a time.** Make independent layers for moving elements. Check saved progress and nonsequential color choices. Respect the current region IDs while testing scenery. Treat any recut as a separate save-compatibility decision. Update both languages if the setting changes the story.
 - **Review in play.** Compare the old and new versions at the same progress, including a busy unfinished passage. Check phone, sideways phone, tablet and wide, both cuts, Large numbers, colorblind contrast and reduced motion. Test a quick run of colors, the quote, re-entry and a full audio loop. Measure frame rate during reveals on the Galaxy A34 against [the project budget](PLAN.md#performance-budget).
-- **Review the collection.** Lay out ten openings together, then ten endings. Listen to transitions between adjacent gallery entries. If two paintings share the same reveal, rhythm or silhouette, keep it where it means more. The two validated levels keep their references for comparison.
+- **Review the collection.** Lay out ten openings together, then ten endings. Listen to transitions between adjacent gallery entries. If two paintings share the same reveal, rhythm or silhouette, keep it where it means more. Keep the approved versions as references for comparison.

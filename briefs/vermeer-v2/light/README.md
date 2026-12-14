@@ -1,5 +1,7 @@
 # The Room of Light
 
+**Human validated.** The user approved the playable version after the mobile composition and pearl lighting revisions. The release build still uses the camera obscura.
+
 *Girl with a Pearl Earring* · Johannes Vermeer · about 1665 · [Original concepts](../README.md)
 
 [Open the study locally](index.html) · [See the four stages together](study.jpg) · [Current game brief](../../girl-with-a-pearl-earring.md)
