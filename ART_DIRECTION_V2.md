@@ -2,6 +2,8 @@
 
 **The first question at a review is where your eye goes.** Look at the empty setting, the numbered canvas, a half-painted canvas and the finished work. Each view needs a reason to linger. While painting, the eye should return easily to the next small patch of paper.
 
+[Next choice · Three settings for Mona Lisa](briefs/mona-lisa-v2/README.md) · [Compare the canvases](briefs/mona-lisa-v2/index.html)
+
 [Human validated · The Room of Light](briefs/vermeer-v2/light/README.md) · [Open the stages locally](briefs/vermeer-v2/light/index.html) · [Three original concepts](briefs/vermeer-v2/README.md)
 
 This is the working direction for the next round of concepts. [Art direction](ART_DIRECTION.md) still describes the production brief and play checks. The current levels remain the references until a replacement earns its place.
