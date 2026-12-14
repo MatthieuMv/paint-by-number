@@ -26,7 +26,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 ## Paintings
 
-74 paintings: 2 human validated, 5 implemented, 55 todo, 9 license to verify, 3 not found.
+74 paintings: 2 human validated, 6 implemented, 54 todo, 9 license to verify, 3 not found.
 
 ### Before the Renaissance (prehistory to 1400)
 
@@ -77,7 +77,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Les Hasards heureux de l'escarpolette | Jean-Honoré Fragonard | `todo` | |
+| Les Hasards heureux de l'escarpolette | Jean-Honoré Fragonard | `implemented` | `src/levels/the-swing`. 12.2 MB, over the budget of 10 |
 | Les Bulles de savon | Jean Siméon Chardin | `todo` | About 1733–34, The Metropolitan Museum of Art: the oldest known version |
 | Le Jardin chinois | François Boucher | `todo` | |
 | Bouquet de fleurs dans un verre d'eau | Anne Vallayer-Coster | `not found` | |
