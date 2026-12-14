@@ -316,7 +316,6 @@ ORNAMENTS = {
     "leaf5": Ornament("rosebush", width=110, **triangle((.6040, .4900), (.6540, .4910), (.6330, .5195))),
     "leaf6": Ornament("rosebush", width=110, **triangle((.6580, .4915), (.7090, .4930), (.6860, .5185))),
     "butterflyRed": Ornament("rosebush", (.718, .132, .794, .184), 190, has_paper=True),
-    "butterflyEyes": Ornament("rosebush", (.664, .0475, .7135, .0675), 150, has_paper=True),
     "butterflyBlue": Ornament("rosebush", (.052, .3165, .1195, .3575), 190, has_paper=True),
     "butterflyBlack": Ornament("rosebush", (.6465, .0805, .7445, .1225), 200, has_paper=True, line=GILDED),
     # The meadow.

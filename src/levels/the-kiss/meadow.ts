@@ -7,7 +7,9 @@ import { PLACE_VERTEX } from "./goldLight";
 import { layoutFor, placerFor } from "./scenePlacer";
 
 /** The trees stand between the two sheets. Painting units covered by one copy of the picture of the meadow. */
-const PICTURE = { width: 14.2, height: 4.99 };
+const PICTURE = { width: 14.2, height: 4.99, top: -4.2 };
+/** Share of the picture that is also in the next copy below it. */
+const OVERLAP = 0.16;
 const DEPTHS = { behind: 0.66, front: 0.35 };
 /** Ground line at the left edge, in the middle and at the cliff, then the place of the cliff. The front strip hides the feet of the trees. */
 const GROUND = {
@@ -62,11 +64,17 @@ const FRAGMENT_SHADER = /* glsl */ `
     shape *= smoothstep(when, when + 0.1, uPresence);
     if (shape < 0.004) discard;
 
-    vec2 uv = vec2(vPlace.x / PICTURE_WIDTH + PICTURE_SHIFT, (vPlace.y + 4.6) / PICTURE_HEIGHT + 1.0);
-    vec3 order = texture2D(uFlowers, uv).rgb;
+    // Copies of the picture overlap from top to bottom, and the cut between two of them wanders from dab to dab.
+    vec2 uv = vec2(vPlace.x / PICTURE_WIDTH + PICTURE_SHIFT, (vPlace.y - PICTURE_TOP) / PICTURE_HEIGHT + 1.0);
+    vec2 across = dFdx(uv);
+    vec2 along = dFdy(uv);
+    float wander = 0.5 + 0.22 * sin(vPlace.x * 1.3) + 0.13 * sin(vPlace.x * 3.7) + 0.3 * (dice(vec2(floor(vPlace.x / 0.1), 13.0)) - 0.5);
+    float copy = max(floor((1.0 - uv.y - OVERLAP * wander) / (1.0 - OVERLAP)), 0.0);
+    uv += copy * vec2(0.43, 1.0 - OVERLAP);
+    vec3 order = textureGrad(uFlowers, uv, across, along).rgb;
     vec3 opened = smoothstep(order - 0.14, order, uBloom) * step(0.12, order);
     float bloom = max(opened.r, max(opened.g, opened.b));
-    vec3 color = mix(texture2D(uGrass, uv).rgb, texture2D(uMeadow, uv).rgb, bloom);
+    vec3 color = mix(textureGrad(uGrass, uv, across, along).rgb, textureGrad(uMeadow, uv, across, along).rgb, bloom);
 
     // Evening on the meadow: the canvas keeps the brightest greens. Deeper in the grass it is darker.
     float deep = clamp((line - vPlace.y) / 3.2, 0.0, 1.0);
@@ -96,7 +104,13 @@ export class Meadow implements SceneModule {
       const material = new ShaderMaterial({
         vertexShader: PLACE_VERTEX.replace("position.xy", "(modelMatrix * vec4(position, 1.0)).xy"),
         fragmentShader: FRAGMENT_SHADER,
-        defines: { PICTURE_WIDTH: PICTURE.width.toFixed(2), PICTURE_HEIGHT: PICTURE.height.toFixed(2), PICTURE_SHIFT: name === "front" ? "0.37" : "0.0" },
+        defines: {
+          PICTURE_WIDTH: PICTURE.width.toFixed(2),
+          PICTURE_HEIGHT: PICTURE.height.toFixed(2),
+          PICTURE_TOP: PICTURE.top.toFixed(2),
+          PICTURE_SHIFT: name === "front" ? "0.37" : "0.0",
+          OVERLAP: OVERLAP.toFixed(2),
+        },
         uniforms: { ...this.shared, uGround: ground, uMeadow: { value: pictures.meadow }, uGrass: { value: pictures.grass }, uFlowers: { value: pictures.flowers } },
         transparent: true,
         depthWrite: false,

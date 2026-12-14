@@ -2,6 +2,9 @@
 [data-painting="the-kiss"] {
   --gold: #e9bd5c;
   --shade: 26 16 7;
+  --depth: 15 9 4;
+  --heading-shadow: 0 2px 30px rgb(18 10 3 / 0.7);
+  --title-veil: radial-gradient(90% 34% at 50% 12%, rgb(16 9 3 / 0.72), transparent), linear-gradient(to top, rgb(15 9 4 / 0.85), transparent 30%);
   --button: linear-gradient(176deg, #f0cf7a, #cf9a34);
   --button-text: #2a1a08;
 }
