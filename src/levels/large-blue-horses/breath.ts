@@ -6,7 +6,8 @@ const BREATH = { period: 7, inhaled: 2.6, held: 3 };
 
 /** One breath for the whole country. Every material shares these values, so they change once per frame. */
 export class Breath {
-  readonly uniforms: Record<"uTime" | "uMorning" | "uDeep", IUniform<number>> = { uTime: { value: 0 }, uMorning: { value: 0 }, uDeep: { value: 0 } };
+  /** `uAwake`: the land is calmer than the canvas while the player paints, and gets its full colors with the last one. */
+  readonly uniforms: Record<"uTime" | "uMorning" | "uDeep" | "uAwake", IUniform<number>> = { uTime: { value: 0 }, uMorning: { value: 0 }, uDeep: { value: 0 }, uAwake: { value: 0 } };
 
   update({ time }: SceneMoment): void {
     this.uniforms.uTime.value = time;

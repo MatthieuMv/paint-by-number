@@ -16,3 +16,10 @@
 [data-painting="large-blue-horses"] .completion-card {
   background: radial-gradient(34em 100% at 50% 100%, rgb(var(--depth) / 0.92) 40%, transparent);
 }
+
+/* A phone on its side: one line of words, and the land keeps the rest of the screen. */
+@media (max-height: 480px) {
+  [data-painting="large-blue-horses"] .completion-card { padding-top: 34px; padding-bottom: 10px; }
+  [data-painting="large-blue-horses"] .completion-quote { max-width: none; font-size: 21px; }
+  [data-painting="large-blue-horses"] .completion-credit { margin: 4px 0 8px; font-size: 12px; }
+}

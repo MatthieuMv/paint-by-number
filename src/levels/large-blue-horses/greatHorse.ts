@@ -50,8 +50,8 @@ const HEAD_VERTEX = /* glsl */ `
     float bend = smoothstep(0.15, 1.0, 1.0 - uv.y) * uLift;
     vec2 withers = uBox.xy + vec2(0.72, 0.86) * uBox.zw;
     vec2 arm = place - withers;
-    float angle = -0.13 * bend;
-    place = withers + vec2(arm.x * cos(angle) - arm.y * sin(angle), arm.x * sin(angle) + arm.y * cos(angle)) + vec2(0.0, 0.32 * bend);
+    float angle = -0.2 * bend;
+    place = withers + vec2(arm.x * cos(angle) - arm.y * sin(angle), arm.x * sin(angle) + arm.y * cos(angle)) + vec2(0.0, 0.5 * bend);
     vAir = airAt(uHostDelay);
     place = breathe(place, uHostBody, 1.0, uHostReach, vAir);
     vPlace = place;
@@ -70,6 +70,7 @@ const HEAD_FRAGMENT = /* glsl */ `
   uniform sampler2D uNoise;
   uniform float uMane;
   uniform float uHead;
+  uniform float uAwake;
   void main() {
     vec4 picture = texture2D(uPicture, vPicture);
     vec2 fromMiddle = (vPicture - vec2(0.56, 0.52)) * uBox.zw;
@@ -85,7 +86,7 @@ const HEAD_FRAGMENT = /* glsl */ `
     float gray = dot(color, vec3(0.3, 0.55, 0.15));
     vec2 past = max(abs(vPlace - vec2(0.06, -0.16)) - vec2(4.95, 2.8), 0.0);
     color = mix(color, color * vec3(0.3, 0.3, 0.48), 0.85 * exp(-2.6 * length(past)));
-    gl_FragColor = vec4(mix(vec3(gray), color, 0.92) * (0.97 + 0.09 * vAir), alpha);
+    gl_FragColor = vec4(mix(vec3(gray), color, mix(0.8, 1.0, uAwake)) * mix(0.9, 1.0, uAwake) * (0.97 + 0.09 * vAir), alpha);
   }
 `;
 
@@ -190,6 +191,7 @@ export class GreatHorse implements SceneModule {
     uHead!.value = this.elements.horse.entrance.presence;
     this.head.visible = this.elements.mane.entrance.isVisible || this.elements.horse.entrance.isVisible;
     const turn = this.awakening.entrance.presence;
+    this.breath.uniforms.uAwake.value = smoothstep(0, 0.3, turn);
     const lift = smoothstep(0.08, 0.4, turn) * (1 - smoothstep(0.58, 0.97, turn));
     uLift!.value = lift;
     this.breath.uniforms.uDeep.value = lift * 0.9;

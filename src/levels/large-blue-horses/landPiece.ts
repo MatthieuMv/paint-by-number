@@ -15,7 +15,7 @@ const ARRIVAL_SECONDS = 4.2;
 const TRAVEL = 0.25;
 
 /** Thickness of the morning light on a crest, in painting units. */
-const CREST_REACH = 0.16;
+const CREST_REACH = 0.11;
 
 const VERTEX_SHADER = /* glsl */ `
   varying vec2 vPicture;
@@ -67,6 +67,7 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform float uPresence;
   uniform float uMorning;
   uniform float uCalm;
+  uniform float uAwake;
   uniform float uCrest;
   void main() {
     vec4 picture = texture2D(uPicture, vPicture);
@@ -74,11 +75,13 @@ const FRAGMENT_SHADER = /* glsl */ `
     if (alpha < 0.004) discard;
     vec3 color = picture.rgb;
     #ifdef CREST
-      // The morning: warm light that rests on the back of a form. Four looks upward, farther and farther, give it a soft border.
-      float outside = 0.0;
-      for (float look = 0.25; look <= 1.0; look += 0.25) outside += 0.25 - 0.25 * texture2D(uPicture, vPicture + vec2(0.0, uCrest * look), 1.0).a;
-      float strokes = texture2D(uNoise, vPlace * vec2(0.02, 0.05)).r;
-      color += outside * uMorning * (0.6 + 0.5 * strokes) * vec3(0.5, 0.34, 0.15);
+      // The morning: short strokes of cream inside the form, just under its dark line, which stays dark.
+      if (uMorning > 0.0) {
+        #define SHAPE(steps) texture2D(uPicture, vPicture + vec2(0.0, uCrest * steps)).a
+        float under = (SHAPE(1.0) + SHAPE(1.6)) * 0.5 * (1.0 - (SHAPE(2.3) + SHAPE(3.2) + SHAPE(4.2)) / 3.0);
+        float strokes = texture2D(uNoise, vPlace * vec2(0.011, 0.11)).r;
+        color = mix(color, vec3(0.97, 0.87, 0.68), under * uMorning * smoothstep(0.38, 0.8, strokes) * 0.7);
+      }
     #endif
     #ifdef SHADED
       // The canvas leans on the body: a soft night-blue shadow, longer below.
@@ -87,7 +90,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     #endif
     // The form carries its own light: dark while it is empty, brighter when its lungs are full.
     float gray = dot(color, vec3(0.3, 0.55, 0.15));
-    color = mix(vec3(gray), color, uCalm) * mix(0.5, 1.0, min(vLungs, 1.0)) * (0.97 + 0.09 * vAir);
+    color = mix(vec3(gray), color, mix(uCalm, 1.0, uAwake)) * mix(0.9, 1.0, uAwake) * mix(0.5, 1.0, min(vLungs, 1.0)) * (0.97 + 0.09 * vAir);
     gl_FragColor = vec4(color, alpha);
   }
 `;
@@ -144,7 +147,7 @@ export class LandPiece implements SceneElement {
     breath: Breath,
     private readonly options: LandPieceOptions,
   ) {
-    const { order, reach, lean = 0, calm = 0.9, hasCrest = false, host, isShaded = false, seconds = ARRIVAL_SECONDS } = options;
+    const { order, reach, lean = 0, calm = 0.76, hasCrest = false, host, isShaded = false, seconds = ARRIVAL_SECONDS } = options;
     this.entrance = new Entrance(seconds, "none");
     this.aspect = aspectOf(picture);
     this.reach = { value: reach };

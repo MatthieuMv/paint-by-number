@@ -20,7 +20,7 @@ FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 MUSIC_LOUDNESS = -21
 AMBIENCE_LOUDNESS = -33
 # Two violins close to the ear get tiring after an hour: the light of the bow stays, the edge goes.
-MUSIC_BRIGHTNESS = 5000
+MUSIC_BRIGHTNESS = 3600
 HIGHEST_PEAK = 0.84
 # Same breath as the land, see breath.ts.
 BREATH = 7.0
@@ -141,6 +141,14 @@ def plucked_bass(note: str, duration: float, strength: float = 1.0) -> np.ndarra
     return fade_edges(filtered((tone + body) * attack + knock, 2200, "lowpass"), 0.002, duration * 0.35) * strength
 
 
+def wooden_bar(note: str, duration: float, strength: float = 1.0) -> np.ndarray:
+    """A bar of rosewood under a wool mallet: small speakers play it, and the bass under it."""
+    time = seconds(duration)
+    pitch = frequency(note)
+    tone = sum(level * np.sin(2 * np.pi * pitch * ratio * time) * np.exp(-time * fall) for ratio, level, fall in ((1, 1, 3.2), (2, 0.16, 5), (3.93, 0.12, 14)))
+    return fade_edges(tone * (1 - np.exp(-time / 0.005)), 0.002, duration * 0.3) * strength
+
+
 def air(duration: float, low: float, high: float) -> np.ndarray:
     """In, then out, slower."""
     place = seconds(duration) / duration
@@ -148,17 +156,21 @@ def air(duration: float, low: float, high: float) -> np.ndarray:
 
 
 def build_chimes() -> None:
-    color = mix((0, plucked_bass("A2", 3.0)), (0.42, plucked_bass("E3", 2.8, 0.7)), (0.45, plucked_bass("C#4", 2.8, 0.5)))
-    save(reverb(color, 1.8, 0.45, 1800), "effects/bass-color-finished", -23, "80k")
+    """The double bass gives the depth; wooden bars two octaves above carry the notes through the speaker of a phone."""
+    bass = [(0, plucked_bass("A2", 3.0, 0.8)), (0.42, plucked_bass("E3", 2.8, 0.55)), (0.45, plucked_bass("C#4", 2.8, 0.4))]
+    bars = [(0, wooden_bar("A4", 2.2, 0.9)), (0.42, wooden_bar("E5", 2.2, 0.75)), (0.45, wooden_bar("C#5", 2.2, 0.75))]
+    save(reverb(mix(*bass, *bars), 1.8, 0.4, 3000), "effects/bass-color-finished", -17, "80k")
     time = seconds(1.8)
     skin = np.sin(2 * np.pi * np.cumsum(55 + 14 * np.exp(-time * 16)) / RATE) * np.exp(-time * 3.4) * np.clip(time / 0.02, 0, 1)
     # Small speakers have no 55 Hz: the octave above tells them where it is.
     skin = skin + 0.4 * np.sin(2 * np.pi * 110 * time) * np.exp(-time * 5) * np.clip(time / 0.02, 0, 1)
-    save(reverb(mix((0, air(1.9, 220, 800) * 0.22), (0.25, fade_edges(skin, 0.002, 0.6) * 0.5)), 1.4, 0.4, 1200), "effects/bass-breath", -27, "80k")
-    notes = (("A2", 0.0), ("E3", 0.65), ("A3", 1.25), ("C#4", 1.8), ("E4", 2.3))
-    rising = [(start, np.repeat(plucked_bass(note, 5.5 - start, 0.95 - 0.1 * index)[:, None], 2, axis=1)) for index, (note, start) in enumerate(notes)]
-    held = [(0.4, strings(frequency(note), 6.2, 2.3, 3.6, 1900) * level) for note, level in (("A2", 0.5), ("E3", 0.4), ("A3", 0.32), ("C#4", 0.3), ("E4", 0.18))]
-    save(reverb(mix(*rising, *held), 2.6, 0.6, 2000), "effects/bass-painting-finished", -19, "96k")
+    save(reverb(mix((0, air(1.9, 320, 1100) * 0.4), (0.25, fade_edges(skin, 0.002, 0.6) * 0.4)), 1.4, 0.4, 1600), "effects/bass-breath", -25, "80k")
+    notes = (("A2", "A4", 0.0), ("E3", "E5", 0.65), ("A3", "A5", 1.25), ("C#4", "C#6", 1.8), ("E4", "E6", 2.3))
+    both = lambda signal: np.repeat(signal[:, None], 2, axis=1)  # noqa: E731
+    rising = [(start, both(plucked_bass(note, 5.5 - start, 0.8 - 0.1 * index))) for index, (note, _, start) in enumerate(notes)]
+    bars = [(start, both(wooden_bar(high, 2.6, 0.8 - 0.1 * index))) for index, (_, high, start) in enumerate(notes)]
+    held = [(0.4, strings(frequency(note), 6.2, 2.3, 3.6, 2600) * level) for note, level in (("A2", 0.4), ("E3", 0.4), ("A3", 0.4), ("C#4", 0.36), ("E4", 0.3), ("A4", 0.22))]
+    save(reverb(mix(*rising, *bars, *held), 2.6, 0.5, 3000), "effects/bass-painting-finished", -16, "96k")
 
 
 BUILDERS = {"title": build_title, "painting": build_painting, "finale": build_finale, "ambience": build_ambience, "chimes": build_chimes}

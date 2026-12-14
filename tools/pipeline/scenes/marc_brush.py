@@ -127,6 +127,9 @@ class Form:
     grain: float = 1.0
     """How dark the lower part of the body gets."""
     roundness: float = 0.4
+    """How strongly the strokes fall, like a coat, far under the crest, and where they fall straight."""
+    hang: float = 0
+    hang_center: float = 0
     seed: int = 1
 
 
@@ -320,6 +323,10 @@ def model(canvas: Canvas, form: Form) -> tuple[np.ndarray, np.ndarray, np.ndarra
         strength = (1 - smoothstep(0.25, 1, away)) * tint.strength * smoothstep(tint.inside, tint.inside + 0.25, depth)
         shaded = color(tint.code) * (0.45 + 0.65 * depth[..., None])
         picture = picture + (shaded - picture) * strength[..., None]
+    if form.hang:
+        # Coat falls from the back: level strokes far under a crest would be water.
+        lean = np.pi / 2 - 0.5 * np.sin((x - form.hang_center) / 3.2)
+        wave += form.hang * np.exp(2j * lean) * smoothstep(0.6, 1.5, distance / form.reach)
     smooth = cv2.GaussianBlur(np.dstack([wave.real, wave.imag]).astype(np.float32), (0, 0), blur)
     return picture, np.arctan2(smooth[..., 1], smooth[..., 0]) / 2, inside.astype(np.float32) / 255, depth
 
