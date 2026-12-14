@@ -3,6 +3,7 @@ import type { Level, MovementTexts, PaintingCard } from "./level";
 import { girlWithAPearlEarringCard } from "./girl-with-a-pearl-earring/card";
 import { greatWaveCard } from "./great-wave/card";
 import { starryNightCard } from "./starry-night/card";
+import { theSwingCard } from "./the-swing/card";
 
 export interface CatalogEntry {
   card: PaintingCard;
@@ -31,6 +32,14 @@ export const MOVEMENTS: readonly [Movement, ...Movement[]] = [
         loadLevel: async () => (await import("./girl-with-a-pearl-earring/level")).girlWithAPearlEarring,
       },
     ],
+  },
+  {
+    identifier: "rococo",
+    texts: {
+      en: { name: "Rococo", dates: "1720 – 1790" },
+      fr: { name: "Rococo", dates: "1720 – 1790" },
+    },
+    paintings: [{ card: theSwingCard, loadLevel: async () => (await import("./the-swing/level")).theSwing }],
   },
   {
     identifier: "post-impressionism",
