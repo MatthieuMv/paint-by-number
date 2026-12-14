@@ -4,7 +4,17 @@
 
 The couple kneels at the edge of a field. In the first two colors a ledge grows out from the left and a gold thread drops into empty space. The flowers make the shelf seem substantial. The chains underneath show how little is holding it up.
 
-## Review the motion
+## Play the pilot
+
+The user approved the motion study. Run `bun run dev --mode meadow-study` in this worktree and open [The Kiss](http://localhost:3000/?painting=the-kiss) on the port Vite prints. The preview has separate saves and a **»** button for completing a whole color. Normal development uses the same scene with regular saves. Standard release builds still use the golden trees.
+
+Pick a color out of order and complete it. Leave after a few colors and reopen the same cut. Each piece of the garden should be in place immediately. Compare the last two colors in both cuts. The Adagio and room ambience continue during painting. Ordinary rewards leave the glass voices for the finale. The Andantino returns as the camera moves to the quotation.
+
+The [scene](../../../src/levels/the-kiss/hangingMeadow.ts) reads [22 entrances](../../../src/levels/the-kiss/elements.ts). The last spark lands below the flowers. The closing chime starts a separate three-second clock for the moon, so its two ends can meet at the chord even while the spark is travelling. The camera pulls back within the painted field for the inscription.
+
+The [shader](../../../src/levels/the-kiss/meadowShader.ts) uses the original study paintings at full detail. To regenerate the two small mask sheets after changing the drawing, run `bun tools/review/meadowMasks.ts`. The masks store stroke coverage and timing, with the glint applied separately at runtime.
+
+## Review the standalone motion study
 
 Choose **Sound** and **Play** to follow a whole cut. The arrows advance or undo a color. For the last gesture alone, jump to **Finish**, go back one color and advance with the right arrow. **Scene only** shows where the flowers continue behind the panel. **Finished** holds the finished painting in place while the garden grows. **Show control positions** sketches the room needed for buttons and pots.
 
@@ -27,6 +37,6 @@ The study plays the existing Brahms Adagio and room ambience. The last color sta
 
 ## Scope and sources
 
-This is a standalone study for review. The [phone](../garden-phone.webp) and [wide](../garden-wide.webp) paintings come from concept B. The 43 numbered panels are captures of the game in palette order. The completed panel uses the [existing finished painting](../../../public/paintings/the-kiss/thumbnail.webp). See [Credits](../../../CREDITS.md) for the artwork and recordings.
+The [phone](../garden-phone.webp) and [wide](../garden-wide.webp) paintings come from concept B. The 43 numbered panels are captures of the game in palette order. The completed panel uses the [existing finished painting](../../../public/paintings/the-kiss/thumbnail.webp). See [Credits](../../../CREDITS.md) for the artwork and recordings.
 
-The game still has its golden trees. Free painting order, touch controls, the closing quotation, device audio and frame rate need a playable pilot.
+The pilot preserves the game’s region maps and both translations. Device listening, Galaxy A34 performance and the release art review remain open.

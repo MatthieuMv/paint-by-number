@@ -104,6 +104,8 @@ Around the *Mona Lisa*, the landscape, the plants, the cat and the writing are t
 | The cat | *Cats, lions, and a dragon* (about 1517–18) | [RCIN 912363](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912363%2C_Cats%2C_lions%2C_and_a_dragon_c.1517-18.jpg) |
 | Writing | *A note on the sky* (about 1503–4) | [RCIN 912327](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_RCIN_912327%2C_Verso_A_note_on_the_sky_c.1503-4.jpg) |
 
+**The Hanging Meadow** is the development pilot for *The Kiss*. OpenAI image generation supplied the original [phone](briefs/the-kiss-v2/garden-phone.webp) and [wide](briefs/the-kiss-v2/garden-wide.webp) paintings. The masks, animation and crescent effect are original work for Allegory. The [pilot](briefs/the-kiss-v2/meadow/README.md) reuses the Brahms recordings, gold room and glass finale. Normal releases exclude these study textures pending art review.
+
 Around *The Kiss*, the two trees, their gold leaf, the band of hammered brass, the dust and the loose leaves are original, made by code in `src/levels/the-kiss/`. The dark wall and the meadow are sewn together from small pieces of the painting itself, and the ornaments are cut out of five working drawings by Gustav Klimt for the dining room of the Stoclet Palace in Brussels (about 1910–11), by `tools/pipeline/scenes/the_kiss.py`. The drawings belong to the MAK – Museum of Applied Arts, Vienna, and were scanned for Google Arts & Culture. All are in the public domain:
 
 | Drawing | Source |

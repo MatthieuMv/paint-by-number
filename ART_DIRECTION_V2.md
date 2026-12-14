@@ -2,7 +2,7 @@
 
 **The first question at a review is where your eye goes.** Look at the empty setting, the numbered canvas, a half-painted canvas and the finished work. Each view needs a reason to linger. While painting, the eye should return easily to the next small patch of paper.
 
-[Motion study · The Hanging Meadow](briefs/the-kiss-v2/meadow/README.md) · [Play the sequence](briefs/the-kiss-v2/meadow/index.html) · [Three settings for The Kiss](briefs/the-kiss-v2/README.md)
+[Playable pilot · The Hanging Meadow](briefs/the-kiss-v2/meadow/README.md) · [Play the sequence](briefs/the-kiss-v2/meadow/index.html) · [Three settings for The Kiss](briefs/the-kiss-v2/README.md)
 
 [Playable pilot · The Loggia of Two Horizons](briefs/mona-lisa-v2/loggia/README.md) · [Play the selected motion study](briefs/mona-lisa-v2/loggia/index.html)
 

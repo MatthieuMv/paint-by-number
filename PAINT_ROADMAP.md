@@ -132,7 +132,7 @@ When a painting has several versions, the best known is used. The notes say whic
 | --- | --- | --- | --- |
 | La Nuit étoilée | Vincent van Gogh | `human validated` | `src/levels/starry-night` |
 | Le Cri | Edvard Munch | `todo` | 1893, National Museum, Oslo |
-| Le Baiser | Gustav Klimt | `implemented` | `src/levels/the-kiss`. 11.6 MB, over the budget of 10: its Adagio is played whole |
+| Le Baiser | Gustav Klimt | `implemented` | [Hanging Meadow pilot](briefs/the-kiss-v2/meadow/README.md) ready for play review. Golden trees release at 11.6 MB with the full Adagio |
 | La Danse de la vie | Edvard Munch | `todo` | 1899–1900, National Museum, Oslo. Same cycle as *Le Cri*, before Expressionism |
 | La Fée aux griffons | Gustave Moreau | `todo` | About 1876, Musée Gustave Moreau, Paris |
 

@@ -31,7 +31,7 @@ const gardens = {
   },
 }
 
-function meadow(canvas, format, painting) {
+function meadow(canvas, format, painting, maskBackground) {
   const view = gardens[format]
   const phone = format === "phone"
   const width = canvas.width = painting.naturalWidth
@@ -48,12 +48,12 @@ function meadow(canvas, format, painting) {
   const mask = surface()
   // Borrow the unbroken brushwork between the branches, above the meadow.
   const source = phone ? [35, 361, 780, 710] : [320, 180, 1030, 267]
-  sky.drawImage(painting, ...source, 0, 0, width, height)
+  sky.drawImage(maskBackground || painting, ...source, 0, 0, width, height)
   const [moonX, moonY] = view.moon
   const limit = value => Math.max(0, Math.min(1, value))
   const ease = value => limit(value) ** 2 * (3 - 2 * limit(value))
   const stroke = document.createElementNS("http://www.w3.org/2000/svg", "path")
-  const chord = 2050 / study.finaleDuration
+  const chord = 2050 / 3000
   let completed = -1
 
   function line(path, thickness, fraction, blur = 4, cap = "round") {
@@ -198,7 +198,7 @@ function meadow(canvas, format, painting) {
     context.save()
     context.globalAlpha = ease(fraction * 4)
     context.drawImage(mask.canvas, 0, 0)
-    if (stage === 22 && fraction < 1) {
+    if (!maskBackground && stage === 22 && fraction < 1) {
       const glint = ease((fraction - .42) / (chord - .42)) * ease((1 - fraction) / (1 - chord))
       const light = context.createRadialGradient(moonX, moonY + 19, 0, moonX, moonY + 19, 85)
       light.addColorStop(0, "#ffda8c")
