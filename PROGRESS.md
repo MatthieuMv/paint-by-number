@@ -33,7 +33,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - `AdaptiveResolution` counts slow frames instead of averaging them, so one hiccup no longer lowers the sharpness, and it tries a sharper picture again after a calm moment.
 - A level builds its scene from modules (`src/scene/modules/`, contract in `src/scene/sceneModule.ts`). Modules expose elements: an `Entrance` (from absent to in place) and the point the reward flies to. The stage knows nothing about stars or easels.
 - `bun tests/visual/references.ts save|compare` compares a painting with earlier pictures, pixel by pixel. Run it around every change to a shared module.
-- `bun run check:painting <name>` says yes or no to a painting, and `bun run pictures <name>` puts pictures of it on one sheet. Unit tests read the catalog, so a new painting is tested without changing them.
+- `bun run check:painting <name>` says yes or no to a painting, and `bun run pictures <name>` puts pictures of it on one sheet. With pictures, the check also counts the pixels that each finished color changes around the canvas on a phone, and remarks on a reward under 1000 pixels. Unit tests read the catalog, so a new painting is tested without changing them.
 - The game opens on a wall of art movements (user request), never directly on a painting. `src/core/exhibition.ts` knows where the player is: the wall, or a painting of a movement. `Game` only knows one painting.
 - Only one painting is alive at a time. Changing it no longer reloads the page, which would break a swipe: each visit has a new canvas, and `Game.dispose` gives the graphics context, the music and the listeners of the old one back. Anything new that listens to the window must use its signal. The painting stays alive, but stops drawing, while the player is at the wall, so coming back to it is instant.
 - A scene starts to load when its page has come to rest, not during the swipe. Until then, the page shows the finished painting exactly where the canvas will be (`src/scene/titleView.ts`), and it dissolves into the canvas.
@@ -55,13 +55,18 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - What passes in the town outside must be known by its outline, because it is upside down: a boat under sail and a mill. A long barge looked like a rifle.
 - A standing tablet counts as a phone for a tall canvas (`roomPlaces.ts` of this level): things stay above and below it.
 - The lute is computed string by string. Its tunes were printed by Jacob van Eyck in Vermeer's youth.
+- The wall hangs the movements of the West in chronological order, then Ukiyo-e last, because the art of Japan has a history of its own. Post-Impressionism thus stays before Ukiyo-e, as before. The Starry Night stays the first painting of its movement, so it keeps its place on the wall.
+- The Kiss belongs to the movement "Post-Impressionism and Symbolism", renamed for it as in `PAINT_ROADMAP.md`.
+- The scene of The Kiss performs the kiss: his golden tree and hers grow from both sides, and touch only when the painting is finished. The light moves, not the things, and gold is laid leaf by leaf. Nothing moves on the finished canvas: `glow` draws waves on large bright surfaces.
+- The gold background of The Kiss is cut into large calm patches drawn by a rule: the real one is only specks, with no shape to follow.
 
 ## Known issues
 
-- Each movement has a single painting, so players cannot see the swipe and the arrows yet. They were tested in a browser with a catalog changed for the test, not on a real phone.
+- Only Post-Impressionism and Symbolism has two paintings, so the swipe and the arrows can be seen only there. They were not tested on a real phone.
 - Vibration has not been checked on a real phone. The gyroscope was tested by the user on an Android phone and works.
 - The sound was checked by measurement (levels, pitch, crossfades), not by ear.
 - The French closing quote (letter 638 to Theo) was not checked word for word against the published transcription.
 - iOS asks for motion permission on the first tap. Refusing it only disables the tilt effect.
 - Girl with a Pearl Earring: the frame rate was not measured on a phone, and nobody has heard the lute yet.
 - The website of the Mauritshuis asks for non-commercial use of its photos. The files of the game come from Wikimedia Commons, which marks them as public domain (see `CREDITS.md`).
+- The Kiss: nobody has heard its sounds, and the frame rate and the glints of the gold under a tilted phone were not checked on a phone. It weighs 11.6 MB, over the budget of 10 MB, because its Adagio is played whole (3.7 MB): shortening it is a choice for the user.

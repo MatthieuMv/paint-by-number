@@ -35,12 +35,8 @@ export class Projection {
     this.topLine = mix(lineAbove, TOP_LINE, share);
   }
 
-  xOf(across: number): number {
-    return this.centerX + (0.5 - across) * this.width;
-  }
-
   /** Place on the wall of a point of the View of Delft, counted from 0 to 1 from its top left corner. */
   placeOf(across: number, down: number): { x: number; y: number } {
-    return { x: this.xOf(across), y: this.top - (this.topLine - down) * this.height };
+    return { x: this.centerX + (0.5 - across) * this.width, y: this.top - (this.topLine - down) * this.height };
   }
 }
