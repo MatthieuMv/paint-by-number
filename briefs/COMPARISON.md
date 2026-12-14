@@ -40,10 +40,10 @@ Two are validated (*The Starry Night*, *The Great Wave*), one is the pilot (*Gir
 | --- | --- | --- | --- | --- | --- | --- |
 | **The Starry Night** | piano | Satie, *Gymnopédies* | D and neighbors | recording, strings at the end | night wind | piano |
 | **The Great Wave** | koto, then shakuhachi | in the Japanese five-note scale, *Sakura* | A B C E F | code | surf with silences | koto |
-| **Girl with a Pearl Earring** | recorder, a little lute | Van Eyck, *Der Fluyten Lust-hof* | G minor | see its `CREDITS.md` | hush of a room, town far away | lute harmonics |
+| **Girl with a Pearl Earring** | solo lute | themes of Van Eyck, *Der Fluyten Lust-hof* | A minor, finale A major | code | hush of a room, town far away | lute harmonics |
 | **The Fighting Temeraire** | full orchestra | Mendelssohn, *Scottish* Adagio, *The Hebrides* | A major | recordings | tide on wood, unequal | muffled bronze bell |
 | **The Kiss** | clarinet (with cello and piano) | Brahms, Clarinet Trio | D major | recording | great room, gold leaf | rubbed glass |
-| **Mona Lisa** | viola organista | Leonardo's musical riddle and its mirror | D dorian | code | far thin stream | plucked gut, wooden gear |
+| **Mona Lisa** | viola organista | Leonardo's musical riddle and its mirror | D dorian | code | far thin stream | short bowed note of the viola organista, wooden gear |
 | **Autumn** | hammered dulcimer | Isaac, *Innsbruck, ich muss dich lassen* | E flat major | code | cellar, rare knock of a cask | dulcimer and a thud |
 | **The Swing** | harpsichord | Couperin, *L'Art de toucher le clavecin* | several, pitch A 415 | recording | leaves, on the beat of the swing | damped harpsichord, rustle |
 | **The Large Blue Horses** | cello in a string quartet | Borodin, *Notturno*, Andante | A major | recordings | mountain air, one far bell | plucked double bass |
@@ -63,12 +63,12 @@ Two are validated (*The Starry Night*, *The Great Wave*), one is the pilot (*Gir
 | Large Blue Horses / Starry Night | visible long strokes | strokes wrap a body and stay; strokes flow. |
 | Water-Lily Pond / Starry Night, Girl with a Pearl Earring | loose strokes; reflections upside down | touches float and stop; no readable upside-down landscape. |
 | Temeraire / Large Blue Horses | both in A major | orchestra with bells against four strings; they are far apart in the list of the game. |
-| Great Wave / Swing / Autumn / Pond | plucked or struck strings | bent notes and silence; bright dry runs; long dark double strings struck with leather; harp over bowed strings. Compare their spectra when all exist. |
+| Great Wave / Pearl Earring / Swing / Autumn / Pond | plucked or struck strings | koto: bent notes and silence; lute: soft short gut strings, close to the ear; bright dry runs; long dark double strings struck with leather; harp over bowed strings. Compare their spectra when all exist. |
 
 ## What was corrected after this comparison
 
 - *Autumn* went from F to E flat major, its accent from red to white grape, and the giant no longer breathes.
 - The great horse no longer opens its eye.
-- *Red Balloon* lost its flute-clock, too near the recorder of the pilot, and got wooden bars; so the chime of *Mona Lisa* left its mallets for a gut string.
+- *Red Balloon* lost its flute-clock, too near the recorder that the pilot planned at first, and got wooden bars; so the chime of *Mona Lisa* left its mallets. It is a short bowed note, not a plucked one, since the pilot now has a solo lute.
 - The chimes of *The Swing* and of *The Water-Lily Pond* no longer share the same three notes.
 - *The Water-Lily Pond* lost its upside-down garden, which the pilot had in its room.
