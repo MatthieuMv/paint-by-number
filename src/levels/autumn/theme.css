@@ -1,0 +1,10 @@
+/* Lees of wine instead of night blue, and the green of white grapes for the one main button. */
+[data-painting="autumn"] {
+  --gold: #d3c27a;
+  --shade: 34 15 18;
+  --depth: 17 7 9;
+  --heading-shadow: 0 2px 30px rgb(17 7 9 / 0.8);
+  --title-veil: radial-gradient(95% 34% at 50% 12%, rgb(17 7 9 / 0.74), transparent), linear-gradient(to top, rgb(17 7 9 / 0.85), transparent 30%);
+  --button: linear-gradient(176deg, #d3d98a, #a3ab54);
+  --button-text: #23260c;
+}

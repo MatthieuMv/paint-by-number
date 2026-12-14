@@ -11,6 +11,7 @@ Source and license of every asset in the game.
 | Johannes Vermeer, *Girl with a Pearl Earring* (about 1665) | Mauritshuis, The Hague, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg) (`1665_Girl_with_a_Pearl_Earring.jpg`) | Public domain (the artist died in 1675) |
 | J. M. W. Turner, *The Fighting Temeraire tugged to her last Berth to be broken up, 1838* (1839) | National Gallery, London, NG524, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Turner,_J._M._W._-_The_Fighting_T%C3%A9m%C3%A9raire_tugged_to_her_last_Berth_to_be_broken.jpg) (its copy 3840 pixels wide, `3840px-Turner,_J._M._W._-_The_Fighting_Téméraire_tugged_to_her_last_Berth_to_be_broken.jpg`) | Public domain (the artist died in 1851) |
 | Gustav Klimt, *The Kiss* (1907–08) | Belvedere, Vienna, scanned for the Google Cultural Institute, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg) (`3840px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg`) | Public domain (the artist died in 1918) |
+| Giuseppe Arcimboldo, *Autumn*, from *The Four Seasons* (1573) | Musée du Louvre, Paris, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Arcimboldo_-_Les_saisons_-_L%27automne.jpg) (`3840px-Arcimboldo_-_Les_saisons_-_L'automne.jpg`) | Public domain (the artist died in 1593) |
 
 The icon of the game is made from *Girl with a Pearl Earring* by `tools/pipeline/build_icon.py`.
 
@@ -18,9 +19,11 @@ The website of the Mauritshuis asks for non-commercial use of the photos that it
 
 The National Gallery claims rights on its photographs. Wikimedia Commons marks this one as public domain, for the same reason as above. To confirm before a release in the United Kingdom.
 
+The picture of *Autumn* was photographed at Louvre-Lens by the Commons user JackyM59 after the restoration of 2024. The reflection of the room on its varnish was removed by `tools/pipeline/veil.py`.
+
 The `cosy` and `detailed` folders (`regions.png`, `regions.json`, `palette.json`), `flow.png`, `thumbnail.webp` and `painting.webp` are computed from these images by `tools/pipeline/build_painting.py`.
 
-The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain). The one of *Girl with a Pearl Earring* is from Marcel Proust's letter to Jean-Louis Vaudoyer, May 1921 (the author died in 1922, public domain), as transcribed in the [catalog of the sale of the letter](https://www.aguttes.com/en/lot/102888/12607518-proust-marcel-1871-1922-lettre-autographe-signee-adressee-a). The one of *The Fighting Temeraire* is from the draft of a letter in a sketchbook of Turner (about 1845, British Museum), as printed in the catalog of the National Gallery by Judy Egerton (2000). Turner writes "consid[eratio]ns". The one of *The Kiss* is shortened and translated from an undated typescript by Klimt kept at the Wienbibliothek im Rathaus (AT-WBR-113407; the author died in 1918, public domain).
+The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain). The one of *Girl with a Pearl Earring* is from Marcel Proust's letter to Jean-Louis Vaudoyer, May 1921 (the author died in 1922, public domain), as transcribed in the [catalog of the sale of the letter](https://www.aguttes.com/en/lot/102888/12607518-proust-marcel-1871-1922-lettre-autographe-signee-adressee-a). The one of *The Fighting Temeraire* is from the draft of a letter in a sketchbook of Turner (about 1845, British Museum), as printed in the catalog of the National Gallery by Judy Egerton (2000). Turner writes "consid[eratio]ns". The one of *The Kiss* is shortened and translated from an undated typescript by Klimt kept at the Wienbibliothek im Rathaus (AT-WBR-113407; the author died in 1918, public domain). The one of *Autumn* is translated from Gregorio Comanini's poem about Arcimboldo's *Vertumnus*, in *Il Figino* (Mantua, 1591, public domain).
 
 ## Scenery
 
@@ -66,6 +69,13 @@ Around *The Kiss*, the two trees, their gold leaf, the band of hammered brass, t
 | *Rosebush* | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:KlimtRosebush.jpg) |
 | *Knight* | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Klimt_-_Ritter_Design.jpg) |
 | *Tree of Life, part 4* | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Klimt_-_Nine_Cartoons_for_the_Stoclet_Frieze-_Part_4,_Part_of_the_tree_of_life_(1910-11).jpg) |
+
+Around *Autumn*, the cellar, the vat, its shadows and all the motion are original, made by code in `src/levels/autumn/` and `tools/pipeline/scenes/autumn_vat.py`; only the grain of the wood is sampled from the barrel in the painting itself. Every fruit, leaf and ear of wheat is cut out of two other heads by Giuseppe Arcimboldo by `tools/pipeline/scenes/autumn.py`:
+
+| Piece | Painting | Source | License |
+| --- | --- | --- | --- |
+| The face and its body: melon, cheeks, nose, mouth, beard, pods, maize, cabbages, squash, leeks, artichoke, peppers, and most of the crown | *Vertumnus* (1591) | Skokloster Castle, Sweden, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vertumnus_%C3%A5rstidernas_gud_m%C3%A5lad_av_Giuseppe_Arcimboldo_1591_-_Skoklosters_slott_-_91503.jpg) | Public domain |
+| Sheaves of wheat, apples, ivy, the black grapes (recolored from the white ones) and the bunch with its leaves | *Four Seasons in One Head* (about 1590) | [National Gallery of Art, Washington](https://commons.wikimedia.org/wiki/File:Giuseppe_Arcimboldo,_Four_Seasons_in_One_Head,_c._1590,_NGA_142008.jpg), through Wikimedia Commons | CC0 |
 
 ## Music
 
@@ -115,9 +125,18 @@ Johannes Brahms, *Clarinet Trio in A minor*, op. 114 (1891), played by Paul Pitm
 | II. Adagio, while painting | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brahms_Clarinet_Trio_2.oga) | The same |
 | III. Andantino grazioso, opening, finished painting | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brahms_Clarinet_Trio_3.oga) | The same |
 
+### Autumn
+
+| Track | Source | License |
+| --- | --- | --- |
+| Heinrich Isaac, *Innsbruck, ich muss dich lassen* (about 1495), for hammered dulcimer, harp and bass, title and painting | The four voices of the score, arranged and rendered by `tools/pipeline/build_dulcimer_audio.py` | Public-domain work, original arrangement and rendering |
+| The same song turned into a dance in three beats, finished painting | The same | The same |
+
+The notes were read from the score on [Wikipedia](https://en.wikipedia.org/wiki/Innsbruck,_ich_muss_dich_lassen). The arrangement and the sound are ours.
+
 ## Sounds
 
-Every sound effect, the night ambience (wind), the surf, the quiet room, the gold room, and the tide and bells of the Temeraire are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py`, `build_lute_audio.py`, `build_glass_audio.py` and `build_turner_audio.py`. No samples are used.
+Every sound effect, the night ambience (wind), the surf, the quiet room, the gold room, the tide and bells of the Temeraire, and the wine cellar are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py`, `build_lute_audio.py`, `build_glass_audio.py`, `build_turner_audio.py` and `build_dulcimer_audio.py`. No samples are used.
 
 ## Fonts
 

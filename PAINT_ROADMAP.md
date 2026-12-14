@@ -26,7 +26,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 ## Paintings
 
-74 paintings: 2 human validated, 2 implemented, 58 todo, 9 license to verify, 3 not found.
+74 paintings: 2 human validated, 3 implemented, 57 todo, 9 license to verify, 3 not found.
 
 ### Before the Renaissance (prehistory to 1400)
 
@@ -50,7 +50,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Les Quatre Saisons : Automne | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
+| Les Quatre Saisons : Automne | Giuseppe Arcimboldo | `implemented` | `src/levels/autumn`. 1573, Louvre: the only complete set. 10.5 MB, over the budget of 10 |
 | Les Quatre Saisons : Hiver | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
 | Les Quatre Saisons : Printemps | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
 | Les Quatre Saisons : Été | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |

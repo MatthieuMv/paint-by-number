@@ -59,6 +59,8 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - The Kiss belongs to the movement "Post-Impressionism and Symbolism", renamed for it as in `PAINT_ROADMAP.md`.
 - The scene of The Kiss performs the kiss: his golden tree and hers grow from both sides, and touch only when the painting is finished. The light moves, not the things, and gold is laid leaf by leaf. Nothing moves on the finished canvas: `glow` draws waves on large bright surfaces.
 - The gold background of The Kiss is cut into large calm patches drawn by a rule: the real one is only specks, with no shape to follow.
+- Autumn: a giant puts himself together out of fruits cut from two other heads by Arcimboldo, at the places the painter gave them (`harvest.ts`). He is only a heap until the cheeks and the nose arrive together, and opens his eyes at the end: the signature idea stays hidden after two colors, on purpose. While he sleeps nothing breathes or moves. His half-closed eyes were kept as they are.
+- The photograph of *Autumn* has the reflection of a room on its varnish. `tools/pipeline/veil.py` removes it.
 
 ## Known issues
 
@@ -70,3 +72,4 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - Girl with a Pearl Earring: the frame rate was not measured on a phone, and nobody has heard the lute yet.
 - The website of the Mauritshuis asks for non-commercial use of its photos. The files of the game come from Wikimedia Commons, which marks them as public domain (see `CREDITS.md`).
 - The Kiss: nobody has heard its sounds, and the frame rate and the glints of the gold under a tilted phone were not checked on a phone. It weighs 11.6 MB, over the budget of 10 MB, because its Adagio is played whole (3.7 MB): shortening it is a choice for the user.
+- Autumn: nobody has heard its music, one single tune that comes back about 31 times an hour, and the frame rate was not measured on a phone (about 55 small transparent pieces). The giant could frighten a young player: `PHONE.rise` in `giantPlaces.ts` hides more of him.

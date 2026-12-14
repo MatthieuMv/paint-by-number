@@ -1,5 +1,6 @@
 import type { Language } from "../i18n/language";
 import type { Level, MovementTexts, PaintingCard } from "./level";
+import { autumnCard } from "./autumn/card";
 import { fightingTemeraireCard } from "./fighting-temeraire/card";
 import { girlWithAPearlEarringCard } from "./girl-with-a-pearl-earring/card";
 import { greatWaveCard } from "./great-wave/card";
@@ -21,6 +22,14 @@ export interface Movement {
 
 /** Every art movement of the game, in the order of the wall: the West from the oldest to the latest, then Ukiyo-e, which has a history of its own. */
 export const MOVEMENTS: readonly [Movement, ...Movement[]] = [
+  {
+    identifier: "mannerism",
+    texts: {
+      en: { name: "Mannerism", dates: "1520 – 1600" },
+      fr: { name: "Maniérisme", dates: "1520 – 1600" },
+    },
+    paintings: [{ card: autumnCard, loadLevel: async () => (await import("./autumn/level")).autumn }],
+  },
   {
     identifier: "baroque",
     texts: {
