@@ -63,11 +63,13 @@ const LIGHTS: Record<LightKind, readonly Light[]> = {
     { ship: "masts", across: 0.335, up: 0.145, size: 0.22 },
   ],
   ridingLights: [
-    { ship: "farShip", across: 0.1, up: 0.17, size: 0.14 },
-    { ship: "barge", across: 0.3, up: 0.26, size: 0.085 },
-    { ship: "greatShip", across: -0.02, up: 0.19, size: 0.075 },
-    { ship: "brownSail", across: -0.2, up: 0.2, size: 0.14 },
-    { ship: "smack", across: 0.28, up: 0.2, size: 0.16 },
+    { ship: "farShip", across: 0.1, up: 0.1, size: 0.2 },
+    { ship: "barge", across: 0.34, up: 0.15, size: 0.15 },
+    { ship: "greatShip", across: -0.02, up: 0.19, size: 0.12 },
+    { ship: "brownSail", across: -0.2, up: 0.2, size: 0.22 },
+    { ship: "smack", across: 0.28, up: 0.2, size: 0.26 },
+    // The near one, on the post of the boat: the only large one on a phone.
+    { ship: "loading", across: 0.145, up: 0.6, size: 0.75 },
   ],
 };
 
@@ -114,10 +116,11 @@ export class Lights implements SceneModule {
   }
 
   update(_moment: SceneMoment): void {
+    const { value: retreat } = this.evening.uniforms.uRetreat;
     for (const { kind, light, mesh } of this.lamps) {
       // A lantern is lit only on a ship that is there.
       const presence = this.elements[kind].entrance.presence * this.fleet.elements[light.ship].entrance.presence;
-      mesh.material.uniforms.uPresence!.value = presence * (0.6 + 0.4 * this.evening.hour);
+      mesh.material.uniforms.uPresence!.value = presence * (0.6 + 0.4 * this.evening.hour) * (SHIPS[light.ship].isNear ? 1 : 1 - retreat);
       mesh.visible = presence > 0;
     }
   }

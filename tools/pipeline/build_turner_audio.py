@@ -147,10 +147,10 @@ def build_ambience() -> None:
 
 
 def fog_bell(note: str, duration: float, strength: float = 1.0) -> np.ndarray:
-    """A bronze ship's bell heard through fog: all its partials, and almost no shine."""
+    """A bronze ship's bell heard through fog: all its partials, and almost no shine. High enough for the small speaker of a phone, which plays little under 400 Hz."""
     time = seconds(duration)
     pitch = frequency(note)
-    partials = ((0.5, 0.5, 1.1), (1, 1, 1.6), (1.2, 0.42, 2.2), (1.5, 0.36, 2.8), (2, 0.5, 3.2), (2.67, 0.16, 5.5), (3.01, 0.12, 7))
+    partials = ((0.5, 0.26, 1.1), (1, 1, 1.6), (1.2, 0.46, 2.2), (1.5, 0.42, 2.8), (2, 0.56, 3.2), (2.67, 0.16, 5.5), (3.01, 0.12, 7))
     tone = sum(level * np.sin(2 * np.pi * pitch * ratio * time + generator.uniform(0, 6)) * (1 + 0.14 * np.sin(2 * np.pi * (0.7 + ratio * 0.4) * time)) * np.exp(-time * fade) for ratio, level, fade in partials)
     strike = filtered(generator.normal(size=len(time)), (300, 1400), "bandpass") * np.exp(-time * 60) * 0.5
     sound = (tone + strike) * np.clip(time / 0.004, 0, 1)
@@ -164,15 +164,15 @@ def steam(duration: float, low: float, high: float) -> np.ndarray:
 
 
 def build_chimes() -> None:
-    color = mix((0, fog_bell("A3", 3.2)), (0.55, fog_bell("E4", 3.0, 0.8)), (0, steam(1.9, 300, 900) * 0.05))
-    save(reverb(color, 2.2, 0.6, 1800), "effects/bell-color-finished", -23, "80k")
-    save(reverb(steam(1.6, 260, 900) * 0.3, 1.4, 0.5, 1500), "effects/bell-steam", -27, "80k")
+    color = mix((0, fog_bell("A4", 3.2)), (0.55, fog_bell("E5", 3.0, 0.8)), (0, steam(1.9, 300, 900) * 0.05))
+    save(reverb(color, 2.2, 0.6, 1800), "effects/bell-color-finished", -17.5, "80k")
+    save(reverb(steam(1.6, 260, 900) * 0.3, 1.4, 0.5, 1500), "effects/bell-steam", -23, "80k")
     strokes = []
     for pair in range(4):
         start = pair * 1.62
-        strokes += [(start, np.repeat(fog_bell("A3", 4.2, 0.9)[:, None], 2, axis=1)), (start + 0.5, np.repeat(fog_bell("A3", 4.2, 0.74)[:, None], 2, axis=1))]
+        strokes += [(start, np.repeat(fog_bell("A4", 4.2, 0.9)[:, None], 2, axis=1)), (start + 0.5, np.repeat(fog_bell("A4", 4.2, 0.74)[:, None], 2, axis=1))]
     chord = [(3.7, strings(frequency(note), 4.0, 2.4, 2.6, 2400) * level) for note, level in (("A2", 0.5), ("E3", 0.36), ("A3", 0.3), ("C#4", 0.3), ("E4", 0.22), ("A4", 0.14))]
-    save(reverb(mix(*strokes, *chord), 2.8, 0.7, 2000), "effects/bell-eight", -19, "96k")
+    save(reverb(mix(*strokes, *chord), 2.8, 0.7, 2000), "effects/bell-eight", -15.5, "96k")
 
 
 BUILDERS = {"title": build_title, "painting": build_painting, "finale": build_finale, "ambience": build_ambience, "chimes": build_chimes}

@@ -117,9 +117,11 @@ The order of the elements and their places are in `elements.ts` and `fleet.ts`: 
 - **6, 20:** brown sail and smack both come from *Dort*. The sail in *Shipping* kept a dark sky between its ropes.
 - **7:** the crimson bank is cut out of the painting itself.
 - **19:** golden clouds instead of the long smoke, which read as a stain.
-- **23:** a rowing boat from *Teignmouth* instead of the keelmen, who were a black blob at this size.
-- **18, 25:** the anchor lies on the same tongue of mud as the baskets. Alone, it floated.
-- **10:** the hull stands in the near water on both screens, with the mud and the dark reflection that Turner painted under it.
+- **18, 23, 25 are gone:** baskets, keelmen and anchor were small and scattered. 24 elements remain, one for each color of Detailed.
+- **The near water obeys one large thing (10):** the hull, seen close, cut by the left edge of the screen. The men on her mud, in the boat and on the raft are all about 0.4 to 0.9 units tall. The boat ends at its keel and gets the reflection of the game.
+- **Near things hang from the lower spar**, so a tablet shrinks them together and the spar never cuts them.
+- **The finale:** the mist takes the far ships back, then the white ship sails in front of where they were, whole and large for two thirds of 44 s. On a phone she crosses above the canvas. On a wide screen she comes out from behind the canvas itself, as if she left the painting.
+- **Bells:** one octave higher than planned (A4 and E5), so the small speaker of a phone can play them.
 - **The far bank** is the skyline of Dordrecht in one wash, not Rotherhithe.
 - **Music:** the Adagio is three parts joined on A major chords, 5 min 36 s. `flow` has no glow: it drew rings in the pale sky of the finished painting.
 
@@ -131,7 +133,7 @@ The order of the elements and their places are in `elements.ts` and `fleet.ts`: 
 - [x] **Phone and wide, standing and lying.** Seen in pictures only.
 - [ ] **Numbers easy to read.** The tool measures 14 px (Cosy) and 11 px (Detailed) at the closest zoom, and they look clear in the pictures. Nobody has played it on a phone.
 - [ ] **Colorblind, largest numbers, reduced motion.** Seen in pictures, not tried by hand.
-- [ ] **Frame rate on a mid-range phone.** Not measured. One opaque screen-wide shader, then 14 pieces, 8 small lights, gulls and the sail. The shader reads up to about a dozen textures per pixel of water: look there first if the Galaxy A34 is slow.
+- [ ] **Frame rate on a mid-range phone.** Not measured. One opaque screen-wide shader, then 11 pieces, 9 small lights, gulls and the sail. The shader reads up to about a dozen textures per pixel of water: look there first if the Galaxy A34 is slow.
 - [ ] **Sounds heard a hundred times.** Only measured (level, peaks, highs, loops). Listen to the two joins of the Adagio, at about 2:01 and 3:21, and to the bells.
 - [x] **Texts in French and English.** Read on a phone-sized screen.
 - [x] **Sources and licenses in `CREDITS.md`.** One point for a human: the National Gallery claims rights on its photographs.
@@ -141,4 +143,4 @@ The order of the elements and their places are in `elements.ts` and `fleet.ts`: 
 
 Built and complete on the branch `night/fighting-temeraire`. Next: a person plays it on the phone, listens to it, and measures `bun run profile:android`.
 
-Known limits: on a wide screen the great ship is cut by the left edge while painting, and is whole only in the last view. The anchor and the mud are partly under the pots there. On a tablet standing up, the lower spar covers the top of the hull and of the buoy. Weight: 10.2 MB, with 5.1 MB of sound.
+Known limits: on a wide screen the great ship is cut by the left edge while painting, and is whole only in the last view. Weight: 10.2 MB, with 5.1 MB of sound.

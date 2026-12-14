@@ -4,14 +4,16 @@ import { Entrance } from "../../scene/entrance";
 import type { SceneElement, SceneModule, SceneMoment } from "../../scene/sceneModule";
 import type { Evening } from "./evening";
 import { FloatingPiece, type PieceLook } from "./floatingPiece";
-import { spotOnRiver, type Spots } from "./riverPlaces";
+import { depthOf, spotOnRiver, type Spots } from "./riverPlaces";
 
-export type ShipName = "farShip" | "buoy" | "brownSail" | "loading" | "tug" | "hull" | "raft" | "barge" | "masts" | "baskets" | "smack" | "greatShip" | "rowers" | "anchor";
+export type ShipName = "farShip" | "buoy" | "brownSail" | "loading" | "tug" | "hull" | "raft" | "barge" | "masts" | "smack" | "greatShip";
 
 interface Ship extends PieceLook, Spots {
   texture: string;
   /** How far it drifts, in painting units, and how many seconds it takes to come back. Nothing for what lies on the mud. */
   drift?: { reach: number; seconds: number };
+  /** Where it touches the water, as a share of its height, when its own reflection is in the picture. */
+  waterline?: number;
 }
 
 /** On a phone the far ships stand above the canvas, and near things lie below it. On a wide screen the river is seen on both sides. */
@@ -22,15 +24,13 @@ export const SHIPS: Record<ShipName, Ship> = {
   masts: { texture: "masts", veil: 0.34, portrait: { x: 4.75, y: 4.6, height: 4.4 }, landscape: { x: 10.9, y: 0.42, height: 4.1 } },
   brownSail: { texture: "brown-sail", veil: 0.22, portrait: { x: -1.05, y: 4.4, height: 1.6 }, landscape: { x: -5.9, y: 0, height: 2 }, drift: { reach: 0.05, seconds: 10.6 } },
   barge: { texture: "barge", veil: 0.16, portrait: { x: -3.2, y: 4.3, height: 4.1 }, landscape: { x: -7.9, y: -0.6, height: 4.4 }, drift: { reach: 0.04, seconds: 12.8 } },
-  smack: { texture: "smack", veil: 0.12, portrait: { x: 3.95, y: 4.25, height: 1.25 }, landscape: { x: 6.4, y: -0.8, height: 1.5 }, drift: { reach: 0.06, seconds: 9.4 } },
-  rowers: { texture: "rowing-boat", veil: 0.1, portrait: { x: 1.3, y: 4.22, height: 0.36 }, landscape: { x: 7.1, y: -2.35, height: 0.44 }, drift: { reach: 0.08, seconds: 11.6 } },
+  smack: { texture: "smack", veil: 0.12, portrait: { x: 3.2, y: 4.5, height: 1.5 }, landscape: { x: 9.6, y: -0.8, height: 1.5 }, drift: { reach: 0.06, seconds: 9.4 } },
 
-  hull: { texture: "hull", veil: 0.12, portrait: { x: -1.2, y: -7.35, height: 2.95 }, landscape: { x: -8.8, y: -4.5, height: 3.3 }, hasOwnWater: true },
-  buoy: { texture: "buoy", veil: 0.05, portrait: { x: 2.75, y: -7.3, height: 2.5 }, landscape: { x: 9.1, y: -3.2, height: 2.2 }, hasOwnWater: true, drift: { reach: 0.05, seconds: 9 } },
-  raft: { texture: "raft", veil: 0.04, portrait: { x: -3, y: -8.1, height: 1.6 }, landscape: { x: 8.6, y: -6, height: 1.6 }, hasOwnWater: true, drift: { reach: 0.07, seconds: 13.6 } },
-  loading: { texture: "loading", veil: 0.02, portrait: { x: 2, y: -9.1, height: 2.25 }, landscape: { x: 7.7, y: -4.6, height: 2 }, hasOwnWater: true, drift: { reach: 0.03, seconds: 12 } },
-  baskets: { texture: "baskets", veil: 0.02, portrait: { x: -2.7, y: -9.6, height: 1.15 }, landscape: { x: -8.3, y: -6, height: 1.25 }, hasOwnWater: true },
-  anchor: { texture: "anchor", veil: 0, portrait: { x: -1.6, y: -9.75, height: 1.1 }, landscape: { x: -6.8, y: -6.15, height: 1.15 }, hasOwnWater: true },
+  // One large thing, cut by the edge of the screen, and small ones that obey its size: a man is as tall on her mud as in the boat.
+  hull: { texture: "hull", veil: 0.24, isMirrored: true, portrait: { x: -2.3, y: -9.25, height: 5.75 }, landscape: { x: -8.05, y: -5.3, height: 5.2 }, hasOwnWater: true, waterline: 0.235, isNear: true },
+  buoy: { texture: "buoy", veil: 0.1, portrait: { x: 2.6, y: -7.35, height: 2.4 }, landscape: { x: 6.15, y: -3, height: 2.3 }, hasOwnWater: true, isNear: true, drift: { reach: 0.05, seconds: 9 } },
+  raft: { texture: "raft", veil: 0.08, portrait: { x: -2.9, y: -9, height: 1.8 }, landscape: { x: -7.3, y: -5.75, height: 1.7 }, hasOwnWater: true, isNear: true, drift: { reach: 0.07, seconds: 13.6 } },
+  loading: { texture: "loading", veil: 0.08, portrait: { x: 3.1, y: -8.5, height: 1.15 }, landscape: { x: 9.4, y: -3.7, height: 1.15 }, isNear: true, drift: { reach: 0.03, seconds: 12 } },
 }; // prettier-ignore
 
 /** Nothing slides in and nothing grows: the mist lets go of what was there. */
@@ -58,7 +58,10 @@ export class Fleet implements SceneModule {
   }
 
   layout(home: HomeView): void {
-    for (const name of Object.keys(SHIPS) as ShipName[]) this.pieces[name].place(home, spotOnRiver(home, SHIPS[name]));
+    for (const name of Object.keys(SHIPS) as ShipName[]) {
+      const spot = spotOnRiver(home, SHIPS[name]);
+      this.pieces[name].place(home, spot, depthOf(home, spot.y + (SHIPS[name].waterline ?? 0) * spot.height));
+    }
   }
 
   update({ time }: SceneMoment): void {

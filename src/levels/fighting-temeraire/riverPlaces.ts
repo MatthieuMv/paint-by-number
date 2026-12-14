@@ -20,6 +20,8 @@ const WIDE_SCREEN = { width: 20.4 };
 /** The palette is this many times higher than what it moves the middle of the view by. */
 const PALETTE_SHARE = 4.86;
 const HALF_CANVAS = { width: 5, height: 3.71 };
+/** Just under the lower spar: everything in the near water hangs from this line, so the spar never cuts it. */
+const NEAR_TOP = -4.4;
 /** Widths of the view between which the river moves from above and below the canvas to both sides. */
 const SIDE_ROOM = { none: 12, full: 17 };
 const SMALLEST_FIT = 0.4;
@@ -38,6 +40,11 @@ function roomShare(home: HomeView, isAbove: boolean): number {
   return Math.min(Math.max((room - HALF_CANVAS.height) / (tallRoom - HALF_CANVAS.height), SMALLEST_FIT), 1);
 }
 
+function nearShare({ height, centerY }: HomeView): number {
+  const paletteTop = -(height / 2 + centerY * (PALETTE_SHARE - 1));
+  return Math.min(Math.max((NEAR_TOP - paletteTop) / (NEAR_TOP - TALL_PHONE.paletteTop), SMALLEST_FIT), 1);
+}
+
 /** Where the far water meets the sky. On a phone it shows above the canvas, so the river goes on behind it. */
 export function horizonOf(home: HomeView): number {
   const portrait = HALF_CANVAS.height + Math.max((HORIZON.portrait - HALF_CANVAS.height) * roomShare(home, true), HORIZON.aboveCanvas);
@@ -47,10 +54,14 @@ export function horizonOf(home: HomeView): number {
 /** Turns a place written for the two model screens into a place on this one. */
 export function spotOnRiver(home: HomeView, { portrait, landscape }: Spots): Spot {
   const isAbove = portrait.y > 0;
-  const fit = roomShare(home, isAbove);
+  const fit = isAbove ? roomShare(home, true) : nearShare(home);
   // Above the canvas, everything keeps its distance to the horizon.
-  const portraitY = isAbove ? horizonOf(home) + (portrait.y - HORIZON.portrait) * fit : -HALF_CANVAS.height + (portrait.y + HALF_CANVAS.height) * fit;
-  const phone = { x: (portrait.x * home.width) / TALL_PHONE.width, y: portraitY, height: portrait.height * fit ** SIZE_POWER };
+  const portraitY = isAbove ? horizonOf(home) + (portrait.y - HORIZON.portrait) * fit : NEAR_TOP + (portrait.y - NEAR_TOP) * fit;
+  // Near things shrink with the strip, and keep their place from their own edge of the screen.
+  const fromEdge = (TALL_PHONE.width / 2 - Math.abs(portrait.x)) * fit;
+  const phone = isAbove
+    ? { x: (portrait.x * home.width) / TALL_PHONE.width, y: portraitY, height: portrait.height * fit ** SIZE_POWER }
+    : { x: Math.sign(portrait.x) * (home.width / 2 - fromEdge), y: portraitY, height: portrait.height * fit };
   const room = Math.max((home.width / 2 - HALF_CANVAS.width) / (WIDE_SCREEN.width / 2 - HALF_CANVAS.width), 0);
   const wide = {
     x: Math.sign(landscape.x) * (HALF_CANVAS.width + (Math.abs(landscape.x) - HALF_CANVAS.width) * room),
@@ -62,7 +73,7 @@ export function spotOnRiver(home: HomeView, { portrait, landscape }: Spots): Spo
 }
 
 const DEEPEST = 10;
-const NEAREST = 0.45;
+const NEAREST = 0.4;
 
 /** How far behind the canvas something floats. The lower its waterline, the nearer it is. */
 export function depthOf(home: HomeView, waterline: number): number {

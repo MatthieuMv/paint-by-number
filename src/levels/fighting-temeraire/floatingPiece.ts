@@ -8,6 +8,10 @@ import { depthOf, type Spot } from "./riverPlaces";
 /** The water repeats a thing over this share of its height. */
 const REFLECTION = 0.75;
 
+/** In painting units: how far the ripple moves the waterline, and how high the wet dark line is. */
+const LAPPING = 0.16;
+const CONTACT = 0.09;
+
 const FRAGMENT_SHADER = /* glsl */ `
   precision highp float;
   varying vec2 vPicture;
@@ -19,10 +23,20 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform float uRoll;
   uniform float uMirror;
   uniform float uBrightness;
+  uniform float uRetreat;
   ${AIR}
 
   void main() {
     vec2 place = vPicture;
+    #ifdef REFLECTS
+      // The water never touches a thing in a straight line.
+      float lapping = texture2D(uMist, vec2(vPlace.x * 1.1 + uTime * 0.011, uPlace.y * 0.31 - uTime * 0.014)).g - 0.5;
+      float contact = exp(-abs(place.y) * uPlace.w / ${CONTACT.toFixed(2)});
+      // Only at its foot: higher up, a ship keeps its shape.
+      place.y -= lapping * contact * ${LAPPING.toFixed(2)} / uPlace.w;
+    #else
+      float contact = 0.0;
+    #endif
     float down = max(-place.y, 0.0);
     float water = 0.0;
     if (place.y < 0.0) {
@@ -43,7 +57,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     float room = smoothstep(0.0, 0.015 + 0.16 * soft, min(border.x, 1.0 - place.y));
     float patches = texture2D(uMist, vPlace * vec2(0.09, 0.16) + 0.37).g;
     float opening = smoothstep(patches * 0.55, patches * 0.55 + 0.45, uPresence);
-    float alpha = picture.a * room * opening;
+    float alpha = picture.a * room * opening * (1.0 - uRetreat * 0.9);
     #ifdef REFLECTS
       alpha *= mix(1.0, 0.62 * (1.0 - smoothstep(0.1, ${REFLECTION.toFixed(2)}, down)), water);
     #else
@@ -52,7 +66,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     if (alpha < 0.004) discard;
 
     vec3 air = airAt(vPlace);
-    vec3 color = picture.rgb * uLight * uBrightness;
+    vec3 color = picture.rgb * uLight * uBrightness * (1.0 - 0.38 * contact);
     // Seen against the sun, the light eats into the shape.
     float glow = glowAt(vPlace);
     float veil = mix(1.0, uVeil, uPresence * uPresence * (3.0 - 2.0 * uPresence));
@@ -69,6 +83,8 @@ export interface PieceLook {
   hasOwnWater?: boolean;
   isMirrored?: boolean;
   brightness?: number;
+  /** Near the viewer, or made of light: the mist of the finale does not take it back. */
+  isNear?: boolean;
 }
 
 /** A thing on the river, cut out of a painting by Turner. Its origin is the middle of its waterline. */
@@ -81,7 +97,7 @@ export class FloatingPiece {
   private restingX = 0;
   private scale = 1;
 
-  constructor(picture: Texture, evening: Evening, { veil, hasOwnWater = false, isMirrored = false, brightness = 1 }: PieceLook) {
+  constructor(picture: Texture, evening: Evening, { veil, hasOwnWater = false, isMirrored = false, brightness = 1, isNear = false }: PieceLook) {
     this.aspect = aspectOf(picture);
     const foot = hasOwnWater ? 0 : -REFLECTION;
     const geometry = new BufferGeometry();
@@ -93,6 +109,7 @@ export class FloatingPiece {
       defines: hasOwnWater ? {} : { REFLECTS: true },
       uniforms: {
         ...evening.uniforms,
+        uRetreat: isNear ? { value: 0 } : evening.uniforms.uRetreat,
         uPicture: { value: picture },
         uPresence: this.presence,
         uRoll: this.roll,

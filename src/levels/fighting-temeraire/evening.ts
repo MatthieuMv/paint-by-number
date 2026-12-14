@@ -51,6 +51,8 @@ export class Evening {
     uMistIn: { value: 0 } as IUniform<number>,
     uSunset: { value: 0 } as IUniform<number>,
     uHour: { value: 0 } as IUniform<number>,
+    /** 1 while the mist has taken the far ships back, for the white one. */
+    uRetreat: { value: 0 } as IUniform<number>,
     uMist: { value: null } as unknown as IUniform<Texture>,
     uZenith: { value: new Color() },
     uHaze: { value: new Color() },

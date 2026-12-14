@@ -97,7 +97,7 @@ export class Mooring implements SceneModule {
     const sparY = half + SPAR_GAP;
     /** The middle of the picture of a spar is not the axis of the spar: the canvas side is shorter. */
     const shift = SPAR.height / 2 - SPAR.middle;
-    this.feet = [false, true].map((isMirrored) => new FloatingPiece(pictures["pile-foot"], evening, { veil: 0.03, isMirrored }));
+    this.feet = [false, true].map((isMirrored) => new FloatingPiece(pictures["pile-foot"], evening, { veil: 0.03, isMirrored, isNear: true }));
     this.objects = [
       ...this.feet.map(({ mesh }) => mesh),
       ...[-1, 1].map((side) => create(pictures["pile-head"], PILE.headHeight * aspectOf(pictures["pile-head"]), side * PILE.x, half + PILE_TOP - PILE.headHeight / 2, DEPTH.pile)),
