@@ -1,5 +1,9 @@
 # Autumn, from The Four Seasons, Giuseppe Arcimboldo, 1573
 
+[Three settings for the second pass](autumn-v2/README.md) · [Compare the canvases](autumn-v2/index.html)
+
+## Current game
+
 **In one sentence:** a giant puts himself together out of the harvest, one fruit at a time, around the painting he is holding, and opens his eyes when it is finished.
 
 **Mood and time of day:** evening in a wine cellar after the last cart came in. Generous, silent, a little absurd. The player smiles.
