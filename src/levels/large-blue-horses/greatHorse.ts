@@ -12,7 +12,7 @@ import { roomShare, sideShare } from "./landPlaces";
 /** The two drawings of the body, in the units of the pipeline: the box of the picture, then the body that breathes. */
 const BODY: Record<"tall" | "wide", { box: Box; body: Box }> = {
   tall: { box: [-7.85, -14.5, 15.9, 18.85], body: [1.2, -9.5, 8.5, 13.4] },
-  wide: { box: [-13.65, -8.4, 27.1, 10.4], body: [0, -6, 12, 7.6] },
+  wide: { box: [-15.85, -8.4, 31.7, 10.4], body: [0, -6, 12, 7.6] },
 };
 /** Drawn in front of every hill behind the canvas. */
 const ORDER = { tall: -22, wide: -21, head: -20, canvasEdge: -1 };

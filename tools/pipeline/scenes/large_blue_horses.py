@@ -7,7 +7,7 @@ Animals and plants are cut out of Marc's own paintings. The sources are listed i
 """
 
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import cv2
 import numpy as np
@@ -42,7 +42,7 @@ FORMS = {
         seed=11,
     ),
     "horse-wide": Form(
-        crest=[(-13.4, -2.2), (-11.6, -0.3), (-9.6, 1.1), (-7.4, 1.75), (-5.4, 1.1), (-3, 0.1), (0, -0.3), (3, 0.1), (5.2, 0.75), (7.1, 1.1), (9.0, 0.35), (10.6, -1.5), (11.9, -3.5), (13.2, -5)],
+        crest=[(-15.6, -6.0), (-14.7, -3.9), (-13.4, -2.0), (-11.6, -0.3), (-9.6, 1.1), (-7.4, 1.75), (-5.4, 1.1), (-3, 0.1), (0, -0.3), (3, 0.1), (5.2, 0.75), (7.1, 1.1), (9.0, 0.35), (10.6, -1.5), (11.9, -3.3), (13.2, -4.9), (14.6, -6.6), (15.6, -8.4)],
         foot=-8.4, reach=2.5, stops=BLUES, line_width=0.08, stroke=(1.7, 0.33),
         folds=[
             Fold([(7.4, 0.4), (5.7, -0.4), (5.1, -2.0), (5.8, -3.7), (7.4, -4.5)], -1, 0.7, 0.85, 0.5),
@@ -93,7 +93,7 @@ FORMS = {
         tints=[Tint((1.9, -0.2), (1.1, 0.7), "#b3a548", 0.55), Tint((-2.8, -0.2), (0.9, 0.8), "#2b7880", 0.6)], seed=7,
     ),
     "plum-hill": Form(
-        crest=[(-6.0, -5.8), (-5.6, -2.8), (-4.7, -1.1), (-3.4, -0.1), (-2.0, 0.6), (-0.4, 0.8), (1.0, 0.95), (2.4, 1.5), (3.7, 1.35), (4.9, 0.4), (5.8, -1.0)], foot=-5.8, reach=1.5,
+        crest=[(-6.0, -5.8), (-5.6, -2.8), (-4.7, -1.1), (-3.4, -0.1), (-2.0, 0.6), (-0.4, 0.8), (1.0, 0.95), (2.4, 1.5), (3.7, 1.35), (4.9, 0.4), (5.8, -1.0), (6.5, -2.8), (6.9, -5.8)], foot=-5.8, reach=1.5,
         stops=[(0, "#1d0f30"), (0.1, "#3d1d45"), (0.28, "#653058"), (0.6, "#8d4c6c"), (1, "#b98291")], line="#170c28", line_width=0.05, stroke=(1.2, 0.2),
         folds=[Fold([(2.2, 1.3), (1.4, 0.5), (1.1, -0.6), (1.4, -1.8)], -1, 0.7, 0.75, 0.4), Fold([(-3.0, -1.6), (-2.6, -0.6), (-1.6, 0.0), (-0.6, -0.2)], -1, 0.5, 0.5)],
         tints=[Tint((3.5, -0.2), (1.1, 0.8), "#c4764a", 0.55), Tint((-1.8, -0.9), (1.0, 0.7), "#6d6cb0", 0.5)], seed=10,
@@ -131,6 +131,9 @@ class Thing:
     """Shadow on the ground, under it."""
     shadow: float = 0.0
 
+
+# How far each far hill goes on under its ground line, and how much wider it is there. Seldom seen, except on tablets.
+SKIRTS = {"yellow-hill": (4.6, 1.6), "red-hill": (4.6, 1.6), "rose-hill": (3.6, 1.4), "fir-hill": (3.6, 1.4), "orange-hill": (2.6, 1.0), "violet-mountain": (4.4, 2.2)}
 
 THINGS = {
     "dog": Thing("dog-in-snow.png", [(.127,.71),(.130,.685),(.138,.64),(.148,.59),(.153,.565),(.149,.535),(.155,.50),(.165,.46),(.180,.42),(.200,.385),(.23,.365),(.27,.35),(.31,.34),(.352,.335),(.37,.325),(.42,.305),(.475,.297),(.50,.305),(.53,.325),(.56,.35),(.59,.375),(.605,.385),(.63,.375),(.655,.355),(.67,.32),(.69,.28),(.71,.25),(.74,.23),(.78,.22),(.82,.222),(.858,.232),(.868,.25),(.88,.30),(.892,.345),(.898,.40),(.908,.45),(.905,.50),(.885,.54),(.865,.585),(.845,.61),(.81,.635),(.78,.655),(.755,.665),(.72,.69),(.70,.71),(.66,.735),(.625,.748),(.58,.74),(.54,.72),(.51,.705),(.49,.71),(.46,.74),(.43,.775),(.415,.78),(.37,.76),(.31,.74),(.25,.71),(.225,.70),(.21,.71),(.185,.735),(.16,.738),(.14,.735)], 900, 0.008, brightness=0.9, saturation=0.82, shadow=0.8, rim=0.75),
@@ -234,7 +237,13 @@ def save(name: str, rgb: np.ndarray, alpha: np.ndarray | None = None) -> None:
 
 
 def build_form(name: str) -> None:
-    canvas = paint_form(FORMS[name])
+    form = FORMS[name]
+    if name in SKIRTS:
+        deep, flare = SKIRTS[name]
+        (left, low), (right, down) = form.crest[0], form.crest[-1]
+        under = lambda x, y, side: [(x + side * 0.55 * flare, (y - deep) / 2), (x + side * flare, -deep)]  # noqa: E731
+        form = replace(form, foot=-deep, crest=[*reversed(under(left, low, -1)), *form.crest, *under(right, down, 1)])
+    canvas = paint_form(form)
     print(name, "box", canvas.left, canvas.bottom, canvas.right, canvas.top)
     # Painted at full size, then reduced: graphics cards of phones stop at 2048.
     share = min(1.0, LARGEST_SIDE / max(canvas.width, canvas.height))
