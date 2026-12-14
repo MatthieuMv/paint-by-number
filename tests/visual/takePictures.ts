@@ -51,6 +51,8 @@ export type PictureSet = keyof typeof PICTURE_SETS;
 /** The heaviest settings of the settings panel, together. */
 export const FULL_COMFORT: Partial<SavedSettings> = { colorblind: true, numberSize: "large", reducedMotion: true };
 
+/** A wide screen at scale 2 is slow to draw without a graphics card. */
+const PICTURE_MILLISECONDS = 180_000;
 const CARD_MILLISECONDS = 6500;
 
 async function picturesOfScreen(browser: Browser, order: PictureOrder, address: string, screen: Screen, problems: Set<string>): Promise<SheetPicture[]> {
@@ -76,7 +78,7 @@ async function picturesOfScreen(browser: Browser, order: PictureOrder, address: 
     for (const time of order.times) {
       await freezeScene(page, time);
       await settle(page);
-      const image = await page.screenshot();
+      const image = await page.screenshot({ timeout: PICTURE_MILLISECONDS });
       const label = [screen, typeof moment === "number" ? `${moment} colors` : moment, order.times.length > 1 ? `${time} s` : ""].filter(Boolean).join(" · ");
       await Bun.write(`${order.folder}/${label.replaceAll(" · ", "-").replaceAll(" ", "-")}.png`, image);
       pictures.push({ label, image, ...viewport });

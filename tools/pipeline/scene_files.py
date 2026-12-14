@@ -17,5 +17,5 @@ def scene_folder(identifier: str) -> Path:
 
 def save_picture(path: Path, rgb: np.ndarray, alpha: np.ndarray | None = None) -> None:
     image = Image.fromarray(rgb) if alpha is None else Image.fromarray(np.dstack([rgb, alpha]), "RGBA")
-    image.save(path, quality=QUALITY, method=6)
+    image.save(path, quality=QUALITY, method=6, exact=True)
     print(path.name, image.size, path.stat().st_size // 1024, "KB")

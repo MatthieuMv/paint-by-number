@@ -19,31 +19,29 @@
 **Elements:** the finished scene, before the finale: a dark room, with a whole morning in Delft moving upside down on its wall, and a still life that shines softly under it. At the start there is only the dark wall, the edge of the table and the bare canvas.
 
 1. sky: the hole opens, clouds of light on the wall (large, far)
-2. town: the roofs and walls of Delft, hanging upside down (large, far)
-3. carpet: the red oriental carpet on the table (large, near)
-4. pearls: a string of pearls on the carpet (small, near)
-5. river: the water of the Schie, with the reflections of the town (large, far)
-6. jug: the white jug with its silver lid (near)
+2. carpet: the red oriental carpet on the table (large, near)
+3. town: the roofs and walls of Delft, hanging upside down (large, far)
+4. fruit: the white jug with its silver lid, the bowl of fruit and the cloth of A Maid Asleep (near)
+5. river: the water of the Schie, with the reflections of the town, and the sand of the near bank (large, far)
+6. pearls: a string of pearls and its yellow ribbon on the carpet (small, near)
 7. sunlight: a cloud moves away, and the sun falls on the yellow roofs and the tower of the New Church (far)
-8. curtain: a heavy curtain drawn aside, close to the eye (large, very near)
-9. letter: a folded letter (small, near)
-10. boats: a barge slides along the quay, upside down (far, moves)
-11. map: the wall map (large, middle)
-12. pitcher: the brass pitcher in its basin (near)
-13. dust: specks of dust cross the beam (everywhere, tiny)
-14. bread: the bread of The Milkmaid, covered with points of light (near)
-15. globe: a glass ball on a ribbon, which holds the whole room in it (middle)
-16. people: two women talk on the sand of the quay (tiny, far)
-17. chair: a chair with lion heads (large, near)
-18. cloth: a fold of ultramarine cloth (near)
-19. shutters: thin lines of daylight around the closed shutters (middle)
-20. basket: the wicker basket and the brass pail on their nails (middle)
-21. shadows: shadows of clouds pass over the town (far, moves)
-22. fruit: a bowl of fruit (near)
-23. box: the jewelry box (near)
-24. swifts: birds cross the sky, upside down (tiny, far, moves)
-25. colors: shells with lead-tin yellow and ultramarine, and a brush (small, near)
-26. glass: a glass of wine (small, near)
+8. curtain: a heavy tapestry curtain drawn aside (large, right)
+9. barge: a barge with its passengers slides along the bank, upside down (far, moves)
+10. pitcher: the silver-gilt pitcher in its basin (near)
+11. dust: specks of dust cross the beam (everywhere, tiny, moves)
+12. bread: the bread basket of The Milkmaid, covered with points of light (near)
+13. map: the wall map. It is on the wall, so the town falls on it too (large, middle)
+14. jug: the blue stoneware jug, behind the bread (near)
+15. women: two women talk on the sand of the bank (tiny, far)
+16. globe: a glass ball on a blue ribbon. It turns the picture over once more: the town is upright in it (middle)
+17. cloth: a fold of ultramarine cloth, over the edge of the table (near)
+18. shutters: thin lines of daylight between the boards of the closed shutters (middle)
+19. letter: a letter folded in three, with its red seal (small, near)
+20. cloudShadows: shadows of clouds pass over the town (far, moves)
+21. rolls: the broken bread of The Milkmaid (near)
+22. swifts: birds cross the sky, upside down (tiny, far, moves)
+23. box: the jewelry box with its blue ribbon (near)
+24. pot: the earthenware pot, behind the rolls (near)
 
 **The finished painting:** the shutters open. Daylight crosses the room from left to right: the town turns pale and dissolves, the wall becomes white plaster with its nail holes, the carpet takes its red, the map its colors. The light reaches the canvas last, and settles on the pearl. She does not move: her face stays perfectly still, only the light breathes, on the pearl, in the eyes and on the scarf.
 
@@ -53,4 +51,4 @@
 
 **What to avoid:** any moving part of her face. Candles and golden "old master" fog: Vermeer's light is cool daylight. Furniture that pops up one piece at a time. Delft tiles and tulips as souvenirs. Anything from the other paintings: easel, stars, sparkling night, hanging sheet, visitors. Nothing passes in front of the canvas.
 
-**Next step:** choose the cut-outs, then the regions of both cuts.
+**Next step:** the music and the sounds, then the texts, the credits and the full check.
