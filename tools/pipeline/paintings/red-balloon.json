@@ -2,6 +2,7 @@
   "identifier": "red-balloon",
   "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Paul_Klee%2C_1922%2C_Red_Balloon%2C_oil_on_chalk-primed_gauze%2C_mounted_on_board%2C_31.7_x_31.1_cm%2C_Solomon_R._Guggenheim_Museum.jpg/3840px-Paul_Klee%2C_1922%2C_Red_Balloon%2C_oil_on_chalk-primed_gauze%2C_mounted_on_board%2C_31.7_x_31.1_cm%2C_Solomon_R._Guggenheim_Museum.jpg",
   "source_file": "red-balloon.jpg",
+  "quality": 78,
   "threads": 1,
   "crop": {
     "left": 36,
