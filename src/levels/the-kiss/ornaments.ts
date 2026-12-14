@@ -22,6 +22,8 @@ export interface Placed {
   isMirrored?: boolean;
   /** Opens its wings once in a while. */
   flutters?: boolean;
+  /** Its foot is hidden by blades of grass. */
+  isRooted?: boolean;
 }
 
 /** The part of an entrance that one ornament takes. */
@@ -36,17 +38,19 @@ const VERTEX_SHADER = /* glsl */ `
   varying vec2 vPicture;
   varying vec3 vMoment;
   varying vec2 vCorner;
+  varying float vFoot;
   void main() {
     vec2 local = corner * turn.zw;
     // Wings close and open again: twice, then they rest for half a minute.
     float rest = fract(uTime / 31.0 + moment.y * 7.31) * 31.0;
-    float fold = moment.z * 0.72 * pow(sin(min(rest * 1.25, 6.2832)), 2.0);
+    float fold = max(moment.z, 0.0) * 0.72 * pow(sin(min(rest * 1.25, 6.2832)), 2.0);
     local.x *= 1.0 - fold;
     vec2 place = position.xy + vec2(local.x * turn.x - local.y * turn.y, local.x * turn.y + local.y * turn.x);
     vPlace = place;
     vPicture = uv;
     vMoment = moment;
     vCorner = corner * turn.zw;
+    vFoot = moment.z < 0.0 ? (corner.y + 0.5) * turn.w : 100.0;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(place, 0.0, 1.0);
   }
 `;
@@ -57,12 +61,16 @@ const FRAGMENT_SHADER = /* glsl */ `
   varying vec2 vPicture;
   varying vec3 vMoment;
   varying vec2 vCorner;
+  varying float vFoot;
   uniform sampler2D uOrnaments;
   uniform float uPresence;
   ${GOLD_LIGHT}
   void main() {
     vec4 picture = texture2D(uOrnaments, vPicture);
     if (picture.a < 0.01) discard;
+    // Blades of grass in front of the foot of a bush: what they cover is not drawn.
+    vec2 blade = vec2(floor(vPlace.x / 0.085), fract(vPlace.x / 0.085) - 0.5);
+    picture.a *= smoothstep(0.0, 0.02, vFoot - 0.18 - 0.34 * hash2(vec2(blade.x, 3.0)).x + blade.y * blade.y * 0.5);
     // Laid square after square, like the gold.
     vec2 square = floor(vCorner / 0.17 + 0.5);
     float since = (uPresence * (1.0 + 0.02) - vMoment.x * (1.0 - LAYING_SHARE)) / LAYING_SHARE - hash2(square + vMoment.y * 91.0).x * 0.7;
@@ -126,7 +134,7 @@ export class OrnamentSet implements SceneElement {
   arrange(placed: readonly Placed[]): void {
     const data = { position: [] as number[], corner: [] as number[], uv: [] as number[], turn: [] as number[], moment: [] as number[] };
     const indices: number[] = [];
-    placed.forEach(({ ornament, x, y, width, height, angle = 0, start, isMirrored, flutters }, index) => {
+    placed.forEach(({ ornament, x, y, width, height, angle = 0, start, isMirrored, flutters, isRooted }, index) => {
       const { box, width: pixels, height: rows } = ATLAS[ornament];
       const [left, bottom, right, top] = box;
       // The picture has an empty border around the ornament.
@@ -139,7 +147,7 @@ export class OrnamentSet implements SceneElement {
         data.corner.push(across, up);
         data.uv.push(across < 0 === Boolean(isMirrored) ? right : left, up < 0 ? bottom : top);
         data.turn.push(Math.cos(radians), Math.sin(radians), ...full);
-        data.moment.push(when, index * 0.137 + 0.05, flutters ? 1 : 0);
+        data.moment.push(when, index * 0.137 + 0.05, flutters ? 1 : isRooted ? -1 : 0);
       }
       indices.push(first, first + 1, first + 2, first, first + 2, first + 3);
     });

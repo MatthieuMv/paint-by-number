@@ -124,6 +124,9 @@ VOID_SCALE = 0.56
 VOID_PART = (2900, 10, 3832, 2450)
 
 
+VOID_WIDTH = 1448
+
+
 def build_void() -> None:
     left, top, right, bottom = VOID_PART
     part = read("the-kiss")[top:bottom, left:right]
@@ -134,8 +137,8 @@ def build_void() -> None:
     seam = 90
     void = quilt(part, np.ones(part.shape[:2], bool), (VOID_SIZE + seam, VOID_SIZE + seam), 230, 70, SEED)
     void = joined(joined(void, seam).transpose(1, 0, 2), seam).transpose(1, 0, 2)
-    # It stays in the dark behind everything: its grain hides a strong compression.
-    Image.fromarray(np.clip(void, 0, 255).round().astype(np.uint8)).save(FOLDER / "void.webp", quality=48, method=6)
+    # It stays in the dark behind everything, so it needs neither all its pixels nor a careful compression.
+    Image.fromarray(np.clip(void, 0, 255).round().astype(np.uint8)).resize((VOID_WIDTH, VOID_WIDTH), Image.LANCZOS).save(FOLDER / "void.webp", quality=62, method=6)
 
 
 # --- The meadow ---
@@ -246,6 +249,8 @@ Point = tuple[float, float]
 PAPER = (224, 190, 145)
 BRONZE = (168, 128, 72)
 GILDED = (0.62, 0.45, 0.19)
+# Its head and the end of its body, in the drawing of the rosebush.
+BUTTERFLY_BODY = ((0.7523, 0.1591), (0.7800, 0.1661))
 
 
 @dataclass
@@ -316,9 +321,7 @@ ORNAMENTS = {
     "leaf4": Ornament("rosebush", width=110, **triangle((.4270, .3960), (.4700, .3945), (.4475, .4170))),
     "leaf5": Ornament("rosebush", width=110, **triangle((.6040, .4900), (.6540, .4910), (.6330, .5195))),
     "leaf6": Ornament("rosebush", width=110, **triangle((.6580, .4915), (.7090, .4930), (.6860, .5185))),
-    "butterflyRed": Ornament("rosebush", (.718, .132, .794, .184), 190, has_paper=True),
     "butterflyBlue": Ornament("rosebush", (.052, .3165, .1195, .3575), 190, has_paper=True),
-    "butterflyBlack": Ornament("rosebush", (.6465, .0805, .7445, .1225), 200, has_paper=True, line=GILDED),
     # The meadow.
     "bell1": Ornament("tree-of-life", (.0500, .8765, .0900, .9055), 130, [(.0525, .903), (.056, .897), (.0565, .885), (.061, .879), (.0675, .8775), (.0745, .879), (.0785, .885), (.0795, .897), (.0865, .9015), (.083, .9045), (.076, .9025), (.072, .904), (.067, .901), (.062, .904), (.057, .902)], search=.05),
     "bell2": Ornament("tree-of-life", (.0165, .8905, .0595, .9200), 130, [(.0165, .9175), (.0225, .913), (.0215, .902), (.0245, .8945), (.033, .8915), (.042, .8935), (.0465, .900), (.0495, .912), (.056, .913), (.0555, .917), (.048, .917), (.0415, .9155), (.036, .9185), (.029, .916), (.022, .919)], search=.05),
@@ -424,6 +427,41 @@ def cut_out(ornament: Ornament) -> tuple[np.ndarray, np.ndarray]:
     return colors * paint + np.float32(ornament.line or LINE_COLOR) * (1 - paint), alpha
 
 
+def open_butterfly() -> tuple[np.ndarray, np.ndarray]:
+    """The red butterfly sits sideways, and only one half of it can be read. That half is turned upright and joined to its reflection, around a body."""
+    drawing = read("klimt-rosebush")
+    height, width = drawing.shape[:2]
+    head, tail = (np.array(place) * (width, height) for place in BUTTERFLY_BODY)
+    size, half = 260, 130
+    scale = 62 / np.linalg.norm(tail - head)
+    along = (tail - head) / np.linalg.norm(tail - head)
+    across = np.array([along[1], -along[0]])
+    # Rows of the matrix: right and down in the new picture, for a butterfly that looks up.
+    turn = np.stack([across, along]) * scale
+    turned = cv2.warpAffine(drawing, np.column_stack([turn, np.array([half, 84]) - turn @ head]), (size, size), flags=cv2.INTER_AREA)
+    lab = cv2.cvtColor(cv2.GaussianBlur(turned, (0, 0), 1.0), cv2.COLOR_RGB2LAB).astype(np.float32)
+    wing = ((lab[..., 1] > 158) & (lab[..., 0] < 190)).astype(np.uint8)
+    wing[:, half:] = 0
+    wing = closed(largest_part(cv2.morphologyEx(wing, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))), 9)
+    wing[:, half - 8 : half] = wing[:, half - 9 : half - 8]
+    colors = turned.astype(np.float32) / 255
+    inside, colors = np.maximum(wing, wing[:, ::-1]), np.where(np.arange(size)[None, :, None] < half, colors, colors[:, ::-1])
+    body = cv2.ellipse(np.zeros((size, size), np.uint8), (half, 122), (6, 42), 0, 0, 360, 1, -1)
+    body = cv2.circle(body, (half, 78), 9, 1, -1)
+    colors[body > 0] = (0.20, 0.07, 0.05)
+    feelers = np.zeros((size, size), np.uint8)
+    for side in (-1, 1):
+        curl = [(half + side * (3 + 34 * t - 10 * np.sin(t * 6) * t), 72 - 44 * t + 9 * np.cos(t * 6) * t) for t in np.linspace(0, 1, 24)]
+        cv2.polylines(feelers, [np.round(np.array(curl) * 16).astype(np.int32)], False, 1, 4, cv2.LINE_8, 4)
+    inside = np.maximum(inside, body).astype(np.float32)
+    outside = cv2.distanceTransform((inside < 0.5).astype(np.uint8), cv2.DIST_L2, 5)
+    paint = cv2.GaussianBlur(inside, (0, 0), 0.8)[..., None]
+    colors = colors * paint + LINE_COLOR * (1 - paint)
+    feelers = cv2.GaussianBlur(feelers.astype(np.float32), (0, 0), 0.7) * (inside < 0.5)
+    colors = colors * (1 - feelers[..., None]) + np.float32(GILDED) * feelers[..., None]
+    return colors, np.maximum(np.clip(LINE + 0.5 - outside, 0, 1), feelers)
+
+
 def painted_stem() -> tuple[np.ndarray, np.ndarray]:
     """One long dab of green, for the flowers that stand alone."""
     random = np.random.default_rng(SEED + 4)
@@ -441,6 +479,7 @@ def build_ornaments() -> None:
     """All ornaments in one picture, with their places in it."""
     cut = {name: cut_out(ornament) for name, ornament in ORNAMENTS.items()}
     cut["stem"] = painted_stem()
+    cut["butterflyRed"] = open_butterfly()
     places: dict[str, tuple[int, int]] = {}
     x = y = row = 0
     for name in sorted(cut, key=lambda name: -cut[name][1].shape[0]):

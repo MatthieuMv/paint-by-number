@@ -70,7 +70,7 @@ const PORTRAIT: readonly Ribbon[] = [
   { name: "hisLow", branch: "hisFirst", from: ["hisTrunk", 0.37, 35], spiral: [-8.4, 4.4, 1.1, 2.5, 1], width: [0.4, 0.09] },
   { name: "hisRoot", branch: "hisFirst", from: ["hisTrunk", 0.2, 20], spiral: [-8.7, -1.9, 1.2, 2.6, 1], width: [0.5, 0.09] },
 
-  { name: "hisCrown", branch: "hisSecond", from: ["hisTrunk", 0.44, 18], through: [[-5.45, 8.0]], spiral: [-4.4, 10.1, 0.75, 2.4, -1], width: [0.36, 0.08] },
+  { name: "hisCrown", branch: "hisSecond", from: ["hisTrunk", 0.44, 18], through: [[-5.3, 8.2], [-4.2, 9.5], [-2.6, 9.95]], spiral: [-0.95, 9.4, 0.68, 2.4, -1], width: [0.36, 0.08] },
   { name: "hisCrownTwig", branch: "hisSecond", from: ["hisCrown", 0.2, 40], spiral: [-7.4, 8.9, 0.95, 2.4, 1], width: [0.3, 0.08] },
 
   { name: "hisArm", branch: "hisArm", from: ["hisTrunk", 0.43, -35], through: [[-4.3, 5.8], [-2.5, 5.95], [-1.2, 7.3]], width: [0.34, 0.13] },
@@ -80,7 +80,7 @@ const PORTRAIT: readonly Ribbon[] = [
   { name: "herRoot", branch: "herFirst", from: ["herTrunk", 0.22, -20], spiral: [8.6, -1.4, 1.1, 2.6, -1], width: [0.5, 0.09] },
 
   { name: "herCrown", branch: "herSecond", from: ["herTrunk", 0.47, -16], through: [[5.75, 9.0]], spiral: [6.9, 10.9, 0.95, 2.4, -1], width: [0.36, 0.08] },
-  { name: "herCrownTwig", branch: "herSecond", from: ["herCrown", 0.26, 22], spiral: [4.55, 10.35, 0.6, 2.2, 1], width: [0.24, 0.07] },
+  { name: "herCrownTwig", branch: "herSecond", from: ["herCrown", 0.2, 30], through: [[4.5, 9.75], [3.1, 10.05]], spiral: [1.5, 9.6, 0.64, 2.3, 1], width: [0.3, 0.08] },
 
   { name: "herArm", branch: "herArm", from: ["herTrunk", 0.45, 30], through: [[4.6, 6.15], [2.9, 6.25], [1.15, 6.75]], width: [0.34, 0.13] },
 

@@ -9,7 +9,7 @@ import { Trees } from "./trees";
 import { VoidWall } from "./voidWall";
 
 /** Dust that hangs in the void all the time, and the leaves that come loose once the trees touch. */
-const DUST = { count: 46, size: [0.035, 0.085], speed: 0.07, depth: 1.5, seconds: 5, seed: 1908 } as const;
+const DUST = { count: 70, size: [0.05, 0.13], speed: 0.07, depth: 1.5, seconds: 5, seed: 1908 } as const;
 const LOOSE_LEAVES = { count: 34, size: [0.12, 0.27], speed: 0.32, depth: 1.1, seconds: 14, seed: 1862 } as const;
 
 /** A meadow at the edge of nothing. Two golden trees, his and hers, lean over the canvas until they touch. */
@@ -30,10 +30,11 @@ export async function loadGoldenTrees(tools: SceneTools): Promise<SceneBuilder> 
       layout: (home) => light.layout(home, Trees.kissPoint(home)),
       update: (moment) => {
         light.update(moment, trees.elements.kiss.entrance.presence);
+        dust.entrance.presence = wall.spray.entrance.presence;
         trees.rooted = ground.elements.meadow.entrance.presence;
       },
     };
-    const elements: Record<ElementName, SceneElement> = { ...trees.elements, ...ground.elements, ...decor.elements, dust, spray: wall.spray };
+    const elements: Record<ElementName, SceneElement> = { ...trees.elements, ...ground.elements, ...decor.elements, spray: wall.spray };
     return {
       modules: [lamp, wall, dust, looseLeaves, trees, ground, decor, new JewelSetting(light, paintingHeight)],
       elements: ELEMENT_ORDER.map((name) => elements[name]),

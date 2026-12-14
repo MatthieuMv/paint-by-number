@@ -27,13 +27,16 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform sampler2D uVoid;
   uniform float uSpray;
   ${GOLD_LIGHT}
-  /** Drops of gold from a stiff brush: at most one in each small square, of any size, at any place in it. */
-  vec3 grains(vec2 place, float square, float crowd) {
-    vec2 cell = floor(place / square);
+  /** Drops of gold from a stiff brush: at most one in each small square. The squares are turned and their rows slide, so no line of drops shows. */
+  vec3 grains(vec2 place, float square, float crowd, float turn) {
+    vec2 turned = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * place / square;
+    turned.x += hash2(vec2(floor(turned.y), turn)).x * 17.0;
+    vec2 cell = floor(turned);
     vec2 dice = hash2(cell + square * 100.0);
     vec2 more = hash2(cell + 57.0);
-    float radius = 0.12 + 0.30 * dice.x * dice.x;
-    float reach = length(fract(place / square) - radius - dice * (1.0 - 2.0 * radius));
+    vec2 spot = hash2(cell + 131.0);
+    float radius = 0.08 + 0.26 * dice.x * dice.x * dice.x;
+    float reach = length(fract(turned) - radius - spot * (1.0 - 2.0 * radius));
     float soft = fwidth(place.x) / square;
     float drop = (1.0 - smoothstep(radius - soft, radius + soft, reach)) * step(more.x, crowd) * min(radius / soft, 1.0);
     vec2 away = (more - 0.5) * 0.9 - shiningSlope(place);
@@ -55,7 +58,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec2 beyond = max(abs(vPlace * (uEye.z / (uEye.z + FAR)) + vec2(0.0, uEye.y * FAR / (uEye.z + FAR))) - vec2(5.1, 5.2), 0.0);
     float reach = length(beyond);
     float thick = exp(-reach * 0.62) * smoothstep(0.0, 0.5, uSpray * 5.5 - reach);
-    if (thick > 0.02) color += thick * (grains(vPlace, 0.17, 0.75 * thick) + grains(vPlace + 3.7, 0.085, 0.9 * thick) * 0.8);
+    if (thick > 0.02) color += thick * (grains(vPlace, 0.21, 0.5 * thick, 0.47) + grains(vPlace + 3.7, 0.12, 0.6 * thick, 1.06) * 0.85 + grains(vPlace + 9.1, 0.07, 0.5 * thick, 2.0) * 0.7);
     // Darkest far from the canvas, above all below, under the meadow.
     vec2 fromMiddle = vPlace * vec2(0.052, 0.062);
     color *= 1.12 - 0.62 * smoothstep(0.15, 1.15, length(fromMiddle));

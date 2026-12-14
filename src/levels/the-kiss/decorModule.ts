@@ -8,8 +8,8 @@ import { OrnamentSet } from "./ornaments";
 import { layoutFor, placerFor } from "./scenePlacer";
 import { TREE_DEPTH, type Trees } from "./trees";
 
-/** The trees are further than the meadow in front of them. Ivy is the closest. */
-const DEPTHS = { trees: TREE_DEPTH - 0.02, meadow: 0.42, edge: 0.3 } as const;
+/** The trees are further than the meadow in front of them. The bushes and the ivy are the closest. */
+const DEPTHS = { trees: TREE_DEPTH - 0.02, meadow: 0.42, front: 0.3 } as const;
 
 /** Everything cut out of Klimt's drawings, in its place in the trees and in the grass. */
 export class Decor implements SceneModule {
@@ -23,7 +23,7 @@ export class Decor implements SceneModule {
     light: GoldLight,
     private readonly trees: Trees,
   ) {
-    this.sheets = { trees: new FlatLayer(DEPTHS.trees), meadow: new FlatLayer(DEPTHS.meadow), edge: new FlatLayer(DEPTHS.edge) };
+    this.sheets = { trees: new FlatLayer(DEPTHS.trees), meadow: new FlatLayer(DEPTHS.meadow), front: new FlatLayer(DEPTHS.front) };
     const names = Object.keys(DECOR_SHEETS) as DecorName[];
     this.elements = Object.fromEntries(
       names.map((name, index) => {

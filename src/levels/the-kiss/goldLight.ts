@@ -19,9 +19,9 @@ export class GoldLight {
     uLamp: { value: [0, 0] } as IUniform<number[]>,
     /** Where the camera stands in the framed view: x, y, distance. */
     uEye: { value: [0, 0, 1] } as IUniform<number[]>,
-    /** x and y of the place where the trees touch, then how far the wave of light has gone from there. */
     /** From 0 to 1 once the trees have touched: all the gold is a little brighter, for good. */
     uFeast: { value: 0 } as IUniform<number>,
+    /** x and y of the place where the trees touch, then how far the wave of light has gone from there. */
     uWave: { value: [0, 0, WAVE_START] } as IUniform<number[]>,
   };
   private waveStart: number | undefined;
