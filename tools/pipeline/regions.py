@@ -36,6 +36,9 @@ READABLE_RADIUS = 2.4
 # What counts as the surroundings of a pixel when the relief is raised, in pixels of the small copy.
 RELIEF_SIGMA = 60.0
 SHORTEST_STROKE_REACH = 4
+# Old blacks are full of cracks and dust. Below the first lightness they are calmed completely, above the second not at all.
+CALM_SHADOWS = (12.0, 26.0)
+CALM_SHADOWS_SIGMA = 4.0
 
 
 @dataclass
@@ -52,6 +55,8 @@ class Cut:
     median: int = 5
     stroke_reach: int = 12
     stroke_contrast: int = 24
+    # Colors closer than this become one number: nobody can tell two such paint pots apart. The face and the rest often share a brown.
+    distinct: float = 0
 
 
 @dataclass
@@ -66,6 +71,8 @@ class Area:
     border_search: float = 0.0
     # This many colors, chosen among those of the area. Without any, it uses those of the rest of the painting.
     colors: int = 0
+    # Uses the colors of the area drawn under it: an eye keeps the skin of its face, only finer.
+    blends: bool = False
     # Or these very tones (lightness, green to red, blue to yellow), shared out by folds that replace noise by calm, long shapes.
     tones: list | None = None
     # Width and length of the folds as a share of the width, and their angle in degrees from the vertical.
@@ -81,7 +88,7 @@ class Guidance:
     """What a human eye adds to the whole painting, the same for both cuts. Everything is optional."""
 
     retouches: list[dict] = field(default_factory=list)
-    # {"relief", "chroma"}: how much a hazy or brown painting is strengthened before its colors are reduced.
+    # {"relief", "chroma", "shadows"}: how much a hazy, brown or dark painting is strengthened before its colors are reduced.
     emphasis: dict | None = None
     # Rare colors that must keep a number of their own: {"color", "reach"}, inside a "shape" or everywhere.
     accents: list[dict] = field(default_factory=list)
@@ -99,9 +106,21 @@ def resize_to_width(image: np.ndarray, width: int, interpolation: int) -> np.nda
     return cv2.resize(image, (width, height), interpolation=interpolation)
 
 
-def emphasize(image_rgb: np.ndarray, relief: float = 1, chroma: float = 1) -> np.ndarray:
-    """Move every color away from its surroundings, so a soft painting gives clear shapes and a palette without mud."""
+def open_shadows(image_rgb: np.ndarray, shadows: float) -> np.ndarray:
+    """Bring back the shapes hidden in the blacks: folds, a chair, leaves. The smaller the exponent, the lighter they get."""
     lab = cv2.cvtColor(image_rgb.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
+    calm_rgb = cv2.GaussianBlur(cv2.medianBlur(image_rgb, 9), (0, 0), CALM_SHADOWS_SIGMA)
+    calm = cv2.cvtColor(calm_rgb.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
+    darkest, lightest = CALM_SHADOWS
+    share = np.clip((lightest - calm[..., :1]) / (lightest - darkest), 0, 1)
+    lab = lab * (1 - share) + calm * share
+    lab[..., 0] = 100 * (np.clip(lab[..., 0], 0, 100) / 100) ** (1 - (1 - shadows) * np.clip(1 - lab[..., 0] / 60, 0, 1))
+    return lab
+
+
+def emphasize(image_rgb: np.ndarray, relief: float = 1, chroma: float = 1, shadows: float = 1) -> np.ndarray:
+    """Move every color away from its surroundings, so a soft painting gives clear shapes and a palette without mud."""
+    lab = open_shadows(image_rgb, shadows) if shadows < 1 else cv2.cvtColor(image_rgb.astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
     surroundings = cv2.GaussianBlur(lab, (0, 0), RELIEF_SIGMA)
     lab = surroundings + (lab - surroundings) * relief
     lab[..., 0] = np.clip(lab[..., 0], 0, 100)
@@ -218,6 +237,26 @@ def set_accents_apart(lab: np.ndarray, labels: np.ndarray, centers: np.ndarray, 
     return labels, centers
 
 
+def join_twins(labels: np.ndarray, centers: np.ndarray, distinct: float, kept: list[int]) -> np.ndarray:
+    """Join the two closest colors, again and again, until all of them can be told apart. The kept ones were chosen by hand."""
+    counts = np.bincount(labels.ravel(), minlength=len(centers)).astype(float)
+    centers = centers.copy()
+    number_of = np.arange(len(centers))
+    distances = np.linalg.norm(centers[:, None] - centers[None], axis=2)
+    ignored = [*kept, *np.flatnonzero(counts == 0)]
+    distances[ignored] = distances[:, ignored] = np.inf
+    np.fill_diagonal(distances, np.inf)
+    while distances.min() < distinct:
+        stays, leaves = np.unravel_index(int(np.argmin(distances)), distances.shape)
+        centers[stays] = np.average(centers[[stays, leaves]], axis=0, weights=counts[[stays, leaves]])
+        counts[stays] += counts[leaves]
+        number_of[number_of == leaves] = stays
+        distances[leaves] = distances[:, leaves] = np.inf
+        others = np.isfinite(distances[stays])
+        distances[stays, others] = distances[others, stays] = np.linalg.norm(centers[others] - centers[stays], axis=1)
+    return number_of[labels]
+
+
 def split_into_shades(pixels: np.ndarray, labels: np.ndarray, centers: np.ndarray, shade_count: int) -> tuple[np.ndarray, np.ndarray]:
     """Cut the most varied color in two, again and again, until there are enough shades."""
     labels = labels.copy()
@@ -242,7 +281,8 @@ def reduce_colors(image_rgb: np.ndarray, cut: Cut, areas: list[tuple[Area, np.nd
     # The last area that covers a pixel decides.
     owner = np.full(image_rgb.shape[:2], -1)
     for number, (area, mask) in enumerate(areas):
-        owner[mask] = number if area.colors or area.tones else -1
+        if not area.blends:
+            owner[mask] = number if area.colors or area.tones else -1
     if not (owner >= 0).any():
         return *reduce_part(image_rgb, cut, None), []
     labels, centers = reduce_part(image_rgb, cut, owner < 0)
@@ -402,6 +442,8 @@ def build_region_map(painting_rgb: np.ndarray, cut: Cut, guidance: Guidance, are
     for area, mask in masks:
         smallest[mask] = area.smallest
     labels, palette_lab, exact = reduce_colors(simplify_areas(small, cut, masks), cut, masks)
+    if cut.distinct:
+        labels = join_twins(labels, palette_lab, cut.distinct, exact)
     if guidance.accents:
         # Measured on the painting itself: a speck of red has already faded once the strokes have melted.
         labels, palette_lab = set_accents_apart(cv2.cvtColor(small.astype(np.float32) / 255, cv2.COLOR_RGB2LAB), labels, palette_lab, guidance.accents)
