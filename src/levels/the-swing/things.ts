@@ -38,7 +38,7 @@ export const THINGS: Record<ThingName, ThingLook> = {
   letter: { texture: "letter.webp", isTucked: true, light: 0.96, angle: 0.08 },
   spaniel: { texture: "spaniel.webp", isTucked: true, light: 0.92, isMirrored: true },
   "red-flowers": { texture: "red-flowers.webp", hasShadow: true, light: 1 },
-  slipper: { texture: "slipper.webp", light: 1.06, angle: 0.5, dangle: 0.07 },
+  slipper: { texture: "slipper.webp", isMirrored: true, light: 0.96, angle: -0.35, dangle: 0.05 },
 };
 
 const VERTEX_SHADER = /* glsl */ `

@@ -14,16 +14,16 @@
 
 **Signature idea: the canvas stays still, so it is the garden that swings.** Whoever sits on a swing sees the world come and go. Trees, flowers and statues move together from side to side in one slow pendulum, far things a little, near leaves more, while the canvas, the seat and the ropes do not move. And the garden is closed at first: only dark leaves. Each color makes them part somewhere, and shows a secret of the park: a Cupid on his globe, a lover climbing a wall, a letter, a fountain, somebody else's swing, very far away. After two colors (a hole of blue sky, then a Cupid caught in a second hole) the idea is clear. The scene goes from closed to open, the opposite of all the others, which go from empty to full.
 
-**How elements arrive: the leaves part.** The thing was already there. Four to six sprays of leaves around the place turn back on their stems, like curtains drawn by two hands, and stay as a frame (1.6 s, starting on a beat of the swing, small leaves trembling after). Light comes through and the flowers under it brighten.
+**How elements arrive: the leaves part.** The thing was already there. The thicket opens touch by touch, always on whole leaves, while a few sprays around the place bend and turn back on their stems (1.9 s). Light comes through the leaves around the hole.
 
 ## How it is made
 
-Everything around the canvas is paint by Fragonard himself, from nine other pictures. Only the ropes, the seat, the light and the petals are painted by code. The pipeline is `tools/pipeline/scenes/the_swing.py`, the scene is in `src/levels/the-swing/`.
+Everything around the canvas is paint by Fragonard himself, from nine other pictures. Only the ropes, the seat, the slipper, the light and the petals are painted by code. The pipeline is `tools/pipeline/scenes/the_swing.py`, the scene is in `src/levels/the-swing/`.
 
 - **The park** (`park.ts`), one opaque picture per layout. *Blindman's Buff* and *The Swing* of Washington were made to hang side by side: they are joined along the least visible path, behind the canvas. On a wide screen they stand left and right of it, on a phone above and below it. The little lady of *The Swing* is taken out of the picture, because she really swings (`farLady.ts`). Only the fountain of water moves in the picture itself.
 - **Statues and the lover** (`things.ts`), cut out of the panels of *The Progress of Love*, between the park and the leaves.
 - **The thicket** (`thicket.ts`), one seamless picture of leaves. No leaf is drawn by code: about 280 pieces of real foliage, taken out of six paintings by their light or against their skies, are laid over each other in four depths, from blue-black to yellow-green. A second picture gives each touch of the brush its own moment to turn aside, so a hole always ends on whole leaves. Around a hole the leaves are pushed aside, and the light of the park comes through them.
-- **The sprays** (`sprays.ts`), larger branches in front: six around each hole, which bend and turn back one after the other, and a frame that never opens.
+- **The sprays** (`sprays.ts`), larger branches in front: five around each hole, which bend and turn back one after the other and then draw back from the holes, and a frame that never opens.
 - **The swing of the canvas** (`swing.ts`): velvet seat, two ropes. It never moves.
 - **The swing of the garden** (`garden.ts`): one clock of 8 seconds for all. Way to each side, in painting units: park 0.05, statues 0.12, thicket 0.26, sprays 0.31, frame 0.40, with a rise of a quarter at both ends, so it is an arc and not a slide. There is no rotation.
 
@@ -58,7 +58,7 @@ Everything around the canvas is paint by Fragonard himself, from nine other pict
 | 21 | Found: red roses | *The Meeting* |
 | 22 | Found: a spaniel that looks over the canvas | *The Love Letter* |
 | 23 | Found: garland of roses on both ropes | *The Meeting* |
-| 24 | Found: **the slipper**, in the air | the painting itself |
+| 24 | Found: **the slipper**, in the air, on its way to the Cupid | by code |
 
 The slipper is last: on the canvas it has just flown off the lady's foot, and nobody in the picture is looking for it. The player finds it.
 
@@ -96,3 +96,28 @@ An mp3 of the recording made by Commons is in `~/paint-by-number-night/notes/bri
 - **The start looks like a dark hedge.** The lace must be beautiful alone: visible curls, three greens, a little sky dust between the leaves. If it is dull, let 4 % of light through from the first second.
 - **Leaves that turn like cardboard.** Each spray turns with a delay along its stem (a bend in the vertex shader on 4 segments), not as a rigid sheet.
 - **Phone:** the openings are small. Plan B: on a phone, show twelve larger openings, and let two colors bring things into the same one.
+
+## State and next step
+
+Built from the scenery to the music. What is left needs a person:
+
+1. **Listen.** Nobody has heard these sounds: they were only measured. First the harpsichord after half an hour of painting, then the leaves that follow the swing of the garden, then the chord that ends each color.
+2. **Feel the swing of the garden** on a phone, for ten minutes. Its width is `LAYERS` and its time `SWING_SECONDS` in `garden.ts`. If somebody feels sick, make `reach` smaller, never faster.
+3. **Frame rate on the Galaxy A34.** Two full-screen transparent layers (thicket, sprays) and the opaque park.
+4. The recording comes from the mp3 that Commons makes of the WAV. Use the WAV if somebody hears the difference.
+
+## Review checklist of `ART_DIRECTION.md`
+
+Answered by the builder, from pictures and measurements. A box stays open where only a person or a phone can answer.
+
+- [x] Recognizable without its title: every leaf, statue and cloud is Fragonard's own paint, and the canvas is on a swing.
+- [x] The signature idea is clear after two colors: two holes in the leaves, on the sky and on the Cupid.
+- [x] Side by side with the other paintings, nobody would guess a shared toolkit: the scene opens instead of filling.
+- [x] Phone, wide, lying phone and standing tablet. On a phone the secrets of the lower strip are small.
+- [x] Numbers are easy to read: the smallest are 11.8 px high in Cosy and 11.0 px in Detailed, at the closest zoom.
+- [x] Colorblind mode, the largest numbers and reduced motion (the garden stops, the leaves still tremble).
+- [ ] Frame rate on a mid-range phone: not measured.
+- [ ] Sounds that can be heard a hundred times: measured, not heard.
+- [x] Texts in French and in English, read again.
+- [x] Every source and license is in `CREDITS.md`.
+- [ ] Play tested to the end: the picture tool fills the regions through the code. Nobody played it whole.

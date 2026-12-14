@@ -457,14 +457,12 @@ def build_pieces() -> None:
 
 # ---------------------------------------------------------------- What the leaves had kept, and the swing that holds the canvas
 
-SLIPPER = [(0.28, 0.26), (0.3, 0.24), (0.4, 0.25), (0.5, 0.31), (0.55, 0.38), (0.6, 0.49), (0.66, 0.53), (0.68, 0.49), (0.73, 0.5), (0.755, 0.57), (0.7, 0.6), (0.69, 0.65), (0.72, 0.7), (0.725, 0.74), (0.69, 0.775), (0.62, 0.75), (0.54, 0.66), (0.49, 0.6), (0.43, 0.58), (0.36, 0.57), (0.29, 0.5), (0.28, 0.42), (0.33, 0.4), (0.31, 0.34)]  # fmt: skip
 BOUQUET = [(0.465, 0.078), (0.715, 0.23), (0.7, 0.28), (0.64, 0.315), (0.655, 0.375), (0.675, 0.42), (0.69, 0.45), (0.75, 0.43), (0.83, 0.43), (0.885, 0.44), (0.89, 0.5), (0.875, 0.56), (0.885, 0.6), (0.88, 0.635), (0.82, 0.675), (0.74, 0.685), (0.7, 0.77), (0.692, 0.9), (0.6, 0.935), (0.56, 0.87), (0.5, 0.78), (0.42, 0.66), (0.35, 0.57), (0.285, 0.46), (0.29, 0.38), (0.315, 0.345), (0.37, 0.355), (0.43, 0.335), (0.45, 0.2)]  # fmt: skip
 SPANIEL = [(0.225, 0.16), (0.3, 0.137), (0.345, 0.2), (0.39, 0.145), (0.43, 0.137), (0.48, 0.097), (0.53, 0.073), (0.62, 0.08), (0.7, 0.097), (0.8, 0.13), (0.9, 0.18), (0.92, 0.29), (0.92, 0.68), (0.87, 0.76), (0.75, 0.79), (0.64, 0.84), (0.6, 0.84), (0.5, 0.83), (0.43, 0.84), (0.34, 0.89), (0.29, 0.91), (0.258, 0.88), (0.262, 0.83), (0.235, 0.84), (0.19, 0.82), (0.165, 0.76), (0.17, 0.65), (0.13, 0.58), (0.115, 0.52), (0.13, 0.39), (0.17, 0.32), (0.2, 0.24)]  # fmt: skip
 
 
 def build_finds() -> None:
-    picture, alpha = cut_out(part(crop_of_the_swing(3760), 0.2, 0.515, 0.255, 0.57), SLIPPER, reach=0.02)
-    save_piece("slipper", graded(picture, (1.12, 1.08, 1.04), 0.86), alpha, 256)
+    paint_slipper()
 
     # Both are in "The Love Letter" of the same painter: a bouquet wrapped around a letter, and the dog that guards its reader.
     picture, alpha = cut_out(part(load("love-letter", 3164), 0.29, 0.295, 0.51, 0.46), BOUQUET, reach=0.008)
@@ -484,10 +482,95 @@ def build_finds() -> None:
     save_piece("red-flowers", graded(picture, (1, 1, 1), 0.9) * (1 - redness * (1 - np.array([1.1, 0.42, 0.4], np.float32))), alpha, 448)
 
 
-def crop_of_the_swing(width: int) -> np.ndarray:
-    """The painting of the level, without its edges: the same crop as in `paintings/the-swing.json`."""
-    picture = load("the-swing", 3840)[20:4790, 44:3804]
-    return cv2.resize(picture, (width, round(width * picture.shape[0] / picture.shape[1])), interpolation=cv2.INTER_AREA)
+#: The slipper of the lady, seen from its side: the toe points to the right, the heel is curved as they were under Louis XV.
+SLIPPER_BED = [(0.085, 0.37), (0.12, 0.335), (0.2, 0.36), (0.32, 0.43), (0.46, 0.53), (0.6, 0.62), (0.56, 0.68), (0.42, 0.61), (0.28, 0.5), (0.16, 0.43)]
+SLIPPER_SOLE = [(0.085, 0.385), (0.16, 0.43), (0.28, 0.5), (0.42, 0.61), (0.56, 0.71), (0.72, 0.765), (0.88, 0.755), (0.965, 0.7), (0.945, 0.765), (0.84, 0.81), (0.7, 0.815), (0.54, 0.755), (0.4, 0.655), (0.27, 0.56), (0.15, 0.49)]
+SLIPPER_HEEL = [(0.1, 0.4), (0.2, 0.46), (0.31, 0.54), (0.27, 0.62), (0.235, 0.71), (0.235, 0.8), (0.265, 0.88), (0.275, 0.925), (0.15, 0.925), (0.155, 0.87), (0.155, 0.77), (0.135, 0.66), (0.105, 0.54)]
+SLIPPER_TOP = [(0.43, 0.6), (0.435, 0.5), (0.46, 0.4), (0.505, 0.33), (0.56, 0.345), (0.65, 0.44), (0.76, 0.545), (0.88, 0.62), (0.97, 0.69), (0.95, 0.735), (0.84, 0.775), (0.7, 0.775), (0.56, 0.715)]
+
+
+def curve(points: list[tuple[float, float]], size: tuple[int, int]) -> np.ndarray:
+    """A round line through all the points (Catmull-Rom)."""
+    corners = np.array(points) * size
+    share = np.linspace(0, 1, 12, endpoint=False)[:, None]
+    parts = []
+    for index in range(len(corners)):
+        before, start, end, after = (corners[(index + step) % len(corners)] for step in (-1, 0, 1, 2))
+        parts.append(0.5 * (2 * start + (end - before) * share + (2 * before - 5 * start + 4 * end - after) * share**2 + (3 * start - before - 3 * end + after) * share**3))
+    return np.round(np.concatenate(parts)).astype(np.int32)
+
+
+def paint_slipper() -> None:
+    """Pink satin in short strokes, as on the dress. The one in the painting is too small to be seen from close."""
+    width, height = 1024, 768
+    generator = np.random.default_rng(1767)
+    picture, alpha = np.zeros((height, width, 3), np.float32), np.zeros((height, width), np.float32)
+
+    def brush(outline: list, dark: tuple, light: tuple, sun: tuple[float, float], flow, count: int, thickness: int) -> None:
+        """Fills a shape with strokes that follow `flow`, darker away from the light."""
+        mask = np.zeros((height, width), np.float32)
+        cv2.fillPoly(mask, [curve(outline, (width, height))], 1.0, cv2.LINE_AA)
+        depth = cv2.GaussianBlur(mask, (0, 0), 26)
+        slope_y, slope_x = np.gradient(depth)
+        # The border that looks at the sun is lit, the other one is not.
+        shade = np.clip(0.5 + (slope_x * sun[0] + slope_y * sun[1]) * 34, 0, 1)
+        layer = np.full((height, width, 3), dark, np.float32) * 0.7 + np.array(light, np.float32) * 0.3
+        ys, xs = np.where(mask > 0.5)
+        for index in generator.integers(0, len(xs), count):
+            x, y = int(xs[index]), int(ys[index])
+            tone = float(np.clip(shade[y, x] + generator.normal(0, 0.13), 0, 1.15))
+            color = [float(d + (l - d) * tone) for d, l in zip(dark, light)]
+            angle, length = flow(x / width, y / height) + generator.normal(0, 0.12), generator.uniform(18, 60)
+            across = np.array([np.cos(angle), np.sin(angle)]) * length / 2
+            bend = np.array([-across[1], across[0]]) * generator.uniform(-0.18, 0.18)
+            points = np.array([(x, y) - across, (x, y) + bend, (x, y) + across])
+            cv2.polylines(layer, [np.round(points).astype(np.int32)], False, color, int(generator.integers(thickness // 2, thickness + 1)), cv2.LINE_AA)
+        layer = cv2.GaussianBlur(layer, (0, 0), 1.6)
+        picture[:] = picture * (1 - mask[..., None]) + layer * mask[..., None]
+        alpha[:] = np.maximum(alpha, mask)
+
+    down_to_toe = lambda x, y: 0.62 + 0.25 * np.sin(x * 7)  # noqa: E731
+    brush(SLIPPER_HEEL, (120, 74, 66), (238, 190, 170), (1, 0.4), lambda x, y: 1.5, 700, 9)
+    brush(SLIPPER_SOLE, (74, 40, 34), (176, 112, 84), (0.2, 1), down_to_toe, 500, 7)
+    brush(SLIPPER_BED, (150, 112, 92), (250, 232, 204), (-0.4, -1), down_to_toe, 700, 8)
+    brush(SLIPPER_TOP, (168, 66, 66), (252, 190, 176), (0.5, 1), lambda x, y: 0.75 - 0.35 * x, 2600, 11)
+
+    def stroke(points: list, color: tuple, thickness: int) -> None:
+        whole = curve([*points, *points[-2:0:-1]], (width, height))[: 12 * (len(points) - 1) + 1]
+        for place, (start, end) in enumerate(zip(whole[:-1], whole[1:])):
+            # The brush is put down, pressed and lifted.
+            pressed = np.sin(np.pi * (place + 0.6) / len(whole)) ** 0.6
+            cv2.line(picture, tuple(int(v) for v in start), tuple(int(v) for v in end), color, max(round(thickness * pressed), 1), cv2.LINE_AA)
+
+    # Light that slides on the satin, then the braid around the opening.
+    for points, color, thickness in (
+        ([(0.53, 0.39), (0.62, 0.48), (0.74, 0.585), (0.86, 0.655)], (255, 214, 202), 13),
+        ([(0.55, 0.44), (0.63, 0.53), (0.73, 0.61)], (255, 240, 230), 7),
+        ([(0.5, 0.5), (0.54, 0.58), (0.62, 0.66), (0.74, 0.71)], (196, 92, 88), 12),
+        ([(0.44, 0.585), (0.447, 0.5), (0.47, 0.41), (0.505, 0.345)], (250, 222, 196), 13),
+        ([(0.12, 0.35), (0.2, 0.375), (0.32, 0.445), (0.43, 0.52)], (255, 244, 222), 9),
+        ([(0.205, 0.55), (0.185, 0.68), (0.195, 0.8), (0.215, 0.9)], (255, 224, 206), 11),
+    ):
+        stroke(points, color, thickness)
+    picture = cv2.GaussianBlur(picture, (0, 0), 2.2)
+
+    # A rosette of ribbon on top, loop by loop.
+    heart = np.array([0.525, 0.335])
+    for ring, (radius, count, color) in enumerate((((0.085, 9, (214, 112, 108))), ((0.066, 8, (242, 160, 148))), ((0.042, 6, (255, 206, 192))))):
+        for petal in range(count):
+            angle = petal / count * 2 * np.pi + ring * 0.4
+            middle = heart + np.array([np.cos(angle), np.sin(angle) * 1.15]) * radius * 0.6
+            loop = [tuple(middle + np.array([np.cos(turn), np.sin(turn) * 1.3]) * radius * 0.42 * generator.uniform(0.85, 1.15)) for turn in np.linspace(0, 2 * np.pi, 7, endpoint=False)]
+            outline = curve(loop, (width, height))
+            tint = np.array(color, np.float32) * generator.uniform(0.86, 1.06)
+            for target, value in ((picture, tuple(float(v) for v in tint)), (alpha, 1.0)):
+                cv2.fillPoly(target, [outline], value, cv2.LINE_AA)
+            cv2.polylines(picture, [outline[:40]], False, tuple(float(v) for v in tint * 0.72), 3, cv2.LINE_AA)
+            cv2.polylines(picture, [outline[48:70]], False, tuple(float(v) for v in np.minimum(tint * 1.2, 255)), 4, cv2.LINE_AA)
+    cv2.circle(picture, tuple(int(v) for v in heart * (width, height)), 15, (255, 236, 214), -1, cv2.LINE_AA)
+
+    grain = cv2.GaussianBlur(generator.normal(0, 1, (height, width)).astype(np.float32), (0, 0), 1.2) * 12
+    save_piece("slipper", (cv2.GaussianBlur(picture, (0, 0), 1) + grain[..., None]).clip(0, 255), cv2.GaussianBlur(alpha, (0, 0), 1.2), 384)
 
 
 def lit_tube(v: np.ndarray) -> np.ndarray:
