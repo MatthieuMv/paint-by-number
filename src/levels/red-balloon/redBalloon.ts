@@ -7,12 +7,12 @@ import type { Drawing } from "./drawing";
 import type { WalkData } from "./walkData";
 
 /** Seconds after the walker has lifted his hat. */
-const STORY = { fillStart: 0.25, fillEnd: 2.1, liftOff: 3.1, free: 16 };
-/** Once free it wanders in the free space between the sun and the kite, never over the canvas. Middle and reach of its way, from where it was drawn. */
+const STORY = { fillStart: 0.25, fillEnd: 2.1, liftOff: 3.1, free: 13 };
+/** Once free it stays over the town, at the torn edge of the sheet or above it, and never comes back to the walker. Middle and reach of its way, from where it was drawn. */
 const WANDER = {
-  phone: { x: -1, y: 0, reachX: 0.8, reachY: 0.35 },
-  short: { x: 0, y: 0, reachX: 0.3, reachY: 0.08 },
-  wide: { x: 0.33, y: 0, reachX: 0.25, reachY: 0.45 },
+  phone: { x: -0.35, y: 1.8, reachX: 0.6, reachY: 0.12 },
+  short: { x: 0, y: 0.95, reachX: 0.35, reachY: 0.06 },
+  wide: { x: 0.1, y: 2.2, reachX: 0.4, reachY: 0.14 },
 } as const;
 const WANDER_SPEED = 0.16;
 
@@ -82,6 +82,8 @@ export class RedBalloon implements SceneElement {
   private readonly lines = new Map<Drawing, Mesh>();
   private data: WalkData | null = null;
   private center: [number, number] = [0, 0];
+  /** The way is as high as the drawing around it. */
+  private height = 1;
   private way: (typeof WANDER)[keyof typeof WANDER] = WANDER.phone;
   /** Seconds since the pen left the hat. */
   private age = 0;
@@ -125,6 +127,7 @@ export class RedBalloon implements SceneElement {
     this.data = data;
     this.way = WANDER[fit.layout.name];
     this.center = fitPlace(fit, data.balloon.center);
+    this.height = fit.layout.isStanding ? fit.sides[0] : fit.across;
     // Squeezed like the circle around it: the balloon is always above the canvas, or on its right.
     const [away, across] = [data.balloon.radius * fit.sides[0], data.balloon.radius * fit.across];
     this.disc.material.uniforms.uDisc!.value = fit.layout.isStanding ? [...this.center, across, away] : [...this.center, away, across];
@@ -145,7 +148,7 @@ export class RedBalloon implements SceneElement {
     const { way } = this;
     const phase = time * WANDER_SPEED;
     this.float.value[0] = freedom * (way.x + way.reachX * Math.sin(phase));
-    this.float.value[1] = freedom * (way.y + way.reachY * Math.sin(phase * 2.3 + 1)) + 0.55 * freedom * (1 - freedom) * 2;
+    this.float.value[1] = freedom * (way.y + way.reachY * Math.sin(phase * 2.3 + 1)) * this.height;
     this.float.value[2] = freedom * (0.07 * Math.sin(time * 0.9) - 0.06 * Math.cos(phase));
     return Math.min(this.age, this.lineSeconds);
   }

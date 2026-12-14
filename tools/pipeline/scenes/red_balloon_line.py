@@ -335,14 +335,14 @@ def wheel(pen: Pen, x: float, y: float, radius: float) -> None:
 
 
 @figure
-def horse_and_cart(pen: Pen, x: float, y: float, width: float, height: float, wheel_center: Point, radius: float) -> None:
-    """The cart rests on the wheel that is already there. The shaft becomes the horse."""
+def horse_and_cart(pen: Pen, x: float, y: float, width: float, height: float, wheel_center: Point, radius: float, planks: int = 3) -> None:
+    """The cart rests on the wheel that is already there. The shaft becomes the horse. A small cart has fewer `planks`."""
     at = box(x, y, width, height)
     axle = wheel_center[1] + radius * 0.1
     left, right = wheel_center[0] - radius * 1.5, wheel_center[0] + radius * 1.7
     rim = wheel_center[1] + radius * 1.12
     pen.line((left, rim), (left - 0.12 * height, rim + 0.42 * height), (right + 0.08 * height, rim + 0.4 * height), (right, rim), (left, rim), (right, rim + 0.02))
-    for share in (0.75, 0.5, 0.25):
+    for share in np.arange(planks, 0, -1) / (planks + 1):
         across = left + (right - left) * share
         pen.line((across, rim), (across, rim + 0.4 * height))
         pen.line((across, rim))
@@ -406,8 +406,8 @@ def crank(pen: Pen, x: float, y: float, width: float, height: float) -> None:
     pen.line(at(0.5, 1.12))
     pen.curve(at(0.62, 1.2), at(0.78, 1.1), at(0.94, 1.18), at(1.0, 0.98), at(0.94, 0.78), at(0.78, 0.86), at(0.62, 0.76), at(0.5, 0.84))
     pen.line(at(0.5, 1.1))
-    for step in range(5):
-        pen.line(at(0.55 + 0.09 * step, 0.83), at(0.59 + 0.09 * step, 1.13))
+    for step in range(2):
+        pen.line(at(0.62 + 0.17 * step, 0.83), at(0.68 + 0.17 * step, 1.13))
     pen.wash([at(0.5, 1.12), at(0.62, 1.2), at(0.78, 1.1), at(0.94, 1.18), at(1.0, 0.98), at(0.94, 0.78), at(0.78, 0.86), at(0.62, 0.76), at(0.5, 0.84)], ROSE, 0.95)
 
 

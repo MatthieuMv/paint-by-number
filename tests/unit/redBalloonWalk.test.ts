@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { interfaceInsets } from "../../src/config/interfaceConfig";
 import { ELEMENT_ORDER } from "../../src/levels/red-balloon/elements";
-import { fitOf, fitPlace } from "../../src/levels/red-balloon/sheetPlaces";
+import { fitOf, fitPlace, unfold } from "../../src/levels/red-balloon/sheetPlaces";
 import { Walk } from "../../src/levels/red-balloon/walk";
 import type { WalkData } from "../../src/levels/red-balloon/walkData";
 import { CameraRig } from "../../src/scene/cameraRig";
@@ -35,6 +35,22 @@ describe("the line of Red Balloon", () => {
       expect(Math.abs(up - rig.home.centerY)).toBeLessThan(rig.home.height / 2);
       // Nothing is hidden behind the canvas.
       expect(Math.abs(across) > 5 || Math.abs(up) > PAINTING_HEIGHT / 2).toBe(true);
+    }
+  });
+});
+
+describe("the finished town", () => {
+  test.each([[390, 844], [360, 640], [820, 1180], [768, 1024], [1280, 720]])("takes more room at %i by %i, and stays on its sheet", async (width, height) => {
+    const rig = new CameraRig(PAINTING_HEIGHT);
+    const { top, bottom } = interfaceInsets(height);
+    rig.resize(width, height, top, bottom);
+    const resting = fitOf(rig.home);
+    const finished = unfold(resting, 1);
+    const [left, floor, sheetWidth, sheetHeight] = resting.layout.sheet;
+    finished.sides.forEach((side, index) => expect(side).toBeGreaterThanOrEqual(resting.sides[index]!));
+    for (const place of (await load(resting.layout.name)).middles) {
+      const [x, y] = fitPlace(finished, place);
+      expect(x > left && x < left + sheetWidth && y > floor && y < floor + sheetHeight).toBe(true);
     }
   });
 });

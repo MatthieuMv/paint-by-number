@@ -8,7 +8,7 @@ import { PenHead } from "./penHead";
 import { PenSound } from "./penSound";
 import { RedBalloon } from "./redBalloon";
 import { Sheet } from "./sheet";
-import { applyFit, createFitUniforms, fitOf, fitPlace, type Fit, type LayoutName } from "./sheetPlaces";
+import { applyFit, createFitUniforms, fitOf, fitPlace, unfold, type Fit, type LayoutName } from "./sheetPlaces";
 import { Sway } from "./sway";
 import { Walk } from "./walk";
 
@@ -34,7 +34,9 @@ class KleeSheet implements SceneModule {
   private readonly sound = new PenSound();
   private readonly paper = new Group();
   private readonly drawings = new Map<LayoutName, Promise<Drawing>>();
-  private shown: { drawing: Drawing; fit: Fit } | null = null;
+  private shown: { drawing: Drawing; home: HomeView; resting: Fit; fit: Fit } | null = null;
+  /** How far the finished town has taken the room of the pots. */
+  private unfolded = 0;
   private lastTime: number | null = null;
   private lastPlace: [number, number] = [0, 0];
 
@@ -101,27 +103,39 @@ class KleeSheet implements SceneModule {
     const drawing = await this.drawingFor(name);
     if (this.shown) for (const object of this.linesOf(this.shown.drawing)) object.visible = false;
     for (const object of this.linesOf(drawing)) object.visible = true;
-    this.shown = { drawing, fit };
-    const { data, pictures } = drawing;
-    applyFit(this.ink, fit);
+    this.shown = { drawing, home, resting: fit, fit };
     this.ink.uWidth.value = LINE_WIDTH[name];
-    this.walk.setEnds(data.ends);
-    this.sway.setPivots(data.pivots);
+    this.walk.setEnds(drawing.data.ends);
+    this.sway.setPivots(drawing.data.pivots);
+    this.adapt();
+  }
+
+  /** Everything that depends on the room around the canvas. */
+  private adapt(): void {
+    const { shown } = this;
+    if (!shown) return;
+    shown.fit = unfold(shown.resting, this.unfolded);
+    const { drawing, home, fit } = shown;
+    applyFit(this.ink, fit);
     this.sheet.layout(
       home,
       fit.layout,
-      pictures,
-      data.middles.map((middle) => fitPlace(fit, middle)),
+      drawing.pictures,
+      drawing.data.middles.map((middle) => fitPlace(fit, middle)),
     );
     this.balloon.layout(drawing, fit);
   }
 
   update({ time }: SceneMoment): void {
     if (!this.shown) return;
-    const { drawing, fit } = this.shown;
     const elapsed = Math.min(Math.max(time - (this.lastTime ?? time), 0), LONGEST_FRAME);
     this.lastTime = time;
     this.walk.update(elapsed);
+    if (this.unfolded !== this.balloon.joy) {
+      this.unfolded = this.balloon.joy;
+      this.adapt();
+    }
+    const { drawing, fit } = this.shown;
     const afterWalk = this.balloon.update(elapsed, time, this.walk.isComplete);
     this.ink.uTime.value = time;
     this.ink.uPen.value = this.walk.moment + afterWalk;

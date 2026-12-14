@@ -17,14 +17,16 @@ export interface Layout {
   edge: number;
   /** How far the drawing goes from the middle, on each side: above and below, or right and left. */
   reach: readonly [number, number];
+  /** How high both sides stand in the finished town, where no pots ask for room. 0: they stay as they are. */
+  unfolded: readonly [number, number];
   /** The line across which the drawing shrinks. */
   axis: number;
 }
 
 export const LAYOUTS: Record<LayoutName, Layout> = {
-  phone: { name: "phone", isStanding: true, sheet: [-6, -12.9, 12, 25.5], panels: [[-5.45, 5.1, 10.9, 5.45], [-5.45, -10.55, 10.9, 5.45]], edge: 5.217, reach: [10.6, 9.1], axis: 0 },
-  short: { name: "short", isStanding: true, sheet: [-6, -8.9, 12, 17.1], panels: [[-5.45, 5.1, 10.9, 5.45], [-5.45, -10.55, 10.9, 5.45]], edge: 5.217, reach: [7.25, 6.95], axis: 0 },
-  wide: { name: "wide", isStanding: false, sheet: [-15.3, -8.95, 30.6, 17.1], panels: [[-13.9, -8, 9, 18], [4.9, -8, 9, 18]], edge: 5, reach: [14, 14], axis: 0.4 },
+  phone: { name: "phone", isStanding: true, sheet: [-6, -12.9, 12, 25.5], panels: [[-5.45, 5.1, 10.9, 5.45], [-5.45, -10.55, 10.9, 5.45]], edge: 5.217, reach: [10.6, 9.1], unfolded: [1, 1], axis: 0 },
+  short: { name: "short", isStanding: true, sheet: [-6, -8.9, 12, 17.1], panels: [[-5.45, 5.1, 10.9, 5.45], [-5.45, -10.55, 10.9, 5.45]], edge: 5.217, reach: [7.25, 6.95], unfolded: [1.1, 1.35], axis: 0 },
+  wide: { name: "wide", isStanding: false, sheet: [-15.3, -8.95, 30.6, 17.1], panels: [[-13.9, -8, 9, 18], [4.9, -8, 9, 18]], edge: 5, reach: [14, 14], unfolded: [0, 0], axis: 0.4 },
 };
 
 /** A drawing made narrower by this much is also made shorter, but less: figures may look a little wide or slim, never flat. */
@@ -60,6 +62,12 @@ export function fitOf(home: HomeView): Fit {
   const sides = sharesOf(layout, home);
   // Above and below the canvas, figures stand too close to it to be moved sideways: the line would bend.
   return { layout, sides, across: layout.isStanding ? 1 : Math.min(...sides) ** CROSS_POWER };
+}
+
+/** The finished town takes the room that the pots leave. `share`: 0 while painting, 1 at the end. */
+export function unfold(fit: Fit, share: number): Fit {
+  const sides = fit.sides.map((side, index) => side + Math.max(fit.layout.unfolded[index]! - side, 0) * share) as [number, number];
+  return { ...fit, sides };
 }
 
 /** From the drawing to the sheet, and back. Both follow `Fit`. */
