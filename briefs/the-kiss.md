@@ -1,5 +1,7 @@
 # The Kiss, Gustav Klimt, 1907-1908
 
+[Second-pass concepts for The Kiss](the-kiss-v2/README.md) · [Interactive comparison](the-kiss-v2/index.html)
+
 **In one sentence:** above your canvas, in the dark, two golden trees grow toward each other, and you are the one who brings them together.
 
 **Mood and time of day:** outside of time. A bronze night without sky. Warm, precious, held breath.
