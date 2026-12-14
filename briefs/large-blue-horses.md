@@ -129,7 +129,7 @@ The order of the elements is in `elements.ts`, their places in `land.ts`: the ta
 - [x] **Phone and wide, standing and lying.** Seen in pictures only, with a tablet too.
 - [ ] **Numbers easy to read.** 15.8 px (Cosy) and 9.6 px (Detailed) at the closest zoom. Nobody has played it on a phone.
 - [ ] **Colorblind, largest numbers, reduced motion.** Seen in pictures, not tried by hand.
-- [ ] **Frame rate on a mid-range phone.** Not measured. About 25 flat pieces with one cheap shader; the sky and the great body are the only large ones. 159 MB of textures. If the Galaxy A34 is slow, look first at the morning light in `landPiece.ts` (five more reads of the picture per pixel, only once the morning has come).
+- [ ] **Frame rate on a mid-range phone.** Not measured. About 25 flat pieces with one cheap shader; the sky and the great body are the only large ones. 159 MB of textures. If the Galaxy A34 is slow, look first at the morning light in `landPiece.ts` (seven more reads of the picture per pixel on the hills, only once the morning has come, never on the great body).
 - [ ] **Sounds heard a hundred times.** Only measured (level, peaks, highs, loops). Listen first to the loop of the Notturno, the far bell and the three chimes. Wooden bars two octaves above the bass carry them on a small speaker (-20 LUFS above 300 Hz).
 - [x] **Texts in French and English.** The closing line was read in the German edition of 1920.
 - [x] **Sources and licenses in `CREDITS.md`.**

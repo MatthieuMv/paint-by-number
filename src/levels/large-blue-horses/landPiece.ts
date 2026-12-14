@@ -78,9 +78,9 @@ const FRAGMENT_SHADER = /* glsl */ `
       // The morning: strokes of cream inside the form, just under its dark line, which stays dark.
       if (uMorning > 0.0) {
         #define SHAPE(steps) texture2D(uPicture, vPicture + vec2(0.0, uCrest * steps)).a
-        float under = (SHAPE(1.0) + SHAPE(1.6)) * 0.5 * (1.0 - (SHAPE(2.3) + SHAPE(3.2) + SHAPE(4.2)) / 3.0);
+        float under = (SHAPE(1.0) + SHAPE(1.6)) * 0.5 * (1.0 - (SHAPE(2.0) + SHAPE(2.6) + SHAPE(3.2) + SHAPE(3.8) + SHAPE(4.4)) / 5.0);
         // Broad patches: the light comes and goes along the back, and the paint under it keeps its hairs.
-        float share = smoothstep(0.4, 0.62, texture2D(uNoise, vPlace * 0.014).r);
+        float share = smoothstep(0.34, 0.7, texture2D(uNoise, vPlace * 0.014).r);
         color += vec3(0.62, 0.47, 0.24) * (0.35 + color) * under * uMorning * share;
       }
     #endif

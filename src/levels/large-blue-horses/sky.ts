@@ -10,12 +10,14 @@ const DEPTH = 14;
 const ORDER = -100;
 /** Width and bottom edge of the picture, in painting units. The arcs need to stay round the canvas on every screen. */
 const PLACE = { portrait: { width: 22, bottom: 1.2 }, landscape: { width: 34, bottom: -6 } };
+/** More sky under the picture, as a share of its height: the title of a phone on its side looks under the hills. */
+const FOOT = 0.25;
 const ARRIVAL_SECONDS = 5;
 
 const VERTEX_SHADER = /* glsl */ `
   varying vec2 vPicture;
   void main() {
-    vPicture = uv;
+    vPicture = vec2(uv.x, uv.y * ${(1 + FOOT).toFixed(3)} - ${FOOT.toFixed(3)});
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
 `;
@@ -29,14 +31,16 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform float uPresence;
   uniform float uAspect;
   void main() {
-    vec3 color = texture2D(uBare, vPicture).rgb;
+    // Its foot is its own mirror.
+    vec2 place = vec2(vPicture.x, abs(vPicture.y));
+    vec3 color = texture2D(uBare, place).rgb;
     // The arcs are painted from one side to the other, like the line of a back.
     vec2 fromMiddle = (vPicture - vec2(0.52, -0.1)) * vec2(uAspect, 1.0);
     float along = 1.0 - atan(fromMiddle.y, fromMiddle.x) / 3.1416;
     float ring = length(fromMiddle);
     float bristles = texture2D(uNoise, vec2(ring * 2.3, along * 0.22)).r;
     float painted = smoothstep(0.0, 0.16, uPresence * 1.5 - along - 0.3 * bristles);
-    color = mix(color, texture2D(uRose, vPicture).rgb, painted);
+    color = mix(color, texture2D(uRose, place).rgb, painted);
     gl_FragColor = vec4(color, 1.0);
   }
 `;
@@ -75,8 +79,8 @@ export class Sky implements SceneModule, SceneElement {
     const bottom = mix(PLACE.portrait.bottom, PLACE.landscape.bottom, share);
     const height = width / this.aspect;
     const scale = scaleAtDepth(home, DEPTH);
-    this.mesh.scale.set(width * scale, height * scale, 1);
-    this.mesh.position.set(0, heightAtDepth(home, DEPTH, bottom + height / 2), -DEPTH);
+    this.mesh.scale.set(width * scale, height * (1 + FOOT) * scale, 1);
+    this.mesh.position.set(0, heightAtDepth(home, DEPTH, bottom + (height * (1 - FOOT)) / 2), -DEPTH);
     this.middle.set(0, heightAtDepth(home, DEPTH, home.centerY + home.height * 0.42), -DEPTH);
   }
 

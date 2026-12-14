@@ -121,7 +121,8 @@ export class GreatHorse implements SceneModule {
     paintingHeight: number,
   ) {
     const body = (kind: "tall" | "wide"): LandPiece =>
-      new LandPiece(pictures[kind], noise, breath, { depth: 0.4, order: ORDER[kind], reach: REACH[kind], margin: 0, hasCrest: true, isShaded: true });
+      // No crest: cream on this blue turns gray, and the horse is the one thing that needs no morning.
+      new LandPiece(pictures[kind], noise, breath, { depth: 0.4, order: ORDER[kind], reach: REACH[kind], margin: 0, isShaded: true });
     this.bodies = { tall: body("tall"), wide: body("wide") };
     for (const piece of Object.values(this.bodies)) piece.entrance.show(true);
     this.headAspect = aspectOf(pictures.head);
