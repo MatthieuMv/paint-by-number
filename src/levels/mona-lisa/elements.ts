@@ -3,7 +3,7 @@
  * The water goes one stage further at every third color or so. The stages are in their order along the river: no stage can be missing.
  */
 export const ELEMENT_ORDER = [
-  "range", "spring", "crag", "highLake", "oak", "strata", "fall", "writing", "mountains", "tarn", "willows",
+  "range", "spring", "crag", "highLake", "mountains", "oak", "strata", "fall", "tarn", "writing", "willows",
   "valley", "river", "bridge", "marigold", "broadWater", "boat", "blackberry", "sittingCat", "canal", "sedge", "cage", "sleepingCat", "ditch",
 ] as const; // prettier-ignore
 

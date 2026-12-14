@@ -86,6 +86,11 @@ const FRAGMENT_SHADER = /* glsl */ `
     return texture2D(uNoise, place).r - 0.5;
   }
 
+  /** How far the current bends its lines, in lanes. */
+  float bend(vec2 place) {
+    return sin(place.x * 0.83 + place.y * 1.4) * 0.45 + sin(place.x * 0.31 - place.y * 0.9 + 1.7) * 0.8 + sin(place.x * 1.9 + place.y * 2.3 + 0.6) * 0.12;
+  }
+
   void main() {
     float grain = grainAt(vPlace);
     // Distance to the bank, in painting units. Wide water has calm banks, a brook has nervous ones.
@@ -93,7 +98,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     float bank = (1.0 - abs(vAcross)) * vHalf + wander * min(vHalf * 1.1, 0.55);
     float ends = smoothstep(0.0, 0.05, vCourse) * 1.0;
     float shape = smoothstep(0.0, 0.035, bank);
-    float reached = smoothstep(0.0, 0.016, uLevel - vCourse + soft(vPlace * 0.012) * 0.04);
+    float reached = smoothstep(0.0, 0.016, uLevel - vCourse + (soft(vPlace * 0.012) + 0.5) * 0.03);
     float water = shape * reached;
 
     // The empty bed, as he drew it: two thin lines.
@@ -110,7 +115,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     float speed = mix(0.14, 0.85, uRush);
     float flow = vAlong - uTime * speed;
     float count = clamp(vHalf * 7.0, 2.0, 9.0);
-    float lane = vAcross * count + soft(vec2(flow * 0.0052, vAcross * 0.012 + 0.3)) * 3.4;
+    float lane = vAcross * count + bend(vec2(flow, vAcross));
     float name = floor(lane);
     float thread = abs(fract(lane) - 0.5) * 2.0;
     float width = fwidth(lane) * 1.5 + 0.10;
@@ -121,7 +126,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     color = mix(color, uWhite, clamp(threads * 0.62 + foam * 0.7, 0.0, 0.85) * (1.0 - uFar * 0.5));
     color *= 1.0 + grain * 0.7;
     // His own lines of the current, in red chalk under the blue.
-    float second = vAcross * count * 0.8 + soft(vec2(flow * 0.0045 + 0.5, vAcross * 0.014)) * 4.0;
+    float second = vAcross * count * 0.8 + bend(vec2(flow * 0.8 + 9.0, vAcross)) * 1.3;
     float secondName = floor(second);
     float secondWidth = fwidth(second) * 1.3 + 0.07;
     float chalk = 1.0 - smoothstep(secondWidth * 0.4, secondWidth, abs(fract(second) - 0.5) * 2.0);

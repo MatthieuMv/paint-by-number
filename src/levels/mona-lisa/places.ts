@@ -11,7 +11,7 @@ export const LAND = {
   bridge: { depth: 7.5, portrait: { x: 3.2, y: -8.85, width: 2.8 }, landscape: { x: -12.3, y: -3.4, width: 4.4 }, flow: [-0.7, 0.2] },
   strata: { depth: 7, portrait: { x: 1.45, y: 6.6, width: 3.1 }, landscape: { x: 13.9, y: -10, width: 18 }, flow: [-0.4, -0.7], fade: [0, 0.14, 0.16, 0] },
   willows: { depth: 6, portrait: { x: 3.9, y: 7.2, width: 1.7 }, landscape: { x: 17.2, y: -3.4, width: 7 }, flow: [0, 0.9], fade: [0.03, 0.03, 0.14, 0] },
-  boat: { depth: 4.9, portrait: { x: -4.3, y: -9, width: 1.6 }, landscape: { x: -8.4, y: -10.7, width: 3.6 }, flow: [0.5, 0.6] },
+  boat: { depth: 4.9, portrait: { x: -3.95, y: -9, width: 1.6 }, landscape: { x: -8.4, y: -10.7, width: 3.6 }, flow: [0.5, 0.6] },
   sittingCat: { depth: 1.8, portrait: { x: -1, y: 7.4, width: 1.5 }, landscape: { x: -0.2, y: 7.35, width: 2.3 }, flow: [0, 0.9] },
   sleepingCat: { depth: 2.5, portrait: { x: -3.6, y: -10.3, width: 1.7 }, landscape: { x: 10.6, y: -9.4, width: 3.6 }, flow: [0, 0.9] },
   cage: { depth: 2, portrait: { x: -2.75, y: 7.4, width: 1.8 }, landscape: { x: -3, y: 7.35, width: 2.6 }, flow: [0, 0.9] },
