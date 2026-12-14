@@ -38,7 +38,6 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform float uSunIn;
   uniform float uShadowsIn;
   uniform float uMapIn;
-  uniform float uCorner;
   uniform float uTopLine;
   uniform float uProjected;
   ${ROOM_LIGHT}
@@ -114,7 +113,7 @@ const FRAGMENT_SHADER = /* glsl */ `
     float canvasShadow = 1.0 - mix(0.6, 0.5, day) * exp(-around * mix(2.6, 1.7, day));
 
     // The wall of the window is seen against its own light: the darkest of the room, and the town does not reach it.
-    float isSide = smoothstep(0.03, -0.03, vPlace.x - uCorner);
+    float isSide = sideWallAt(vPlace.x);
     float corner = exp(-abs(vPlace.x - uCorner) * 1.4);
     vec3 dark = surface * (vec3(0.066, 0.052, 0.043) + vec3(0.030, 0.034, 0.042) * uGlow);
     if (day < 1.0) dark += surface * projectedLight() * vec3(0.92, 0.95, 1.02) * (1.0 - isSide * 0.93);
@@ -156,7 +155,6 @@ export class ProjectedWall implements SceneModule {
     light: RoomLight,
     private readonly projection: Projection,
     private readonly paintingHeight: number,
-    private readonly corner: () => number,
   ) {
     pictures.sky.wrapS = RepeatWrapping;
     pictures.plaster.wrapS = pictures.plaster.wrapT = MirroredRepeatWrapping;
@@ -175,7 +173,6 @@ export class ProjectedWall implements SceneModule {
         uPlace: { value: [0, 0, 1, 1] },
         uProjection: { value: [0, 0, 1, 1] },
         uMapPlace: { value: [0, 0, 1, 1] },
-        uCorner: { value: 0 },
         uTopLine: { value: 0 },
         uProjected: { value: 1 },
         uCanvas: { value: [PAINTING_WIDTH / 2, paintingHeight / 2] },
@@ -217,7 +214,6 @@ export class ProjectedWall implements SceneModule {
     uniforms.uTopLine!.value = topLine;
     uniforms.uProjected!.value = mix(PROJECTED_LIGHT.portrait, PROJECTED_LIGHT.landscape, sideShare(home));
     uniforms.uProjection!.value = [centerX, top, this.projection.width, this.projection.height];
-    uniforms.uCorner!.value = this.corner();
     const map = spotOnWall(home, MAP_SPOTS, this.paintingHeight / 2);
     const mapHeight = map.width / this.mapAspect;
     this.mapMiddle = { x: map.x, y: map.y + mapHeight / 2 };
