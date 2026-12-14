@@ -9,14 +9,17 @@ Source and license of every asset in the game.
 | Vincent van Gogh, *The Starry Night* (June 1889) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_Starry_Night.jpg) | Public domain (the artist died in 1890) |
 | Katsushika Hokusai, *Under the Wave off Kanagawa*, known as *The Great Wave* (about 1830–32) | [The Metropolitan Museum of Art, JP1847](https://www.metmuseum.org/art/collection/search/45434), through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg) | Public domain (the artist died in 1849), open access |
 | Johannes Vermeer, *Girl with a Pearl Earring* (about 1665) | Mauritshuis, The Hague, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1665_Girl_with_a_Pearl_Earring.jpg) (`1665_Girl_with_a_Pearl_Earring.jpg`) | Public domain (the artist died in 1675) |
+| J. M. W. Turner, *The Fighting Temeraire tugged to her last Berth to be broken up, 1838* (1839) | National Gallery, London, NG524, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Turner,_J._M._W._-_The_Fighting_T%C3%A9m%C3%A9raire_tugged_to_her_last_Berth_to_be_broken.jpg) (its copy 3840 pixels wide, `3840px-Turner,_J._M._W._-_The_Fighting_Téméraire_tugged_to_her_last_Berth_to_be_broken.jpg`) | Public domain (the artist died in 1851) |
 
 The icon of the game is made from *Girl with a Pearl Earring* by `tools/pipeline/build_icon.py`.
 
 The website of the Mauritshuis asks for non-commercial use of the photos that it offers for download. The files here come from Wikimedia Commons, which marks them as public domain: a faithful photo of a painting in the public domain gets no new right in the European Union (directive 2019/790, article 14).
 
+The National Gallery claims rights on its photographs. Wikimedia Commons marks this one as public domain, for the same reason as above. To confirm before a release in the United Kingdom.
+
 The `cosy` and `detailed` folders (`regions.png`, `regions.json`, `palette.json`), `flow.png`, `thumbnail.webp` and `painting.webp` are computed from these images by `tools/pipeline/build_painting.py`.
 
-The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain). The one of *Girl with a Pearl Earring* is from Marcel Proust's letter to Jean-Louis Vaudoyer, May 1921 (the author died in 1922, public domain), as transcribed in the [catalog of the sale of the letter](https://www.aguttes.com/en/lot/102888/12607518-proust-marcel-1871-1922-lettre-autographe-signee-adressee-a).
+The quote on the last screen is translated from Van Gogh's letter to his brother Theo, Arles, July 1888 (public domain). The one of The Great Wave is translated from Hokusai's own postscript to *One Hundred Views of Mount Fuji* (1834, public domain). The one of *Girl with a Pearl Earring* is from Marcel Proust's letter to Jean-Louis Vaudoyer, May 1921 (the author died in 1922, public domain), as transcribed in the [catalog of the sale of the letter](https://www.aguttes.com/en/lot/102888/12607518-proust-marcel-1871-1922-lettre-autographe-signee-adressee-a). The one of *The Fighting Temeraire* is from the draft of a letter in a sketchbook of Turner (about 1845, British Museum), as printed in the catalog of the National Gallery by Judy Egerton (2000). Turner writes "consid[eratio]ns".
 
 ## Scenery
 
@@ -40,6 +43,18 @@ Around *Girl with a Pearl Earring*, the dark room, its light, the shutters, the 
 | Pitcher, jewelry box, map, carpet, window | *Young Woman with a Water Pitcher* (about 1662) | [The Metropolitan Museum of Art, 89.15.21](https://www.metmuseum.org/art/collection/search/437881) | CC0, open access |
 | White jug, fruit and cloth | *A Maid Asleep* (about 1656–57) | [The Metropolitan Museum of Art, 14.40.611](https://www.metmuseum.org/art/collection/search/437878) | CC0, open access |
 | Curtain, blue ribbon | *Allegory of the Catholic Faith* (about 1670–72) | [The Metropolitan Museum of Art, 32.100.18](https://www.metmuseum.org/art/collection/search/437877) | CC0, open access |
+
+Around *The Fighting Temeraire*, the canvas, spars, ropes and piles, the mist, the light of the sun and the moon, the lanterns and the fires are original, made by code in `src/levels/fighting-temeraire/` and `tools/pipeline/scenes/fighting_temeraire.py`. The sky, the water, the ships and the gulls are cut out of other works by J. M. W. Turner, and the crimson cloud out of the painting itself, by the same script:
+
+| Piece | Work | Source | License |
+| --- | --- | --- | --- |
+| Far ship, great ship, masts, buoy, raft, anchor, blue clouds, strokes of the water | *Keelmen Heaving in Coals by Moonlight* (1835) | National Gallery of Art, Washington, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner,_Keelmen_Heaving_in_Coals_by_Moonlight,_1835,_NGA_1225.jpg) | CC0, open access |
+| Barge, brown sail, fishing smack, far bank, golden clouds | *Dort or Dordrecht: The Dort Packet-Boat from Rotterdam Becalmed* (1818) | Yale Center for British Art, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_-_Dort_or_Dordrecht-_The_Dort_Packet-Boat_from_Rotterdam_Becalmed_-_Google_Art_Project.jpg) | Public domain |
+| Hull on the stocks, men loading timber, rowing boat, mud bank with baskets | *Teignmouth, Devonshire* | Yale Center for British Art, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_-_Teignmouth,_Devonshire_-_Google_Art_Project.jpg) | Public domain |
+| Steam tug, gulls | *Staffa, Fingal's Cave* (1831–32) | Yale Center for British Art, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_-_Staffa,_Fingal%27s_Cave_-_Google_Art_Project.jpg) | Public domain |
+| Afternoon sky, white ship of the finale | *Whalers* (about 1845) | The Metropolitan Museum of Art, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Whalers_MET_DP169567.jpg) | CC0, open access |
+| Golden sky | *The Approach to Venice* (1844) | National Gallery of Art, Washington, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner,_Approach_to_Venice,_1844,_NGA_117.jpg) | CC0, open access |
+| Evening sky | *Off the Nore* | Yale Center for British Art, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Joseph_Mallord_William_Turner_-_Off_the_Nore_-_Google_Art_Project.jpg) | Public domain |
 
 ## Music
 
@@ -70,9 +85,18 @@ Musopen asks to be credited and that its recordings are not sold on their own.
 
 The notes of the three tunes were read from the editions on [flutetunes.com](https://www.flutetunes.com/tunes.php?id=4873). The arrangement and the sound are ours: nothing else of these editions is in the game.
 
+### The Fighting Temeraire
+
+| Track | Performer | Source | License |
+| --- | --- | --- | --- |
+| Felix Mendelssohn, *Symphony No. 3 "Scottish"*, Op. 56, III. Adagio, without its three marches, while painting | Musopen Symphony Orchestra | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mendelssohn_-_Symphony_No._3_in_A_minor,_Op._56_%27Scottish%27_-_III._Adagio_(Musopen_Symphony).flac) | Public domain, composition and recording |
+| Felix Mendelssohn, *The Hebrides*, Op. 26, two passages: the clarinets for the title, the opening for the finished painting | Musopen Symphony Orchestra | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mendelssohn_-_Hebrides_Overture_Fingal%27s_Cave.ogg) | Public domain, composition and recording |
+
+Cut, joined and evened out by `tools/pipeline/build_turner_audio.py`. The same request of Musopen applies.
+
 ## Sounds
 
-Every sound effect, the night ambience (wind), the surf and the quiet room are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py` and `build_lute_audio.py`. No samples are used.
+Every sound effect, the night ambience (wind), the surf, the quiet room, and the tide and bells of the Temeraire are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py`, `build_lute_audio.py` and `build_turner_audio.py`. No samples are used.
 
 ## Fonts
 

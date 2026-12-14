@@ -1,5 +1,6 @@
 import type { Language } from "../i18n/language";
 import type { Level, MovementTexts, PaintingCard } from "./level";
+import { fightingTemeraireCard } from "./fighting-temeraire/card";
 import { girlWithAPearlEarringCard } from "./girl-with-a-pearl-earring/card";
 import { greatWaveCard } from "./great-wave/card";
 import { starryNightCard } from "./starry-night/card";
@@ -31,6 +32,14 @@ export const MOVEMENTS: readonly [Movement, ...Movement[]] = [
         loadLevel: async () => (await import("./girl-with-a-pearl-earring/level")).girlWithAPearlEarring,
       },
     ],
+  },
+  {
+    identifier: "romanticism",
+    texts: {
+      en: { name: "Romanticism", dates: "1820 – 1855" },
+      fr: { name: "Romantisme", dates: "1820 – 1855" },
+    },
+    paintings: [{ card: fightingTemeraireCard, loadLevel: async () => (await import("./fighting-temeraire/level")).fightingTemeraire }],
   },
   {
     identifier: "post-impressionism",
