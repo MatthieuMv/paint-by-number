@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autumn · The Last Vintage</title>
+<link rel="stylesheet" href="../../motion/player.css">
+<link rel="stylesheet" href="../../frames/mounts.css">
+<style>
+  body { --anchor: 0%; --wide-panel: 29.79%; background: radial-gradient(ellipse at 42% 34%, #38291b, #17120f 70%) }
+  .scene canvas:first-child { filter: brightness(.69); transform: none }
+  button, select { background: #392b1e }
+  .scene { background: #16100e }
+  footer { flex-flow:row wrap; gap:5px 8px; justify-content:center }
+  footer p { flex-basis:100%; text-align:center }
+  footer a { color:inherit; white-space:nowrap }
+  footer label { display:flex; align-items:center; padding:4px 0 }
+</style>
+<main>
+  <header>
+    <div><small>Allegory &nbsp; / &nbsp; Autumn</small>
+      <h1>The Last Vintage</h1>
+    </div>
+    <div class="options">
+      <select aria-label="Palette" id="cut"><option value="18">Cosy</option><option value="23">Detailed</option></select>
+      <select aria-label="Composition" id="layout"><option value="both">Both</option><option value="phone">Phone</option><option value="wide">Wide</option></select>
+      <select aria-label="Canvas" id="mode"><option value="painting">Progress</option><option value="finished">Finished</option><option value="empty">Scene only</option></select>
+      <button id="music" aria-pressed="false">Sound</button>
+    </div>
+  </header>
+  <div id="pair">
+    <div class="scene phone" role="img" aria-label="Phone composition"><canvas></canvas><img alt=""></div>
+    <div class="scene wide" role="img" aria-label="Wide composition"><canvas></canvas><img alt=""></div>
+  </div>
+  <section>
+    <div class="readout"><h2 id="caption">The shadowed loggia</h2><output id="count" for="step"></output></div>
+    <input id="step" type="range" min="0" max="18" value="0" aria-label="Colors completed">
+    <div class="buttons">
+      <button id="prev" aria-label="Previous color">‹</button>
+      <button id="play" disabled>Play</button>
+      <button id="next" aria-label="Next color">›</button>
+      <div class="jumps">
+      <button data-jump="0">Start</button>
+      <button data-jump="2">2 colors</button>
+      <button data-jump=".25">¼</button>
+      <button data-jump=".6">⅗</button>
+      <button data-jump="1">Finish</button>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <label><input id="guides" type="checkbox"> Controls</label>
+    <label><input id="frame-toggle" type="checkbox" checked> Oak frame</label>
+    <a href="../../frames/index.html">Four frames</a>
+    <p>Each step completes one color. Use the arrows to advance by hand.</p>
+  </footer>
+</main>
+<script src="vineyard.js"></script>
+<script src="../../frames/mounts.js"></script>
+<script src="study.js"></script>
+<script src="../../motion/player.js"></script>
+</html>

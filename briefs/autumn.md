@@ -1,6 +1,6 @@
 # Autumn, from The Four Seasons, Giuseppe Arcimboldo, 1573
 
-[Three settings for the second pass](autumn-v2/README.md) · [Compare the canvases](autumn-v2/index.html)
+[Selected motion study · The Last Vintage](autumn-v2/vintage/README.md) · [Three settings for the second pass](autumn-v2/README.md) · [Compare the canvases](autumn-v2/index.html)
 
 ## Current game
 

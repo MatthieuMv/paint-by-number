@@ -2,7 +2,9 @@
 
 **The first question at a review is where your eye goes.** Look at the empty setting, the numbered canvas, a half-painted canvas and the finished work. Each view needs a reason to linger. While painting, the eye should return easily to the next small patch of paper.
 
-[Next choice · Three settings for Autumn](briefs/autumn-v2/README.md) · [Compare the canvases](briefs/autumn-v2/index.html)
+[Motion study · The Last Vintage](briefs/autumn-v2/vintage/README.md) · [Play the sequence](briefs/autumn-v2/vintage/index.html) · [Three settings for Autumn](briefs/autumn-v2/README.md)
+
+[Four individual frames](briefs/frames/README.md) · [Compare with and without frames](briefs/frames/index.html)
 
 [Playable pilot · The Hanging Meadow](briefs/the-kiss-v2/meadow/README.md) · [Play the sequence](briefs/the-kiss-v2/meadow/index.html) · [Three settings for The Kiss](briefs/the-kiss-v2/README.md)
 
@@ -19,6 +21,10 @@ This is the working direction for the next round of concepts. [Art direction](AR
 3. **Design the phone and the wide view together.** Put the indispensable action in the bands above and below the phone canvas. Use the sides to deepen the story on wide screens. Give each format its own positions, scale and overlaps. Leave room for controls, the palette and the final words. Keep the existing painting size and touch area.
 4. **Choose an edge and a material.** Decide where a contour vanishes, where it stays hard and which surface earns the sharpest touch. One little white mark on a pot can say more about a window than another window. Keep large gestures readable at arm’s length.
 5. **Leave space for time.** Use one dominant rhythm. Let a player see the result of a missed entrance when they next zoom out. Keep the camera under the player’s control and the picture steady during work. Test movement both close up and with the whole painting visible.
+
+## What holds the picture
+
+Give each panel a physical support from the opening. Look for its material in the picture or the room. Keep the edges quiet enough to read the smallest number and keep all the paintable area. Compare [four possible profiles](briefs/frames/index.html) with the frames switched on and off, on both screens.
 
 ## A score for the player's progress
 
@@ -43,7 +49,7 @@ These are proposals to explore. The order lets the first three studies test diff
 | Girl with a Pearl Earring | **The Room of Light**. A window high on the left shares the light on her face. Repeat one pane on the glazed jug and let its edges dissolve on the plaster. | Plucked lute and room air. Reserve the high harmonics for one discovery. |
 | Mona Lisa | A stone loggia opens to a winding river. Lose the edges of successive ridges in blue air until the view seems to continue behind her shoulders. Keep her face still. | Let the mirrored melody answer from farther away. Leave the mechanical clicks out of the loggia study. |
 | The Kiss | A mosaic meadow hangs in teal darkness. Threads and wisteria fall below the lovers as olive boughs grow above. Echo the final crescent in a hanging chain. | Let the glass voices meet as the crescent forms. Preserve the long Brahms movement while painting. |
-| Autumn | Fruit and oak staves surround a wedge of darkness. A profile becomes legible in that gap when a pear and a leaf complete the contour. Keep it a still life. | A dulcimer tune acquires supporting voices, then the melody drops out as the face appears. |
+| Autumn | A knotted vine climbs past the oak frame. The hills open up behind the harvest basket. Save the copper ewer, the last grapes and a passing swallow for the close. | A leaf stirs under the dulcimer. The dance begins as the swallow crosses. |
 | The Swing | An oval of pale atmosphere opens through cool foliage. A pink slipper crosses that opening. The ropes and seat anchor the view. | Keep the harpsichord light. Let the leaves settle with the garden at close zoom and under reduced motion. |
 | The Large Blue Horses | End one arc as a hill and begin the same arc as a sleeping animal. Reveal this by the second color. Hold the strongest blue for the horses. | One long breath passes through several slopes. Keep the quartet free of that pulse. |
 | The Fighting Temeraire | Consolidate the fleet into mist and silhouettes around a clear path of reflected light. Preserve the solitary ship’s departure. | Leave space under the eight bells for the quiet beginning of the orchestra. |

@@ -4,7 +4,9 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 ## Decisions
 
-- The [Autumn comparison](briefs/autumn-v2/README.md) shows The Second Guest, The Suspended Larder and The Last Vintage. The recommendation is A, with a second profile in the cast shadows. The concepts await selection. The game still uses the harvest giant.
+- For Autumn the user selected C, [The Last Vintage](briefs/autumn-v2/vintage/README.md). The motion study has an oak frame with copper straps, a separate vineyard composition for each layout and 23 entrances for 18 Cosy and 23 Detailed colors. The study pairs the existing dulcimer with rustling leaves and the final dance. The game still uses the harvest giant.
+
+- [Four frame studies](briefs/frames/README.md) explore ebonized wood for Vermeer, carved walnut for Leonardo, hammered brass for Klimt and oak with copper straps for Arcimboldo. The comparison uses captures of the finished pilots with their boards hidden and the selected Autumn paintings. The frames are switchable in the comparison and Autumn study. No gameplay or save changes.
 
 - The user chose B, [The Hanging Meadow](briefs/the-kiss-v2/meadow/README.md), for The Kiss. The standalone motion study pairs 22 entrances with game captures for 21 Cosy and 22 Detailed colors. The first two bring a mossy ledge and a suspended gold thread. The last cascade, crescent and answering chain arrive in the last two colors. The crescent closes on the glass chord at 2.05 seconds. The user approved the motion study. Development and the separate `meadow-study` preview now have a playable pilot. The preview isolates saves and enables the whole-color shortcut. The pilot keeps the Brahms recordings and room ambience and reserves the glass voices for the finale. Standard releases keep the golden trees pending pilot review, art clearance and Galaxy A34 measurements.
 

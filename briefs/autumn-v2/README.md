@@ -1,5 +1,7 @@
 # Three settings for Autumn
 
+The user selected **C · The Last Vintage**. [Play the study](vintage/index.html) · [Read the staging notes](vintage/README.md)
+
 [Compare the compositions](index.html) · [See the full sheet](comparison.jpg) · [Current level](../autumn.md) · [Collection direction](../../ART_DIRECTION_V2.md)
 
 Use **Scene only** first, then compare **6 colors** and **Finished**. The Cosy panels show real game progress. These are still studies of the finished environments. Each has a separate painting for phone and wide screens.
@@ -10,7 +12,7 @@ Use **Scene only** first, then compare **6 colors** and **Finished**. The Cosy p
 
 [Phone](shadow-phone.webp) · [Wide](shadow-wide.webp)
 
-**My choice.** Arcimboldo makes fruit read as a man. The cellar lets the same thing happen a second time in a different material. In the wide view the two profiles look at one another. On a phone the shadow occupies the dark wall above the painting, clear of the pots.
+**Initial recommendation.** Arcimboldo makes fruit read as a man. The cellar lets the same thing happen a second time in a different material. In the wide view the two profiles look at one another. On a phone the shadow occupies the dark wall above the painting, clear of the pots.
 
 - Start with a low shelf and the dark red wall. A pale pumpkin rolls a fraction of a turn and settles against the edge. For the second color a curled leaf turns on its stalk. Its shadow travels much farther than the leaf.
 - Build the barrel from fitted oak staves. Catch it with an iron hoop, hang the dark grapes over the lip and bring a cut pomegranate into the light. Place a new object or move an existing one into position with every color. Each has its own moving shadow.
@@ -36,7 +38,7 @@ Use **Scene only** first, then compare **6 colors** and **Finished**. The Cosy p
 - This setting has the deepest space and the weakest visual puzzle. On wide screens the pale right arch can draw the eye away from the face. Lose one band of hills in the mist. Keep the phone view close, with the jug cropped at the neck.
 - Give the dulcimer a little more distance and trade the cellar sounds for leaves and evening air. Let the bird pass in silence.
 
-## Next study
+## Motion brief
 
 Plan at least 23 distinct entrances. Check how the game groups them into 18 Cosy and 23 Detailed colors. Compare the first two, quarter, three fifths and completion, then check every adjacent pair with the controls in place. Reserve an unmistakable change of silhouette for the end of both cuts.
 
