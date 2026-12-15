@@ -129,7 +129,8 @@ async function advance(n, animate = false) {
   board = img
   syncSound(+step.value, count)
   const finishing = animate && target === total && from < total
-  if (study.chime && finishing && !music.paused) {
+  const cue = study.chimeAt ?? total
+  if (study.chime && animate && from < cue && target >= cue && !music.paused) {
     chime.currentTime = 0
     chime.play().catch(() => {})
   }
