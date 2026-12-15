@@ -8,7 +8,7 @@
 
 [Three easels for each painting](briefs/easels/README.md) · [Compare A, B and C](briefs/easels/choose.html) · [See A and the first draft](briefs/easels/index.html)
 
-[Playable pilot · The Hanging Meadow](briefs/the-kiss-v2/meadow/README.md) · [Play the sequence](briefs/the-kiss-v2/meadow/index.html) · [Three settings for The Kiss](briefs/the-kiss-v2/README.md)
+[Responsive study · The Hanging Meadow](briefs/the-kiss-v2/suspension/README.md) · [Earlier pilot](briefs/the-kiss-v2/meadow/README.md) · [Three settings for The Kiss](briefs/the-kiss-v2/README.md)
 
 [Human reviewed · The Loggia of Two Horizons](briefs/mona-lisa-v2/lift/README.md) · [Earlier pilot](briefs/mona-lisa-v2/loggia/README.md) · [Play the responsive study](briefs/mona-lisa-v2/lift/index.html)
 

@@ -127,7 +127,13 @@ async function advance(n, animate = false) {
   if (ticket !== serial || !img) return
   board = img
   syncSound(+step.value, count)
-  const duration = animate && !reduce.matches && target > from ? 720 : 0
+  const finishing = animate && target === total && from < total
+  if (study.chime && finishing && !music.paused) {
+    chime.currentTime = 0
+    chime.play().catch(() => {})
+  }
+  const milliseconds = finishing ? study.finaleDuration ?? 720 : 720
+  const duration = animate && !reduce.matches && target > from ? milliseconds : 0
   const start = performance.now()
   function tick(now) {
     const t = duration ? Math.min(1, (now - start) / duration) : 1
@@ -168,7 +174,9 @@ layer.onchange = () => {
 }
 const music = new Audio(), ambience = new Audio(), finale = new Audio()
 const sound = get("sound")
+const chime = study.chime && new Audio(root + "audio/effects/" + study.chime + ".mp3")
 function syncSound(n, count) {
+  if (chime && n < count) chime.pause()
   const end = study.finale && n === count
   if (end && finale.src && !finale.volume) finale.currentTime = 0
   music.volume = end ? 0 : .52
@@ -191,6 +199,7 @@ sound.onclick = async () => {
       return
     } catch { sound.textContent = "Unavailable" }
   }
+  if (chime) chime.pause()
   tracks.forEach(track => track.pause())
   sound.setAttribute("aria-pressed", "false")
 }

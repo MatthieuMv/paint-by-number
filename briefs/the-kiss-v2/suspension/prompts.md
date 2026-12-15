@@ -1,0 +1,21 @@
+# The Hanging Meadow · Artwork
+
+The built-in OpenAI image generator used the [selected wide composition](../../easels/painted/suspended-wide.webp) for all three transparent sheets. Each request started with the following direction.
+
+> Use this selected game composition as the visual reference. Isolate and complete individual painted elements for the same scene. Match its luminous Viennese Secession brushwork exactly, tiny irregular real gold leaf tesserae, subtle dark oil glazes, warmth from upper left. Never include background sky, board or couples. One game sprite sheet with TRUE transparent alpha everywhere else, no borders, text, watermarks or ground shadows. Leave wide empty transparent gutters between ALL individual sprites, no contact, no overlaps, complete natural edges, no white halos.
+
+## Bough, shelf and brush
+
+> Wide landscape sheet, three completely separate objects arranged vertically. TOP HALF: the single left olive bough from the reference, starting thick at bottom left and arcing UP and across nearly horizontally to a tapering tip at the upper right. Precious gold and ochre mosaic tiles in warm dark bark, several slender forks rising from the top. BARE, NO leaves or fruit yet, NO chains. MIDDLE STRIP across nearly the whole width: the EXACT slender front-facing dark walnut artist shelf as seen in the reference, level perfectly straight horizontal rear edge to meet a painting, gently undulating front lip with broken Klimt gold square gilded mosaic inlay and very little thickness. Shallow top visible as in reference. Keep the top surface entirely clear. No brush, petals, flower or board on it. BOTTOM STRIP, centered: ONE separate thin long horizontal gold paintbrush with creamy bristles pointing left matching reference. No other objects.
+
+## Moss and two drifts of flowers
+
+> Wide landscape sheet with THREE DISTINCT horizontal strips of equal height one above another separated by wide transparent gutters. All strips are slightly irregular long FLAT HORIZONTAL bands with BOTH ENDS gently tapering. They will be layered into each other later. TOP THIRD one bare long low floating bank of velvety green moss with a narrow undulating exposed VEIN of gleaming gold mosaic squares winding through its dark underside, just like below the flowers in the image. No flowers, no hanging leaves, no roots or pendants on it. MIDDLE THIRD one sweeping uneven drift of tiny pink, lilac and warm yellow wildflowers with short green stems, densely clustered like the ones close to the meadow edge, airy and varied heights with a few stragglers above. No moss or border beneath. LOWER THIRD one shorter looser drift of blue cornflowers and golden buttercups with short stems, airy, asymmetrical, no moss or border beneath. Show all the fine individual touches of oil paint on petals and the glint of gold pollen. No branches, no props, no decorations.
+
+## Gilt leaves, olives, wisteria and hanging foliage
+
+> Square-format botanical sprite sheet. Four DISTINCT separate cutouts, each centered in its own quadrant of a two by two grid with plenty of transparent space at the center cross. TOP LEFT a single elongated graceful olive twig arching from lower left to upper right with slender pointed individual golden leaves and dark olive leaves, without fruit, matching the upper left canopy in the reference. TOP RIGHT a smaller forked twig bearing a cluster of five oval green olives, olive-brown and gold highlights and a few fine pointed gilt leaves. BOTTOM LEFT one gorgeous hanging spray of mauve and lavender wisteria, a lush short cluster and a long tapering pendant with individual pink and lavender petals, tiny gold stem going vertically UP from its top. BOTTOM RIGHT one trailing sprig of small golden and olive leaves with a few fine dangling stems pointing DOWN, supported by a stem sticking UP at the top. No ground or grass, no stars.
+
+## Exports
+
+The [eleven shared WebPs](art/) include ten individual cutouts from the sheets above and a strip of uninterrupted sky from the [original garden](../garden-wide.webp), x 317–1350 and y 179–436. All three source sheets preserve transparency. The [study](meadow.js) draws the links, fastenings, fallen petals, pendants, flecks of gold and crescent in code.

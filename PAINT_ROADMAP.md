@@ -133,7 +133,7 @@ Of 74 paintings, 4 are human reviewed, 6 need rework, 52 are todo, 9 need licens
 | --- | --- | --- | --- |
 | La Nuit étoilée | Vincent van Gogh | `human reviewed` | [The Cypress and the Wind](briefs/starry-night.md) is the reference for shared artwork. |
 | Le Cri | Edvard Munch | `todo` | 1893, National Museum, Oslo |
-| Le Baiser | Gustav Klimt | `to rework` | [The Hanging Meadow](briefs/the-kiss-v2/meadow/README.md) with the suspended support |
+| Le Baiser | Gustav Klimt | `to rework` | [The Hanging Meadow](briefs/the-kiss-v2/suspension/README.md) with the suspended support awaits responsive review |
 | La Danse de la vie | Edvard Munch | `todo` | 1899–1900, National Museum, Oslo. Same cycle as *Le Cri*, before Expressionism |
 | La Fée aux griffons | Gustave Moreau | `todo` | About 1876, Musée Gustave Moreau, Paris |
 
