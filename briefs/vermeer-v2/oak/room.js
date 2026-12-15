@@ -1,3 +1,34 @@
+// Continue the vertical grain between the two edges of the shutter. Blend
+// into the original wood above and below the ironwork in the source image.
+let bareShutter
+function shutterGrain(source) {
+  if (bareShutter) return bareShutter
+  const strip = document.createElement("canvas")
+  strip.width = 170
+  strip.height = 140
+  const c = strip.getContext("2d")
+  const fade = c.createLinearGradient(0, 0, 0, strip.height)
+  fade.addColorStop(0, "transparent")
+  fade.addColorStop(.22, "black")
+  fade.addColorStop(.76, "black")
+  fade.addColorStop(1, "transparent")
+  c.fillStyle = fade
+  c.fillRect(0, 0, strip.width, strip.height)
+  c.globalCompositeOperation = "source-in"
+  c.drawImage(source, -190, -310)
+  bareShutter = strip
+  return strip
+}
+
+// Trace the fittings in source pixels so each reveal follows the painted edges.
+const vessel = new Path2D(`M138 107 Q222 113 313 105
+  C298 165 296 201 319 231 C403 321 388 432 319 499
+  Q318 529 207 526 Q110 526 107 499 C58 445 51 366 77 308
+  C107 245 161 229 138 107 Z`)
+const openJug = new Path2D(`M0 125 L94 125 Q103 105 138 107 Q222 113 318 104
+  L388 218 L388 535 L0 535 Z`)
+const lid = new Path2D(`M90 123 Q85 96 114 92 L106 10 L159 5 L151 83
+  Q241 11 319 96 L319 107 Q224 116 144 111 L149 142 L112 151 L112 132 Z`)
 // Treat the front of the table, the feet and the strand as separate planes.
 // The occlusion under the shelf is painted before the beads catch the light.
 function render(canvas, art, board, width, height, phase, focus, guides) {
@@ -54,8 +85,14 @@ function render(canvas, art, board, width, height, phase, focus, guides) {
     const light = at(2)
     clip(start - 15 - light * 129, sill - windowSize, 15 + light * 129 + at(4) * 131, windowSize - 54 + at(3) * 54)
     image("window", left, sill, windowSize)
-    c.fillStyle = "rgba(40,22,10," + .53 * (1 - at(5)) + ")"
-    c.fillRect(start, sill - 211, 131, 80)
+    if (at(4) > 0 && at(5) < 1) {
+      c.save()
+      c.translate(left, sill - windowSize)
+      c.scale(windowSize / art.window.height, windowSize / art.window.height)
+      c.globalAlpha *= 1 - at(5)
+      c.drawImage(shutterGrain(art.window), 190, 421)
+      c.restore()
+    }
     for (const [step,y] of [[17, 179], [18, 213]]) {
       c.save()
       c.globalAlpha *= 1 - at(step)
@@ -123,16 +160,20 @@ function render(canvas, art, board, width, height, phase, focus, guides) {
     pool(jug + 43, foot - 5, 147, 18)
     pool(jug + 7, foot - 5, 62, 8)
     c.save()
-    clip(x, y + 42, 162, 171)
-    image("jug", x, foot, 213)
-    c.globalAlpha *= 1 - at(12)
-    pool(jug - 49, foot - 110, 53, 89, "#4c2b13a0")
-    c.restore()
-    c.save()
-    c.globalAlpha *= at(13)
-    c.translate(0, -16 * (1 - at(13)))
-    clip(x, y, 162, 42.5)
-    image("jug", x, foot, 213)
+    c.translate(x, y)
+    c.scale(213 / art.jug.height, 213 / art.jug.height)
+    function piece(outline, amount, lift = 0) {
+      if (!amount) return
+      c.save()
+      c.globalAlpha *= amount
+      c.translate(0, -lift * (1 - amount))
+      c.clip(outline)
+      c.drawImage(art.jug, 0, 0)
+      c.restore()
+    }
+    if (at(12) < 1) piece(vessel, 1)
+    piece(openJug, at(12))
+    piece(lid, at(13), 40)
     c.restore()
     // Carry the colors of the little panes down to the pot when the high
     // part of the window lies outside the phone crop.
@@ -188,6 +229,31 @@ function render(canvas, art, board, width, height, phase, focus, guides) {
         pool(x - 1, y - 1, 12, 9, "#fff3cdd6")
       }
       c.restore()
+    }
+    // The light travels along the strand as the drop settles on the table.
+    const drop = at(23)
+    if (drop) {
+      // Keep the drop by the clasp, clear of the last paint pot.
+      c.translate(length / 2, path(1))
+      c.globalAlpha *= drop
+      c.rotate(.36 + .28 * (1 - drop))
+      c.strokeStyle = "#e6af56"
+      c.lineWidth = 2
+      c.beginPath()
+      c.ellipse(0, 7, 2.5, 3, 0, 0, 2 * Math.PI)
+      c.stroke()
+      pool(4, 23, 16, 5)
+      const glow = c.createRadialGradient(-3, 14, 1, 0, 17, 10)
+      glow.addColorStop(0, "#fffcf0")
+      glow.addColorStop(.42, "#f7e6c6")
+      glow.addColorStop(.8, "#bba081")
+      glow.addColorStop(1, "#755339")
+      c.fillStyle = glow
+      c.beginPath()
+      c.moveTo(0, 9)
+      c.bezierCurveTo(-6, 9, -14, 25, 0, 25)
+      c.bezierCurveTo(14, 25, 6, 9, 0, 9)
+      c.fill()
     }
   })
   if (guides && !focus) {

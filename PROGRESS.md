@@ -14,7 +14,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 Use the [roadmap](PAINT_ROADMAP.md) for selections and [art direction](ART_DIRECTION_V2.md#ten-individual-directions) for composition and sound. Write a new brief for each rework. Each painting has its own environment and music.
 
-- [The Room of Light](briefs/vermeer-v2/oak/README.md) is the next responsive study for review. The oak stand, eight shared layers and bright strand are in the study only. The existing Vermeer builds are unchanged.
+- [The Room of Light](briefs/vermeer-v2/oak/README.md) awaits review. The study now reveals the hinge and jug handle separately, keeps a drop pearl at Detailed 23 and brings more of the window and jug into the phone crop. The existing Vermeer builds are unchanged.
 - The user approved the mobile revision of The Room of Light and the motion studies for The Hanging Meadow and The Loggia of Two Horizons. Keep the brighter pearls and the more even pacing in the Loggia.
 - The [selected easels](briefs/easels/selected.jpg) belong in the original composition. The Last Vintage pilot already includes the revised Old Vine with both feet at equal depth on the tabletop.
 - The `room-study`, `loggia-study`, `meadow-study` and `vintage-study` previews isolate saves and enable the whole-color shortcut. Release builds keep the existing scenes until their replacements are ready.
