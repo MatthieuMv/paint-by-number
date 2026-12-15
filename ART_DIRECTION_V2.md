@@ -10,7 +10,7 @@
 
 [Playable pilot · The Hanging Meadow](briefs/the-kiss-v2/meadow/README.md) · [Play the sequence](briefs/the-kiss-v2/meadow/index.html) · [Three settings for The Kiss](briefs/the-kiss-v2/README.md)
 
-[Playable pilot · The Loggia of Two Horizons](briefs/mona-lisa-v2/loggia/README.md) · [Play the selected motion study](briefs/mona-lisa-v2/loggia/index.html)
+[Responsive study · The Loggia of Two Horizons](briefs/mona-lisa-v2/lift/README.md) · [Earlier pilot](briefs/mona-lisa-v2/loggia/README.md) · [Play the selected motion study](briefs/mona-lisa-v2/loggia/index.html)
 
 [Human reviewed · The Room of Light](briefs/vermeer-v2/oak/README.md) · [Open the stages locally](briefs/vermeer-v2/oak/index.html) · [Three original concepts](briefs/vermeer-v2/README.md)
 

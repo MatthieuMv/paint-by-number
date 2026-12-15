@@ -20,7 +20,7 @@ function failure() {
 }
 function panel(n) {
   const path = n === +cut.value ? painting + "thumbnail.webp"
-    : "panels/" + (cut.selectedIndex === 0 ? "cosy" : "detailed") + "-" + n + ".webp"
+    : (study.panelFolder ?? "panels/") + (cut.selectedIndex === 0 ? "cosy" : "detailed") + "-" + n + ".webp"
   if (!panels.has(path)) panels.set(path, load(path))
   return panels.get(path)
 }
