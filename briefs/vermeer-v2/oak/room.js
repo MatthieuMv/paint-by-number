@@ -29,6 +29,12 @@ const openJug = new Path2D(`M0 125 L94 125 Q103 105 138 107 Q222 113 318 104
   L388 218 L388 535 L0 535 Z`)
 const lid = new Path2D(`M90 123 Q85 96 114 92 L106 10 L159 5 L151 83
   Q241 11 319 96 L319 107 Q224 116 144 111 L149 142 L112 151 L112 132 Z`)
+
+// Follow the hem over the fold and back under the turned corner.
+const border = new Path2D(`M165 194 C219 181 257 211 300 201
+  C330 194 346 226 373 225 S414 193 454 194
+  C489 196 510 181 542 181 S597 173 612 147 Q630 123 662 138`)
+
 // Treat the front of the table, the feet and the strand as separate planes.
 // The occlusion under the shelf is painted before the beads catch the light.
 function render(canvas, art, board, width, height, phase, focus, guides) {
@@ -67,7 +73,7 @@ function render(canvas, art, board, width, height, phase, focus, guides) {
     const piece = art[key]
     c.drawImage(piece, x, y - size, size * piece.width / piece.height, size)
   }
-  const day = .55 + at(2) * .1 + at(6) * .18 + at(18) * .06 + at(24) * .11
+  const day = .55 + at(2) * .1 + at(6) * .18 + at(17) * .06 + at(24) * .11
   layer("plaster", day, () => {
     const scale = Math.max(1, w / art.plaster.width, (bottom + 36) / art.plaster.height)
     c.drawImage(art.plaster, 0, 0, art.plaster.width * scale, art.plaster.height * scale)
@@ -91,12 +97,6 @@ function render(canvas, art, board, width, height, phase, focus, guides) {
       c.scale(windowSize / art.window.height, windowSize / art.window.height)
       c.globalAlpha *= 1 - at(5)
       c.drawImage(shutterGrain(art.window), 190, 421)
-      c.restore()
-    }
-    for (const [step,y] of [[17, 179], [18, 213]]) {
-      c.save()
-      c.globalAlpha *= 1 - at(step)
-      pool(left + 102, sill - windowSize + y, 44, 34, "#e5d7c6f0")
       c.restore()
     }
   })
@@ -125,7 +125,7 @@ function render(canvas, art, board, width, height, phase, focus, guides) {
     for (const offset of [-170, 170]) pool(mid + offset + 13, ledge + 65, 75, 12)
   })
   layer("velvet", at(15), () => {
-    const x = plan.velvetX + (1 - at(16)) * 40 + (1 - at(15)) * 54
+    const x = plan.velvetX + (1 - at(15)) * 94
     pool(x + 154, hem - 13, 206, 41)
     const size = 694, material = art.velvet
     // Continue the dark folds to the ceiling with the same grain.
@@ -143,6 +143,19 @@ function render(canvas, art, board, width, height, phase, focus, guides) {
     // Slide the top clamp up the mast so that it clears every numbered region.
     clip(0, top, w, h)
     c.drawImage(art.stand, mid - standWidth / 2, standY, standWidth, 1300 * standScale)
+    if (at(17)) {
+      // Grazing light picks out the worn bevel and the heads of the brass pins.
+      c.globalAlpha *= at(17)
+      c.translate(mid - standWidth / 2, standY)
+      c.scale(standWidth / art.stand.width, 1300 * standScale / art.stand.height)
+      c.globalCompositeOperation = "screen"
+      pool(295, 982, 277, 10, "#ffd797a0")
+      pool(242, 998, 232, 24, "#eab76947")
+      for (const x of [110, 402, 696]) {
+        pool(x - 2, 997, 8, 7, "#f7b4529c")
+        pool(x - 2, 997, 3, 3, "#fff3c9")
+      }
+    }
   })
   layer("stand", 1, () => {
     const clampY = top - 186 * standScale
@@ -175,29 +188,39 @@ function render(canvas, art, board, width, height, phase, focus, guides) {
     piece(openJug, at(12))
     piece(lid, at(13), 40)
     c.restore()
-    // Carry the colors of the little panes down to the pot when the high
-    // part of the window lies outside the phone crop.
+    // The painted reflection is on the left shoulder, facing the window.
     c.globalAlpha *= at(14)
     pool(jug - 17, foot - 90, 19, 23, "#fff6deac")
-    c.save()
-    c.globalAlpha *= at(17)
-    pool(jug + 43, foot - 74, 26, 44, "#354b80a6")
-    c.restore()
-    c.globalAlpha *= at(18)
-    pool(jug + 6, foot - 112, 22, 38, "#f5b04a91")
   })
   layer("linen", at(9), () => {
     const y = plan.linenY, x = plan.linenX - 56 * (1 - at(10))
     pool(x + 158, y - 24, 226, 36)
     c.globalAlpha *= .8
     image("linen", x, y, 125)
+    if (at(16)) {
+      c.translate(x, y - 125)
+      c.scale(125 / art.linen.height, 125 / art.linen.height)
+      c.globalAlpha *= .7 * at(16)
+      c.globalCompositeOperation = "multiply"
+      c.strokeStyle = "#214571"
+      c.lineWidth = 7
+      c.stroke(border)
+      c.translate(0, 10)
+      c.lineWidth = 3
+      c.stroke(border)
+    }
   })
-  layer("brush", at(19), () => {
-    c.translate(plan.brushX, plan.brushY - 24 * (1 - at(19)))
-    c.rotate(-.115)
-    pool(18, 5, 125, 6)
-    image("brush", -110, 5, 12)
-  })
+  function brush(step, size, angle, offset) {
+    layer("brush", at(step), () => {
+      c.translate(plan.brushX, plan.brushY + offset - 24 * (1 - at(step)))
+      c.rotate(angle)
+      c.scale(size, size)
+      pool(18, 5, 125, 6)
+      image("brush", -110, 5, 12)
+    })
+  }
+  brush(18, .77, -.05, -13)
+  brush(19, 1, -.115, 0)
   layer("strand", at(20), () => {
     c.translate(pearls, necklace)
     const path = t => Math.sin(t * 6.28 + .84) * -8 + Math.sin(t * 12.56 + .45) * -2

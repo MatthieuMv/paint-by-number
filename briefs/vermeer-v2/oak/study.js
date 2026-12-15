@@ -4,13 +4,13 @@ const study = {
 }
 const elements = {
   plaster: "Plaster", window: "Leaded glass", oak: "Oak table", stand: "Oak stand",
-  linen: "Linen", jug: "Jug and lid", velvet: "Velvet", brush: "Brush",
+  linen: "Linen", jug: "Jug and lid", velvet: "Velvet", brush: "Brushes",
 }
 const rewards = [
   "The oak stand", "An oak jamb", "A pane of daylight", "The sill", "An open shutter",
   "The iron hinge", "Light on the plaster", "The grain of the oak", "The edge of the table",
   "Linen", "A fallen fold", "Earthenware", "The glazed handle", "A pewter lid",
-  "The reflected window", "Ultramarine", "Gathered velvet", "Cobalt glass", "Amber glass",
+  "The reflected window", "Gathered velvet", "A woven border", "Light on the ledge", "A fine brush",
   "A brush put down", "The silk thread", "Ivory pearls", "A gold clasp", "A drop pearl", "Morning",
 ]
 const colors = {
@@ -38,13 +38,17 @@ function composition(width, height, home) {
   // Bring the handle into view below the portrait, leaving room for the first bead.
   const jug = mix(Math.min(70, pearls - 185), Math.max(27, Math.min(side - 95, side * .47)))
   const foot = mix(bottom + 237, bottom + 44)
-  const hem = mix(bottom + 186, bottom + 72)
-  const front = mix(bottom + 266, bottom + 111)
-  const necklace = mix(bottom + 143, bottom + 83)
+  // As the view widens, clear the velvet, move the brushes to the right,
+  // then bring the pearls back towards the stand.
+  const hem = bottom + 186 - 114 * smooth((side - 86) / 52)
+  const brushX = w * .53 + (Math.min(290, side + 78) - w * .03) * smooth((side - 88) / 66)
+  const brushY = bottom + 98 - 20 * smooth((side - 151) / 79)
+  const necklace = bottom + 143 - 60 * smooth((side - 141) / 47)
+  const front = bottom + 266 - 155 * smooth((side - 98) / 98)
   return {
     w, h, top, bottom, side, ledge, front, sill, jug, foot, hem, pearls, necklace,
-    windowX: mix(-74, -45), velvetX: mix(w - 110, w - 208),
-    brushX: mix(w * .53, w / 2 + Math.min(290, side + 76)), brushY: mix(bottom + 98, bottom + 78),
+    windowX: mix(-74, -45), velvetX: w - 110 - 98 * smooth((side - 142) / 64),
+    brushX, brushY,
     linenX: mix(-204, -61), linenY: mix(bottom + 257, bottom + 119),
   }
 }

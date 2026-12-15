@@ -11,8 +11,9 @@ The earlier [playable pilot](../light/README.md) established the window light an
 | 0 | The panel rests on the shelf. The clamp ends just above the numbered area. |
 | 1–6 | The jamb, panes and sill appear. The shutter shows bare wood at 4 and its iron hinge at 5. Light crosses the plaster at 6. |
 | 7–10 | The front edge of the table catches light and linen falls across it. |
-| 11–14 | The jug takes shape in three parts, the vessel, handle and pewter lid. The window catches in the glaze. |
-| 15–18 | Blue velvet gathers on the right. Cobalt and amber reflect in the glaze. |
-| 19–24 | The brush, thread, pearls and gold clasp arrive. A drop pearl settles beside the clasp at 23 and stays in the morning light at 24. |
+| 11–14 | The vessel, handle and pewter lid appear in turn. The window catches in the glaze on the left shoulder. |
+| 15–17 | Velvet settles in one movement. A double stripe follows the linen hem. Light catches the worn oak ledge and brass pins. |
+| 18–19 | A fine brush and a larger brush come to rest together. Both use the same artwork. |
+| 20–24 | Thread, pearls and a gold clasp arrive. A drop pearl settles beside the clasp at 23 and stays in the morning light at 24. |
 
 On tall screens the sill drops behind the portrait, showing more of the leaded glass. The jug moves inward from the left edge, leaving room for the first bead. The drop pearl sits clear of the last paint pot. Reduced motion skips the entrances. The lute and room ambience come from the game.
