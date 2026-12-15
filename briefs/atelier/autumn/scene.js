@@ -20,7 +20,7 @@ register({
     stand: "Stand",
     sill: "Sill",
     basket: "Basket",
-    empty: "Empty",
+    empty: "Empty basket",
     loose: "Loose",
     ewer: "Ewer",
     swallow: "Swallow",
@@ -101,7 +101,7 @@ register({
     const bx = mix(left - 17, x - 354),
       by = table + mix(74, 5)
     shade(bx, by - 5, 145, 22, 0.86 * at(9))
-    sprite("empty", bx, by - 30 * (1 - at(9)), 242, at(9) * (1 - at(13)))
+    sprite("empty", bx, by - 30 * (1 - at(9)), 242, focus === "empty" ? 1 : at(9) * (1 - at(13)))
     sprite("basket", bx, by, 244, at(13))
     sprite("leaf", bx + 95, by + 9, 93, at(10), -0.3)
     const ex = mix(right + 22, x + 366),

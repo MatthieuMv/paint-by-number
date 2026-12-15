@@ -51,7 +51,7 @@ Of 74 paintings, 5 are human reviewed, 5 need rework, 52 are todo, 9 need licens
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Les Quatre Saisons : Automne | Giuseppe Arcimboldo | `to rework` | 1573, Louvre. [The Last Vintage](briefs/autumn-v2/vintage/README.md) with the front-facing Old Vine easel |
+| Les Quatre Saisons : Automne | Giuseppe Arcimboldo | `to rework` | 1573, Louvre. [The Last Vintage](briefs/atelier/index.html?painting=autumn) with the Old Vine easel awaits review |
 | Les Quatre Saisons : Hiver | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
 | Les Quatre Saisons : Printemps | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
 | Les Quatre Saisons : Été | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
@@ -78,7 +78,7 @@ Of 74 paintings, 5 are human reviewed, 5 need rework, 52 are todo, 9 need licens
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Les Hasards heureux de l'escarpolette | Jean-Honoré Fragonard | `to rework` |  |
+| Les Hasards heureux de l'escarpolette | Jean-Honoré Fragonard | `to rework` | [A Ribbon in the Leaves](briefs/atelier/index.html?painting=the-swing) awaits review |
 | Les Bulles de savon | Jean Siméon Chardin | `todo` | About 1733–34, The Metropolitan Museum of Art: the oldest known version |
 | Le Jardin chinois | François Boucher | `todo` | |
 | Bouquet de fleurs dans un verre d'eau | Anne Vallayer-Coster | `not found` | |
@@ -105,7 +105,7 @@ Of 74 paintings, 5 are human reviewed, 5 need rework, 52 are todo, 9 need licens
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Le Désespéré | Gustave Courbet | `todo` | |
-| Le Dernier Voyage du Téméraire | J.M.W. Turner | `to rework` |  |
+| Le Dernier Voyage du Téméraire | J.M.W. Turner | `to rework` | [The Last Mooring](briefs/atelier/index.html?painting=fighting-temeraire) awaits review |
 | La Liberté guidant le peuple | Eugène Delacroix | `todo` | |
 | Ophélie | John Everett Millais | `todo` | 1851–52, Pre-Raphaelite, a late branch of Romanticism |
 
@@ -160,7 +160,7 @@ Of 74 paintings, 5 are human reviewed, 5 need rework, 52 are todo, 9 need licens
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Cinq femmes dans la rue | Ernst Ludwig Kirchner | `todo` | |
-| Les Grands Chevaux bleus | Franz Marc | `to rework` |  |
+| Les Grands Chevaux bleus | Franz Marc | `to rework` | [The Sleeping Hill](briefs/atelier/index.html?painting=large-blue-horses) awaits review |
 | Promenade | August Macke | `todo` | 1913, Lenbachhaus, Munich |
 
 ### Futurism (1910 to 1920)
@@ -177,7 +177,7 @@ Of 74 paintings, 5 are human reviewed, 5 need rework, 52 are todo, 9 need licens
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Les Peintures du temple : Les Dix Plus Grands, n° 7, L'Âge adulte | Hilma af Klint | `todo` | 1907, the best known of the 193 works of the series |
-| Ballon rouge | Paul Klee | `to rework` |  |
+| Ballon rouge | Paul Klee | `to rework` | [A Walk in Ink](briefs/atelier/index.html?painting=red-balloon) awaits review |
 | Udnie | Francis Picabia | `todo` | 1913, Centre Pompidou. An abstract work, painted before Dada |
 | Soleil, Lune | Robert Delaunay | `todo` | 1913, *Contrastes simultanés : Soleil et Lune*, MoMA |
 

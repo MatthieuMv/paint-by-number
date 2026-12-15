@@ -4,6 +4,8 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 ## Current art direction
 
+- [Review the five remaining studies](https://test.moinvaziri.fr/tests/visual/pictures/atelier/index.html). [Study notes](briefs/atelier/README.md) cover Autumn, The Swing, The Large Blue Horses, The Fighting Temeraire and Red Balloon. Each shares its artwork across screens and uses both existing palettes. The playable scenes and saves are unchanged. Await the user's review before integration.
+
 - The user approved [The Cypress and the Wind](briefs/starry-night.md) for The Starry Night and asked for the same [shared artwork method](ART_DIRECTION.md#one-scene-across-screen-sizes) on all other paintings. Treat earlier approvals and studies as design references.
 - The release and preview now use thirteen individual WebP files in `public/paintings/starry-night/scene/`. [Placement](src/levels/starry-night/composition.ts) uses the approved 1280 × 720 composition and a single scale relative to the sheet. Camera depth, cropping and positions change the view. The leg lengths and chair, tree and lantern proportions stay fixed. Avoid generating another version of an object for a second layout.
 - [Play the preview](https://test.moinvaziri.fr/tests/visual/pictures/cypress/index.html?painting=starry-night) or [compare the study](briefs/two-skies/cypress/index.html). Thirty entrances follow 18 Cosy or 30 Detailed colors. The `cypress-study` build isolates saves and enables the whole-color shortcut. Both cuts reached completion in the browser after resuming from two colors. Normal saves, cuts, music and region IDs are unchanged.

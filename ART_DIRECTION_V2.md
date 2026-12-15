@@ -16,6 +16,8 @@
 
 [One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) is the required method. The Cypress and the Wind, The First Visitor, The Room of Light, The Loggia of Two Horizons and The Hanging Meadow are human reviewed. The [five other playable environments](PAINT_ROADMAP.md) need rework. Treat earlier pilots, easel selections and paired concept images as art references.
 
+[Five studies awaiting review](briefs/atelier/README.md) · [Compare phone and desktop](briefs/atelier/index.html)
+
 ## How to compose a room
 
 1. **Start with the painter’s decisions.** Pick one relationship visible in the work, such as a cool half-tone next to a warm shadow. Make that relationship do something outside the canvas. Write down what to leave out. If a level needs a paragraph of history to explain its first gesture, simplify the gesture.

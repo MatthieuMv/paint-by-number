@@ -45,6 +45,8 @@ The one of *Red Balloon* opens Paul Klee's *Pädagogisches Skizzenbuch* (Bauhaus
 
 ## Scenery
 
+The [five responsive review studies](briefs/atelier/README.md) use 63 WebP elements exported from original images created with the built-in OpenAI image generator. Each prompt record identifies the reference artwork and any text-only requests. See [Autumn](briefs/atelier/autumn/prompts.md), [The Swing](briefs/atelier/the-swing/prompts.md), [The Large Blue Horses](briefs/atelier/large-blue-horses/prompts.md), [The Fighting Temeraire](briefs/atelier/fighting-temeraire/prompts.md) and [Red Balloon](briefs/atelier/red-balloon/prompts.md). The pen line, water glints, masks and motion are drawn in code. The panels and audio come from the game. These studies stay outside the release.
+
 The original Starry Night field and sky were painted by code in `tools/pipeline/scenes/starry_night.py`. Its [wide sky](briefs/two-skies/cypress/sky-reference.webp) served as the reference for the current sky. The historical script now writes under `tools/pipeline/source/` to protect the release artwork.
 
 The original Great Wave scenery supplied the peg from `tools/pipeline/scenes/great_wave.py`. The older Hokusai cutouts are archived as references. The historical generators now write to `tools/pipeline/source/great-wave-prints/`. The original scans came from the Metropolitan Museum of Art via Wikimedia Commons under CC0.
