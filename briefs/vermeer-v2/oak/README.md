@@ -1,8 +1,8 @@
 # The Room of Light · The oak stand
 
-[Open the preview](https://test.moinvaziri.fr/tests/visual/pictures/vermeer-v2/oak/index.html) · [Local study](index.html) · [Brief](../../girl-with-a-pearl-earring.md) · [Prompts](prompts.md)
+[Play the game preview](https://test.moinvaziri.fr/tests/visual/pictures/oak/index.html?painting=girl-with-a-pearl-earring) · [Open the motion study](https://test.moinvaziri.fr/tests/visual/pictures/vermeer-v2/oak/index.html) · [Local study](index.html) · [Brief](../../girl-with-a-pearl-earring.md) · [Prompts](prompts.md)
 
-The earlier [playable pilot](../light/README.md) established the window light and the brightness of the pearls. This study adds the selected oak stand and builds the room from [eight shared images](art/). Its responsive composition awaits review.
+The earlier [playable pilot](../light/README.md) established the window light and the brightness of the pearls. This study adds the selected oak stand and builds the room from [eight shared images](../../../public/paintings/girl-with-a-pearl-earring/scene/). The user approved the responsive study. Both cuts now use this room in the game.
 
 **Replay** follows the 18 Cosy or 24 Detailed colors with the game's numbered panels. **Controls** marks the remaining pots. **Game zoom** compares the current camera with the proposal, which allows a little more room for the still life on narrow screens. The motion study leaves game saves alone.
 

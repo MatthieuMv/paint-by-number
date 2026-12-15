@@ -1,5 +1,5 @@
 const study = {
-  id: "girl-with-a-pearl-earring", artFolder: "art/",
+  id: "girl-with-a-pearl-earring",
   music: "lute-daphne", ambience: "quiet-room", finale: "lute-nightingale",
 }
 const elements = {

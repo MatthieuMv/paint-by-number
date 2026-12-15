@@ -1,6 +1,6 @@
 # The Room of Light
 
-**Human validated.** The user approved the playable version after the mobile composition and pearl lighting revisions. The release build still uses the camera obscura.
+**Earlier pilot.** The [approved oak stand](../oak/README.md) now appears in the game.
 
 *Girl with a Pearl Earring* · Johannes Vermeer · about 1665 · [Original concepts](../README.md)
 
@@ -8,11 +8,11 @@
 
 **One window explains the light on her face.** The player finds it high on the left, again on the curved glaze of a jug, and finally in the tiny white stroke of the earring. Keep the rest of the room still enough to see the direction of that light.
 
-## Play the pilot
+## Play the current version
 
 Run `bun run dev --mode room-study` in this worktree and open [Vermeer](http://localhost:3000/?painting=girl-with-a-pearl-earring). If the usual port is busy, add `--port 3002` and use the address Vite prints. The study mode gives the test its own saves. Select any pot and press **»** to finish that color, or paint normally. Allow a few seconds for the spark to travel and the object to settle. Try changing the order, zooming in as an object arrives, and leaving halfway through.
 
-The development scene starts with plaster and a bare canvas. The original four painted studies below used a fully furnished room throughout. They remain references for lighting and the final composition. The player now assembles the room, one material at a time.
+The stages below describe the earlier lighting pilot.
 
 | Detailed | What arrives |
 | --- | --- |
@@ -24,7 +24,7 @@ The development scene starts with plaster and a bare canvas. The original four p
 | 19–22 | Sunlight reaches the grain. A thread curves across the wood, the pearls roll into place and a gold clasp closes the strand. |
 | 23–24 | A glint follows the strand. The room warms and the finale admits the last daylight. |
 
-[The entrance order](../../../src/levels/girl-with-a-pearl-earring/elements.ts) follows completed colors in any order. [Unfolding](../../../src/scene/unfolding.ts) pairs adjacent gestures for Cosy and restores each earned object immediately on return. The [scene](../../../src/levels/girl-with-a-pearl-earring/roomOfLight.ts) reads one shared texture, with separate geometry for the furnishings and instanced spheres for the pearls. The palette, region maps, camera and soundtrack are unchanged.
+The earlier entrance order follows completed colors in any order. [Unfolding](../../../src/scene/unfolding.ts) pairs adjacent gestures for Cosy and restores each earned object immediately on return. The [scene](../../../src/levels/girl-with-a-pearl-earring/roomOfLight.ts) reads one shared texture, with separate geometry for the furnishings and instanced spheres for the pearls. The palette, region maps, camera and soundtrack are unchanged.
 
 ## Earlier lighting studies
 
