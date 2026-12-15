@@ -146,7 +146,7 @@ function render(canvas, art, board, width, height, phase, focus, guides) {
   }
   // Extend beyond the painted edges on tall devices without stretching
   // individual objects. The center of a panorama can follow a side anchor.
-  function strip(name, cx, y, size, anchor = 0.5, base = 0, opacity = 1, up = false) {
+  function strip(name, cx, y, size, anchor = 0.5, base = 0, opacity = 1, up = false, singleRow = false) {
     if (focus && name !== focus) return
     const img = art[name],
       dy = (size * img.height) / img.width
@@ -155,7 +155,7 @@ function render(canvas, art, board, width, height, phase, focus, guides) {
     c.save()
     c.globalAlpha *= opacity
     for (let i = Math.floor(-first / size); i < (w - first) / size; i++) {
-      for (let j = up ? Math.floor(-start / dy) : 0; j < (h - start) / dy; j++) {
+      for (let j = up ? Math.floor(-start / dy) : 0; j < (singleRow ? 1 : (h - start) / dy); j++) {
         c.save()
         c.translate(first + i * size, start + j * dy)
         if (i % 2) {
