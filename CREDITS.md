@@ -31,7 +31,7 @@ The nine [Two skies concepts](briefs/two-skies/README.md) were made with the bui
 
 *Girl with a Pearl Earring* and its [oak stand study](briefs/vermeer-v2/oak/README.md) share eight WebP exports from five images made with the built-in OpenAI image generator. The [prompts](briefs/vermeer-v2/oak/prompts.md) reference the selected wide composition. The pearls, thread, clasp and cast shadows are drawn in code. The numbered captures, portrait and sound come from the game. Only the eight scene layers ship with the portrait.
 
-The [screw lift study](briefs/mona-lisa-v2/lift/README.md) for *Mona Lisa* uses eleven WebP exports from six images made with the built-in OpenAI image generator. The [prompts](briefs/mona-lisa-v2/lift/prompts.md) use the selected wide loggia as a reference. Numbered panels, portrait, music and stream come from the game. The study stays outside the release.
+The [screw lift study](briefs/mona-lisa-v2/lift/README.md) for *Mona Lisa* uses ten WebP exports from six images made with the built-in OpenAI image generator. The [prompts](briefs/mona-lisa-v2/lift/prompts.md) use the selected wide loggia as a reference. Numbered panels, portrait, music and stream come from the game. The study stays outside the release.
 
 The six [Autumn concept paintings](briefs/autumn-v2/README.md) were created for the project using the built-in OpenAI image generator. The [prompts](briefs/autumn-v2/prompts.md) identify each image. These comparison studies remain outside the game.
 

@@ -65,6 +65,7 @@ function terrain(art, phase, east) {
     wash(4, "M46 246 Q141 169 257 262 L333 338", 195, 28)
     wash(5, "M361 279 Q556 382 937 295", 223, 38)
     wash(6, "M127 343 Q380 374 228 412 Q154 439 404 444", 92, 14)
+    wash(7, "M356 372 Q424 401 432 453 Q452 495 528 522", 107, 21)
     wash(8, "M402 441 C348 462 61 471 281 528 Q424 580 520 666", 115, 20)
     wash(11, "M38 435 Q62 630 381 674 L655 790", 260, 40)
   }
@@ -137,7 +138,7 @@ function render(canvas, art, board, width, height, phase, focus, guides) {
     const item = art[key],
       length = (size * item.width) / item.height
     // Fade planted edges into the underlying rock instead of exposing a cutout base.
-    if (key === "cypresses" || key === "crags") {
+    if (key === "crags") {
       if (!planted.has(item)) {
         const field = surface(item.width, item.height)
         field.drawImage(item, 0, 0)
@@ -229,9 +230,6 @@ function render(canvas, art, board, width, height, phase, focus, guides) {
       })
     }
   }
-  layer("cypresses", at(7), () => {
-    place("cypresses", road + 92, crossing - 30 + 18 * (1 - at(7)), 100)
-  })
   layer("crags", at(18), () => {
     place("crags", river + 150, crossing - 22 + 18 * (1 - at(18)), 221)
   })

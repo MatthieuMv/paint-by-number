@@ -10,7 +10,6 @@ const study = {
 const elements = {
   mist: "Morning mist",
   valley: "Road and river",
-  cypresses: "Cypresses",
   crags: "Limestone",
   woods: "Olive woods",
   bridge: "The bridge",
@@ -28,7 +27,7 @@ const rewards = [
   "An ochre bluff",
   "Distant fields",
   "The high road",
-  "Cypresses",
+  "The hillside beyond the bend",
   "The lower road",
   "The rocky bank",
   "A second bend",
