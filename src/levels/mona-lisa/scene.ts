@@ -1,92 +1,171 @@
-import type { IUniform, Texture } from "three";
-import type { HomeView } from "../../scene/cameraRig";
-import type { SceneBuilder, SceneElement, SceneModule, SceneTools } from "../../scene/sceneModule";
-import { Birds } from "./birds";
-import { Drawing, type DrawingSettings } from "./drawing";
-import { ELEMENT_ORDER, type ElementName } from "./elements";
-import { Frame, type Spot } from "./frame";
-import { Machine } from "./machine";
-import { BEDS, BRIDGE, LAND, ROUND, STREAMS, type LandName } from "./places";
-import { RedPaper } from "./redPaper";
-import { Water, type Reach, type Stage } from "./water";
+import { Mesh, MirroredRepeatWrapping, PlaneGeometry, ShaderMaterial, Vector2, Vector4 } from "three";
+import { Entrance } from "../../scene/entrance";
+import type { SceneBuilder, SceneModule, SceneTools } from "../../scene/sceneModule";
+import { details, IMAGES, type LoggiaArt } from "./details";
+import { ELEMENT_ORDER, type Cue } from "./elements";
+import { loggiaLayout, UNIT, type Loggia } from "./loggiaLayout";
+import { LANDSCAPE, SPRITE, VERTEX } from "./loggiaShader";
 
-const PICTURES = [
-  "paper", "range", "crag", "mountains", "bridge", "valley", "strata", "willows", "boat", "sitting-cat", "writing",
-  "oak", "blackberry", "marigold", "sedge", "post", "beam", "flume", "toothed-wheel", "paddle-wheel", "cage", "birds",
-] as const; // prettier-ignore
-type Picture = (typeof PICTURES)[number];
+type Layer = keyof LoggiaArt | "shadow" | "reflection";
 
-const PICTURE_OF: Partial<Record<LandName, Picture>> = { rangeRight: "range", rangeLeft: "range", hillsRight: "mountains", meadow: "valley", sittingCat: "sitting-cat" };
+export function buildLoggia(art: LoggiaArt, height: number) {
+  const entrances = Object.fromEntries(ELEMENT_ORDER.map((key) => [key, new Entrance(0.9, "power1.inOut")])) as Record<
+    Cue,
+    Entrance
+  >;
+  const objects: Mesh[] = [];
+  let room: Loggia;
+  const cue = new Float32Array(13);
+  const banks = new Vector4(),
+    mist = new Vector2();
 
-/** Beside a canvas the bridge has to meet the river: it follows the valley, and not the screen. */
-function bridgeOver(valley: Drawing): Spot {
-  return { ...valley.pointAt(BRIDGE.across, BRIDGE.down), width: valley.spot.width * BRIDGE.width };
+  // All meshes and textures, including the reflection, are ready for warm-up.
+  function layer(name: Layer, depth: number) {
+    const landscape = name === "mist";
+    const ink = name === "shadow" ? null : name === "reflection" ? art.bridge : art[name];
+    const uniforms = {
+      ink: { value: ink },
+      size: { value: new Vector2() },
+      opacity: { value: 1 },
+      progress: { value: 0 },
+      ...(landscape
+        ? {
+            valley: { value: art.valley },
+            washes: { value: art.washes },
+            cue: { value: cue },
+            banks: { value: banks },
+            mist: { value: mist },
+          }
+        : {}),
+    };
+    const custom = ["shadow", "sill", "column", "crags", "bridge", "reflection", "lift"].includes(name);
+    const mesh = new Mesh(
+      new PlaneGeometry(1, 1),
+      new ShaderMaterial({
+        vertexShader: VERTEX,
+        fragmentShader: landscape ? LANDSCAPE : SPRITE,
+        uniforms,
+        defines: custom ? { [name.toUpperCase()]: 1 } : {},
+        transparent: true,
+        depthWrite: false,
+      }),
+    );
+    mesh.name = name;
+    mesh.renderOrder = -1 + objects.length / 100;
+    objects.push(mesh);
+    const scale = UNIT * (1 + depth);
+    // Anchor each cutout by its bottom centre in reference pixels.
+    return (x: number, y: number, w: number, h: number, opacity = 1, progress = 0, angle = 0) => {
+      mesh.visible = opacity > 0;
+      if (!mesh.visible) return;
+      room.project(x, y - h / 2, depth, mesh.position);
+      mesh.scale.set(w * scale, h * scale, 1);
+      mesh.rotation.z = angle;
+      uniforms.size.value.set(Math.abs(w), h);
+      uniforms.opacity.value = opacity;
+      uniforms.progress.value = progress;
+    };
+  }
+  function shadow(depth: number) {
+    const draw = layer("shadow", depth);
+    return (x: number, y: number, rx: number, ry: number, opacity = 0.72) => draw(x, y + ry, 2 * rx, 2 * ry, opacity);
+  }
+  function woods() {
+    const draw = layer("woods", 0.08);
+    return (x: number, y: number, h: number, opacity: number) => draw(x, y, (h * 592) / 468, h, opacity);
+  }
+  const sky = layer("mist", 0.16);
+  const edges = [false, true].map((east) => ({ east, shade: shadow(0.1), trees: Array.from({ length: 4 }, woods) }));
+  const rock = layer("crags", 0.11);
+  const west = woods(),
+    grove = woods(),
+    slope = woods(),
+    east = woods(),
+    bank = woods();
+  const water = shadow(0.105),
+    bridge = layer("bridge", 0.105),
+    reflection = layer("reflection", 0.105);
+  const table = 0.006;
+  const sill = layer("sill", table);
+  const columns = [false, true].map((east) => ({ east, shade: shadow(table), column: layer("column", table) }));
+  const paperShade = shadow(table),
+    paper = layer("scroll", table);
+  const herbShade = shadow(table),
+    stem = layer("stem", table),
+    needles = layer("needles", table),
+    flowers = layer("rosemary", table);
+  const standShade = shadow(table),
+    left = shadow(table),
+    right = shadow(table);
+  const clamp = layer("lift", 0.0005),
+    feet = layer("lift", 0.0005);
+
+  const module: SceneModule = {
+    objects,
+    layout(home) {
+      room = loggiaLayout(home, height);
+      const { top, up, back, crossing, road, river } = room;
+      const y = (top - 104) * (1 - up) - up * 125;
+      mist.set(y, Math.min(back, y + (940 * 1280) / 1672));
+      banks.set(road, river, crossing - (555 * 1280) / 1672, up);
+    },
+    update({ reducedMotion }) {
+      const at = (key: Cue) => (reducedMotion && entrances[key].isVisible ? 1 : entrances[key].presence);
+      for (let i = 0; i < cue.length; i++) cue[i] = at(ELEMENT_ORDER[i]!);
+      const { w, h, mid, top, bottom, back, up, river, road, crossing, lip, column, base, scroll, scrollY, herb, herbY } = room;
+      sky(mid, 1.5 * h, 2 * w, 2 * h);
+      const reach = mid - 640;
+      for (const edge of edges) {
+        const x = edge.east ? w : 0;
+        edge.shade(x, back - 89, reach + 216, back * 0.9, reach > 0 ? 0.76 : 0);
+        edge.trees.forEach((tree, i) => {
+          const dx = 74 + 260 * i;
+          tree(edge.east ? w - dx : dx, back + 14, 391, reach > 0 && dx < reach + 130 ? at(edge.east ? "eastBank" : "woods") : 0);
+        });
+      }
+      rock(river + 150, crossing - 22 + 18 * (1 - at("crags")), (221 * 464) / 382, 221, at("crags"));
+      west(road - 64, back + 13, 422, at("woods") * up * 0.86);
+      grove(road - 161, back + 57, 276, at("woods"));
+      slope(road + 77, back + 66, 180, at("woods"));
+      east(river + 87, back + 21, 382, at("eastBank") * up * 0.73);
+      bank(river + 146, back + 35, 201, at("eastBank"));
+      const span = (148 * 131) / 515;
+      water(river, crossing, 88, 6, at("piers") * 0.45);
+      bridge(river, crossing - 34 + span, 148, span, at("piers") * 0.8, at("bridge"));
+      reflection(river, crossing + 24, 148, 24, at("bridge") * 0.45);
+
+      sill(mid, back + h, 2 * w, h, 1, lip - back);
+      for (const side of columns) {
+        const x = side.east ? w - column : column;
+        const plinth = at(side.east ? "eastBank" : "leftBase");
+        side.shade(x + 12, base - 8, 161, 22, plinth * 0.72);
+        side.column(x, base, side.east ? -198 : 198, base + h / 2, plinth, at(side.east ? "rightColumn" : "leftColumn"));
+      }
+      const y = scrollY - 17 * (1 - at("scroll"));
+      paperShade(scroll + 11, y - 9, 99, 15, at("scroll") * 0.72);
+      paper(scroll, y, (54 * 535) / 210, 54, at("scroll"));
+      const bloom = at("flowers");
+      herbShade(herb - 25 + 31 * bloom, herbY - 6, 75 + 44 * bloom, 10, at("stem") * (0.27 + 0.29 * at("needles")));
+      const length = (46 * 714) / 158;
+      stem(herb - 1.84, herbY, length, 46, at("stem"), 0, 0.08);
+      needles(herb - 1.84, herbY, length, 46, at("needles") * (1 - bloom), 0, 0.08);
+      flowers(herb - 1.84, herbY, length, 46, bloom, 0, 0.08);
+
+      standShade(mid + 32, bottom + 96, 235, 66);
+      left(mid - 92, bottom + 132, 56, 11, 0.96);
+      right(mid + 106, bottom + 132, 56, 11, 0.96);
+      clamp(mid, top + 0.4, 804 * 0.4, 230 * 0.4);
+      feet(mid, bottom - 1 + 356 * 0.4, 804 * 0.4, 356 * 0.4, 1, 1);
+    },
+  };
+  const elements = ELEMENT_ORDER.map((key) => ({ entrance: entrances[key], destination: () => room.targets[key] }));
+  return { modules: [module], elements, finale: [] };
 }
 
-/** A valley that exists only as a drawing, until the water comes back. */
-export async function loadDryValley(tools: SceneTools): Promise<SceneBuilder> {
-  const textures = await Promise.all(PICTURES.map((name) => tools.loadTexture(`${name}.webp`)));
-  const pictures = Object.fromEntries(PICTURES.map((name, index) => [name, textures[index]!])) as Record<Picture, Texture>;
-  return (paintingHeight) => {
-    let frame: Frame;
-    const frameNow = (): Frame => frame;
-    const melting: IUniform<number> = { value: 0 };
-    const paper = new RedPaper(pictures.paper, frameNow, () => land.range.entrance.presence);
-    const land = Object.fromEntries(
-      (Object.entries(LAND) as [LandName, DrawingSettings][]).map(([name, settings]) => [name, new Drawing(pictures[PICTURE_OF[name] ?? (name as Picture)], paper, melting, settings)]),
-    ) as Record<LandName, Drawing>;
-
-    const reaches: Reach[] = [
-      { course: [0, 0.1], depth: 13.5, ...STREAMS.spring, braid: 0.7, speed: 0.14, far: 0.14, strong: 1 },
-      { course: [0.1, 0.24], depth: 10.9, on: land.crag, points: BEDS.highLake, portrait: STREAMS.phoneLake, far: 0.28 },
-      { course: [0.24, 0.39], depth: 6.9, on: land.strata, points: BEDS.fall, swell: 2.9, braid: 1, speed: 0.22 },
-      { course: [0.39, 0.46], depth: 6.92, on: land.strata, points: BEDS.pool, swell: 1.5, braid: 0.15 },
-      { course: [0.46, 0.54], depth: 9.9, on: land.mountains, points: BEDS.tarn, portrait: STREAMS.phoneTarn, far: 0.16 },
-      { course: [0.54, 0.72], depth: 7.4, on: land.valley, points: BEDS.river, portrait: STREAMS.phoneRiver, isAtMachine: true, braid: 0.8, far: 0.08 },
-      { course: [0.72, 0.84], depth: 5, ...STREAMS.broadWater, isAtMachine: true, braid: 0.45, speed: 0.03 },
-      { course: [0.84, 0.92], depth: 0.68, ...STREAMS.canal, isAtMachine: true, braid: 0.6, speed: 0.12 },
-      { course: [0.92, 0.96], depth: 0.5, ...STREAMS.ditch, isAtMachine: true, braid: 1, speed: 0.26 },
-      { course: [0.96, 1], depth: 0.49, ...STREAMS.race, isAtMachine: true, braid: 0.7, speed: 0.06 },
-    ];
-    const stages = {
-      spring: { until: 0.1, reach: 0 },
-      highLake: { until: 0.24, reach: 1 },
-      fall: { until: 0.46, reach: 2 },
-      tarn: { until: 0.54, reach: 4 },
-      river: { until: 0.72, reach: 5 },
-      broadWater: { until: 0.84, reach: 6 },
-      canal: { until: 0.92, reach: 7 },
-      ditch: { until: 1, reach: 8 },
-    } satisfies Partial<Record<ElementName, Stage>>;
-    const water = new Water(paper, tools.noise, reaches, Object.values(stages), frameNow);
-    const machine = new Machine(pictures, paper, melting, frameNow);
-    const birds = new Birds(pictures.birds, paper, land.cage, LAND.cage.depth - 0.05, ROUND, frameNow);
-
-    // First: everything else is placed in the frame.
-    const places: SceneModule = {
-      objects: Object.values(land).map(({ mesh }) => mesh),
-      layout: (home: HomeView) => {
-        frame = new Frame(home, paintingHeight / 2);
-        for (const drawing of Object.values(land)) drawing.place(home, frame);
-        if (frame.sideShare > 0.5) land.bridge.place(home, frame, bridgeOver(land.valley));
-      },
-      update: ({ time }) => {
-        for (const name of ["rangeLeft", "rangeRight"] as const) land[name].entrance.presence = land.range.entrance.presence;
-        land.hillsRight.entrance.presence = land.mountains.entrance.presence;
-        // The water brings its own shore on a phone, and the green under the rock beside a canvas.
-        land.meadow.entrance.presence = elementOf(frame.sideShare > 0.5 ? "fall" : "highLake").entrance.presence;
-        for (const drawing of Object.values(land)) drawing.show();
-        land.sedge.lean(time);
-        // Sfumato: in the end the lines in the distance melt into the air.
-        melting.value = birds.freedom.entrance.presence;
-      },
-    };
-    const stageNames = Object.keys(stages);
-    const elementOf = (name: ElementName): SceneElement => water.stages[stageNames.indexOf(name)] ?? land[name as LandName];
-    return {
-      modules: [places, paper, water, machine, birds],
-      elements: ELEMENT_ORDER.map(elementOf),
-      finale: [machine.turning, birds.freedom],
-    };
-  };
+export async function loadLoggia(tools: SceneTools): Promise<SceneBuilder> {
+  const entries = await Promise.all(IMAGES.map(async (name) => [name, await tools.loadTexture(name + ".webp")] as const));
+  const images = Object.fromEntries(entries) as Parameters<typeof details>[0];
+  images.mist.wrapS = images.sill.wrapS = MirroredRepeatWrapping;
+  const art = details(images);
+  return (height) => buildLoggia(art, height);
 }

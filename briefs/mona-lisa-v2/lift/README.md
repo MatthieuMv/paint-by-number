@@ -1,10 +1,10 @@
 # The Loggia of Two Horizons · The screw lift
 
-[Open the preview](https://test.moinvaziri.fr/tests/visual/pictures/mona-lisa-v2/lift/index.html) · [Open locally](index.html) · [Brief](../../mona-lisa.md) · [Image prompts](prompts.md)
+[Play Mona Lisa](https://test.moinvaziri.fr/tests/visual/pictures/lift/index.html?painting=mona-lisa) · [Compare the study](https://test.moinvaziri.fr/tests/visual/pictures/mona-lisa-v2/lift/index.html) · [Open locally](index.html) · [Brief](../../mona-lisa.md) · [Image prompts](prompts.md)
 
-**Awaiting review.** This responsive study uses [ten shared images](art/) and the [numbered panels](../loggia/panels/) of the earlier study. It leaves the game and its saves alone.
+**Human reviewed and playable.** The game and this study share [ten images](../../../public/paintings/mona-lisa/scene/). The study uses [numbered panels](../loggia/panels/) from the earlier pilot. The playable preview uses separate saves and offers **»** to finish a color. For a local preview run `bun run dev --mode loggia-study` and open `/?painting=mona-lisa`.
 
-Select **Compare** and drag the width, or isolate a layer. **Game zoom** compares the current camera distance with the proposed view. **Controls** shows the remaining pots. The stream starts on the second color in both modes.
+Select **Compare** and drag the width, or isolate a layer. **Game zoom** compares the original camera distance with the approved view. **Controls** shows the remaining pots. The stream starts on the second color in both modes.
 
 | Detailed | What to look for |
 | --- | --- |

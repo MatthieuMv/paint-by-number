@@ -27,7 +27,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 ## Paintings
 
-Of 74 paintings, 3 are human reviewed, 7 need rework, 52 are todo, 9 need license verification and 3 were not found.
+Of 74 paintings, 4 are human reviewed, 6 need rework, 52 are todo, 9 need license verification and 3 were not found.
 
 ### Before the Renaissance (prehistory to 1400)
 
@@ -43,7 +43,7 @@ Of 74 paintings, 3 are human reviewed, 7 need rework, 52 are todo, 9 need licens
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | La Naissance de Vénus | Sandro Botticelli | `license to verify` | About 1485, Uffizi, Florence (Italian rule) |
-| La Joconde | Léonard de Vinci | `to rework` | [The Loggia of Two Horizons](briefs/mona-lisa-v2/lift/README.md) with the screw lift awaits responsive review |
+| La Joconde | Léonard de Vinci | `human reviewed` | [The Loggia of Two Horizons](briefs/mona-lisa.md) with the screw lift |
 | La Création d'Adam | Michel-Ange | `todo` | |
 | Le Jardin des délices | Jérôme Bosch | `todo` | Triptych, very dense: use the central panel |
 

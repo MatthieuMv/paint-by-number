@@ -1,6 +1,5 @@
 const study = {
   id: "mona-lisa",
-  artFolder: "art/",
   panelFolder: "../loggia/panels/",
   music: "riddle-and-mirror",
   ambience: "thin-stream",

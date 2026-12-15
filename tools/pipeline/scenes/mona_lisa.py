@@ -1,4 +1,4 @@
-"""Scenery of the Mona Lisa: a valley put together from Leonardo's own landscape, plant and animal drawings.
+"""Archived scenery of the Mona Lisa: a valley put together from Leonardo's own landscape, plant and animal drawings.
 
     python -m scenes.mona_lisa [name ...]
 
@@ -21,11 +21,11 @@ from PIL import Image
 from scipy import ndimage
 
 from build_painting import PIPELINE_FOLDER
-from scene_files import scene_folder
 from scenes import leonardo_machine as machine
 from scenes.leonardo_pen import Pen
 
-FOLDER = scene_folder("mona-lisa")
+FOLDER = PIPELINE_FOLDER / "source" / "dry-valley"
+FOLDER.mkdir(parents=True, exist_ok=True)
 SEED = 1503
 # Empty border around a drawing, as a share of its width.
 MARGIN = 0.03

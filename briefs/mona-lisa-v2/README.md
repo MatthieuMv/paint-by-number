@@ -1,6 +1,6 @@
 # Three settings for Mona Lisa
 
-**Selected · [The Loggia of Two Horizons](loggia/README.md)** · [Play the motion study](loggia/index.html) · [Four moments](loggia/study.jpg)
+**Selected · [The Loggia of Two Horizons](lift/README.md)** · [Earlier motion study](loggia/index.html) · [Four moments](loggia/study.jpg)
 
 [Compare the compositions](index.html) · [Full size sheet](comparison.jpg) · [Current level](../../src/levels/mona-lisa/level.ts) · [Collection direction](../../ART_DIRECTION_V2.md)
 

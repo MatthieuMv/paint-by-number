@@ -1,6 +1,6 @@
 # Progress
 
-The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. Three of the ten playable environments are human reviewed under the shared artwork method. The other seven are marked `to rework` in [the roadmap](PAINT_ROADMAP.md). The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
+The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. Four of the ten playable environments are human reviewed under the shared artwork method. The other six are marked `to rework` in [the roadmap](PAINT_ROADMAP.md). The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
 
 ## Current art direction
 
@@ -12,14 +12,15 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 - The user approved [The Room of Light](briefs/girl-with-a-pearl-earring.md). [Play Vermeer](https://test.moinvaziri.fr/tests/visual/pictures/oak/index.html?painting=girl-with-a-pearl-earring) with isolated saves and the whole-color shortcut. The eight shared layers replace both the camera obscura and the earlier pilot. Both cuts reached completion after resuming from two colors in the browser. Phone performance remains unmeasured.
 
+- The user approved [The Loggia of Two Horizons](briefs/mona-lisa.md) with its walnut screw lift. [Play Mona Lisa](https://test.moinvaziri.fr/tests/visual/pictures/lift/index.html?painting=mona-lisa) with isolated saves and the whole-color shortcut. Both cuts use ten shared layers. Detailed step 7 reveals the hillside behind the bend. The final arches and reflection arrive together. Both cuts reached completion after resuming from two colors in the browser. Physical phone performance remains unmeasured.
+
 ## Reworks
 
 Use the [roadmap](PAINT_ROADMAP.md) for selections and [art direction](ART_DIRECTION_V2.md#ten-individual-directions) for composition and sound. Write a new brief for each rework. Each painting has its own environment and music.
 
-- [The Loggia of Two Horizons](briefs/mona-lisa-v2/lift/README.md) is the next responsive study for review. The ten shared layers and screw lift are in the study only. Detailed step 7 reveals the painted hillside behind the bend. The current Mona Lisa game is unchanged.
-- The user approved the motion studies for The Hanging Meadow and The Loggia of Two Horizons. Keep the brighter pearls and the more even pacing in the Loggia.
+- The user approved the motion study for The Hanging Meadow.
 - The [selected easels](briefs/easels/selected.jpg) belong in the original composition. The Last Vintage pilot already includes the revised Old Vine with both feet at equal depth on the tabletop.
-- The `loggia-study`, `meadow-study` and `vintage-study` previews isolate saves and enable the whole-color shortcut. Release builds keep the existing scenes until their replacements are ready.
+- The `meadow-study` and `vintage-study` previews isolate saves and enable the whole-color shortcut. Release builds keep the existing scenes until their replacements are ready.
 
 ## Earlier decisions
 
