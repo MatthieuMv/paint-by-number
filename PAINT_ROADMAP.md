@@ -60,7 +60,7 @@ Of 74 paintings, 2 are human reviewed, 8 need rework, 52 are todo, 9 need licens
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| La Jeune Fille à la perle | Johannes Vermeer | `to rework` | [The Room of Light](briefs/vermeer-v2/light/README.md) with the oak stand. Also the game icon |
+| La Jeune Fille à la perle | Johannes Vermeer | `to rework` | [The Room of Light](briefs/vermeer-v2/oak/README.md) with the oak stand awaits responsive review. Also the game icon |
 | La Laitière | Johannes Vermeer | `todo` | |
 | Le Tricheur à l'as de carreau | Georges de La Tour | `todo` | |
 | Le Triomphe de la Divine Providence | Pierre de Cortone | `license to verify` | Ceiling of the Palazzo Barberini, a public museum in Rome (Italian rule) |

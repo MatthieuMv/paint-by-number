@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Room of Light · Allegory</title>
+<link rel="stylesheet" href="../../two-skies/responsive.css">
+<style>
+  body { background:radial-gradient(ellipse at 38% 30%, #4d4034, #171513 76%); --ivory:#fff1d2; --slate:#d5c9b8; --gold:#f2bf85 }
+  button,select { background:#312921; border-color:#625345 }
+</style>
+<main>
+  <header>
+    <div><a href="../index.html">‹ &nbsp; Girl with a Pearl Earring</a><h1>The Room of Light</h1></div>
+    <div class="tools">
+      <select id="view" aria-label="View">
+        <option value="pair">Compare</option><option value="390,844">Phone</option>
+        <option value="820,820">Square</option>
+        <option value="768,1024">Tablet</option><option value="844,390">Landscape</option>
+        <option value="1280,720">Desktop</option><option value="custom">Custom</option>
+      </select>
+      <select id="layer" aria-label="Inspect a shared layer"><option value="">All layers</option></select>
+      <button id="expand" title="Use the entire viewport">Fit screen</button>
+    </div>
+  </header>
+  <div id="space">
+    <canvas id="phone" role="img" aria-label="Phone reference"></canvas>
+    <canvas id="scene" role="img" aria-label="Responsive painting environment"></canvas>
+    <p role="status" id="status">Preparing the oak…</p>
+  </div>
+  <button id="exit" hidden>× &nbsp; Back</button>
+  <section>
+    <label class="bar">Width <input type="range" min="320" max="1920" value="1280" id="width"><output for="width" id="size"></output></label>
+    <label class="bar">Colors <input type="range" min="0" max="18" value="18" id="step"><output for="step" id="count"></output></label>
+    <div class="tools">
+      <button id="prev" aria-label="Previous color">‹</button><button id="play" disabled>Replay</button>
+      <button id="next" aria-label="Next color">›</button>
+      <select id="cut" aria-label="Palette"><option value="18">Cosy</option><option value="24">Detailed</option></select>
+      <label title="Use the current playing distance"><input id="home" type="checkbox"> Game zoom</label>
+      <label><input id="guides" type="checkbox"> Controls</label>
+      <button id="sound" aria-pressed="false">Sound</button>
+    </div>
+    <p id="caption"></p>
+  </section>
+</main>
+<script src="study.js"></script>
+<script src="room.js"></script>
+<script src="../../two-skies/responsive.js"></script>
+</html>
