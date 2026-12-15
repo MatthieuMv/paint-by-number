@@ -1,6 +1,6 @@
 # The Kiss · The Hanging Meadow
 
-Gustav Klimt. [Compare the responsive study](the-kiss-v2/suspension/README.md) · [Chosen suspension](easels/painted/suspended-wide.webp) · [Earlier motion study](the-kiss-v2/meadow/index.html)
+Gustav Klimt. **Human reviewed.** [Play The Kiss](https://test.moinvaziri.fr/tests/visual/pictures/suspension/index.html?painting=the-kiss) · [Compare the responsive study](the-kiss-v2/suspension/README.md) · [Chosen suspension](easels/painted/suspended-wide.webp) · [Earlier motion study](the-kiss-v2/meadow/index.html)
 
 At the edge of the couple’s flower bed, a few gold lines slip into the dark. Carry that gesture out of the picture. A shelf wide enough for a brush hangs between two olive trees. The meadow seems solid until a thread of gold escapes from its underside. The flowers give it weight. The last curve of the moon answers a chain below.
 

@@ -37,7 +37,6 @@ const study = {
   ambience: "gold-room",
   chime: "glass-painting-finished",
   finaleDuration: 3000,
-  artFolder: "art/",
   panelFolder: "../meadow/panels/",
 }
 const elements = {

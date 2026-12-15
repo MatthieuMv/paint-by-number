@@ -18,4 +18,4 @@ The built-in OpenAI image generator used the [selected wide composition](../../e
 
 ## Exports
 
-The [eleven shared WebPs](art/) include ten individual cutouts from the sheets above and a strip of uninterrupted sky from the [original garden](../garden-wide.webp), x 317–1350 and y 179–436. All three source sheets preserve transparency. The [study](meadow.js) draws the links, fastenings, fallen petals, pendants, flecks of gold and crescent in code.
+The [eleven shared WebPs](../../../public/paintings/the-kiss/scene/) include ten individual cutouts from the sheets above and a strip of uninterrupted sky from the [original garden](../garden-wide.webp), x 317–1350 and y 179–436. All three source sheets preserve transparency. The [study](meadow.js) draws the links, fastenings, fallen petals, pendants, flecks of gold and crescent in code.

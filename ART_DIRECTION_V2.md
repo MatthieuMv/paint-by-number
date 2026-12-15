@@ -8,13 +8,13 @@
 
 [Three easels for each painting](briefs/easels/README.md) · [Compare A, B and C](briefs/easels/choose.html) · [See A and the first draft](briefs/easels/index.html)
 
-[Responsive study · The Hanging Meadow](briefs/the-kiss-v2/suspension/README.md) · [Earlier pilot](briefs/the-kiss-v2/meadow/README.md) · [Three settings for The Kiss](briefs/the-kiss-v2/README.md)
+[Human reviewed · The Hanging Meadow](briefs/the-kiss-v2/suspension/README.md) · [Earlier pilot](briefs/the-kiss-v2/meadow/README.md) · [Three settings for The Kiss](briefs/the-kiss-v2/README.md)
 
 [Human reviewed · The Loggia of Two Horizons](briefs/mona-lisa-v2/lift/README.md) · [Earlier pilot](briefs/mona-lisa-v2/loggia/README.md) · [Play the responsive study](briefs/mona-lisa-v2/lift/index.html)
 
 [Human reviewed · The Room of Light](briefs/vermeer-v2/oak/README.md) · [Open the stages locally](briefs/vermeer-v2/oak/index.html) · [Three original concepts](briefs/vermeer-v2/README.md)
 
-[One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) is the required method. The Cypress and the Wind, The First Visitor, The Room of Light and The Loggia of Two Horizons are human reviewed. The [six other playable environments](PAINT_ROADMAP.md) need rework. Treat earlier pilots, easel selections and paired concept images as art references.
+[One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) is the required method. The Cypress and the Wind, The First Visitor, The Room of Light, The Loggia of Two Horizons and The Hanging Meadow are human reviewed. The [five other playable environments](PAINT_ROADMAP.md) need rework. Treat earlier pilots, easel selections and paired concept images as art references.
 
 ## How to compose a room
 
