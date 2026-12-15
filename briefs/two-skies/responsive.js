@@ -19,6 +19,7 @@ function failure() {
   pause()
 }
 function panel(n) {
+  if (study.panel) return study.panel(n, +cut.value)
   const path = n === +cut.value ? painting + "thumbnail.webp"
     : (study.panelFolder ?? "panels/") + (cut.selectedIndex === 0 ? "cosy" : "detailed") + "-" + n + ".webp"
   if (!panels.has(path)) panels.set(path, load(path))
