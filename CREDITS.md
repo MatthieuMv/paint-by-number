@@ -156,6 +156,14 @@ Around *The Swing*, the ropes, the ribbon, the velvet seat and its fringe, the s
 
 Musopen asks to be credited and that its recordings are not sold on their own.
 
+#### Listening room study
+
+The comparison page reuses the Robin Alciatore recording and the night wind. Its two live performances use [Evin Robertson’s public-domain edition of Gymnopédie No. 1](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=37). The piano arrangement follows the bar timings of the recording. The celesta tone, variations and room response are generated in the browser.
+
+- The Steinway B piano comes from the [Versilian Community Sample Library](https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e), CC0 1.0. The study uses the close sustained samples at velocity layer 2.
+- The cello and viola sections and concert harp come from [VS Chamber Orchestra Community Edition](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e), CC0 1.0. Sam Gossner and Simon Dalzell recorded the sounds. Elan Hickler of Soundemote cut the samples. The strings use sustained vibrato at velocity layer 1 and the harp uses mezzo forte.
+- The four study banks contain six-second mono slots, trimmed, levelled and encoded at 32 kHz and 80 kbps. The MIDI root notes in slot order are in [player.ts](tools/studies/music/player.ts).
+
 ### The Great Wave
 
 | Track | Source | License |

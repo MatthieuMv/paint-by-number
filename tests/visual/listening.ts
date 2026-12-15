@@ -1,0 +1,91 @@
+import { withBrowser, watchProblems } from "./gameBrowser";
+import { reachGameServer } from "./gameServer";
+import { strict as assert } from "node:assert";
+
+const server = await reachGameServer();
+try {
+  await withBrowser(async browser => {
+    const page = await browser.newPage({ viewport: { width: 1360, height: 900 } });
+    const problems = new Set<string>();
+    watchProblems(page, problems);
+    await page.addInitScript(() => {
+      const Context = window.AudioContext;
+      const meters: Record<string, number> = {};
+      Object.assign(window, { meters, AudioContext: class extends Context {
+        constructor() {
+          super();
+          const analyser = this.createAnalyser();
+          const createGain = this.createGain.bind(this);
+          this.createGain = () => {
+            const master = createGain();
+            master.connect(analyser);
+            this.createGain = createGain;
+            return master;
+          };
+          const samples = new Float32Array(analyser.fftSize);
+          setInterval(() => {
+            analyser.getFloatTimeDomainData(samples);
+            const mode = document.querySelector("[aria-pressed=true]")?.getAttribute("data-mode") ?? "";
+            const rms = Math.sqrt(samples.reduce((sum, sample) => sum + sample ** 2, 0) / samples.length);
+            meters[mode] = Math.max(meters[mode] ?? 0, rms);
+          }, 50);
+        }
+      } });
+    });
+    await page.goto(server.address + "tests/visual/pictures/music/index.html");
+    await page.evaluate(() => document.fonts.ready);
+    const capture = async (name: string) => {
+      await page.screenshot({path: "/tmp/listening-" + name + ".png", fullPage:true});
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    };
+    await capture("wide");
+    await page.click("#play");
+    await page.waitForSelector("#play[aria-label=Pause]", {timeout: 10000});
+    for (const mode of ["original","virtual","evolving"]) {
+      await page.click('[data-mode="' + mode + '"]');
+      await page.click("#forward");
+      await page.waitForTimeout(1500);
+    }
+    const meters: Record<string,number> = await page.evaluate("window.meters");
+    console.log("Peak RMS by mode", meters);
+    for (const mode of ["original","virtual","evolving"]) assert(meters[mode]! > .004);
+    await page.click("#play");
+    await page.click("#restart");
+    await page.click("#reset");
+    await page.click("#auto");
+    await page.click("#play");
+    await page.click("#forward");
+    await page.click("#forward");
+    assert.equal(await page.textContent("#percent"), "50%");
+    await page.click("#mute");
+    await page.click("#mute");
+    await page.click("#channels button");
+    await page.click("#restore");
+    await page.click("#forward");
+    await page.click("#forward");
+    assert.equal(await page.textContent("#percent"), "100%");
+    await page.click("#play");
+    await page.locator("#paint").press("Home");
+    await page.locator("#paint").press("End");
+    assert.equal(await page.textContent("#percent"), "100%");
+    assert.equal(await page.isChecked("#auto"), false);
+    await page.setViewportSize({width:390,height:844});
+    await page.waitForTimeout(650);
+    await capture("phone");
+    await page.click("#about");
+    await page.click("#close");
+    await page.locator("#seek").press("End");
+    await page.click("#play");
+    await page.waitForTimeout(400);
+    assert.equal(await page.textContent("#elapsed"), "00:00");
+    if (process.env.FULL_RUN) {
+      await page.click("#reset");
+      await page.click("#auto");
+      for (const stage of ["Evening star", "The village", "The cypress", "The spiral", "The steeple", "A last gust", "Moonlight"]) {
+        await page.waitForFunction(name => document.querySelector("#stage")?.textContent === name, stage, {timeout: 20000});
+        console.log(stage, await page.textContent("#elapsed"));
+      }
+    }
+    assert.deepEqual([...problems], []);
+  });
+} finally { await server.stop(); }

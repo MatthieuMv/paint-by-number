@@ -2,6 +2,14 @@
 
 The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. One of the ten playable environments is human reviewed under the shared artwork method. The other nine are marked `to rework` in [the roadmap](PAINT_ROADMAP.md). The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
 
+## Starry Night listening room
+
+Run `bun tools/studies/music/build.ts` and open `/tests/visual/pictures/music/index.html` on the dev server. Rebuild the study after editing. Run `bun tests/visual/listening.ts` to check the UI and audio in Chromium. Set `FULL_RUN=1` for the one-minute scene test.
+
+The study compares the existing recording with two Web Audio performances of Gymnopédie No. 1. All three follow the same 179-second clock for comparison. An hour of adaptive playback varies that one score. Painting progress follows the 30 scene entrances and controls eight musical stages. Auto-paint advances from the current percentage at the chosen rate. Reset the painting for a full run. The separate session timeline lets a listener hold a stage while moving through the score.
+
+Only this study loads the four sample banks (2.58 MB combined). On first play it decodes all three choices to allow immediate switching. Memory on a physical phone, the musical balance and fatigue over a long session still need listening tests. The game build and player saves are unchanged.
+
 ## Current art direction
 
 - The user approved [The Cypress and the Wind](briefs/starry-night.md) for The Starry Night and asked for the same [shared artwork method](ART_DIRECTION.md#one-scene-across-screen-sizes) on all other paintings. Treat earlier approvals and studies as design references. The other nine remain playable while they await rework. The user already chose The First Visitor for The Great Wave.

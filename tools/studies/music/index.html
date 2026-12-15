@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c121e">
+  <title>The Starry Night · Allegory Listening Room</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="room.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 0Q22 19 41 21Q22 22 21 42Q20 22 1 21Q20 19 21 0" fill="currentColor"/><path d="M9 10 32 33M32 10 9 33" stroke="currentColor"/><circle cx="21" cy="21" r="15" stroke="currentColor" fill="none"/></svg>Allegory</div>
+    <span class="overline">Listening room</span>
+    <div class="volume"><button id="mute" aria-label="Mute" data-icon="sound"></button><input id="volume" aria-label="Master volume" type="range" value="76"></div>
+    <button id="about" aria-label="About the music" data-icon="info"></button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="overline artist">Vincent van Gogh <b>·</b> 1889</div>
+      <h1>The Starry Night</h1>
+      <div class="piece">Gymnopédie No. 1 <span>·</span> Erik Satie</div>
+      <div class="player">
+        <button id="back" aria-label="Back 15 seconds" data-icon="back"></button>
+        <button id="play" aria-label="Play" data-icon="play"></button>
+        <button id="forward" aria-label="Forward 15 seconds" data-icon="forward"></button>
+        <time id="elapsed">00:00</time>
+        <div class="wave">
+          <canvas aria-hidden="true"></canvas>
+          <input id="seek" type="range" min="0" max="3600" step="1" value="0" aria-label="Session time">
+        </div>
+        <time>60:00</time>
+        <button id="restart" aria-label="Restart session" data-icon="restart"></button>
+      </div>
+      <output id="message" role="status"></output>
+    </section>
+    <div class="line"><h2>Performance</h2><span class="rule"></span><span id="current"></span></div>
+    <div class="modes" role="group" aria-label="Compare performances">
+      <button data-mode="original"><span data-icon="record"></span><span>Original recording<small>Robin Alciatore on piano</small></span></button>
+      <button data-mode="virtual"><span data-icon="keys"></span><span>Virtual piano<small>Sampled Steinway B</small></span></button>
+      <button data-mode="evolving" aria-pressed="true"><span data-icon="wave"></span><span>Evolving ensemble<small>Arranged as you paint</small></span></button>
+    </div>
+    <div class="panels">
+      <section class="panel progress">
+        <div class="line"><h2>Painting progress</h2><output id="percent"></output></div>
+        <div class="slider"><input id="paint" type="range" value="65" aria-label="Painting progress"><div id="ticks"></div></div>
+        <div class="line auto">
+          <label><input id="auto" type="checkbox" role="switch"><span></span>Auto-paint</label>
+          <select id="duration" aria-label="Time to paint the full scene">
+            <option value="60">1 min</option><option value="300">5 min</option><option value="900">15 min</option>
+            <option value="1800">30 min</option><option value="3600">60 min</option>
+          </select>
+          <button id="reset" data-icon="restart" aria-label="Reset painting"></button>
+        </div>
+        <div class="scene">
+          <div class="sky"></div>
+          <img src="ground.webp" class="ground" alt="">
+          <div class="caption"><div class="overline" id="reveal"></div><strong id="stage"></strong></div>
+        </div>
+      </section>
+      <section class="panel mix">
+        <div class="line"><h2>Instrument mix</h2><button id="restore">Reset mix</button></div>
+        <div id="channels"></div>
+      </section>
+    </div>
+  </main>
+  <dialog>
+    <button id="close" aria-label="Close" data-icon="close"></button>
+    <h2>Listening room</h2>
+    <p>Play the music and switch performances at the same point in the score. The waveform lets you jump anywhere in an hour. Use the space bar to play or pause.</p>
+    <p><b>Original recording</b> plays Robin Alciatore’s performance of Erik Satie’s 1888 Gymnopédie No. 1, via Musopen and Wikimedia Commons.</p>
+    <p><b>Virtual piano</b> plays the two sections from Evin Robertson’s Mutopia edition on a sampled Steinway B. The timing follows the recording.</p>
+    <p><b>Evolving ensemble</b> varies the piano part and brings in strings, harp and celesta as the scene unfolds. Let the wind take over during quiet passages. The same theme returns in different arrangements.</p>
+    <p>Drag the painting slider to hold a scene, or reset it and enable Auto-paint for a timed run. Changing the duration changes the painting speed alone. Dimmed instruments are waiting for their entrance.</p>
+    <small>Steinway B samples from Versilian Community Sample Library. Cello, viola and harp from VSCO 2 Community Edition. All samples are CC0. The score and recording are in the public domain.</small>
+  </dialog>
+  <script src="room.js"></script>
+</body>
+</html>
