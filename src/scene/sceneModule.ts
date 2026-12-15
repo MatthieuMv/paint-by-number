@@ -8,6 +8,7 @@ export interface SceneMoment {
   time: number;
   /** From 0 (asleep) to 1 (fully awake): follows the progress of the painting. */
   awake: number;
+  reducedMotion?: boolean;
   zoom: number;
   pixelRatio: number;
   /** CSS pixels covered by one world unit at the canvas. */

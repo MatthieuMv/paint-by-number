@@ -66,7 +66,7 @@ star-filled night sky, with music of the same era).
 
 ## Environment production
 
-Use [One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) for new paintings and the nine environments marked `to rework` in [the roadmap](PAINT_ROADMAP.md). The [Cypress level](briefs/starry-night.md) sets the reference. Keep one asset per element, one scale relative to the playable canvas and the same progression in every layout.
+Use [One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) for new paintings and the environments marked `to rework` in [the roadmap](PAINT_ROADMAP.md). The [Cypress level](briefs/starry-night.md) sets the reference. Keep one asset per element, one scale relative to the playable canvas and the same progression in every layout.
 
 ## Content pipeline (tools/pipeline)
 

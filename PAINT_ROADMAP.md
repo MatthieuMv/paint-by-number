@@ -27,7 +27,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 ## Paintings
 
-Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license verification and 3 were not found.
+Of 74 paintings, 2 are human reviewed, 8 need rework, 52 are todo, 9 need license verification and 3 were not found.
 
 ### Before the Renaissance (prehistory to 1400)
 
@@ -95,7 +95,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| La Grande Vague de Kanagawa | Katsushika Hokusai | `to rework` | [The First Visitor](briefs/two-skies/visitor/README.md) has a responsive study awaiting review. |
+| La Grande Vague de Kanagawa | Katsushika Hokusai | `human reviewed` | [The First Visitor](briefs/great-wave.md) |
 | Takiyasha la sorcière et le spectre du squelette | Utagawa Kuniyoshi | `todo` | Triptych, very wide |
 | Le Fuji par temps clair | Katsushika Hokusai | `todo` | |
 | Les Cinquante-trois Stations du Tōkaidō : Averse soudaine à Shōno | Utagawa Hiroshige | `todo` | 1833–34, Hōeidō edition |
@@ -131,7 +131,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| La Nuit étoilée | Vincent van Gogh | `human reviewed` | [The Cypress and the Wind](briefs/starry-night.md) is the reference for the nine reworks. |
+| La Nuit étoilée | Vincent van Gogh | `human reviewed` | [The Cypress and the Wind](briefs/starry-night.md) is the reference for shared artwork. |
 | Le Cri | Edvard Munch | `todo` | 1893, National Museum, Oslo |
 | Le Baiser | Gustav Klimt | `to rework` | [The Hanging Meadow](briefs/the-kiss-v2/meadow/README.md) with the suspended support |
 | La Danse de la vie | Edvard Munch | `todo` | 1899–1900, National Museum, Oslo. Same cycle as *Le Cri*, before Expressionism |

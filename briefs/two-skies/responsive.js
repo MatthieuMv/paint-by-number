@@ -198,7 +198,7 @@ async function start() {
   if (window.innerWidth < 760) view.value = "390,844"
   resize()
   const assets = Object.keys(elements).map(async name => {
-    art[name] = await load(study.asset?.(name, painting) ?? painting + "scene/" + name + ".webp")
+    art[name] = await load(painting + "scene/" + name + ".webp")
   })
   await Promise.all(assets)
   for (const [key,label] of Object.entries(elements)) layer.add(new Option(label,key))

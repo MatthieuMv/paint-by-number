@@ -33,6 +33,8 @@ export interface PaintingCard {
   folder: string;
   /** Width divided by height. */
   aspect: number;
+  /** Optional cap in CSS pixels to leave space for the scene around the sheet. */
+  maxSheetWidth?(width: number, height: number): number;
   /** Its title was validated by the user as it is: the canvas stays there even on small screens where the texts touch it. */
   keepsTitlePlace?: true;
   /** Behind everything, and on screen while the scene loads. */

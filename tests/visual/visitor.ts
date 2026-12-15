@@ -11,7 +11,7 @@ try {
     watchProblems(page, problems);
     const files: string[] = [];
     page.on("request", (request) => {
-      if (/\/(visitor\/art|great-wave\/scene)\//.test(request.url())) files.push(request.url());
+      if (request.url().includes("/great-wave/scene/")) files.push(request.url());
     });
     await page.goto(server.address + "briefs/two-skies/visitor/index.html");
     await page.waitForSelector("#play:enabled");

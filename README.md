@@ -47,7 +47,7 @@ A paired phone gives this machine broad control over it: pair only your own test
 
 ## Environment artwork
 
-Read [One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) and check the [painting roadmap](PAINT_ROADMAP.md). [The Cypress and the Wind](briefs/starry-night.md) is the human-reviewed implementation. The game and study use the same thirteen files under `public/paintings/starry-night/scene/`. The historical field generator only writes reference material.
+Read [One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) and check the [painting roadmap](PAINT_ROADMAP.md). [The Cypress and the Wind](briefs/starry-night.md) is the human-reviewed implementation. The game and study use the same thirteen files under `public/paintings/starry-night/scene/`. [The First Visitor](briefs/great-wave.md) uses the same process for The Great Wave. The historical scenery generators for both paintings only write reference material.
 
 ## Content pipeline
 
@@ -58,7 +58,6 @@ cd tools/pipeline
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python build_painting.py paintings/starry-night.json   # regions, palettes, textures
 .venv/bin/python build_painting.py paintings/starry-night.json --gallery   # only the wall preview
-.venv/bin/python -m scenes.great_wave && .venv/bin/python -m scenes.hokusai_views && .venv/bin/python -m scenes.cargo_ship
 .venv/bin/python build_icon.py                                    # icons of the app, the web page and the stores
 .venv/bin/python build_audio.py                                  # music, ambience, effects
 .venv/bin/python build_wave_audio.py                             # the same for The Great Wave

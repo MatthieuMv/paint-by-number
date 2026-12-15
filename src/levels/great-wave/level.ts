@@ -15,6 +15,7 @@ export const greatWave: Level = {
     completion: "/audio/music/sakura.mp3",
   },
   ambience: "/audio/ambience/surf.mp3",
+  ambienceAfterColors: 2,
   chimes: {
     colorFinished: "/audio/effects/koto-color-finished.mp3",
     awakening: "/audio/effects/wave.mp3",

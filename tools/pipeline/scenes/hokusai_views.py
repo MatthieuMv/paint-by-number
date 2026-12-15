@@ -17,9 +17,11 @@ import numpy as np
 from PIL import Image
 
 from carve import Color, smooth_curve
-from scene_files import save_picture, scene_folder
+from scene_files import save_picture
 
-OUTPUT = scene_folder("great-wave")
+# Reference prints only. Keep the shared veranda layers intact.
+OUTPUT = Path(__file__).resolve().parents[1] / "source" / "great-wave-prints"
+OUTPUT.mkdir(parents=True, exist_ok=True)
 SOURCES = Path(__file__).parent.parent / "source"
 COMMONS = "https://commons.wikimedia.org/wiki/Special:FilePath/"
 SERIES = "from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei"

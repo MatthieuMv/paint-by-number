@@ -1,77 +1,140 @@
-import type { Texture } from "three";
-import { Balcony, type BalconyPlaces } from "../../scene/modules/balcony";
-import { Bay, type BayInks, type BayPlaces } from "../../scene/modules/bay";
-import { HangingSheet } from "../../scene/modules/hangingSheet";
-import { PaperSky, type SkyInks } from "../../scene/modules/paperSky";
-import { Plovers } from "../../scene/modules/plovers";
-import { Scenery, type SceneryPiece } from "../../scene/modules/scenery";
-import type { SceneBuilder, SceneElement, SceneTools } from "../../scene/sceneModule";
-import { ELEMENT_ORDER } from "./elements";
+import { Mesh, MirroredRepeatWrapping, PlaneGeometry, ShaderMaterial, Vector2, Vector3, type Texture } from "three";
+import { aspectOf } from "../../scene/cutout";
+import { Entrance } from "../../scene/entrance";
+import type { HomeView } from "../../scene/cameraRig";
+import type { SceneBuilder, SceneModule, SceneTools } from "../../scene/sceneModule";
+import { compose, IMAGES, project, UNIT, type ImageName, type Piece } from "./composition";
+import { ELEMENT_ORDER, type Reward } from "./elements";
 
-const SKY: SkyInks = { bareHigh: "#faeed2", bareLow: "#f6d6b0", high: "#2c6796", middle: "#84b4c2", glow: "#f0bc8c" };
-const WATER: BayInks = { bare: "#dedcc6", water: ["#96c0be", "#6098ac", "#346c96", "#1e4876"], darkLine: "#1a3c68", paleLine: "#c4ded8" };
-const WOOD = { wood: "#eed08e", line: "#463e48" };
+const VERTEX = /* glsl */ `
+  varying vec2 at;
+  uniform float breeze;
+  void main() {
+    at = uv;
+    vec3 local = position;
+    local.x -= breeze * local.y;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(local, 1.);
+  }
+`;
 
-/** In painting units, as seen from the framed view: the sheet is about 10.7 wide and 7.5 high, and its middle is at 0. */
-const HORIZON = { portrait: 5.3, landscape: 0 };
-const BAY: BayPlaces = { horizon: HORIZON, reach: { portrait: 19, landscape: 6.6 }, waves: { crest: { portrait: -5.2, landscape: -2 }, height: { portrait: 2.2, landscape: 2.2 } } };
-const BALCONY: BalconyPlaces = {
-  floor: { portrait: -7.1, landscape: -4.1 },
-  railWidth: { portrait: 5.9, landscape: 5.9 },
-  vanishing: { portrait: 14.8, landscape: 8 },
-  boardWidth: { portrait: 0.7, landscape: 0.85 },
-  beam: { portrait: 10.5, landscape: 5.4 },
-  curtainHeight: { portrait: 1.25, landscape: 1.2 },
-};
+const FRAGMENT = /* glsl */ `
+  varying vec2 at;
+  uniform sampler2D ink;
+  uniform vec2 copies, startAt, wash;
+  uniform float opacity, cloth;
+  // Extend the outermost 122 pixels of each wash. Mirroring the whole
+  // seascape would paint another horizon below the paper on a tall screen.
+  float edge(float pixels) {
+    return 122. - abs(mod(pixels, 244.) - 122.);
+  }
+  void main() {
+    #ifdef CORD
+      gl_FragColor = vec4(.15, .21, .23, opacity);
+    #elif defined(SHADOW)
+      float r = length(2. * at - 1.);
+      gl_FragColor = vec4(.22, .14, .09, .32 * opacity * (1. - smoothstep(.83, 1., r)));
+    #else
+      vec2 uv = startAt + at * copies;
+      #ifdef BAY
+        float y = uv.y;
+        if (y < 0.) uv.y = edge(-y) / 941.;
+        else if (y > 941.) uv.y = 1. - edge(y - 941.) / 941.;
+        else uv.y = y / 941.;
+        vec3 pigment = texture2D(ink, uv).rgb;
+        float amount = y < 469. ? wash.x : wash.y;
+        gl_FragColor = vec4(mix(vec3(.945, .875, .75), pigment, .15 + .85 * amount), 1.);
+      #else
+        vec4 color = texture2D(ink, uv);
+        #ifdef CURTAIN
+          if (at.y < .94 - cloth) discard;
+        #endif
+        gl_FragColor = vec4(color.rgb, color.a * opacity);
+      #endif
+    #endif
+  }
+`;
 
-type PieceName = "fuji" | "shore" | "farShore" | "ship" | "boat" | "sign" | "bell" | "boy" | "mother" | "lady" | "master" | "apprentice" | "amazedMan" | "waitress" | "pilgrims" | "restingLadies";
+type Images = Record<ImageName, Texture>;
 
-const visitor = { walks: true, hasShadow: true } as const;
-/** On a phone there is room above and below the sheet, on a wide screen on both sides. Everything at sea runs to the right, like on the print. */
-const PIECES: Record<PieceName, SceneryPiece> = {
-  fuji: { texture: "fuji.webp", depth: 76, portrait: { x: -0.3, y: 5.2, height: 3.5 }, landscape: { x: 5.3, y: -0.1, height: 3.4 }, comesFrom: "below", seconds: 3.2 },
-  farShore: { texture: "shore.webp", depth: 62, portrait: { x: -3.8, y: 4.85, height: 1.9 }, landscape: { x: -8, y: -0.5, height: 2.1 }, comesFrom: "left", seconds: 4, arrivesWith: "shore", isMirrored: true },
-  shore: { texture: "shore.webp", depth: 60, portrait: { x: 2.8, y: 4.6, height: 2.7 }, landscape: { x: 5.2, y: -0.6, height: 2.7 }, comesFrom: "right", seconds: 4 },
-  ship: { texture: "cargo-ship.webp", depth: 30, portrait: { x: -3.1, y: 3.95, height: 2.3 }, landscape: { x: -7, y: -0.95, height: 2.5 }, comesFrom: "left", seconds: 5.5, floats: { reach: 0.06, period: 7 }, roll: 0.025 },
-  boat: { texture: "boat.webp", depth: 14, portrait: { x: 2.6, y: 3.9, height: 1.35 }, landscape: { x: 7.3, y: -1.15, height: 1.3 }, comesFrom: "left", seconds: 5, isMirrored: true, floats: { reach: 0.08, period: 6 }, roll: 0.03 },
-  sign: { texture: "sign.webp", depth: 0.46, portrait: { x: -3.2, y: 8.1, height: 2 }, landscape: { x: -7.4, y: 2.6, height: 2 }, comesFrom: "above", seconds: 2.6, swing: 0.012 },
-  bell: { texture: "bell.webp", depth: 0.44, portrait: { x: 4.6, y: 7.7, height: 2 }, landscape: { x: 6, y: 2.1, height: 2.4 }, comesFrom: "above", seconds: 2.4, swing: 0.09 },
-
-  boy: { ...visitor, texture: "boy.webp", depth: 1.8, portrait: { x: -4.4, y: -7.15, height: 3.3 }, landscape: { x: -8.5, y: -4.2, height: 3.6 }, comesFrom: "left", seconds: 2.4 },
-  lady: { ...visitor, texture: "lady.webp", depth: 1.6, portrait: { x: -1.2, y: -7.85, height: 4 }, landscape: { x: -6.2, y: -5, height: 4.4 }, comesFrom: "left", seconds: 3.8 },
-  amazedMan: { ...visitor, texture: "amazed-man.webp", depth: 1.55, portrait: { x: 3.35, y: -7.8, height: 3.75 }, landscape: { x: 7.8, y: -4.9, height: 4.1 }, comesFrom: "right", seconds: 3 },
-  master: { ...visitor, texture: "master.webp", depth: 1.5, portrait: { x: 0.45, y: -7.95, height: 3.7 }, landscape: { x: 6, y: -5, height: 4.1 }, comesFrom: "right", seconds: 4 },
-  mother: { ...visitor, texture: "mother.webp", depth: 1.4, portrait: { x: -2.8, y: -8.3, height: 4.5 }, landscape: { x: -7.5, y: -5.4, height: 4.9 }, comesFrom: "left", seconds: 3.2 },
-  apprentice: { ...visitor, texture: "apprentice.webp", depth: 1.3, portrait: { x: 1.85, y: -8.25, height: 4 }, landscape: { x: 6.95, y: -5.5, height: 4.5 }, comesFrom: "right", seconds: 3.6 },
-  waitress: { ...visitor, texture: "waitress.webp", depth: 1.2, portrait: { x: 4.6, y: -8.7, height: 4.2 }, landscape: { x: 8.75, y: -5.9, height: 4.6 }, comesFrom: "right", seconds: 2.6 },
-  restingLadies: { texture: "resting-ladies.webp", depth: 1, portrait: { x: -2.9, y: -9.3, height: 2 }, landscape: { x: -3.2, y: -5.9, height: 2.3 }, comesFrom: "left", seconds: 3.2, hasShadow: true },
-  pilgrims: { texture: "pilgrims.webp", depth: 0.9, portrait: { x: 1.3, y: -9.4, height: 2.1 }, landscape: { x: 2.8, y: -6, height: 2.4 }, comesFrom: "right", seconds: 3.4, hasShadow: true },
-};
-
-/** The balcony of a tea house by the sea, where people from other prints come to look at the painting. */
-export async function loadWaveScene(tools: SceneTools): Promise<SceneBuilder> {
-  const load = (names: string[]): Promise<Texture[]> => Promise.all(names.map((name) => tools.loadTexture(name)));
-  const names = Object.keys(PIECES) as PieceName[];
-  const [pieces, [rail, roof, curtain, waves, clip, birds]] = await Promise.all([
-    load(names.map((name) => PIECES[name].texture)),
-    load(["rail.webp", "roof.webp", "curtain.webp", "waves.webp", "clip.webp", "plovers.webp"]),
-  ]);
-  return (paintingHeight) => {
-    const sky = new PaperSky(tools.noise, SKY, { horizon: HORIZON, reach: { portrait: 5.6, landscape: 5.6 } });
-    const bay = new Bay(waves!, tools.noise, WATER, BAY);
-    const balcony = new Balcony({ rail: rail!, roof: roof!, curtain: curtain! }, tools.noise, WOOD, BALCONY);
-    const textures = Object.fromEntries(names.map((name, index) => [name, pieces[index]!])) as Record<PieceName, Texture>;
-    const scenery = new Scenery(PIECES, textures, tools.noise);
-    const plovers = new Plovers(birds!, {
-      height: { portrait: 7.3, landscape: 1.9 },
-      spread: { portrait: 1.9, landscape: 1.7 },
-      size: { portrait: 0.5, landscape: 0.45 },
-    });
-    const elements: Record<(typeof ELEMENT_ORDER)[number], SceneElement> = { ...scenery.elements, sky, bay, plovers, waves: bay.waves, curtain: balcony.curtain };
-    return {
-      modules: [sky, bay, balcony, scenery, new HangingSheet(paintingHeight, clip!, tools.noise, BALCONY.beam), plovers],
-      elements: ELEMENT_ORDER.map((name) => elements[name]),
-      finale: [scenery.joy],
-    };
+function makePiece(piece: Piece, images: Images, index: number) {
+  const { image, pivot = 0 } = piece;
+  const texture = image === "shadow" || image === "cord" ? null : images[image];
+  const uniforms = {
+    ink: { value: texture }, opacity: { value: 0 }, copies: { value: new Vector2(1, 1) },
+    startAt: { value: new Vector2() }, wash: { value: new Vector2() }, cloth: { value: 0 }, breeze: { value: 0 },
   };
+  const special = ["bay", "cord", "shadow", "curtain"].includes(image);
+  const material = new ShaderMaterial({
+    uniforms, vertexShader: VERTEX, fragmentShader: FRAGMENT,
+    defines: special ? { [image.toUpperCase()]: 1 } : {}, transparent: true, depthWrite: false,
+  });
+  const mesh = new Mesh(new PlaneGeometry(1, 1).translate(0, 0.5 - pivot, 0), material);
+  mesh.name = image;
+  mesh.renderOrder = -1 + index / 100;
+  const anchor = new Vector3();
+  function layout(home: HomeView, current: Piece) {
+    const { x, y, height, depth, repeat } = current;
+    const width = current.width ?? height * aspectOf(texture!);
+    const scale = UNIT * (1 + depth);
+    anchor.copy(project(home, x, y, depth));
+    mesh.position.copy(anchor);
+    mesh.scale.set(width * scale, height * scale, 1);
+    if (image === "bay") {
+      uniforms.copies.value.set(width / 1672, height);
+      uniforms.startAt.value.set(-width / (3 * 1672), 469 - height / 2);
+    } else if (repeat) {
+      const along = width / (repeat * aspectOf(texture!));
+      const rows = height / repeat;
+      uniforms.copies.value.set(along, rows);
+      uniforms.startAt.value.set(current.angle ? 0 : -along / 3, pivot ? 1 - rows : 0);
+    }
+  }
+  return { mesh, anchor, uniforms, layout };
+}
+
+function build(images: Images, paintingHeight: number) {
+  const entrances = Object.fromEntries(ELEMENT_ORDER.map((key) => [key, new Entrance(1.35, "power1.inOut")])) as Record<Reward, Entrance>;
+  let plan = compose({ width: 1280 * UNIT, height: 720 * UNIT, centerY: -23 * UNIT, distance: 1, aspect: 16 / 9 }, paintingHeight);
+  const parts = plan.pieces.map((piece, index) => makePiece(piece, images, index));
+  const module: SceneModule = {
+    objects: parts.map((part) => part.mesh),
+    layout(home) {
+      plan = compose(home, paintingHeight);
+      parts.forEach((part, index) => part.layout(home, plan.pieces[index]!));
+    },
+    update({ reducedMotion }) {
+      const at = (key: Reward) => reducedMotion && entrances[key].isVisible ? 1 : entrances[key].presence;
+      const bow = Math.sin(Math.PI * at("bow"));
+      plan.pieces.forEach(({ image, angle = 0, depth, reward, fromX = 0, fromY = 0, alpha = 1 }, index) => {
+        const { mesh, anchor, uniforms } = parts[index]!;
+        const amount = image === "curtain" ? at("rod") : reward ? at(reward) : 1;
+        mesh.visible = amount > 0;
+        if (!mesh.visible) return;
+        const shift = (1 - amount) * UNIT * (1 + depth);
+        mesh.position.set(anchor.x + fromX * shift, anchor.y - fromY * shift, anchor.z);
+        mesh.rotation.z = -angle;
+        uniforms.opacity.value = amount * alpha;
+        if (image === "bay") uniforms.wash.value.set(at("water"), at("sky"));
+        if (image === "curtain") {
+          uniforms.cloth.value = at("curtain");
+          uniforms.breeze.value = (0.13 * (1 - at("breeze")) + 0.035 * bow) / aspectOf(images.curtain);
+        }
+        if (image === "child") mesh.rotation.z = 0.11 * (1 - at("lean")) - 0.07 * bow;
+        if (image === "server") mesh.rotation.z = 0.065 * (1 - at("look"));
+        if (reward === "plovers") mesh.position.x -= 42 * UNIT * (1 + depth) * (1 - at("bow"));
+      });
+    },
+  };
+  const elements = ELEMENT_ORDER.map((key) => ({ entrance: entrances[key], destination: () => plan.targets.get(key)! }));
+  return { modules: [module], elements, finale: [] };
+}
+
+export async function loadWaveScene(tools: SceneTools): Promise<SceneBuilder> {
+  const entries = await Promise.all(IMAGES.map(async (name) => {
+    const picture = await tools.loadTexture(name + ".webp");
+    if (["beam", "deck", "rail", "bay"].includes(name)) picture.wrapS = picture.wrapT = MirroredRepeatWrapping;
+    return [name, picture] as const;
+  }));
+  const images = Object.fromEntries(entries) as Images;
+  return (height) => build(images, height);
 }

@@ -30,7 +30,7 @@ export function saveNameOf(painting: string, cut: Cut): string {
 }
 
 /** Isolate quick whole-color experiments from player progress on the same host. */
-const PREVIEW_NAMES: Record<string, string> = { "cypress-study": "cypress", "vintage-study": "vintage", "meadow-study": "meadow", "loggia-study": "loggia", "room-study": "light" };
+const PREVIEW_NAMES: Record<string, string> = { "visitor-study": "visitor", "cypress-study": "cypress", "vintage-study": "vintage", "meadow-study": "meadow", "loggia-study": "loggia", "room-study": "light" };
 const preview = PREVIEW_NAMES[import.meta.env.MODE];
 /** Keep the working title for all existing saves. */
 const KEY_PREFIX = preview ? `allegory-${preview}-preview` : "painted-atmospheres";

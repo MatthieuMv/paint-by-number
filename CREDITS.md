@@ -27,7 +27,7 @@ The picture of *Autumn* was photographed at Louvre-Lens by the Commons user Jack
 
 The [Starry Night level](briefs/starry-night.md) and its [responsive study](briefs/two-skies/cypress/README.md) share thirteen WebP layers made with the built-in OpenAI image generator. The selected wide concept supplied the reference for the objects and terrain. The game’s wide sky supplied the reference for one repainted sky. See the [prompts and exports](briefs/two-skies/cypress/prompts.md). The numbered canvases, finished painting, piano and ambience come from the game. The release includes only the individual scenery assets. Study captures and concept sheets stay outside the app.
 
-The nine [Two skies concepts](briefs/two-skies/README.md) were made with the built-in OpenAI image generator using [layout guides and prompts](briefs/two-skies/prompts.md). The three blue sky studies use a capture of the validated field as their reference. The [First Visitor study](briefs/two-skies/visitor/README.md) uses fourteen WebPs exported from five OpenAI images based on the wide veranda. See the [source prompts](briefs/two-skies/visitor/prompts.md). The wooden peg, koto, surf and Sakura come from The Great Wave. The game supplied the original scene captures, numbered panels and finished paintings. The new studies remain outside the game pending selection and source review.
+The nine [Two skies concepts](briefs/two-skies/README.md) were made with the built-in OpenAI image generator using [layout guides and prompts](briefs/two-skies/prompts.md). The three blue sky studies use a capture of the validated field as their reference. The Great Wave and its [First Visitor study](briefs/two-skies/visitor/README.md) use fourteen WebPs exported from five OpenAI images based on the wide veranda. See the [source prompts](briefs/two-skies/visitor/prompts.md). The wooden peg, koto, surf and Sakura come from The Great Wave. The game supplied the original scene captures, numbered panels and finished paintings. The comparison sheets remain outside the game.
 
 The six [Autumn concept paintings](briefs/autumn-v2/README.md) were created for the project using the built-in OpenAI image generator. The [prompts](briefs/autumn-v2/prompts.md) identify each image. These comparison studies remain outside the game.
 
@@ -43,7 +43,7 @@ The one of *Red Balloon* opens Paul Klee's *Pädagogisches Skizzenbuch* (Bauhaus
 
 The original Starry Night field and sky were painted by code in `tools/pipeline/scenes/starry_night.py`. Its [wide sky](briefs/two-skies/cypress/sky-reference.webp) served as the reference for the current sky. The historical script now writes under `tools/pipeline/source/` to protect the release artwork.
 
-Around The Great Wave, the sky, the water, the floor, the rail, the roof, the clothes-pegs and the small birds are original, drawn by code in `src/scene/modules/` and `tools/pipeline/scenes/great_wave.py`. Everything else is cut out of prints of the same series, *Thirty-six Views of Mount Fuji* (about 1830–32), by `tools/pipeline/scenes/hokusai_views.py` and `cargo_ship.py`. The prints were scanned by the Metropolitan Museum of Art and published on Wikimedia Commons under CC0:
+The original Great Wave scenery supplied the peg from `tools/pipeline/scenes/great_wave.py`. The older Hokusai cutouts are archived as references. The historical generators now write to `tools/pipeline/source/great-wave-prints/`. The original scans came from the Metropolitan Museum of Art via Wikimedia Commons under CC0.
 
 | Piece | Print | Scan |
 | --- | --- | --- |

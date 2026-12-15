@@ -1,18 +1,19 @@
 # Progress
 
-The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. One of the ten playable environments is human reviewed under the shared artwork method. The other nine are marked `to rework` in [the roadmap](PAINT_ROADMAP.md). The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
+The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. Two of the ten playable environments are human reviewed under the shared artwork method. The other eight are marked `to rework` in [the roadmap](PAINT_ROADMAP.md). The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
 
 ## Current art direction
 
-- The user approved [The Cypress and the Wind](briefs/starry-night.md) for The Starry Night and asked for the same [shared artwork method](ART_DIRECTION.md#one-scene-across-screen-sizes) on all other paintings. Treat earlier approvals and studies as design references. The other nine remain playable while they await rework. The user already chose The First Visitor for The Great Wave.
+- The user approved [The Cypress and the Wind](briefs/starry-night.md) for The Starry Night and asked for the same [shared artwork method](ART_DIRECTION.md#one-scene-across-screen-sizes) on all other paintings. Treat earlier approvals and studies as design references.
 - The release and preview now use thirteen individual WebP files in `public/paintings/starry-night/scene/`. [Placement](src/levels/starry-night/composition.ts) uses the approved 1280 × 720 composition and a single scale relative to the sheet. Camera depth, cropping and positions change the view. The leg lengths and chair, tree and lantern proportions stay fixed. Avoid generating another version of an object for a second layout.
 - [Play the preview](https://test.moinvaziri.fr/tests/visual/pictures/cypress/index.html?painting=starry-night) or [compare the study](briefs/two-skies/cypress/index.html). Thirty entrances follow 18 Cosy or 30 Detailed colors. The `cypress-study` build isolates saves and enables the whole-color shortcut. Both cuts reached completion in the browser after resuming from two colors. Normal saves, cuts, music and region IDs are unchanged.
+
+- The user approved [The First Visitor](briefs/great-wave.md). [Play the Great Wave](https://test.moinvaziri.fr/tests/visual/pictures/visitor/index.html?painting=great-wave) using isolated saves and the whole-color shortcut. Its fifteen layers share one scale and the camera backs away on nearly square screens. Both cuts reached completion after reloading in a browser. Physical phone performance remains unmeasured.
 
 ## Reworks
 
 Use the [roadmap](PAINT_ROADMAP.md) for selections and [art direction](ART_DIRECTION_V2.md#ten-individual-directions) for composition and sound. Write a new brief for each rework. Each painting has its own environment and music.
 
-- [The First Visitor](briefs/two-skies/visitor/README.md) awaits review of its responsive motion study. Compare the proposed wider framing on square screens with **Game zoom**. The playable Great Wave still uses its original scene.
 - The user approved the mobile revision of The Room of Light and the motion studies for The Hanging Meadow and The Loggia of Two Horizons. Keep the brighter pearls and the more even pacing in the Loggia.
 - The [selected easels](briefs/easels/selected.jpg) belong in the original composition. The Last Vintage pilot already includes the revised Old Vine with both feet at equal depth on the tabletop.
 - The `room-study`, `loggia-study`, `meadow-study` and `vintage-study` previews isolate saves and enable the whole-color shortcut. Release builds keep the existing scenes until their replacements are ready.
@@ -59,10 +60,8 @@ Use the [roadmap](PAINT_ROADMAP.md) for selections and [art direction](ART_DIREC
 - Arrows are hidden when there is nothing on their side. Paintings do not go round in a circle.
 - Each painting keeps its own saves, per cut. The mood, language and comfort settings are shared.
 - The wall needs only the light `card.ts` of each painting. The rest of a level is downloaded when it is chosen.
-- The Great Wave takes place on the balcony of a tea house, where visitors cut out of Hokusai's other prints come to look at the sheet (chosen by the user among three mockups; it replaced a paper theatre). There is one single great wave, on the sheet, and everything at sea runs to the right like on the print (play test feedback: many small waves in both directions looked odd).
 - The Great Wave has no kites and no cranes, and its only birds are plovers that fly far away over the bay: birds that came out of the painting looked strange, and still cranes next to flying birds too (user feedback). Nothing passes in front of the sheet.
 - The title measures the room between its texts. Check all titles with `bun run check:titles`.
-- Around The Great Wave, places are written for a tall phone and for a wide screen. `src/scene/sheetSurroundings.ts` brings everything closer to the sheet on shorter phones, so each color brings something visible while painting.
 - Flat things in the scene are drawn in the order of their depth (`drawInDepthOrder`): sorting by distance fails when the camera turns.
 - Region maps accept retouches by hand (`retouches` in the painting settings), for what the eye understands and the colors do not say: the wave and the sky of Hokusai are the same bare paper.
 - The koto, the shakuhachi and the surf are synthesized. They were made darker after measuring them: high sounds get tiring.

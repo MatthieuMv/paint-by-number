@@ -1,6 +1,5 @@
 const study = {
   id: "great-wave", music: "koto-shore", ambience: "surf", surfAt: 2, finale: "sakura",
-  asset: (name, painting) => name === "clip" ? painting + "scene/clip.webp" : "art/" + name + ".webp",
 }
 const elements = {
   child: "Child", server: "Tea server", tray: "Tray", cup: "Porcelain",
@@ -23,7 +22,7 @@ const colors = {
 // The camera's home view, in pixels of the 1280 × 720 reference composition.
 // A single unit scales every dimension. The opening can extend above and below.
 const paperHeight = .86 * (720 - 66 - 112)
-const paperWidth = paperHeight * 920 / 616
+const paperWidth = paperHeight * 2048 / 1370
 const sizes = {
   child: 310, server: 315, tray: 54, cup: 32, pine: 155, cape: 150,
   fuji: 88, sail: 41, plovers: 44, curtain: 198, beam: 45, rail: 137, deck: 178, clip: 40,
@@ -35,7 +34,7 @@ function smooth(start, end, value) {
 function composition(width, height, home) {
   const controls = height < 480 ? .75 : 1
   const camera = Math.min(width * .94 / paperWidth, Math.max(height * .5, height - 178 * controls) * .86 / paperHeight)
-  // Pull the whole study back on nearly square screens. The unmodified game
+  // Pull the whole study back on nearly square screens. The former game
   // camera is available for comparison. Never fit a figure independently.
   const scale = home ? camera : Math.min(camera, Math.max(width / 1110, height / 1200))
   const w = width / scale, h = height / scale

@@ -61,7 +61,7 @@ export class PaintingPage {
   }
 
   private get home(): Placed {
-    return titlePicture(window.innerWidth, window.innerHeight, this.entry.card.aspect, this.title.pose);
+    return titlePicture(window.innerWidth, window.innerHeight, this.entry.card.aspect, this.title.pose, this.entry.card.maxSheetWidth?.(window.innerWidth, window.innerHeight));
   }
 
   /** Distance from the middle of the screen, in pages. Pages that were turned stay below the others. */
