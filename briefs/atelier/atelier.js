@@ -85,6 +85,27 @@ async function previewPanel(n, count) {
   return paint(n)
 }
 
+// Feather the buried edge of a bank, or let a figure emerge from a
+// matching field of color. Cache the static masks between frames.
+const softEdges = new WeakMap()
+function feather(image, end, vertical) {
+  if (!softEdges.has(image)) softEdges.set(image, new Map())
+  const cache = softEdges.get(image)
+  if (cache.has(end)) return cache.get(end)
+  const surface = document.createElement("canvas")
+  const w = (surface.width = image.width),
+    h = (surface.height = image.height)
+  const ctx = surface.getContext("2d")
+  ctx.drawImage(image, 0, 0)
+  ctx.globalCompositeOperation = "destination-in"
+  const ramp = vertical ? ctx.createLinearGradient(0, 0.64 * h, 0, h) : ctx.createLinearGradient((end - 0.23) * w, 0, end * w, 0)
+  ramp.addColorStop(0, "#000")
+  ramp.addColorStop(1, "#0000")
+  ctx.fillStyle = ramp
+  ctx.fillRect(0, 0, w, h)
+  if (vertical || cache.size < 2) cache.set(end, surface)
+  return surface
+}
 function smooth(x) {
   x = Math.min(1, Math.max(0, x))
   return x * x * (3 - 2 * x)
@@ -112,9 +133,9 @@ function render(canvas, art, board, width, height, phase, focus, guides) {
   c.imageSmoothingQuality = "high"
   c.fillStyle = focus ? "#494747" : study.ground
   c.fillRect(0, 0, w, h)
-  function sprite(name, cx, by, size, opacity = 1, angle = 0, anchor = 0.5, base = 1) {
+  function sprite(name, cx, by, size, opacity = 1, angle = 0, anchor = 0.5, base = 1, reveal = 1.25) {
     if (opacity <= 0 || (focus && focus !== name)) return
-    const img = art[name],
+    const img = reveal < 1.25 ? feather(art[name], reveal, false) : art[name],
       a = Math.abs(size),
       b = (a * img.height) / img.width
     c.save()
@@ -148,7 +169,7 @@ function render(canvas, art, board, width, height, phase, focus, guides) {
   // individual objects. The center of a panorama can follow a side anchor.
   function strip(name, cx, y, size, anchor = 0.5, base = 0, opacity = 1, up = false, singleRow = false) {
     if (focus && name !== focus) return
-    const img = art[name],
+    const img = study.banks?.includes(name) ? feather(art[name], 1, true) : art[name],
       dy = (size * img.height) / img.width
     const first = cx - size * anchor,
       start = y - dy * base
