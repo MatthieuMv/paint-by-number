@@ -18,6 +18,7 @@ import type { Sheet } from "../ui/sheet";
 import { StorySheet } from "../ui/storySheet";
 import { TitleScreen } from "../ui/titleScreen";
 import { deviceReducesMotion, type PlayerSettings } from "./comfort";
+import { ExhibitionRouter } from "./exhibitionRouter";
 import type { Game } from "./game";
 import type { SaveSystem } from "./saveSystem";
 import { listenToSystemBack } from "./systemBack";
@@ -27,6 +28,7 @@ import { listenToSystemBack } from "./systemBack";
  * Only one painting is alive at a time. It stays so while the player looks at the wall, and is freed when another one takes its place.
  */
 export class Exhibition {
+  private readonly router = new ExhibitionRouter(() => this.followRoute());
   private readonly sounds = new SoundEffects();
   private readonly rooms = createElement("div", "rooms");
   private readonly wall: MovementWall;
@@ -50,23 +52,29 @@ export class Exhibition {
   constructor(
     container: HTMLElement,
     private readonly saves: SaveSystem,
-    linked?: CatalogEntry,
   ) {
     this.wall = new MovementWall(MOVEMENTS, {
       progressOf: (painting) => saves.bestProgress(painting),
-      onOpen: (movement) => void this.enter(movement),
+      onOpen: (movement) => {
+        if (this.isBetweenRooms || this.movement || this.sheet) return;
+        const entry = paintingToOpen(movement, saves.loadSettings().painting, (painting) => saves.bestProgress(painting));
+        this.router.showTitle(entry);
+      },
     });
     this.turner = new PageTurner({
-      canTurn: () => this.movement !== null && !this.isBetweenRooms && !this.sheet && (this.game?.player.isAtTitle ?? true),
+      canTurn: () => this.movement !== null && !this.isBetweenRooms && !this.sheet && !this.router.current.canvas,
       onTurnStart: () => {
         this.sounds.whoosh();
         this.prepareTitles();
       },
+      onTurnTo: (page) => this.router.showTitle(page.entry),
       onTurned: (page) => this.arriveAt(page),
     });
     this.corners = new CornerButtons({
       onBack: () => this.goBack(),
-      onSettings: () => this.openSheet(this.settingsPanel),
+      onSettings: () => {
+        if (!this.isBetweenRooms) this.router.showPanel("settings");
+      },
       onWhole: () => this.game?.player.showWhole(),
       onWholeColor: () => this.game?.player.paintWholeColor(),
     });
@@ -77,9 +85,9 @@ export class Exhibition {
         setLanguage(language);
         this.answerTouch();
       },
-      onClose: () => this.closeSheet(),
+      onClose: () => this.goBack(),
     });
-    this.storySheet = new StorySheet(() => this.closeSheet());
+    this.storySheet = new StorySheet(() => this.goBack());
     this.rooms.append(this.wall.element, this.turner.element);
     const { back, settings, whole, wholeColor } = this.corners;
     container.append(this.rooms, whole, back, settings, wholeColor, this.settingsPanel.element, this.storySheet.element, this.frameCounter.element);
@@ -90,14 +98,13 @@ export class Exhibition {
     window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", () => this.applySettings());
     window.addEventListener("keydown", (event) => this.pressKey(event));
     listenToSystemBack(() => this.goBack());
+    const linked = this.router.current.painting;
     this.wall.setVisible(!linked);
     if (linked) this.openPainting(linked);
+    this.followRoute();
   }
 
-  /** Opens a movement on the painting where the player left it. */
-  private async enter(movement: Movement): Promise<void> {
-    if (this.isBetweenRooms || this.movement) return;
-    const entry = paintingToOpen(movement, this.saves.loadSettings().painting, (painting) => this.saves.bestProgress(painting));
+  private async enter(movement: Movement, entry: CatalogEntry): Promise<void> {
     const frame = this.wall.frameOf(movement);
     this.isBetweenRooms = true;
     this.sounds.whoosh();
@@ -111,6 +118,7 @@ export class Exhibition {
     this.wall.setVisible(false);
     this.isBetweenRooms = false;
     this.arriveAt(page, true);
+    this.followRoute();
   }
 
   /** Straight to a painting, without the wall. */
@@ -135,12 +143,17 @@ export class Exhibition {
     const known = this.pages.get(entry);
     if (known) return known;
     const title = new TitleScreen(entry.card, this.saves.loadSettings().cut, {
-      onStart: () => this.game?.player.start(),
-      onRestart: () => this.game?.player.restart(),
+      onStart: () => {
+        if (this.game?.page === page && this.turner.current === page) this.router.showCanvas();
+      },
+      onRestart: () => {
+        if (this.game?.page !== page || this.turner.current !== page) return;
+        this.game.player.reset();
+        this.router.showCanvas();
+      },
       onCut: (cut) => this.chooseCut(cut),
       onStory: () => {
-        this.storySheet.tell(entry.card);
-        this.openSheet(this.storySheet);
+        if (!this.isBetweenRooms) this.router.showPanel("story");
       },
       onRetry: () => void this.bringToLife(page),
     });
@@ -205,6 +218,9 @@ export class Exhibition {
       this.awaited = null;
       player.applyComfort(this.playerSettings());
       player.open();
+      // Forward or a reload can request the canvas before its scene is ready.
+      if (this.router.current.canvas) this.followRoute();
+      else if (this.sheet === this.settingsPanel) player.setPreview(true);
       requestAnimationFrame(() => {
         if (!signal.aborted) performance.measure("painting-first-frame", { start });
       });
@@ -235,14 +251,22 @@ export class Exhibition {
     page.removeCanvas();
   }
 
-  /** One step back: a sheet, the canvas, the painting. False in front of the wall, where there is nothing to leave. */
   private goBack(): boolean {
-    if (this.sheet) this.closeSheet();
-    else if (this.isBetweenRooms) return true;
-    else if (!this.movement) return false;
-    else if (this.game && !this.game.player.isAtTitle) this.game.player.showTitle();
-    else void this.returnToWall(this.movement);
-    return true;
+    return this.isBetweenRooms || this.router.back();
+  }
+
+  /** Back, Forward and direct links can cross several menus. Recheck after each flight in case the destination changed. */
+  private followRoute(): void {
+    if (this.isBetweenRooms) return;
+    const { painting, canvas, panel } = this.router.current;
+    const sheet = panel === "settings" ? this.settingsPanel : panel === "story" ? this.storySheet : null;
+    if (this.sheet && this.sheet !== sheet) this.closeSheet();
+    const game = this.game;
+    if (game && !game.player.isAtTitle && (!canvas || game.page.entry !== painting)) game.player.showTitle();
+    if (this.movement && this.turner.current?.entry !== painting) return void this.returnToWall(this.movement);
+    if (!this.movement && painting) return void this.enter(movementOf(painting.card.identifier)!, painting);
+    if (canvas && game && game.page.entry === painting && game.player.isAtTitle) game.player.start();
+    if (sheet && !this.sheet) this.openSheet(sheet);
   }
 
   private async returnToWall(movement: Movement): Promise<void> {
@@ -268,6 +292,7 @@ export class Exhibition {
       this.sounds.awakening();
       haptics.colorFinished();
     }
+    this.followRoute();
   }
 
   /** The interface takes the colors of the painting in front of the player. */
@@ -290,7 +315,7 @@ export class Exhibition {
   }
 
   private openSheet(sheet: Sheet): void {
-    if (this.sheet || this.isBetweenRooms) return;
+    if (sheet === this.storySheet) this.storySheet.tell(this.turner.current!.entry.card);
     this.sheet = sheet;
     this.focusedBeforeSheet = document.activeElement;
     this.rooms.inert = true;

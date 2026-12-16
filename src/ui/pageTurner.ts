@@ -10,6 +10,8 @@ interface PageTurnerHandlers {
   /** Only from a title screen: elsewhere, a finger that moves means something else. */
   canTurn(): boolean;
   onTurnStart(): void;
+  /** The destination is known, even while the pages are still moving. */
+  onTurnTo(page: PaintingPage): void;
   /** Another page has come to rest. */
   onTurned(page: PaintingPage): void;
 }
@@ -142,6 +144,7 @@ export class PageTurner {
 
   private goTo(index: number): void {
     this.index = index;
+    this.handlers.onTurnTo(this.pages[index]!);
     this.markCurrent();
     this.setArrowsVisible(this.areArrowsWanted);
     gsap.to(this.place, {

@@ -9,10 +9,11 @@ bun run build    # type check and production build
 bun run test
 ```
 
-## Loading checks
+## Loading and navigation checks
 
 - `bun run check:assets` reports packaged bytes by painting and asset type and checks the 400 kB budget for all wall previews.
 - `bun run check:loading` checks gallery requests, audio, direct links and both cuts of every painting in Chromium. To test a production build, run `bun run build && bun run preview --port 4173` and use `GAME_URL=http://localhost:4173/ bun run check:loading` in another terminal.
+- `bun run check:navigation` exercises Back, Forward, panel controls, painting links and reloads in mobile Chromium.
 - In the browser Performance panel, `gallery-ready` marks the first visible gallery previews. `painting-first-frame` measures loading through the first frame. `painting-assets`, `regions-decode` and `graphics-warm-up` show where time goes. They can overlap.
 
 ## Android

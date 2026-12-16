@@ -313,12 +313,11 @@ export class Game {
     this.title.setReady(this.state.progress);
   }
 
-  restart(): void {
+  reset(): void {
     this.state.reset();
     this.save();
     this.showWholeState();
     this.title.setProgress(0);
-    this.start();
   }
 
   showTitle(): void {
