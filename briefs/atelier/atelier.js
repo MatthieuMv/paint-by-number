@@ -107,7 +107,9 @@ function feather(image, end, vertical) {
   const inset = vertical ? 3 : 0
   ctx.drawImage(image, inset, 0, w - 2 * inset, h, 0, 0, w, h)
   ctx.globalCompositeOperation = "destination-in"
-  const ramp = vertical ? ctx.createLinearGradient(0, 0.64 * h, 0, h) : ctx.createLinearGradient((end - 0.23) * w, 0, end * w, 0)
+  const ramp = vertical
+    ? ctx.createLinearGradient(0, vertical[0] * h, 0, vertical[1] * h)
+    : ctx.createLinearGradient((end - 0.23) * w, 0, end * w, 0)
   ramp.addColorStop(0, "#000")
   ramp.addColorStop(1, "#0000")
   ctx.fillStyle = ramp
@@ -178,7 +180,8 @@ function render(canvas, art, board, width, height, phase, focus, guides) {
   // individual objects. The center of a panorama can follow a side anchor.
   function strip(name, cx, y, size, anchor = 0.5, base = 0, opacity = 1, up = false, singleRow = false) {
     if (focus && name !== focus) return
-    const img = study.banks?.includes(name) ? feather(art[name], 1, true) : art[name],
+    const fade = study.stripFades?.[name] ?? (study.banks?.includes(name) ? [0.64, 1] : null)
+    const img = fade ? feather(art[name], 1, fade) : art[name],
       dy = (size * img.height) / img.width
     const first = cx - size * anchor,
       start = y - dy * base

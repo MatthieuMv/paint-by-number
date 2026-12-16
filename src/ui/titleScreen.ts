@@ -86,13 +86,15 @@ export class TitleScreen {
   arrange(): void {
     const { innerWidth: width, innerHeight: height } = window;
     const { aspect } = this.card;
+    // Use the same sheet size as the camera and the cover when measuring the title.
+    const maxWidth = this.card.maxSheetWidth?.(width, height);
     this.setStoryLow(false);
     let band = this.freeBand();
-    if (band && !this.hasFailed && width < height && isBandTooSmall(width, height, aspect, band)) {
+    if (band && !this.hasFailed && width < height && isBandTooSmall(width, height, aspect, band, maxWidth)) {
       this.setStoryLow(true);
       band = this.freeBand();
     }
-    this.pose = titlePose(width, height, aspect, band);
+    this.pose = titlePose(width, height, aspect, band, maxWidth);
     this.onPose?.(this.pose);
   }
 

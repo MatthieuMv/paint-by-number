@@ -11,3 +11,37 @@
   --button-text: #3a1512;
   --button-shadow: 0 10px 30px rgb(120 48 40 / 0.35), inset 0 2px 0 rgb(255 255 255 / 0.4), inset 0 -3px 0 rgb(140 62 52 / 0.35);
 }
+
+/* Make room for the swing when the French title wraps on a short phone. */
+@media (orientation: portrait) and (max-height: 800px) {
+  [data-painting="the-swing"] .title-heading { font-size: min(11.6vw, 6.1vh); }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  [data-painting="the-swing"] .title-heading { font-size: min(6vw, 11vh, 44px); }
+}
+@media (max-height: 620px) {
+  [data-painting="the-swing"] .title-screen { padding-bottom: calc(env(safe-area-inset-bottom) + 12px); }
+  [data-painting="the-swing"] .title-artist { font-size: 13px; margin-top: 4px; }
+  [data-painting="the-swing"] .title-actions { row-gap: 2px; }
+  [data-painting="the-swing"] .cut-choice { margin-bottom: 0; }
+  [data-painting="the-swing"] .main-button { min-height: 48px; }
+}
+
+/* Leave the seat visible above the final quotation. */
+@media (max-height: 800px) {
+  [data-painting="the-swing"] .completion-card {
+    padding: 38px 16px calc(env(safe-area-inset-bottom) + 2vh);
+    background: linear-gradient(to top, rgb(var(--depth) / 0.94) 56%, transparent);
+  }
+  [data-painting="the-swing"] .completion-quote {
+    max-width: 26em;
+    font-size: clamp(17px, min(5.6vw, 3.2vh), 26px);
+  }
+  [data-painting="the-swing"] .completion-credit { margin: 4px 0 10px; font-size: 13px; }
+  [data-painting="the-swing"] .completion-card button { min-height: 48px; }
+}
+@media (max-height: 480px) {
+  [data-painting="the-swing"] .completion-card { padding-top: 20px; }
+  [data-painting="the-swing"] .completion-quote { max-width: none; font-size: clamp(16px, 2.8vw, 19px); }
+  [data-painting="the-swing"] .completion-credit { margin: 2px 0 6px; font-size: 12px; }
+}

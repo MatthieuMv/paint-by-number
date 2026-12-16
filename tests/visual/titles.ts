@@ -7,12 +7,13 @@
 import { mkdir } from "node:fs/promises";
 import { basename, dirname, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import type { PaintingCard } from "../../src/levels/level";
 import { drawContactSheet, type SheetPicture } from "./contactSheet";
 import { watchProblems, withBrowser } from "./gameBrowser";
 import { reachGameServer } from "./gameServer";
 
 const LEVELS = resolve(import.meta.dir, "../../src/levels");
-const SCREENS = [[360, 640], [390, 844], [820, 1180], [844, 390], [1280, 720]] as const; // prettier-ignore
+const SCREENS = [[320, 568], [360, 640], [394, 719], [390, 844], [820, 1180], [844, 390], [1280, 720]] as const; // prettier-ignore
 const LANGUAGES = ["en", "fr"] as const;
 /** A painting that was started shows one more button. */
 const STARTED = 0.4;
@@ -45,7 +46,10 @@ await withBrowser(async (browser) => {
               import(`/src/levels/${name}/card.ts` as string),
             ]);
             setLanguage(wanted);
-            const card = Object.values(cards)[0] as { keepsTitlePlace?: true };
+            const card = Object.values(cards).find(
+              (value): value is PaintingCard => !!value && typeof value === "object" && "identifier" in value && value.identifier === name,
+            );
+            if (!card) throw new Error("Missing painting card for " + name);
             const nothing = () => undefined;
             const title = new TitleScreen(card, "cosy", { onStart: nothing, onRestart: nothing, onCut: nothing, onStory: nothing, onRetry: nothing });
             const shown = new PaintingPage({ card }, title);

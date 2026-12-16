@@ -22,6 +22,7 @@ register({
     spray: "Spray",
     roses: "Roses",
   },
+  stripFades: { canopy: [0.38, 0], bed: [0.84, 1] },
   clip: {
     canopy(c, width, height) {
       // The next row of the source sheet peeks through below the left leaves.
@@ -65,7 +66,7 @@ register({
     strip("vista", mix(x - 51, x - 351), mix(top - 134, top + 105), 1390, 0.2, 0.3, 1, true)
     wash(bottom - 90 - 185 * (1 - at(2)), ground, [
       [0, "#0a1c2000"],
-      [1, "#122022"],
+      [1, "#122022cc"],
     ])
     c.save()
     c.globalAlpha = 0.23 * (1 - at(1)) + 0.15 * (1 - at(8)) + 0.1 * (1 - at(14)) + 0.09 * (1 - at(24))
@@ -106,7 +107,7 @@ register({
     strip("bed", x - 55, ground + 128 - 42 * at(18), 1240, 0.5, 1, at(18), false, true)
     wash(ground + 24, ground + 78, [
       [0, "#111e1b00"],
-      [1, "#111e1b"],
+      [1, "#111e1ba8"],
     ])
     sprite("spray", x - mix(120, 302), ground + mix(97, 33) - 17 * at(19), 177, at(19), 0.14)
     sprite("spray", x + mix(161, 391), ground + 85 - 35 * at(20), -207, at(20), -0.22)

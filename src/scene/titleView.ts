@@ -32,16 +32,16 @@ function roomIn({ top, bottom }: FreeBand): number {
 }
 
 /** True when a canvas of the usual size has no room there, wherever it stands. */
-export function isBandTooSmall(screenWidth: number, screenHeight: number, paintingAspect: number, band: FreeBand): boolean {
-  return titlePicture(screenWidth, screenHeight, paintingAspect, usualPose(screenWidth / screenHeight)).height > roomIn(band);
+export function isBandTooSmall(screenWidth: number, screenHeight: number, paintingAspect: number, band: FreeBand, maxWidth = Infinity): boolean {
+  return titlePicture(screenWidth, screenHeight, paintingAspect, usualPose(screenWidth / screenHeight), maxWidth).height > roomIn(band);
 }
 
 /** Where the camera stands on the title screen. A canvas too tall for the free band is seen from further away, in the middle of it. */
-export function titlePose(screenWidth: number, screenHeight: number, paintingAspect: number, band: FreeBand | null): CameraPose {
+export function titlePose(screenWidth: number, screenHeight: number, paintingAspect: number, band: FreeBand | null, maxWidth = Infinity): CameraPose {
   const usual = usualPose(screenWidth / screenHeight);
-  const { top, height } = titlePicture(screenWidth, screenHeight, paintingAspect, usual);
+  const { top, height } = titlePicture(screenWidth, screenHeight, paintingAspect, usual, maxWidth);
   if (!band || roomIn(band) <= 0 || (top - band.top >= SMALLEST_GAP && band.bottom - top - height >= SMALLEST_GAP)) return usual;
-  const closest = titlePicture(screenWidth, screenHeight, paintingAspect, { ...usual, distanceFactor: 1, lookOffsetY: 0 });
+  const closest = titlePicture(screenWidth, screenHeight, paintingAspect, { ...usual, distanceFactor: 1, lookOffsetY: 0 }, maxWidth);
   const middle = closest.top + closest.height / 2;
   return {
     ...usual,

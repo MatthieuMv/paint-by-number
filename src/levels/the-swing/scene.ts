@@ -18,9 +18,9 @@ const cutouts = {
 } as const satisfies Cutouts;
 
 const washes = {
-  pool: ["#0a1c2000", "#122022"],
+  pool: ["#0a1c2000", "#122022cc"],
   mist: ["#26322c", "#7a9993", "#1b3337"],
-  floor: ["#111e1b00", "#111e1b"],
+  floor: ["#111e1b00", "#111e1ba8"],
 };
 export const TILES = atlasTiles(cutouts, washes);
 
@@ -31,8 +31,17 @@ export function buildGarden(art: Artwork, height: number) {
 export async function loadGarden(tools: SceneTools): Promise<SceneBuilder> {
   const art = await loadIllustration(tools, PANEL_WIDTH, "vista", cutouts, washes, ["canopy", "bed", "bough"],
     (context, name, width, rows) => {
+      if (name !== "canopy" && name !== "bed") return;
+      // Blend the exposed ends into the vista when the camera pulls back.
+      const canopy = name === "canopy";
+      const feather = context.createLinearGradient(0, canopy ? 0 : rows, 0, rows * (canopy ? 0.38 : 0.84));
+      feather.addColorStop(0, "#000");
+      feather.addColorStop(1, "#0000");
+      context.globalCompositeOperation = "destination-out";
+      context.fillStyle = feather;
+      context.fillRect(0, 0, width, rows);
       // Remove the stray bank at the lower left of the original canopy sheet.
-      if (name === "canopy") context.clearRect(0, rows * 0.83, width * 0.26, rows * 0.17 + 1);
+      if (canopy) context.clearRect(0, rows * 0.83, width * 0.26, rows * 0.17 + 1);
     });
   return (height) => buildGarden(art, height);
 }
