@@ -1,5 +1,6 @@
 import { HOUR, orchestration, perform, voices, type Mode, type Note, type Voice } from "./arrangement";
-import { Orchestra, sections } from "../../../src/levels/starry-night/music/orchestra";
+import type { Blend } from "../../../src/config/starryMusicConfig";
+import { Orchestra, blendAt } from "../../../src/levels/starry-night/music/orchestra";
 import { CYCLE } from "./score";
 
 const pitches = {
@@ -39,8 +40,7 @@ function room(context: AudioContext, output: AudioNode) {
 export class Player {
   private context = new AudioContext();
   private orchestra?: Orchestra;
-  private progress = 0;
-  private trims = Object.keys(sections).map(() => 1);
+  private sectionLevels = blendAt(0);
   private master = gain(this.context, this.context.destination, .76);
   private buffers = new Map<Source, AudioBuffer>();
   private reverb = room(this.context, this.master);
@@ -86,10 +86,9 @@ export class Player {
     });
   }
 
-  paint(progress: number, trims: number[]) {
-    this.progress = progress;
-    this.trims = trims;
-    this.orchestra?.mix(progress, trims);
+  setSectionLevels(levels: Blend, manual: boolean) {
+    this.sectionLevels = levels;
+    this.orchestra?.setLevels(levels, manual ? .06 : undefined);
   }
 
   private track(source: AudioScheduledSourceNode) {
@@ -197,7 +196,7 @@ export class Player {
     this.origin = now - position;
     if (mode === "adaptive") {
       this.orchestra = new Orchestra(this.context, this.buffers.get("orchestra")!, this.buffers.get("hall")!, this.output, this.origin, position);
-      this.orchestra.mix(this.progress, this.trims);
+      this.orchestra.setLevels(this.sectionLevels);
     }
     if (mode === "original") this.loop("original", this.buses.get("piano")!, .9);
     if (mode === "debussy") this.loop("debussy", this.output, 1);

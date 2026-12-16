@@ -114,12 +114,21 @@ dialog b{color:var(--gold)}
 #orchestra .line button,#backMix{font-size:14px;color:var(--gold);min-height:32px}
 [hidden]{display:none!important}
 #sections{margin-top:9px}
-#sections .channel label{width:105px}
+#sections .channel{gap:8px}
+#sections .channel label{width:103px}
+#sections .channel input{height:36px}
 #sections .channel button{color:var(--gold)}
 #sections .off button{color:var(--muted)}
 #sections .channel output{width:39px}
-.level{flex:1;background:var(--track);height:5px;border-radius:4px;overflow:hidden}
-.level i{display:block;height:100%;background:var(--gold);transition:width .52s}
+#sections .revert:disabled{visibility:hidden}
+#sections .channel:has(.revert:enabled) output{color:var(--gold)}
+.mixActions{margin-top:8px;padding-top:8px;border-top:1px solid var(--edge);font-size:13px;color:var(--muted)}
+#orchestra .mixActions button:disabled{color:var(--muted);opacity:.65;cursor:default}
+#compare{margin-left:auto}
+@media(max-width:1060px){
+  #sections .channel{gap:5px;font-size:14px}
+  #sections .channel label{width:95px}
+}
 @media(max-width:980px){
   body{padding:0 20px 24px}
   .modes{gap:8px}
@@ -190,6 +199,7 @@ dialog b{color:var(--gold)}
 }
 @media(max-width:375px){.volume input{display:none}.modes button{font-size:13px;padding:8px}.auto{gap:7px}}
 @media(max-width:370px){
+  #mixHint{display:none}
   #orchestra .line,#guide .line{gap:4px}
   #orchestra h2,#guide h2{font-size:16px}
 }

@@ -83,13 +83,16 @@ export class Orchestra {
     return split;
   }
 
-  mix(progress: number, trims?: number[]) {
-    const mix = blendAt(progress);
+  mix(progress: number) {
+    this.setLevels(blendAt(progress));
+  }
+
+  setLevels(levels: Blend, seconds = STARRY_MUSIC.mixSeconds) {
     groups.forEach((group, index) => {
-      const target = mix[index]! * (trims?.[index] ?? 1);
+      const target = levels[index]!;
       const bus = this.buses.get(group)!;
       if (this.targets[index] === undefined) bus.gain.value = target;
-      else if (target !== this.targets[index]) bus.gain.setTargetAtTime(target, this.context.currentTime, STARRY_MUSIC.mixSeconds);
+      else if (target !== this.targets[index]) bus.gain.setTargetAtTime(target, this.context.currentTime, seconds);
       this.targets[index] = target;
     });
   }

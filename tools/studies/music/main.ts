@@ -88,35 +88,73 @@ get("restore").onclick = () => {
   mix();
 };
 
-const trims = Object.keys(sections).map(() => 1);
-const rows = Object.entries(sections).map(([id, name], i) => {
+const compare = get<HTMLButtonElement>("compare");
+const resetMix = get<HTMLButtonElement>("resetMix");
+let previewDefault = false;
+const rows = Object.entries(sections).map(([id, name]) => {
   const row = document.createElement("div");
   row.className = "channel";
-  row.innerHTML = `<button id="part-${id}"></button><label for="part-${id}">${name}</label>
-    <div class="level"><i></i></div><output></output>`;
-  const button = row.querySelector("button")!;
-  function state() {
-    button.ariaLabel = button.title = (trims[i] ? "Mute " : "Unmute ") + name;
-    button.innerHTML = icon(trims[i] ? "sound" : "muted");
-  }
-  state();
-  button.onclick = () => {
-    trims[i] = trims[i] ? 0 : 1;
-    state();
-    player.paint(progress, trims);
-    liveMix();
-  };
+  row.innerHTML = `<button id="part-${id}"></button><label for="level-${id}">${name}</label>
+    <input id="level-${id}" type="range"><output></output>
+    <button class="revert" id="reset-${id}">${icon("restart")}</button>`;
   get("sections").append(row);
-  return { row, meter: row.querySelector("i")!, output: row.querySelector("output")! };
+  const button = get<HTMLButtonElement>("part-" + id);
+  const slider = get<HTMLInputElement>("level-" + id);
+  const reset = get<HTMLButtonElement>("reset-" + id);
+  reset.ariaLabel = reset.title = "Return " + name + " to painting progress";
+  const state = { level: undefined as number | undefined, muted: false };
+  button.onclick = () => {
+    state.muted = !state.muted;
+    liveMix(true);
+  };
+  slider.oninput = () => {
+    state.level = Number(slider.value) / 100;
+    state.muted = false;
+    liveMix(true);
+  };
+  reset.onclick = () => {
+    state.level = undefined;
+    state.muted = false;
+    liveMix(true);
+    slider.focus();
+  };
+  return { row, name, button, slider, reset, state, output: row.querySelector("output")! };
 });
-function liveMix() {
-  const weights = blendAt(progress);
-  rows.forEach(({row, meter, output}, i) => {
-    const value = Math.round(weights[i]! * trims[i]! * 100);
-    row.classList.toggle("off", !value);
-    meter.style.width = value + "%";
-    output.value = trims[i] ? value + "%" : "Off";
+compare.onclick = () => {
+  previewDefault = !previewDefault;
+  liveMix(true);
+};
+resetMix.onclick = () => {
+  previewDefault = false;
+  for (const { state } of rows) {
+    state.level = undefined;
+    state.muted = false;
+  }
+  liveMix(true);
+};
+function liveMix(manual = false) {
+  const blend = blendAt(progress);
+  const edited = rows.some(({ state }) => state.level !== undefined || state.muted);
+  compare.disabled = resetMix.disabled = !edited;
+  compare.textContent = previewDefault ? "Hear my mix" : "Hear default";
+  get("mixHint").textContent = previewDefault ? "Default mix" : edited ? "Your mix" : "Sliders follow progress";
+  rows.forEach(({ row, name, button, slider, reset, state, output }, i) => {
+    const fixed = !previewDefault && state.level !== undefined;
+    const silent = !previewDefault && state.muted;
+    const level = previewDefault ? blend[i]! : state.level ?? blend[i]!;
+    blend[i] = silent ? 0 : level;
+    row.classList.toggle("off", silent);
+    button.disabled = slider.disabled = previewDefault;
+    reset.disabled = !fixed && !silent;
+    button.ariaLabel = button.title = (silent ? "Unmute " : "Mute ") + name;
+    button.innerHTML = icon(silent ? "muted" : "sound");
+    slider.value = String(Math.round(level * 100));
+    slider.title = fixed ? "Fixed level" : "Follows painting progress";
+    slider.setAttribute("aria-valuetext", slider.value + "%, " + (silent ? "muted" : slider.title));
+    fill(slider);
+    output.value = silent ? "Off" : slider.value + "%";
   });
+  player.setSectionLevels(blend, manual);
 }
 function panels(guide: boolean) {
   get("guide").hidden = !guide;
@@ -142,7 +180,6 @@ function paintScene(next: number) {
   get("percent").textContent = paint.value + "%";
   for (const { mark, stage } of ticks) mark.style.background = stage.at <= progress ? "var(--gold)" : "";
   showScene(progress);
-  player.paint(progress, trims);
   liveMix();
   if (mode === "adaptive") draw();
   if (changed) {
