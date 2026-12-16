@@ -10,7 +10,7 @@ The fifth performance uses the same 964 events and borrows 118 melody notes for 
 
 The live player shares a stereo bank of 63 pitched samples and a room response across the entire session. The game and listening room share [the player](../../../../src/levels/starry-night/music/orchestra.ts) and [bank and room files](../../../../public/audio/music/debussy/). Each entry in [live.json](../../../../src/levels/starry-night/music/live.json) specifies its section, start and sample offset in seconds, playback rate, pan, low-pass cutoff in Hz (zero bypasses the filter) and a gain curve in milliseconds. This preserves the softer violin attacks. Web Audio interpolates the curves and restores sustained notes after seeking. Compression, resampling and real-time filters can cause small differences from the fixed mix.
 
-The six controls mute musical roles. Bass & chords includes the second harp and the inner strings. String duo controls the added parts. Harp & cymbal controls the first harp and percussion. Violin lead, woodwinds and horns carry the rest. The blend follows the painting continuously between eight milestones. Later passes change the balance at phrase boundaries. At completion only the original orchestral parts remain.
+The six controls mute musical roles. Bass & chords includes the second harp and the inner strings. String duo controls the added parts. Harp & cymbal controls the first harp and percussion. Violin lead, woodwinds and horns carry the rest. The blend follows the painting continuously between eight milestones. Repeating or seeking keeps the same balance at a given painting percentage. At completion only the original orchestral parts remain.
 
 ## Rebuild
 

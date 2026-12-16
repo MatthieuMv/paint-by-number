@@ -104,13 +104,13 @@ const rows = Object.entries(sections).map(([id, name], i) => {
     trims[i] = trims[i] ? 0 : 1;
     state();
     player.paint(progress, trims);
-    draw();
+    liveMix();
   };
   get("sections").append(row);
   return { row, meter: row.querySelector("i")!, output: row.querySelector("output")! };
 });
-function liveMix(position: number) {
-  const weights = blendAt(progress, position);
+function liveMix() {
+  const weights = blendAt(progress);
   rows.forEach(({row, meter, output}, i) => {
     const value = Math.round(weights[i]! * trims[i]! * 100);
     row.classList.toggle("off", !value);
@@ -143,6 +143,7 @@ function paintScene(next: number) {
   for (const { mark, stage } of ticks) mark.style.background = stage.at <= progress ? "var(--gold)" : "";
   showScene(progress);
   player.paint(progress, trims);
+  liveMix();
   if (mode === "adaptive") draw();
   if (changed) {
     if (mode === "evolving") player.set(mode, stageAt(progress));
@@ -233,7 +234,6 @@ function draw() {
     const bar = bars.findLastIndex(entry => entry.start <= time) + 1;
     if (mode === "adaptive") {
       current.textContent = colors[stageAt(progress)] + " · Bar " + bar;
-      liveMix(position);
     } else current.textContent = "Bar " + bar + " of " + bars.length;
     const selected = cues.findLast(cue => cue.start <= time);
     for (const cue of cues) cue.button.setAttribute("aria-current", String(cue === selected));

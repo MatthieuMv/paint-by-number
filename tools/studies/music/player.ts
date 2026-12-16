@@ -89,7 +89,7 @@ export class Player {
   paint(progress: number, trims: number[]) {
     this.progress = progress;
     this.trims = trims;
-    this.orchestra?.mix(progress, this.position, trims);
+    this.orchestra?.mix(progress, trims);
   }
 
   private track(source: AudioScheduledSourceNode) {
@@ -151,7 +151,6 @@ export class Player {
     if (this.mode === "original" || this.mode === "debussy") return;
     const through = this.position + LOOKAHEAD;
     if (this.orchestra) {
-      this.orchestra.mix(this.progress, this.position, this.trims);
       this.orchestra.schedule(through, source => this.track(source));
       return;
     }
@@ -198,6 +197,7 @@ export class Player {
     this.origin = now - position;
     if (mode === "adaptive") {
       this.orchestra = new Orchestra(this.context, this.buffers.get("orchestra")!, this.buffers.get("hall")!, this.output, this.origin, position);
+      this.orchestra.mix(this.progress, this.trims);
     }
     if (mode === "original") this.loop("original", this.buses.get("piano")!, .9);
     if (mode === "debussy") this.loop("debussy", this.output, 1);

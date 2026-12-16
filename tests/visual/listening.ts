@@ -40,7 +40,14 @@ try {
     };
     assert(await page.isVisible("#orchestra"));
     assert.equal(await page.textContent("#percent"), "0%");
-    assert.equal(await page.textContent("#sections .channel:nth-child(4) output"), "0%");
+    const mixLevels = () => page.locator("#sections output").allTextContents();
+    const opening = ["69%", "88%", "0%", "0%", "0%", "0%"];
+    assert.deepEqual(await mixLevels(), opening);
+    // At 04:17 the second pass used to introduce the harp at 0% progress.
+    for (const seconds of [257, 272, 620, 3599, 0]) {
+      await page.locator("#seek").fill(String(seconds));
+      assert.deepEqual(await mixLevels(), opening);
+    }
     await page.click("#passages");
     assert(await page.isVisible("#guide"));
     assert(await page.isHidden("#mix"));
@@ -53,6 +60,13 @@ try {
     await page.waitForSelector("#play[aria-label=Pause]", {timeout: 10000});
     await page.click("#backMix");
     await page.waitForTimeout(1000);
+    const partial = await mixLevels();
+    await page.locator("#seek").fill("257");
+    assert.deepEqual(await mixLevels(), partial);
+    await page.locator("#paint").fill("0");
+    assert.deepEqual(await mixLevels(), opening);
+    await page.locator("#paint").fill("65");
+    assert.deepEqual(await mixLevels(), partial);
     await page.click("#part-winds");
     assert.equal(await page.textContent("#sections .channel:nth-child(5) output"), "Off");
     await page.click("#part-winds");

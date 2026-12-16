@@ -91,6 +91,7 @@ export class StarryScore implements PaintingScore {
     output.gain.linearRampToValueAtTime(this.volume, now + fadeIn);
     const origin = now - this.position;
     const orchestra = new Orchestra(context, bank, hall, output, origin, this.position);
+    orchestra.mix(this.progress);
     this.performance = { orchestra, output, origin };
     this.update();
   }
@@ -105,6 +106,7 @@ export class StarryScore implements PaintingScore {
     if (progress < this.progress || total !== this.colorCount) this.position = 0;
     this.colorCount = total;
     this.progress = progress;
+    this.performance?.orchestra.mix(progress);
     if (this.performance && progress === 100) {
       const { output } = this.performance;
       const now = output.context.currentTime;
@@ -118,7 +120,6 @@ export class StarryScore implements PaintingScore {
     if (!this.performance) return;
     const { orchestra, output, origin } = this.performance;
     const position = output.context.currentTime - origin;
-    orchestra.mix(this.progress, position);
     orchestra.schedule(position + STARRY_MUSIC.lookahead);
   }
 

@@ -45,28 +45,17 @@ test("an hour of evolving music varies even at fixed progress and schedules vali
 });
 
 test("Evolving Debussy trades the viola melody for the complete orchestration", () => {
-  expect(blendAt(0, 0).slice(2)).toEqual([0, 0, 0, 0]);
-  expect(blendAt(65, 0).every(weight => weight > 0)).toBe(true);
-  expect(blendAt(94, 0)[3]).toBeLessThan(blendAt(80, 0)[3]);
-  const returns = new Set<string>();
-  const passes = new Set<string>();
-  for (let cycle = 0; cycle * CYCLE < HOUR; cycle++) {
-    returns.add(JSON.stringify(blendAt(65, cycle * CYCLE)));
-    const phrases = [0,12,21,31,39,51,60,70].map(i => blendAt(65, cycle * CYCLE + bars[i]!.start + .01));
-    passes.add(JSON.stringify(phrases));
-    for (const bar of bars) {
-      const t = cycle * CYCLE + bar.start;
-      expect(blendAt(100, t)).toEqual([1, 0, 1, 1, 1, 1]);
-      for (const {at} of stages) {
-        const mix = blendAt(at, t);
-        expect(mix.every(g => g >= 0 && g <= 1) && mix[0] > 0).toBe(true);
-        expect(mix[1] + mix[3]).toBeGreaterThan(.5);
-        expect(mix[1] + mix[4]).toBeGreaterThan(.5);
-      }
-    }
+  expect(blendAt(0)).toEqual([.69, .88, 0, 0, 0, 0]);
+  expect(blendAt(5)[2]).toBeCloseTo(.21);
+  expect(blendAt(65).every(weight => weight > 0)).toBe(true);
+  expect(blendAt(94)[3]).toBeLessThan(blendAt(80)[3]);
+  expect(blendAt(100)).toEqual([1, 0, 1, 1, 1, 1]);
+  for (let progress = 0; progress <= 100; progress++) {
+    const mix = blendAt(progress);
+    expect(mix.every(gain => gain >= 0 && gain <= 1) && mix[0] > 0).toBe(true);
+    expect(mix[1] + mix[3]).toBeGreaterThan(.5);
+    expect(mix[1] + mix[4]).toBeGreaterThan(.5);
   }
-  expect(returns.size).toBeGreaterThanOrEqual(5);
-  expect(passes.size).toBe(Math.ceil(HOUR / CYCLE));
 });
 
 test("the live score keeps all 964 Debussy notes and adds the string duo", () => {

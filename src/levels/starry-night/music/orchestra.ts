@@ -1,4 +1,4 @@
-import { blends, CYCLE, downbeats, stageAt, stages, STARRY_MUSIC, type Blend } from "../../../config/starryMusicConfig";
+import { blends, CYCLE, stageAt, stages, STARRY_MUSIC, type Blend } from "../../../config/starryMusicConfig";
 import live from "./live.json";
 
 export const sections = {
@@ -10,43 +10,16 @@ const groups = Object.keys(sections) as Section[];
 export const colors = ["Viola & cello", "Harp figures", "Strings in dialogue", "Divided strings",
   "Woodwind answers", "Orchestral swell", "Quiet reprise", "Full orchestra"];
 
-// On later passes change the balance at phrase boundaries, with smooth transitions.
-// A featured soloist can take over for an entire phrase. Keep both cadences.
-const entrances = [1, 13, 22, 32, 40, 52, 61, 71].map(measure => downbeats[measure - 1]!);
-export function blendAt(progress: number, position: number): Blend {
+// The clock schedules notes. Only painting progress determines the balance.
+export function blendAt(progress: number): Blend {
   const stage = stageAt(progress);
+  const current = blends[stage]!;
+  const next = stages[stage + 1];
+  if (!next) return [...current];
   const start = stages[stage]!.at;
-  const end = stages[stage + 1]?.at ?? 101;
-  const fraction = (progress - start) / (end - start);
-  const mix = blends[stage]!.map((level, index) =>
-    level + fraction * ((blends[stage + 1] ?? blends[stage])![index]! - level)) as Blend;
-  const cycle = Math.floor(position / CYCLE);
-  if (!cycle || stage === 7) return mix;
-  const phrase = entrances.findLastIndex(time => time <= position % CYCLE);
-  // Four nonzero steps through five balances give twenty distinct passes.
-  const step = 1 + (1 + Math.floor((cycle - 1) / 5)) % 4;
-  const turn = (cycle + phrase * step) % 5;
-  switch (turn) {
-    case 1: // Return to the low strings.
-      mix[1] = Math.max(.85, mix[1]);
-      mix[2] *= .35; mix[3] *= .28; mix[4] *= .32; mix[5] *= .32;
-      break;
-    case 2: // Let the harp figures stand out between the sustained notes.
-      mix[0] *= .88; mix[2] = Math.min(1, mix[2] + .27); mix[5] *= .45;
-      break;
-    case 3: // Lighten the accompaniment under the melody.
-      mix[0] *= .74; mix[2] *= .52; mix[5] = 0;
-      break;
-    case 4: // Alternate the leads only where the other voice has the theme.
-      if (phrase % 4 < 2) {
-        mix[3] = Math.min(1, mix[3] + .28);
-      } else {
-        mix[4] = Math.min(1, mix[4] + .32);
-      }
-      mix[1] *= .73;
-      break;
-  }
-  return mix;
+  const fraction = (progress - start) / (next.at - start);
+  const target = blends[stage + 1]!;
+  return current.map((level, index) => level + fraction * (target[index]! - level)) as Blend;
 }
 
 // The same timing, tuning, bow curves and violin filtering as the fixed take.
@@ -110,8 +83,8 @@ export class Orchestra {
     return split;
   }
 
-  mix(progress: number, position: number, trims?: number[]) {
-    const mix = blendAt(progress, position);
+  mix(progress: number, trims?: number[]) {
+    const mix = blendAt(progress);
     groups.forEach((group, index) => {
       const target = mix[index]! * (trims?.[index] ?? 1);
       const bus = this.buses.get(group)!;
