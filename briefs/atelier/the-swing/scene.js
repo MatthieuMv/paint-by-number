@@ -8,25 +8,33 @@ register({
   ambience: "swinging-leaves",
   surfAt: 2,
   finale: "couperin-last-prelude",
-  finaleDuration: 2450,
+  finaleDuration: 1800,
   elements: {
     vista: "Vista",
     canopy: "Canopy",
-    shrubs: "Shrubs",
     bed: "Bed",
     bough: "Bough",
     rope: "Rope",
     seat: "Seat",
-    slipper: "Slipper",
     dove: "Dove",
     trail: "Trail",
     spray: "Spray",
     roses: "Roses",
   },
+  clip: {
+    canopy(c, width, height) {
+      // The next row of the source sheet peeks through below the left leaves.
+      // Clip in local coordinates so the same gap stays clear in mirrored repeats.
+      c.beginPath()
+      c.rect(-1, -1, width + 2, height + 2)
+      c.rect(-1, height * 0.83, width * 0.26, height * 0.18 + 1)
+      c.clip("evenodd")
+    },
+  },
   rewards: [
     "A swing above the pool",
     "Mist thins over the water",
-    "The far bank",
+    "The pool comes into view",
     "Buds on the right rope",
     "Leaves close overhead",
     "The garden floor",
@@ -48,25 +56,24 @@ register({
     "Roses by the brass ring",
     "A curling stem",
     "Last roses",
-    "A slipper caught in the leaves",
+    "The last veil of mist lifts",
   ],
   paint({ c, w, h, x, top, bottom, left, right, pw, ph, mix, at, phase, focus, sprite, strip, shade, wash }) {
     const crown = top - mix(233, 98)
     const ground = bottom + mix(220, 130)
     strip("vista", mix(x - 51, x - 351), mix(top - 134, top + 105), 1390, 0.2, 0.3, 1, true)
-    wash(bottom - 90, ground, [
+    wash(bottom - 90 - 185 * (1 - at(2)), ground, [
       [0, "#0a1c2000"],
       [1, "#122022"],
     ])
     c.save()
-    c.globalAlpha = 0.23 * (1 - at(1)) + 0.15 * (1 - at(8)) + 0.19 * (1 - at(14))
+    c.globalAlpha = 0.23 * (1 - at(1)) + 0.15 * (1 - at(8)) + 0.1 * (1 - at(14)) + 0.09 * (1 - at(24))
     wash(top - 150, bottom + 30, [
       [0, "#26322c"],
       [0.5, "#7a9993"],
       [1, "#1b3337"],
     ])
     c.restore()
-    strip("shrubs", x, ground - 158 - 12 * at(2), 1580, 0.5, 1, at(2) * 0.52, false, true)
     const post = mix(right + 38, x + 428)
     shade(post, ground - 41, 152, 34, 0.5 * at(6))
     sprite("dove", post, ground - 45 + 18 * (1 - at(6)), -221, at(6))
@@ -107,14 +114,5 @@ register({
       ty = top + mix(-81, 173)
     sprite("spray", tx - 58, ty + mix(158, 191) - 32 * at(22), 190, at(22), -0.4)
     sprite("roses", tx - 67, ty + 62, 69, at(23), 0.24)
-    const f = at(24)
-    sprite(
-      "slipper",
-      tx + 197 * (1 - f),
-      ty + 8 - 81 * Math.sin(f * Math.PI) + 74 * (1 - f),
-      83,
-      Math.min(1, f * 4),
-      -0.32 + 3.1 * (1 - f),
-    )
   },
 })

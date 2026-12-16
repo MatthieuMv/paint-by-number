@@ -25,7 +25,7 @@ register({
   },
   rewards: [
     "A curve in the hill",
-    "A chestnut mane",
+    "The foal’s back and mane",
     "The closed eye",
     "A ridge of carmine",
     "The lower fold",
@@ -99,13 +99,14 @@ register({
     ])
     hill("green", 26, floor - 68, 0)
     hill("dusk", -173, floor - 16, 0)
-    hill("gold", 204, hy - 151, 0)
+    hill("gold", mix(204, 0), hy - 151, 0)
     shade(x, floor - 7, 461, 28, 0.68)
     sprite("stand", x, floor, 921)
     const rise = 8 * breath
-    shade(hx, hy - 12, 178, 28, 0.76)
+    const body = at(1)
+    shade(hx, hy - 12, 178, 28, 0.76 * body)
     const show = at(2)
-    sprite("foal", hx, hy - rise, 285, 0.93 + 0.07 * show, 0, 0.5, 1, 0.48 + 0.27 * at(1) + 0.51 * show)
+    sprite("foal", hx, hy - rise, 285, body * (0.93 + 0.07 * show), 0, 0.5, 1, 0.75 + 0.51 * show)
     hill("green", 121, hy - 86 + 36 * show - 10 * breath, 0)
     wash(hy + 21, hy + 140, [
       [0, "#1a3b3800"],

@@ -5,7 +5,7 @@
 | Painting | Study | Detailed colors | What to watch |
 | --- | --- | ---: | --- |
 | [Autumn](../autumn.md) | [The Last Vintage](index.html?painting=autumn) | 23 | Follow the bunches above the sheet. Compare the empty basket at 9 with the harvest at 13. |
-| [The Swing](../the-swing.md) | [A Ribbon in the Leaves](index.html?painting=the-swing) | 24 | Look for the pale opening through the roses at 22 and the slipper after it settles. |
+| [The Swing](../the-swing.md) | [A Ribbon in the Leaves](index.html?painting=the-swing) | 24 | Watch the pool emerge at 2, the overhead leaves at 4 and the last of the mist lift at 24. |
 | [The Large Blue Horses](../large-blue-horses.md) | [The Sleeping Hill](index.html?painting=large-blue-horses) | 24 | Compare the first two colors with the opening. The final movement runs across several ridges. |
 | [The Fighting Temeraire](../fighting-temeraire.md) | [The Last Mooring](index.html?painting=fighting-temeraire) | 24 | Watch the tender from 14 through the last wake. Listen to the bells over the orchestra. |
 | [Red Balloon](../red-balloon.md) | [A Walk in Ink](index.html?painting=red-balloon) | 24 | Follow the path from the rooftops to the two walkers and the last loop of string. |

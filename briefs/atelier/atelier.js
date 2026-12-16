@@ -103,7 +103,9 @@ function feather(image, end, vertical) {
   const w = (surface.width = image.width),
     h = (surface.height = image.height)
   const ctx = surface.getContext("2d")
-  ctx.drawImage(image, 0, 0)
+  // Sample inside the painted edge so mirrored hills meet without a dark seam.
+  const inset = vertical ? 3 : 0
+  ctx.drawImage(image, inset, 0, w - 2 * inset, h, 0, 0, w, h)
   ctx.globalCompositeOperation = "destination-in"
   const ramp = vertical ? ctx.createLinearGradient(0, 0.64 * h, 0, h) : ctx.createLinearGradient((end - 0.23) * w, 0, end * w, 0)
   ramp.addColorStop(0, "#000")
@@ -194,6 +196,7 @@ function render(canvas, art, board, width, height, phase, focus, guides) {
           c.translate(0, dy)
           c.scale(1, -1)
         }
+        study.clip?.[name]?.(c, size, dy)
         c.drawImage(img, -0.4, -0.4, size + 0.8, dy + 0.8)
         c.restore()
       }
