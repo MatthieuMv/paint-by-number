@@ -39,6 +39,7 @@
       <button data-mode="original"><span data-icon="record"></span><span>Original recording<small>Robin Alciatore on piano</small></span></button>
       <button data-mode="virtual"><span data-icon="keys"></span><span>Virtual piano<small>Sampled Steinway B</small></span></button>
       <button data-mode="evolving" aria-pressed="true"><span data-icon="wave"></span><span>Evolving ensemble<small>Arranged as you paint</small></span></button>
+      <button data-mode="debussy"><span data-icon="music"></span><span>Debussy orchestra<small>Full orchestration</small></span></button>
     </div>
     <div class="panels">
       <section class="panel progress">
@@ -58,7 +59,11 @@
           <div class="caption"><div class="overline" id="reveal"></div><strong id="stage"></strong></div>
         </div>
       </section>
-      <section class="panel mix">
+      <section class="panel" id="guide" hidden>
+        <div class="line"><h2>Listening guide</h2><a href="debussy.mid" download>Download MIDI</a></div>
+        <div id="cues"></div>
+      </section>
+      <section class="panel mix" id="mix">
         <div class="line"><h2>Instrument mix</h2><button id="restore">Reset mix</button></div>
         <div id="channels"></div>
       </section>
@@ -71,8 +76,9 @@
     <p><b>Original recording</b> plays Robin Alciatore’s performance of Erik Satie’s 1888 Gymnopédie No. 1, via Musopen and Wikimedia Commons.</p>
     <p><b>Virtual piano</b> plays the two sections from Evin Robertson’s Mutopia edition on a sampled Steinway B. The timing follows the recording.</p>
     <p><b>Evolving ensemble</b> varies the piano part and brings in strings, harp and celesta as the scene unfolds. Let the wind take over during quiet passages. The same theme returns in different arrangements.</p>
+    <p><b>Debussy orchestra</b> follows Claude Debussy’s orchestration of Satie’s first Gymnopédie, printed second in the <a href="https://e-voice.org.uk/policephilharmonic/downloads/view/archive/satie-gymnopedies-1-and-3-orchestrated-by-debussey/Full_Score.pdf#page=4" target="_blank" rel="noopener">Baudoux score</a>. This sampled performance follows the piano recording’s tempo. Painting leaves the orchestration unchanged. Play a passage from the guide, then switch performances to compare.</p>
     <p>Drag the painting slider to hold a scene, or reset it and enable Auto-paint for a timed run. Changing the duration changes the painting speed alone. Dimmed instruments are waiting for their entrance.</p>
-    <small>Steinway B samples from Versilian Community Sample Library. Cello, viola and harp from VSCO 2 Community Edition. All samples are CC0. The score and recording are in the public domain.</small>
+    <small>Steinway B samples from Versilian Community Sample Library. Orchestral samples from VSCO 2 Community Edition. All samples are CC0. The score and recording are in the public domain.</small>
   </dialog>
   <script src="room.js"></script>
 </body>

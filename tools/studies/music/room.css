@@ -44,10 +44,10 @@ time{font-size:14px;font-weight:500}
 main>.line{margin:29px 0 16px}
 .rule{flex:1;height:1px;background:#293347}
 #current{font-size:14px;color:var(--muted)}
-.modes,.panels{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.modes,.panels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .modes button,.panel,dialog{background:var(--panel)}
-.modes button{padding:21px;gap:17px;text-align:left;border-radius:12px;font-size:18px;font-weight:600;letter-spacing:-.015em;position:relative}
-.modes svg{width:33px;height:33px;stroke-width:1.28;color:#b1c2db}
+.modes button{padding:19px 14px;gap:12px;text-align:left;border-radius:12px;font-size:16px;font-weight:600;letter-spacing:-.015em;position:relative}
+.modes svg{width:29px;height:29px;stroke-width:1.28;color:#b1c2db}
 small{font-size:14px;color:var(--muted);font-weight:400;line-height:1.4;display:block;letter-spacing:0;margin-top:5px}
 .modes button:after{content:'';width:15px;height:15px;border-radius:50%;border:1px solid #647188;margin-left:auto;flex-shrink:0}
 .modes button[aria-pressed=true]:after{background:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 3px #272736}
@@ -87,6 +87,14 @@ select{background:#1b263b;border:1px solid #39465f;padding:6px 9px;border-radius
 .caption{position:absolute;left:26px;bottom:21px;z-index:1;text-shadow:0 2px 6px #0008}
 .caption .overline{color:var(--gold);font-size:10px}
 .caption strong{display:block;font:500 33px Cormorant,serif;letter-spacing:-.02em;margin-top:4px}
+a{color:var(--gold);text-underline-offset:3px}
+#guide a{font-size:14px;text-decoration:none}
+#guide a:hover{text-decoration:underline}
+#cues{margin-top:9px}
+#cues button{display:flex;width:100%;gap:13px;font-size:15px;min-height:39px;text-align:left}
+#cues svg{width:15px;height:15px}
+#cues time{font-size:13px;color:var(--muted)}
+#cues button[aria-current=true],#cues button[aria-current=true] time{color:var(--gold)}
 #restore{color:var(--gold);font-size:14px;min-height:32px}
 #channels{margin-top:9px}
 .channel{gap:12px;height:39px;font-size:15px}
@@ -103,6 +111,7 @@ dialog{max-width:min(490px,92vw);padding:30px;color:inherit;line-height:1.5;over
 dialog::backdrop{background:#070c19bd;backdrop-filter:blur(5px)}
 dialog b{color:var(--gold)}
 #close{float:right}
+@media(max-width:1080px){.modes{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:980px){
   body{padding:0 20px 24px}
   .modes button{padding:18px 13px;gap:11px;font-size:16px}
@@ -160,7 +169,8 @@ dialog b{color:var(--gold)}
   .auto{margin-bottom:10px}
   .caption{left:18px;bottom:12px}
   .caption strong{font-size:29px}
-  .channel{height:43px}
+  #cues button,.channel{min-height:43px}
+  #cues button{font-size:14px;gap:9px}
 }
 @media(max-width:375px){.volume input{display:none}.modes button{font-size:13px;padding:8px}.auto{gap:7px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

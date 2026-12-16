@@ -6,9 +6,11 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 Run `bun tools/studies/music/build.ts` and open `/tests/visual/pictures/music/index.html` on the dev server. Rebuild the study after editing. Run `bun tests/visual/listening.ts` to check the UI and audio in Chromium. Set `FULL_RUN=1` for the one-minute scene test.
 
-The study compares the existing recording with two Web Audio performances of Gymnopédie No. 1. All three follow the same 179-second clock for comparison. An hour of adaptive playback varies that one score. Painting progress follows the 30 scene entrances and controls eight musical stages. Auto-paint advances from the current percentage at the chosen rate. Reset the painting for a full run. The separate session timeline lets a listener hold a stage while moving through the score.
+The study compares the existing recording, two live Web Audio performances and [a rendering of Debussy’s orchestration](https://test.moinvaziri.fr/tests/visual/pictures/music/index.html?performance=debussy) of Gymnopédie No. 1. All four follow the same 179-second clock for comparison. An hour of adaptive playback varies that one score. Painting progress follows the 30 scene entrances and controls eight musical stages. Auto-paint advances from the current percentage at the chosen rate. Reset the painting for a full run. The separate session timeline lets a listener hold a stage while moving through the score.
 
-Only this study loads the four sample banks (2.58 MB combined). On first play it decodes all three choices to allow immediate switching. Memory on a physical phone, the musical balance and fatigue over a long session still need listening tests. The game build and player saves are unchanged.
+Debussy’s 78 bars have two distinct endings. The orchestration stays fixed as the painting changes. Six shortcuts play passages within the current traversal. The guide offers a 15-part MIDI download. See [the transcription and rendering notes](tools/studies/music/debussy/README.md) to regenerate the files.
+
+Only this study loads the four sample banks (2.58 MB combined) and the stereo orchestral mix (4.30 MB). On first play it decodes all four choices to allow immediate switching. Memory on a physical phone, the musical balance and fatigue over a long session still need listening tests. The game build and player saves are unchanged.
 
 ## Current art direction
 

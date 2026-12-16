@@ -10,8 +10,9 @@ const pitches = {
 const SLOT = 6; // Seconds per sample in each MP3 bank.
 const LOOKAHEAD = .22;
 const FADE = .18;
-type Source = keyof typeof pitches | "original" | "wind";
-const resources: Source[] = ["piano", "viola", "cello", "harp", "wind", "original"];
+type Loop = "original" | "wind" | "debussy";
+type Source = keyof typeof pitches | Loop;
+const resources: Source[] = ["piano", "viola", "cello", "harp", "wind", "original", "debussy"];
 
 function gain(context: AudioContext, target: AudioNode, value: number) {
   const node = context.createGain();
@@ -84,13 +85,13 @@ export class Player {
     source.onended = () => this.sources.delete(source);
   }
 
-  private loop(key: "original" | "wind", voice: Voice, volume: number) {
+  private loop(key: Loop, target: AudioNode, volume: number) {
     const sound = this.context.createBufferSource();
     sound.buffer = this.buffers.get(key)!;
     sound.loop = true;
-    sound.connect(gain(this.context, this.buses.get(voice)!, volume));
+    sound.connect(gain(this.context, target, volume));
     this.track(sound);
-    const length = key === "original" ? CYCLE : sound.buffer.duration;
+    const length = key === "wind" ? sound.buffer.duration : CYCLE;
     sound.playbackRate.value = sound.buffer.duration / length;
     sound.start(this.origin + this.held, (this.held % length) * sound.playbackRate.value);
   }
@@ -135,7 +136,7 @@ export class Player {
   }
 
   private schedule() {
-    if (this.mode === "original") return;
+    if (this.mode === "original" || this.mode === "debussy") return;
     const through = this.position + LOOKAHEAD;
     if (this.nextCycle * CYCLE <= through) {
       this.pending.push(...perform(this.nextCycle++, this.stage, this.mode === "evolving"));
@@ -170,14 +171,16 @@ export class Player {
     if (!playing) return;
     const now = this.context.currentTime;
     this.output = gain(this.context, this.master, 0);
-    if (mode !== "original") this.output.connect(this.reverb);
+    const live = mode === "virtual" || mode === "evolving";
+    if (live) this.output.connect(this.reverb);
     this.output.gain.setValueAtTime(0, now);
-    this.output.gain.linearRampToValueAtTime(mode === "original" ? 1 : .82, now + FADE);
+    this.output.gain.linearRampToValueAtTime(live ? .82 : 1, now + (mode === "debussy" && !position ? .01 : FADE));
     for (const voice of voices) this.buses.set(voice, gain(this.context, this.output, 0));
     this.mix(this.levels, this.muted);
     this.origin = now - position;
-    if (mode === "original") this.loop("original", "piano", .9);
-    if (mode === "evolving") this.loop("wind", "wind", .49);
+    if (mode === "original") this.loop("original", this.buses.get("piano")!, .9);
+    if (mode === "debussy") this.loop("debussy", this.output, 1);
+    if (mode === "evolving") this.loop("wind", this.buses.get("wind")!, .49);
     this.pending = [];
     this.nextCycle = Math.floor(position / CYCLE);
     this.timer = window.setInterval(() => this.schedule(), 55);

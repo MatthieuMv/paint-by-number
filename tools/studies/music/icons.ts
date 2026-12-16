@@ -8,6 +8,7 @@ const shapes: Record<string, string> = {
   restart: '<path d="M4 4v6h6M4 10a8.35 8.35 0 1 1 .8 6"/>',
   close: '<path d="M5 5 19 19M19 5 5 19"/>',
   record: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3.3"/><path d="M5 11q.6-5 6-6m2 14q5-.6 6-6M12 12h.01"/>',
+  music: '<path d="M8 17V5l13-3v12M8 9l13-3"/><ellipse cx="5" cy="18" rx="3.1" ry="2.6" transform="rotate(-20 5 18)"/><ellipse cx="18" cy="15" rx="3.1" ry="2.6" transform="rotate(-20 18 15)"/>',
   keys: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16m5-16v16m5-16v16"/><path d="M7 5v8m5-8v8m5-8v8" stroke-width="2.7"/>',
   wave: '<path d="M2 10v4m3-7v10M8 3v18m4-14v10m4-12v14m3-11v8m3-6v4"/>',
 };

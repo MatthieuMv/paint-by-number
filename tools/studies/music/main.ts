@@ -13,7 +13,7 @@ const master = get<HTMLInputElement>("volume");
 const play = get<HTMLButtonElement>("play");
 const modes = document.querySelectorAll<HTMLButtonElement>("[data-mode]");
 const player = new Player();
-let mode: Mode = "evolving";
+let mode: Mode = new URLSearchParams(location.search).get("performance") === "debussy" ? "debussy" : "evolving";
 let progress = Number(paint.value);
 let epoch = 0;
 let savedVolume = 76;
@@ -124,6 +124,8 @@ get("reset").onclick = () => {
 function select(next: Mode) {
   for (const button of modes) button.setAttribute("aria-pressed", String(button.dataset.mode === next));
   mode = next;
+  get("guide").hidden = mode !== "debussy";
+  get("mix").hidden = mode === "debussy";
   player.set(mode, stageAt(progress));
   mix();
   draw();
@@ -133,6 +135,25 @@ for (const button of modes) button.onclick = () => select(button.dataset.mode as
 function format(seconds: number) {
   return [Math.floor(seconds / 60), Math.floor(seconds % 60)].map(part => String(part).padStart(2, "0")).join(":");
 }
+const cues = ([
+  [1, "Harp and pizzicato bass"],
+  [5, "Violins in octaves"],
+  [9, "Open and stopped horns"],
+  [22, "Oboe over divided strings"],
+  [52, "Flutes join the violins"],
+  [70, "Horn leads into the minor ending"],
+] as const).map(([bar, title]) => {
+  const start = bars[bar - 1]!.start;
+  const button = document.createElement("button");
+  button.innerHTML = `${icon("play")}<time>${format(start)}</time><span>${title}</span>`;
+  button.onclick = () => {
+    const target = Math.floor(player.position / CYCLE) * CYCLE + start;
+    seekTo(target < HOUR ? target : start);
+    if (!player.playing) play.click();
+  };
+  get("cues").append(button);
+  return { button, start };
+});
 const canvas = document.querySelector("canvas")!;
 const context = canvas.getContext("2d")!;
 function waveform(position: number) {
@@ -162,7 +183,18 @@ function draw() {
   get("elapsed").textContent = format(position);
   seek.value = String(position);
   seek.setAttribute("aria-valuetext", format(position));
-  get("current").textContent = mode === "evolving" ? (stageAt(progress) === 7 ? "Full ensemble" : passages[variationAt(position)]!) : mode === "virtual" ? "Sampled piano" : "Solo piano";
+  const current = get("current");
+  if (mode === "debussy") {
+    const time = position % CYCLE;
+    const bar = bars.findLastIndex(entry => entry.start <= time) + 1;
+    current.textContent = "Bar " + bar + " of " + bars.length;
+    const selected = cues.findLast(cue => cue.start <= time);
+    for (const cue of cues) cue.button.setAttribute("aria-current", String(cue === selected));
+  } else if (mode === "evolving") {
+    current.textContent = stageAt(progress) === 7 ? "Full ensemble" : passages[variationAt(position)]!;
+  } else {
+    current.textContent = mode === "virtual" ? "Sampled piano" : "Solo piano";
+  }
   waveform(position);
 }
 function seekTo(position: number) {
@@ -187,8 +219,10 @@ function showState() {
   play.ariaLabel = play.title = player.playing ? "Pause" : "Play";
 }
 play.onclick = async () => {
-  if (player.playing) player.pause();
-  else {
+  if (player.playing) {
+    player.pause();
+    draw();
+  } else {
     play.disabled = true;
     const message = get("message");
     message.textContent = "Preparing sound…";
