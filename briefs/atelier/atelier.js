@@ -52,12 +52,7 @@ async function readMap(count) {
       borders[i] = Math.min(1, (pixels[offset + 2] * scale) / layout.borderDistanceScale)
     }
   }
-  const rgb = palette.colors.map((hex) =>
-    hex
-      .slice(1)
-      .match(/../g)
-      .map((s) => parseInt(s, 16)),
-  )
+  // Only unfinished regions cover the original painting with numbered paper.
   return (n) => {
     const sheet = document.createElement("canvas")
     sheet.width = w
@@ -66,9 +61,9 @@ async function readMap(count) {
       out = ctx.createImageData(w, h)
     const paper = [250, 245, 230]
     for (let i = 0; i < indices.length; i++) {
-      const ink = indices[i] < n ? rgb[indices[i]] : paper
-      const light = indices[i] < n ? 1 : 0.51 + 0.49 * borders[i]
-      for (let k = 0; k < 3; k++) out.data[i * 4 + k] = ink[k] * light
+      if (indices[i] < n) continue
+      const light = 0.51 + 0.49 * borders[i]
+      for (let k = 0; k < 3; k++) out.data[i * 4 + k] = paper[k] * light
       out.data[i * 4 + 3] = 255
     }
     ctx.putImageData(out, 0, 0)
@@ -88,14 +83,13 @@ async function readMap(count) {
   }
 }
 async function previewPanel(n, count) {
-  if (n === count) {
-    colors[count] ??= []
-    if (!panels.has("finished")) panels.set("finished", load(painting + "thumbnail.webp"))
-    return panels.get("finished")
-  }
+  colors[count] ??= []
+  if (!panels.has("original")) panels.set("original", load(painting + "painting.webp"))
+  const original = await panels.get("original")
+  if (n === count) return { original }
   if (!maps.has(count)) maps.set(count, readMap(count))
-  const paint = await maps.get(count)
-  return paint(n)
+  const paper = await maps.get(count)
+  return { original, paper: paper(n) }
 }
 
 // Feather the buried edge of a bank, or let a figure emerge from a
@@ -212,10 +206,9 @@ function render(canvas, art, board, width, height, phase, focus, guides) {
     c.shadowColor = "#140c0999"
     c.shadowBlur = (14 * canvas.width) / w
     c.shadowOffsetY = (6 * canvas.height) / h
-    c.fillStyle = "#eadcc2"
-    c.fillRect(left - 2, top - 2, pw + 4, ph + 4)
+    c.drawImage(board.original, left, top, pw, ph)
     c.restore()
-    c.drawImage(board, left, top, pw, ph)
+    if (board.paper) c.drawImage(board.paper, left, top, pw, ph)
     if (guides) {
       c.scale(1 / zoom, 1 / zoom)
       drawGuides(c, width, height, guides)

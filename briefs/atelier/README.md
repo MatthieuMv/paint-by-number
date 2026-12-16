@@ -12,6 +12,6 @@
 
 Each study also has 18 Cosy colors. Both cuts use the game's rounding rule for grouping entrances. Dragging the color slider shows the settled state. Reduced motion skips the transitions.
 
-The page renders simplified numbered sheets from the existing region maps and palettes, in palette order. Completion shows the game's thumbnail. Each setting uses one set of WebPs at all widths. The page uses the existing recordings, writes no game saves and remains outside the release build. [Artwork credits](../../CREDITS.md#scenery) link to the prompts.
+The page reveals the game's original painting in palette order. Numbered paper covers only the unfinished regions, so each color keeps its brushwork through completion. Each setting uses one set of WebPs at all widths. The page uses the existing recordings, writes no game saves and remains outside the release build. [Artwork credits](../../CREDITS.md#scenery) link to the prompts.
 
 All five await human review. Keep the existing playable environments and roadmap status until integration. Check saves, painting input, device performance and the final sound mix in the playable versions.
