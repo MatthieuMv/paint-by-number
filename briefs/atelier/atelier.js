@@ -18,26 +18,39 @@ function register(config) {
   document.querySelector("h1").textContent = setting
   document.querySelector("#cut").options[1].value = rewards.length - 1
 }
+async function readAsset(path, decode) {
+  try {
+    const response = await fetch(path)
+    if (!response.ok) throw new Error("HTTP " + response.status)
+    return await decode(response)
+  } catch (error) {
+    throw new Error(path + " (" + error.message + ")")
+  }
+}
 async function readMap(count) {
   const base = painting + (count === 18 ? "cosy" : "detailed") + "/"
+  // Canvas readback can change a channel by one, shifting the region ID by 256.
+  const { decodePng } = await import("/src/painting/decodePng.ts")
   const [map, layout, palette] = await Promise.all([
-    load(base + "regions.png"),
-    ...["regions", "palette"].map((file) => fetch(base + file + ".json").then((r) => r.json())),
+    readAsset(base + "regions.png", async (r) => decodePng(await r.arrayBuffer())),
+    readAsset(base + "regions.json", (r) => r.json()),
+    readAsset(base + "palette.json", (r) => r.json()),
   ])
   colors[count] = palette.colors
   const scale = 900 / Math.max(map.width, map.height)
-  const surface = document.createElement("canvas")
-  const w = (surface.width = Math.round(map.width * scale)),
-    h = (surface.height = Math.round(map.height * scale))
-  const c = surface.getContext("2d", { willReadFrequently: true })
-  c.imageSmoothingEnabled = false
-  c.drawImage(map, 0, 0, w, h)
-  const pixels = c.getImageData(0, 0, w, h).data
+  const w = Math.round(map.width * scale),
+    h = Math.round(map.height * scale)
+  const pixels = map.pixels
   const indices = new Uint8Array(w * h),
     borders = new Float32Array(w * h)
-  for (let i = 0; i < indices.length; i++) {
-    indices[i] = layout.regions[pixels[i * 4] + 256 * pixels[i * 4 + 1]].color
-    borders[i] = Math.min(1, (pixels[i * 4 + 2] * scale) / layout.borderDistanceScale)
+  for (let y = 0; y < h; y++) {
+    const row = Math.floor(((y + 0.5) * map.height) / h) * map.width
+    for (let x = 0; x < w; x++) {
+      const offset = (row + Math.floor(((x + 0.5) * map.width) / w)) * 4
+      const i = y * w + x
+      indices[i] = layout.regions[pixels[offset] + 256 * pixels[offset + 1]].color
+      borders[i] = Math.min(1, (pixels[offset + 2] * scale) / layout.borderDistanceScale)
+    }
   }
   const rgb = palette.colors.map((hex) =>
     hex

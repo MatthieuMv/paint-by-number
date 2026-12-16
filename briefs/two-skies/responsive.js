@@ -8,14 +8,19 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)")
 const art = {}, panels = new Map()
 let height = 720, full = false, playing = false, timer, frame, board, phase = total, serial = 0
 
-function load(src) {
+async function load(src) {
   const img = new Image()
   img.src = src
-  return img.decode().then(() => img)
+  try {
+    await img.decode()
+    return img
+  } catch (error) {
+    throw new Error(src + " (" + error.message + ")")
+  }
 }
-function failure() {
+function failure(error) {
   get("status").hidden = false
-  get("status").textContent = "A layer could not load. Reload the study to try again."
+  get("status").textContent = "Could not load " + error.message + ". Reload the study to try again."
   pause()
 }
 function panel(n) {
