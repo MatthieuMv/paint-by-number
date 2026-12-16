@@ -191,7 +191,7 @@ A settings panel, one tap away on every screen. Finding a region needs no hint b
 Subtasks:
 
 - [x] Settings panel, in French and English, saved on the device, with an effect that shows at once
-- [x] Colorblind mode: the regions to paint stand out by pattern and contrast, never by color alone
+- [x] Selected regions stand out through dark stripes and high contrast for everyone
 - [x] Adjustable number size: Normal and Large
 - [x] Reduced motion: the scene no longer moves with the phone, and all animations stay. Follows the device until the player chooses
 - [x] Check all settings in Cosy and Detailed, on phone and wide screens

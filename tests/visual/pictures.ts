@@ -5,7 +5,7 @@
  *   bun run pictures <painting> --set full            the 16 situations of references.ts
  *   bun run pictures <painting> --set story           the phone, as the scene fills up
  *   bun run pictures <painting> --colors 2,6,12       after so many finished colors
- *   bun run pictures <painting> --comfort             colorblind mode, large numbers and reduced motion
+ *   bun run pictures <painting> --comfort             large numbers and reduced motion
  *
  * Also: --cut detailed, --screens phone,wide,lying,tablet, --moments title,start,2,half,living,finished, --times 0,12,
  * --scale 2, --port <dev server>, --out <folder>. Everything it needs (server, browser, libraries, turn) it finds by itself.

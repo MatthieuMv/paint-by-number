@@ -4,7 +4,7 @@ import { Choice } from "./choice";
 import { createButton, createElement } from "./elements";
 import { Sheet } from "./sheet";
 
-type Switch = "sound" | "colorblind" | "reducedMotion" | "developerMode";
+type Switch = "sound" | "reducedMotion" | "developerMode";
 
 interface SettingsHandlers {
   onChange(changes: Partial<PlayerSettings>): void;
@@ -22,7 +22,6 @@ export class SettingsPanel extends Sheet {
     super("settings-panel", handlers.onClose);
     this.switches = {
       sound: this.createSwitch("sound"),
-      colorblind: this.createSwitch("colorblind"),
       reducedMotion: this.createSwitch("reducedMotion"),
       developerMode: this.createSwitch("developerMode"),
     };
@@ -30,8 +29,8 @@ export class SettingsPanel extends Sheet {
     this.languageChoice = new Choice("language-choice", LANGUAGES, handlers.onLanguage);
     const sizeLabel = createElement("span", "settings-label");
     const languageLabel = createElement("span", "settings-label");
-    const { sound, colorblind, reducedMotion, developerMode } = this.switches;
-    this.panel.append(sound, this.createRow(languageLabel, this.languageChoice), this.createRow(sizeLabel, this.sizeChoice), colorblind, reducedMotion, developerMode, this.closeButton);
+    const { sound, reducedMotion, developerMode } = this.switches;
+    this.panel.append(sound, this.createRow(languageLabel, this.languageChoice), this.createRow(sizeLabel, this.sizeChoice), reducedMotion, developerMode, this.closeButton);
 
     whenTranslated(() => {
       this.panel.setAttribute("aria-label", texts().settings);

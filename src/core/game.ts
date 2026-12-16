@@ -80,7 +80,6 @@ export class Game {
     this.music = new MusicManager(level);
     this.celebrations = new Celebrations(stage, this.sounds, level.look);
     this.guide = new Guide(stage, () => this.state, {
-      onAttract: (x, y) => this.moment === "painting" && this.celebrations.attract(x, y),
       onMove: () => this.sounds.whoosh(),
       onNoColor: () => this.palette.nudge(0),
     });

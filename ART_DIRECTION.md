@@ -62,7 +62,7 @@ Preserve catalog identifiers, region IDs, save versions and existing music durin
 - [ ] Side by side with the other paintings, nobody would guess they share a toolkit
 - [ ] Uses the same art and keeps object-to-canvas proportions on every screen, including intermediate widths
 - [ ] Numbers are easy to read on the canvas, in Cosy and in Detailed
-- [ ] Works with colorblind mode, the largest numbers and reduced motion
+- [ ] Works with the default ink stripes, the largest numbers and reduced motion
 - [ ] Holds the frame rate on a mid-range phone
 - [ ] Every sound can be heard a hundred times without getting tiring
 - [ ] Texts read well in French and in English

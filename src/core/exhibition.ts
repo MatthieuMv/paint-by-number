@@ -338,8 +338,8 @@ export class Exhibition {
   }
 
   private playerSettings(): PlayerSettings {
-    const { muted, colorblind, numberSize, reducedMotion, developerMode } = this.saves.loadSettings();
-    return { sound: !muted, colorblind, numberSize, reducedMotion: reducedMotion ?? deviceReducesMotion(), developerMode };
+    const { muted, numberSize, reducedMotion, developerMode } = this.saves.loadSettings();
+    return { sound: !muted, numberSize, reducedMotion: reducedMotion ?? deviceReducesMotion(), developerMode };
   }
 
   private changeSettings({ sound, ...changes }: Partial<PlayerSettings>): void {

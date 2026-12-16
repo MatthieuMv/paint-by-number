@@ -61,7 +61,6 @@ export class PaintingSurface {
         uPaperColor: { value: new Color().setStyle(PAINTING_LOOK.paperColor, "srgb-linear") },
         uInkColor: { value: new Color().setStyle(PAINTING_LOOK.inkColor, "srgb-linear") },
         uSelectedColor: { value: NOTHING },
-        uAttention: { value: 0 },
         uGlintColor: { value: NOTHING },
         uGlintTime: { value: OVER },
         uWrongRegion: { value: NOTHING },
@@ -71,7 +70,6 @@ export class PaintingSurface {
         uRestingCenter: { value: new Color().setStyle(look.restingLight.center, "srgb-linear") },
         uRestingEdge: { value: new Color().setStyle(look.restingLight.edge, "srgb-linear") },
         uSceneTime: { value: 0 },
-        uContrast: { value: 0 },
       },
     });
     this.mesh = new Mesh(new PlaneGeometry(PAINTING_WIDTH, this.height), material);
@@ -118,11 +116,10 @@ export class PaintingSurface {
     this.wrongStart = this.time;
   }
 
-  update(time: number, sceneTime: number, pixelRatio: number, isContrasted: boolean): void {
+  update(time: number, sceneTime: number, pixelRatio: number): void {
     this.time = time;
     this.uniforms.uTime!.value = time;
     this.uniforms.uSceneTime!.value = sceneTime;
-    this.uniforms.uContrast!.value = isContrasted ? 1 : 0;
     this.uniforms.uPixelRatio!.value = pixelRatio;
     this.uniforms.uGlintTime!.value = (time - this.glintStart) / PAINTING_LOOK.glintDuration;
     this.uniforms.uWrongTime!.value = (time - this.wrongStart) / PAINTING_LOOK.wrongDuration;

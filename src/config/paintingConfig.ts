@@ -47,6 +47,6 @@ export const TAP = {
 export const GUIDE = {
   /** From this zoom on, the player has chosen a distance: keep close to it when showing a region. */
   closeUpZoom: 1.6,
-  /** Seconds without painting before the remaining regions call for attention. */
+  /** Seconds before the first pot nods if no color is selected. */
   idleDelay: 9,
 };

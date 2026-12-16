@@ -32,11 +32,6 @@ export class Celebrations {
     this.stage.sparkles.burst({ x: worldX, y: worldY, count: 3, color: this.look.sparkles.pale, speed: 60, sizePixels: 22, duration: 0.6 });
   }
 
-  /** Points at a region the player may have missed. */
-  attract(worldX: number, worldY: number): void {
-    this.stage.sparkles.burst({ x: worldX, y: worldY, count: 9, color: this.look.sparkles.main, speed: 70, sizePixels: 34, duration: 1.1, lift: 14 });
-  }
-
   /** The nth finished color brings its share of the scene. */
   colorFinished(color: number, finishedColorCount: number, potX: number, potY: number): void {
     this.sounds.colorFinished();

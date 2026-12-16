@@ -39,7 +39,7 @@ export class Stage {
   private readonly boards = new Map<Cut, Promise<Board>>();
   /** From 0 (asleep) to 1 (fully awake): follows the progress of the painting. */
   awake = 0;
-  private comfort: Pick<Comfort, "colorblind" | "numberSize" | "reducedMotion"> = { colorblind: false, numberSize: "normal", reducedMotion: false };
+  private comfort: Comfort = { numberSize: "normal", reducedMotion: false };
   /** Time for everything that moves by itself. It does not jump after a pause. */
   private sceneTime = 0;
 
@@ -166,7 +166,7 @@ export class Stage {
     this.sceneTime += elapsed;
     this.rig.update(this.sceneTime, elapsed);
     const { zoom, pixelsPerUnit } = this.rig;
-    this.surface.update(time, this.sceneTime, pixelRatio, this.comfort.colorblind);
+    this.surface.update(time, this.sceneTime, pixelRatio);
     this.board.labels.update(pixelsPerUnit, NUMBER_SCALE[this.comfort.numberSize]);
     const moment: SceneMoment = { time: this.sceneTime, awake: this.awake, reducedMotion: this.comfort.reducedMotion, zoom, pixelRatio, pixelsPerUnit };
     for (const module of this.modules) module.update(moment);
