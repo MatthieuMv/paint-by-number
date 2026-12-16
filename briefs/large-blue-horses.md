@@ -1,5 +1,7 @@
 # The Large Blue Horses · The Sleeping Hill
 
+Human reviewed. [Play The Large Blue Horses](https://test.moinvaziri.fr/tests/visual/pictures/hill/index.html?painting=large-blue-horses) · [Compare layouts](atelier/index.html?painting=large-blue-horses) · [Shared artwork](../public/paintings/large-blue-horses/scene/)
+
 Franz Marc. The long back of a horse and the ridge behind it share a contour. Find the horse by the second color. Hold the full weight of ultramarine for the three inside the sheet.
 
 A stable would turn the color into decoration. Let the player sit in a folded landscape instead. Lemon sky and vermilion hills press down on cool leaf shapes. The dark bridge below the sheet is a low trestle of hewn wood with a shallow rest cut into it. No reins, fences or figure.

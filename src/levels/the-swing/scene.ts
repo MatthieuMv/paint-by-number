@@ -1,49 +1,38 @@
-import type { Texture } from "three";
-import type { SceneBuilder, SceneElement, SceneTools } from "../../scene/sceneModule";
-import { ELEMENT_ORDER, type ElementName } from "./elements";
-import { FarLady } from "./farLady";
-import { Garden } from "./garden";
-import type { ThingName } from "./gardenPlaces";
-import { Park } from "./park";
-import { growSprays } from "./sprays";
-import { Sunlight } from "./sunlight";
-import { Swing } from "./swing";
-import { Thicket } from "./thicket";
-import { Things, THINGS } from "./things";
+import { buildIllustration } from "../../scene/illustration";
+import { atlasTiles, loadIllustration, type Artwork, type Cutouts } from "../../scene/illustrationAtlas";
+import type { SceneBuilder, SceneTools } from "../../scene/sceneModule";
+import { PANEL_WIDTH } from "./card";
+import { compose, gardenLayout } from "./composition";
+import { ELEMENT_ORDER } from "./elements";
 
-const PICTURES = ["park-tall", "park-wide", "thicket", "thicket-turn", "sprays", "lady", "rope", "ribbon", "seat", "fringe"] as const;
+const cutouts = {
+  canopy: [16, 16, 1640, 385],
+  bed: [16, 430, 1650, 298],
+  bough: [16, 756, 1660, 196],
+  rope: [16, 980, 1540, 44],
+  seat: [16, 1052, 1050, 105],
+  dove: [16, 1185, 352, 646],
+  trail: [393, 1185, 330, 636],
+  spray: [750, 1185, 625, 579],
+  roses: [1400, 1185, 500, 507],
+} as const satisfies Cutouts;
 
-/** The canvas sits on a swing in a park. It does not move: the garden swings around it, and its leaves turn aside on what they hide. */
+const washes = {
+  pool: ["#0a1c2000", "#122022"],
+  mist: ["#26322c", "#7a9993", "#1b3337"],
+  floor: ["#111e1b00", "#111e1b"],
+};
+export const TILES = atlasTiles(cutouts, washes);
+
+export function buildGarden(art: Artwork, height: number) {
+  return buildIllustration(art, height, PANEL_WIDTH, TILES, ELEMENT_ORDER, 1.8, gardenLayout, compose);
+}
+
 export async function loadGarden(tools: SceneTools): Promise<SceneBuilder> {
-  const load = async <Name extends string>(names: readonly Name[], fileOf: (name: Name) => string): Promise<Record<Name, Texture>> => {
-    const textures = await Promise.all(names.map((name) => tools.loadTexture(fileOf(name))));
-    return Object.fromEntries(names.map((name, index) => [name, textures[index]!])) as Record<Name, Texture>;
-  };
-  const [pictures, things] = await Promise.all([
-    load(PICTURES, (name) => `${name}.webp`),
-    load(Object.keys(THINGS) as ThingName[], (name) => THINGS[name].texture),
-  ]);
-  return (paintingHeight) => {
-    const garden = new Garden(paintingHeight);
-    const park = new Park({ tall: pictures["park-tall"], wide: pictures["park-wide"] }, tools.noise, garden);
-    const stood = new Things(things, pictures["thicket-turn"], garden, paintingHeight);
-    const lady = new FarLady(pictures.lady, garden);
-    const thicket = new Thicket(pictures.thicket, pictures["thicket-turn"], garden);
-    const sunlight = new Sunlight(tools.noise, garden);
-    const swing = new Swing({ ...pictures, roses: things["pink-roses"] }, garden, paintingHeight);
-    const elements: Record<ElementName, SceneElement> = {
-      ...garden.openings,
-      ...stood.elements,
-      ribbon: swing.ribbon,
-      fringe: swing.fringe,
-      garland: swing.garland,
-      sunbeam: sunlight,
-    };
-    return {
-      // The garden comes first: the others read its places and its clock.
-      modules: [garden, park, stood, lady, thicket, ...growSprays(pictures.sprays, garden), sunlight, swing],
-      elements: ELEMENT_ORDER.map((name) => elements[name]),
-      finale: [garden.finale],
-    };
-  };
+  const art = await loadIllustration(tools, PANEL_WIDTH, "vista", cutouts, washes, ["canopy", "bed", "bough"],
+    (context, name, width, rows) => {
+      // Remove the stray bank at the lower left of the original canopy sheet.
+      if (name === "canopy") context.clearRect(0, rows * 0.83, width * 0.26, rows * 0.17 + 1);
+    });
+  return (height) => buildGarden(art, height);
 }

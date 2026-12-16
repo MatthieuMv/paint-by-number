@@ -45,7 +45,7 @@ The one of *Red Balloon* opens Paul Klee's *Pädagogisches Skizzenbuch* (Bauhaus
 
 ## Scenery
 
-The [five responsive review studies](briefs/atelier/README.md) use 61 WebP elements exported from original images created with the built-in OpenAI image generator. Each prompt record identifies the reference artwork and any text-only requests. See [Autumn](briefs/atelier/autumn/prompts.md), [The Swing](briefs/atelier/the-swing/prompts.md), [The Large Blue Horses](briefs/atelier/large-blue-horses/prompts.md), [The Fighting Temeraire](briefs/atelier/fighting-temeraire/prompts.md) and [Red Balloon](briefs/atelier/red-balloon/prompts.md). The pen line, water glints, masks and motion are drawn in code. The panels and audio come from the game. The fourteen [Autumn elements](public/paintings/autumn/scene/) also ship with the game. The remaining studies stay outside the release.
+The [five responsive review studies](briefs/atelier/README.md) use 61 WebP elements exported from original images created with the built-in OpenAI image generator. Each prompt record identifies the reference artwork and any text-only requests. See [Autumn](briefs/atelier/autumn/prompts.md), [The Swing](briefs/atelier/the-swing/prompts.md), [The Large Blue Horses](briefs/atelier/large-blue-horses/prompts.md), [The Fighting Temeraire](briefs/atelier/fighting-temeraire/prompts.md) and [Red Balloon](briefs/atelier/red-balloon/prompts.md). The pen line, water glints, masks and motion are drawn in code. The panels and audio come from the game. The game and studies share fourteen elements for [Autumn](public/paintings/autumn/scene/), ten for [The Swing](public/paintings/the-swing/scene/) and eleven for [The Large Blue Horses](public/paintings/large-blue-horses/scene/). The remaining two studies stay outside the release.
 
 The original Starry Night field and sky were painted by code in `tools/pipeline/scenes/starry_night.py`. Its [wide sky](briefs/two-skies/cypress/sky-reference.webp) served as the reference for the current sky. The historical script now writes under `tools/pipeline/source/` to protect the release artwork.
 
@@ -72,7 +72,7 @@ In the archived camera obscura for *Girl with a Pearl Earring*, the dark room, i
 | White jug, fruit and cloth | *A Maid Asleep* (about 1656–57) | [The Metropolitan Museum of Art, 14.40.611](https://www.metmuseum.org/art/collection/search/437878) | CC0, open access |
 | Curtain, blue ribbon | *Allegory of the Catholic Faith* (about 1670–72) | [The Metropolitan Museum of Art, 32.100.18](https://www.metmuseum.org/art/collection/search/437877) | CC0, open access |
 
-Around *The Large Blue Horses*, the hills, the sky, the clouds, the tree trunks, the rainbow and the body of the great horse are original, painted by code in `tools/pipeline/scenes/large_blue_horses.py` and `marc_brush.py`; the threads of the canvas under their paint come from the photograph of *Blue Horse I*. The sleepers and the plants are cut out of other paintings by Franz Marc (who died in 1916), then repainted in the colors of the hill they sleep in, by the same script:
+In the archived scene for *The Large Blue Horses*, the hills, the sky, the clouds, the tree trunks, the rainbow and the body of the great horse are original, painted by code in `tools/pipeline/scenes/large_blue_horses.py` and `marc_brush.py`; the threads of the canvas under their paint come from the photograph of *Blue Horse I*. The sleepers and the plants are cut out of other paintings by Franz Marc (who died in 1916), then repainted in the colors of the hill they sleep in, by the same script:
 
 | Piece | Painting | Source | License |
 | --- | --- | --- | --- |
@@ -139,7 +139,7 @@ The original cellar and harvest giant for *Autumn* are archived. The historical 
 | The face and its body: melon, cheeks, nose, mouth, beard, pods, maize, cabbages, squash, leeks, artichoke, peppers, and most of the crown | *Vertumnus* (1591) | Skokloster Castle, Sweden, through [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vertumnus_%C3%A5rstidernas_gud_m%C3%A5lad_av_Giuseppe_Arcimboldo_1591_-_Skoklosters_slott_-_91503.jpg) | Public domain |
 | Sheaves of wheat, apples, ivy, the black grapes (recolored from the white ones) and the bunch with its leaves | *Four Seasons in One Head* (about 1590) | [National Gallery of Art, Washington](https://commons.wikimedia.org/wiki/File:Giuseppe_Arcimboldo,_Four_Seasons_in_One_Head,_c._1590,_NGA_142008.jpg), through Wikimedia Commons | CC0 |
 
-Around *The Swing*, the ropes, the ribbon, the velvet seat and its fringe, the slipper, the beam of light and the petals are original, made by code in `src/levels/the-swing/` and `tools/pipeline/scenes/the_swing.py`. Many leaves are cut out of the painting itself. Everything else is cut out of other paintings by Jean-Honoré Fragonard by the same script:
+In the archived scene for *The Swing*, the ropes, the ribbon, the velvet seat and its fringe, the slipper, the beam of light and the petals are original, made by the original renderer and `tools/pipeline/scenes/the_swing.py`. Many leaves are cut out of the painting itself. Everything else is cut out of other paintings by Jean-Honoré Fragonard by the same script:
 
 | Piece | Painting | Source | License |
 | --- | --- | --- | --- |
@@ -188,7 +188,7 @@ The notes of the three tunes were read from the editions on [flutetunes.com](htt
 | Alexander Borodin, *String Quartet No. 2*, III. *Notturno* (1881), while painting | Musopen String Quartet | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Borodin_-_String_Quartet_No._2_in_D_major_-_III._Notturno._Andante_%28Musopen_String_Quartet%29.flac) | Public domain, composition and recording |
 | Alexander Borodin, *String Quartet No. 1*, II. *Andante con moto* (1879), its opening for the title and its last page for the finished painting | Musopen String Quartet | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Borodin_-_String_Quartet_No._1_in_A_major_-_II._Andante_con_moto_%28Musopen_String_Quartet%29.flac) | Public domain, composition and recording |
 
-The mp3 copies made by Wikimedia Commons were cut, evened out a little and made less bright by `tools/pipeline/build_marc_audio.py`. Its mountain air, far bell, plucked double bass and wooden bars are synthesized.
+The mp3 copies made by Wikimedia Commons were cut, evened out a little and made less bright by `tools/pipeline/build_marc_audio.py`. The mountain air is synthesized. The original bell and bass effects are archived.
 
 ### The Fighting Temeraire
 

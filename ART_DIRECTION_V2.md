@@ -14,9 +14,9 @@
 
 [Human reviewed · The Room of Light](briefs/vermeer-v2/oak/README.md) · [Open the stages locally](briefs/vermeer-v2/oak/index.html) · [Three original concepts](briefs/vermeer-v2/README.md)
 
-[One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) is the required method. The Cypress and the Wind, The First Visitor, The Room of Light, The Loggia of Two Horizons, The Hanging Meadow and The Last Vintage are human reviewed. The [four other playable environments](PAINT_ROADMAP.md) need rework. Treat earlier pilots, easel selections and paired concept images as art references.
+[One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) is the required method. The Cypress and the Wind, The First Visitor, The Room of Light, The Loggia of Two Horizons, The Hanging Meadow, The Last Vintage, [A Ribbon in the Leaves](briefs/the-swing.md) and [The Sleeping Hill](briefs/large-blue-horses.md) are human reviewed. The [two other playable environments](PAINT_ROADMAP.md) need rework. Treat earlier pilots, easel selections and paired concept images as art references.
 
-[Four studies awaiting review](briefs/atelier/README.md) · [Compare phone and desktop](briefs/atelier/index.html?painting=the-swing)
+Awaiting review · [The Fighting Temeraire](briefs/atelier/index.html?painting=fighting-temeraire) · [Red Balloon](briefs/atelier/index.html?painting=red-balloon)
 
 ## How to compose a room
 

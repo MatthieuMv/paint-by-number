@@ -27,7 +27,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 ## Paintings
 
-Of 74 paintings, 6 are human reviewed, 4 need rework, 52 are todo, 9 need license verification and 3 were not found.
+Of 74 paintings, 8 are human reviewed, 2 need rework, 52 are todo, 9 need license verification and 3 were not found.
 
 ### Before the Renaissance (prehistory to 1400)
 
@@ -78,7 +78,7 @@ Of 74 paintings, 6 are human reviewed, 4 need rework, 52 are todo, 9 need licens
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Les Hasards heureux de l'escarpolette | Jean-Honoré Fragonard | `to rework` | [A Ribbon in the Leaves](briefs/atelier/index.html?painting=the-swing) awaits review |
+| Les Hasards heureux de l'escarpolette | Jean-Honoré Fragonard | `human reviewed` | [A Ribbon in the Leaves](briefs/the-swing.md) |
 | Les Bulles de savon | Jean Siméon Chardin | `todo` | About 1733–34, The Metropolitan Museum of Art: the oldest known version |
 | Le Jardin chinois | François Boucher | `todo` | |
 | Bouquet de fleurs dans un verre d'eau | Anne Vallayer-Coster | `not found` | |
@@ -160,7 +160,7 @@ Of 74 paintings, 6 are human reviewed, 4 need rework, 52 are todo, 9 need licens
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Cinq femmes dans la rue | Ernst Ludwig Kirchner | `todo` | |
-| Les Grands Chevaux bleus | Franz Marc | `to rework` | [The Sleeping Hill](briefs/atelier/index.html?painting=large-blue-horses) awaits review |
+| Les Grands Chevaux bleus | Franz Marc | `human reviewed` | [The Sleeping Hill](briefs/large-blue-horses.md) |
 | Promenade | August Macke | `todo` | 1913, Lenbachhaus, Munich |
 
 ### Futurism (1910 to 1920)

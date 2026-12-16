@@ -1,5 +1,6 @@
 register({
   id: "large-blue-horses",
+  artFolder: "/paintings/large-blue-horses/scene/",
   title: "The Large Blue Horses",
   setting: "The Sleeping Hill",
   aspect: 1.7557251908396947,

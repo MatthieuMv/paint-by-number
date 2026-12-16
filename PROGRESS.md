@@ -1,10 +1,10 @@
 # Progress
 
-The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. Six of the ten playable environments are human reviewed under the shared artwork method. The other four are marked `to rework` in [the roadmap](PAINT_ROADMAP.md). The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
+The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. Eight of the ten playable environments are human reviewed under the shared artwork method. The other two are marked `to rework` in [the roadmap](PAINT_ROADMAP.md). The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
 
 ## Current art direction
 
-- [Review the four remaining studies](https://test.moinvaziri.fr/tests/visual/pictures/atelier/index.html?painting=the-swing). The Swing, The Large Blue Horses, The Fighting Temeraire and Red Balloon await approval. [Study notes](briefs/atelier/README.md) include the color steps to compare.
+- [The Fighting Temeraire](https://test.moinvaziri.fr/tests/visual/pictures/atelier/index.html?painting=fighting-temeraire) and [Red Balloon](https://test.moinvaziri.fr/tests/visual/pictures/atelier/index.html?painting=red-balloon) await approval. [Study notes](briefs/atelier/README.md) include the color steps to compare.
 
 - The user approved [The Cypress and the Wind](briefs/starry-night.md) for The Starry Night and asked for the same [shared artwork method](ART_DIRECTION.md#one-scene-across-screen-sizes) on all other paintings. Treat earlier approvals and studies as design references.
 - The release and preview now use thirteen individual WebP files in `public/paintings/starry-night/scene/`. [Placement](src/levels/starry-night/composition.ts) uses the approved 1280 × 720 composition and a single scale relative to the sheet. Camera depth, cropping and positions change the view. The leg lengths and chair, tree and lantern proportions stay fixed. Avoid generating another version of an object for a second layout.
@@ -19,6 +19,10 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 - The user approved [The Hanging Meadow](briefs/the-kiss.md). [Play The Kiss](https://test.moinvaziri.fr/tests/visual/pictures/suspension/index.html?painting=the-kiss) using isolated saves and the whole-color shortcut. Both cuts share eleven images and a gold-chain support. The crescent and lower loop meet at the glass chord. Both cuts reached completion after resuming from two colors in the browser. The scale test covers 81 widths. Physical phone performance remains unmeasured.
 
 - The user approved [The Last Vintage](briefs/autumn.md). [Play Autumn](https://test.moinvaziri.fr/tests/visual/pictures/vintage/index.html?painting=autumn) with isolated saves and the whole-color shortcut. The review, game and release share fourteen WebPs. The vineyard replaces the paired pilot and the harvest giant. Both cuts reached completion after resuming from two finished colors in Chromium. Physical phone performance remains unmeasured.
+
+- The user approved [A Ribbon in the Leaves](briefs/the-swing.md) for [The Swing](https://test.moinvaziri.fr/tests/visual/pictures/garden/index.html?painting=the-swing). Ten shared WebPs carry the seat, ropes and flowering garden. The second color opens the pool and the final one clears the mist.
+- The user approved [The Sleeping Hill](briefs/large-blue-horses.md) for [The Large Blue Horses](https://test.moinvaziri.fr/tests/visual/pictures/hill/index.html?painting=large-blue-horses). Eleven shared WebPs carry the landscape and trestle. The foal and its shadow arrive at the first color. The second uncovers its closed eye.
+- Both previews isolate saves and enable the whole-color shortcut. In Chromium, both paintings resumed after two colors and reached completion in Cosy and Detailed. Physical phone performance remains unmeasured.
 
 ## Reworks
 

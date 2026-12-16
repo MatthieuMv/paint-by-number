@@ -86,6 +86,7 @@ export function spriteLayer<Piece extends string>(
         falloff = 0,
         height?: number,
         cropTop = 0,
+        cropRight = 1,
       ) {
         if (opacity <= 0) return;
         const [left, top, pixels, rows] = tiles[name];
@@ -96,7 +97,7 @@ export function spriteLayer<Piece extends string>(
         const cosine = Math.cos(slope + facing * angle),
           sine = Math.sin(slope + facing * angle);
         for (let corner = 0; corner < 4; corner++) {
-          const u = corner % 2,
+          const u = (corner % 2) * cropRight,
             v = corner < 2 ? cropTop : 1;
           const dx = (u - anchorX) * width * facing,
             dy = (v - anchorY) * rise;

@@ -75,7 +75,10 @@ def save(signal: np.ndarray, name: str, level: float, bitrate: str) -> None:
     if peak > HIGHEST_PEAK:
         print(f"{name}: {20 * np.log10(peak / HIGHEST_PEAK):.1f} dB quieter than asked, to keep its peaks")
     write_wave(TEMPORARY, signal, min(peak, HIGHEST_PEAK))
-    encode(TEMPORARY, OUTPUT / f"{name}.mp3", "anull", bitrate)
+    # The earlier scene effects are kept for reference outside the release.
+    destination = SOURCE / "retired" if name.startswith("effects/") else OUTPUT
+    (destination / name).parent.mkdir(parents=True, exist_ok=True)
+    encode(TEMPORARY, destination / f"{name}.mp3", "anull", bitrate)
     TEMPORARY.unlink()
 
 

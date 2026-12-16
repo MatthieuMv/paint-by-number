@@ -2,6 +2,8 @@ import type { PaintingCard } from "../level";
 // With the card, so the colors are there as soon as the painting can be opened.
 import "./theme.css";
 
+export const PANEL_WIDTH = (466 * 920) / 1167;
+
 export const theSwingCard: PaintingCard = {
   identifier: "the-swing",
   texts: {
@@ -24,7 +26,8 @@ export const theSwingCard: PaintingCard = {
       closingCredit: "Le peintre Doyen, cité dans le journal de Charles Collé, octobre 1767",
     },
   },
-  folder: "/paintings/the-swing",
+  maxSheetWidth: (width, height) => PANEL_WIDTH * Math.max(width / (PANEL_WIDTH + 350), height / 1160),
+  folder: import.meta.env.MODE === "garden-study" ? import.meta.env.BASE_URL + "paintings/the-swing" : "/paintings/the-swing",
   aspect: 920 / 1167,
   background: "#0f2327",
 };

@@ -1,5 +1,6 @@
 register({
   id: "the-swing",
+  artFolder: "/paintings/the-swing/scene/",
   title: "The Swing",
   setting: "A Ribbon in the Leaves",
   aspect: 0.7883461868037703,

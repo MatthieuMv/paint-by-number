@@ -15,9 +15,6 @@ export const largeBlueHorses: Level = {
     completion: "/audio/music/borodin-andante-end.mp3",
   },
   ambience: "/audio/ambience/mountain-air.mp3",
-  chimes: {
-    colorFinished: "/audio/effects/bass-color-finished.mp3",
-    awakening: "/audio/effects/bass-breath.mp3",
-    paintingFinished: "/audio/effects/bass-painting-finished.mp3",
-  },
+  ambienceAfterColors: 2,
+  chimes: {},
 };

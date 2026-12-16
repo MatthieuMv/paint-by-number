@@ -15,9 +15,6 @@ export const theSwing: Level = {
     completion: "/audio/music/couperin-last-prelude.mp3",
   },
   ambience: "/audio/ambience/swinging-leaves.mp3",
-  chimes: {
-    colorFinished: "/audio/effects/harpsichord-color-finished.mp3",
-    awakening: "/audio/effects/leaves-part.mp3",
-    paintingFinished: "/audio/effects/harpsichord-painting-finished.mp3",
-  },
+  ambienceAfterColors: 2,
+  chimes: {},
 };
