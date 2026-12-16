@@ -1,5 +1,6 @@
 import type { Level } from "../level";
 import { starryNightCard } from "./card";
+import { StarryScore } from "./music/track";
 import { loadStarryScene } from "./scene";
 
 export const starryNight: Level = {
@@ -9,6 +10,7 @@ export const starryNight: Level = {
     sparkles: { kind: "light", main: "#ffd66b", pale: "#fff1c2" },
   },
   loadScene: loadStarryScene,
+  createScore: (piano) => new StarryScore(piano),
   music: {
     menu: "/audio/music/gymnopedie-3.mp3",
     painting: "/audio/music/gymnopedie-1.mp3",

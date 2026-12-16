@@ -75,6 +75,10 @@ def curve(envelope):
 
 
 def export(folder):
+    root = HERE.parents[3]
+    audio = root / "public/audio/music/debussy"
+    audio.mkdir(parents=True, exist_ok=True)
+    score_path = root / "src/levels/starry-night/music/live.json"
     notes = transcribe()
     events = []
     sizes = {}
@@ -98,7 +102,7 @@ def export(folder):
     response = np.stack(list(reflections(original)), axis=1)
     response = 2 * resample_poly(response, 1, 2, axis=0)
     assert np.max(abs(response)) < 1
-    wavfile.write(HERE / "hall.wav", RATE//2, np.rint(response * 32767).astype("int16"))
+    wavfile.write(audio / "hall.wav", RATE//2, np.rint(response * 32767).astype("int16"))
 
     clips = []
     starts = {}
@@ -122,9 +126,9 @@ def export(folder):
     events.sort(key=lambda event: event["time"])
     # Keep one event per line for reviewing regenerated scores.
     rows = ",\n".join(json.dumps(e, separators=(",", ":")) for e in events)
-    (HERE / "live.json").write_text('{"gain":%s,"events":[\n%s\n]}\n' % (MIX_GAIN * peak, rows))
+    score_path.write_text('{"gain":%s,"events":[\n%s\n]}\n' % (MIX_GAIN * peak, rows))
     subprocess.run([FFMPEG, "-loglevel", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "2",
-                    "-i", "-", "-ar", "32000", "-b:a", "112k", "-y", str(HERE / "orchestra.mp3")],
+                    "-i", "-", "-ar", "32000", "-b:a", "112k", "-y", str(audio / "orchestra.mp3")],
                    input=(bank/peak).astype("f").tobytes(), check=True)
     print(len(events), "events,", len(clips), "samples,", round(cursor/RATE, 2), "seconds")
 

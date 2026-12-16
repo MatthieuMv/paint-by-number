@@ -2,6 +2,14 @@
 
 The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. One of the ten playable environments is human reviewed under the shared artwork method. The other nine are marked `to rework` in [the roadmap](PAINT_ROADMAP.md). The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
 
+## The Starry Night in play
+
+[Paint with Evolving Debussy](https://test.moinvaziri.fr/tests/visual/pictures/starry-music/index.html?painting=starry-night). The `music-study` preview isolates progress and settings. The double arrow finishes one whole color for a quick listen. Build it with `bun run build --mode music-study --base /tests/visual/pictures/starry-music/`. Serve its index, assets and `audio/music/debussy/` under that base alongside the normal game server.
+
+The music follows the same 30 scene entrances as the artwork. Both cuts use the count of whole colors finished, including on restore. The progress ring still counts individual regions. The last color brings in the full orchestra and raises its level without starting a new piece. A sound toggle or a return from the title keeps the phrase in memory. Reloading starts from the opening with the saved orchestration.
+
+The game and listening room use [one orchestral player](src/levels/starry-night/music/orchestra.ts). Only The Starry Night requests its event data, 3.05 MB stereo bank and 0.25 MB room response. Web Audio shares Howler’s output and clock. The old piano recording backs up the orchestra if decoding fails. The title, night wind, chimes, painting files and normal save format are unchanged. Run `bun tests/visual/starryMusic.ts` against the local development build to check painting, mute, resume and completion in both cuts.
+
 ## Starry Night listening room
 
 Run `bun tools/studies/music/build.ts` and open `/tests/visual/pictures/music/index.html` on the dev server. Rebuild the study after editing. Run `bun tests/visual/listening.ts` to check the UI and audio in Chromium. Set `FULL_RUN=1` for the one-minute scene test.
@@ -14,7 +22,7 @@ The upper violins sounded too aggressive in the first listening review. The revi
 
 [Evolving Debussy](https://test.moinvaziri.fr/tests/visual/pictures/music/index.html?performance=adaptive) starts at 0% with a new viola and cello duet over harp and plucked bass. The slider changes the balance continuously. On later passes the players exchange phrases. The original orchestration returns at 100%. The live panel shows six section levels and lets the listener mute each one. The guide jumps to the same passages as the fixed Debussy version.
 
-Only the study loads the original sample banks (2.58 MB combined), the stereo orchestral mix (4.30 MB), the new orchestral sample bank (3.05 MB), room response (0.25 MB) and event data (0.36 MB before compression). On first play it decodes all five choices to allow immediate switching. Memory on a physical phone, the musical balance and fatigue over a long session still need listening tests. The game build and player saves are unchanged.
+Only the study loads the original sample banks (2.58 MB combined) and the pre-rendered stereo orchestral mix (4.30 MB). On first play it decodes all five choices to allow immediate switching. Memory on a physical phone, the musical balance and fatigue over a long session still need listening tests. The listening room itself never writes a player save.
 
 ## Current art direction
 

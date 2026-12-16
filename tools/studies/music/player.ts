@@ -1,5 +1,5 @@
 import { HOUR, orchestration, perform, voices, type Mode, type Note, type Voice } from "./arrangement";
-import { Orchestra, sections } from "./orchestra";
+import { Orchestra, sections } from "../../../src/levels/starry-night/music/orchestra";
 import { CYCLE } from "./score";
 
 const pitches = {

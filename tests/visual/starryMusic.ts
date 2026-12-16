@@ -1,0 +1,84 @@
+/** Exercise the actual painting and the Web Audio output in a development build. */
+import assert from "node:assert/strict";
+import { withBrowser, watchProblems } from "./gameBrowser";
+import { reachGameServer } from "./gameServer";
+import { checkTap, openTitle, settle, startPainting, type Session } from "./gameSession";
+
+const server = await reachGameServer();
+try {
+  await withBrowser(async browser => {
+    for (const cut of ["cosy", "detailed"] as const) {
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      const problems = new Set<string>();
+      watchProblems(page, problems);
+      const requests: string[] = [];
+      page.on("request", request => requests.push(new URL(request.url()).pathname));
+      await openTitle(page, server.address, "starry-night", { muted: false, developerMode: true, cut });
+      const waitForScore = () => page.waitForFunction(() =>
+        (window as unknown as Session).paintedAtmospheres.game.music.score.performance !== undefined);
+      const progress = () => page.evaluate(() => (window as unknown as Session).paintedAtmospheres.game.music.score.progress);
+      await startPainting(page);
+      await waitForScore();
+      await settle(page);
+      assert.equal(await progress(), 0);
+      assert.equal(requests.filter(path => path.endsWith("/orchestra.mp3")).length, 1);
+      const level = await page.evaluate(async () => {
+        // Meter only this performance, excluding the wind, title and brush.
+        const { game } = (window as unknown as Session).paintedAtmospheres;
+        const output: GainNode = game.music.score.performance.output;
+        const analyser = output.context.createAnalyser();
+        output.connect(analyser);
+        const samples = new Float32Array(analyser.fftSize);
+        let peak = 0;
+        for (let attempt = 0; attempt < 12; attempt++) {
+          await new Promise(resolve => setTimeout(resolve, 100));
+          analyser.getFloatTimeDomainData(samples);
+          for (const sample of samples) peak = Math.max(peak, Math.abs(sample));
+        }
+        output.disconnect(analyser);
+        return peak;
+      });
+      assert(level > .001 && level < 1);
+      await checkTap(page);
+      await page.click(".whole-color-button");
+      assert.equal(await progress(), cut === "cosy" ? 7 : 4);
+      await page.keyboard.press("m");
+      const held = await page.evaluate(() => {
+        const { score } = (window as unknown as Session).paintedAtmospheres.game.music;
+        if (score.performance) throw new Error("Score still playing while muted");
+        return score.position as number;
+      });
+      await page.keyboard.press("m");
+      await waitForScore();
+      assert(await page.evaluate(position => {
+        const { output, origin } = (window as unknown as Session).paintedAtmospheres.game.music.score.performance;
+        return output.context.currentTime - origin >= position - .01;
+      }, held));
+      await page.evaluate(() => {
+        const { game } = (window as unknown as Session).paintedAtmospheres;
+        while (game.state.finishedColorCount < game.state.colorCount / 2) game.paintWholeColor();
+      });
+      assert.equal(await progress(), 50);
+      await page.reload();
+      await page.waitForSelector(".is-current .title-screen:not(.is-loading)");
+      await startPainting(page);
+      await waitForScore();
+      assert.equal(await progress(), 50);
+      const origin = await page.evaluate(() => {
+        const { game } = (window as unknown as Session).paintedAtmospheres;
+        const origin = game.music.score.performance.origin as number;
+        while (!game.state.isFinished) game.paintWholeColor();
+        return origin;
+      });
+      await page.waitForFunction(() => (window as unknown as Session).paintedAtmospheres.game.music.mood === "completion");
+      assert.equal(await progress(), 100);
+      assert.equal(await page.evaluate(() => (window as unknown as Session).paintedAtmospheres.game.music.score.performance.origin), origin);
+      assert(!requests.some(path => path.includes("gymnopedie-1")));
+      assert.deepEqual([...problems], []);
+      console.log(cut, "paint, mute, resume and finish", { peak: level });
+      await page.close();
+    }
+  });
+} finally {
+  await server.stop();
+}

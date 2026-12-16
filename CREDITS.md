@@ -150,9 +150,10 @@ Around *The Swing*, the ropes, the ribbon, the velvet seat and its fringe, the s
 
 | Track | Performer | Source | License |
 | --- | --- | --- | --- |
-| Erik Satie, *Gymnopédie No. 1* (1888), while painting | Robin Alciatore, piano, via Musopen | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg) | Public domain |
+| Erik Satie, *Gymnopédie No. 1*, orchestrated by Claude Debussy, while painting and at completion | Evolving Debussy, performed live in the game with added viola and cello lines | [Transcription and sample credits below](#listening-room-study) | Public-domain score, CC0 samples, original rendering |
+| Erik Satie, *Gymnopédie No. 1* (1888), piano fallback | Robin Alciatore, piano, via Musopen | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Erik_Satie_-_gymnopedies_-_la_1_ere._lent_et_douloureux.ogg) | Public domain |
 | Erik Satie, *Gymnopédie No. 3* (1888), title | Teknopazzo | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gymnop%C3%A9die_no.3.ogg) | CC0 1.0 |
-| Erik Satie, *Gymnopédie No. 1*, opening arranged for strings, harp and celesta, finished painting | Rendered by `tools/pipeline/build_audio.py` from the 1888 score | This repository | Public-domain score, original rendering |
+| Erik Satie, *Gymnopédie No. 1*, opening arranged for strings, harp and celesta, previous ending | Rendered by `tools/pipeline/build_audio.py` from the 1888 score | This repository | Public-domain score, original rendering |
 
 Musopen asks to be credited and that its recordings are not sold on their own.
 
@@ -163,7 +164,7 @@ The comparison page reuses the Robin Alciatore recording and the night wind. Vir
 - The Steinway B piano comes from the [Versilian Community Sample Library](https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e), CC0 1.0. The study uses the close sustained samples at velocity layer 2.
 - The cello and viola sections and concert harp come from [VS Chamber Orchestra Community Edition](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e), CC0 1.0. Sam Gossner and Simon Dalzell recorded the sounds. Elan Hickler of Soundemote cut the samples. The strings use sustained vibrato at velocity layer 1 and the harp uses mezzo forte.
 - Claude Debussy’s orchestration of Erik Satie’s *Gymnopédie No. 1* appears as II, *Lent et douloureux*, in E. Baudoux, plate 403. The [full score, pp. 4–7](https://e-voice.org.uk/policephilharmonic/downloads/view/archive/satie-gymnopedies-1-and-3-orchestrated-by-debussey/Full_Score.pdf#page=4) and [instrumental parts](https://s9.imslp.org/files/imglnks/usimg/b/b5/IMSLP285717-PMLP04215-ESatie_Gymnopedies_DebussyOrch_parts.pdf) are listed as public domain on [IMSLP](https://imslp.org/wiki/3_Gymnop%C3%A9dies_(Satie,_Erik)). The [digital transcription](tools/studies/music/debussy/orchestration.py), MIDI and stereo performance were made for this study. Strings, harps, flutes, oboe, horns and suspended cymbal use the same CC0 VSCO library, with [source paths and hashes](tools/studies/music/debussy/samples.json).
-- Evolving Debussy reuses the transcription, the synthetic room response and 63 of the same CC0 orchestral samples. The [additional viola and cello lines](tools/studies/music/debussy/export_live.py) and [live arrangement](tools/studies/music/orchestra.ts) were created for this study. The stereo bank is encoded at 32 kHz and 112 kbps.
+- Evolving Debussy reuses the transcription, the synthetic room response and 63 of the same CC0 orchestral samples. The [additional viola and cello lines](tools/studies/music/debussy/export_live.py) and [live arrangement](src/levels/starry-night/music/orchestra.ts) are shared with the playable painting. The stereo bank is encoded at 32 kHz and 112 kbps.
 - The four piano and ensemble banks contain six-second mono slots, trimmed, levelled and encoded at 32 kHz and 80 kbps. The MIDI root notes in slot order are in [player.ts](tools/studies/music/player.ts).
 
 ### The Great Wave

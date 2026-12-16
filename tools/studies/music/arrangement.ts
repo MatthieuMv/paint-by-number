@@ -1,4 +1,4 @@
-import { ELEMENT_ORDER, type Reward } from "../../../src/levels/starry-night/elements";
+export { stages, stageAt } from "../../../src/config/starryMusicConfig";
 import { bars, CYCLE } from "./score";
 
 export type Mode = "original" | "virtual" | "evolving" | "debussy" | "adaptive";
@@ -6,17 +6,6 @@ export const voices = ["piano", "cello", "viola", "harp", "celesta", "wind"] as 
 export type Voice = typeof voices[number];
 export type Note = { voice: Exclude<Voice, "wind">; pitch: number; time: number; duration: number; level: number };
 export const HOUR = 3600;
-const stage = (reward: Reward, name: string) => ({
-  at: Math.ceil(100 * (1 + ELEMENT_ORDER.indexOf(reward)) / ELEMENT_ORDER.length), name,
-});
-export const stages = [
-  { at: 0, name: "Lantern light" }, stage("eveningStar", "Evening star"), stage("village", "The village"),
-  stage("sapling", "The cypress"), stage("spiral", "The spiral"), stage("steeple", "The steeple"),
-  stage("gust", "A last gust"), stage("moonlight", "Moonlight"),
-];
-export function stageAt(progress: number) {
-  return stages.findLastIndex(({ at }) => at <= progress);
-}
 
 export const passages = ["Piano theme", "Broken chords", "Distant echoes", "Lower register", "Night air", "Countermelody"];
 // Shift the orchestration between phrases and across returns of the same theme.

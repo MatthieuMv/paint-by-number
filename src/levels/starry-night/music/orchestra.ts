@@ -1,6 +1,5 @@
-import { stageAt, stages } from "./arrangement";
-import live from "./debussy/live.json";
-import { bars, CYCLE } from "./score";
+import { blends, CYCLE, downbeats, stageAt, stages, STARRY_MUSIC, type Blend } from "../../../config/starryMusicConfig";
+import live from "./live.json";
 
 export const sections = {
   foundation: "Bass & chords", duo: "String duo", ripples: "Harp & cymbal",
@@ -8,33 +7,19 @@ export const sections = {
 };
 type Section = keyof typeof sections;
 const groups = Object.keys(sections) as Section[];
-type Blend = [number, number, number, number, number, number];
-
-// The second harp, pizzicato bass and inner chords keep the harmony intact.
-// The viola takes the melody when the violins and oboe withdraw.
-const blends: Blend[] = [
-  [.69, .88, 0, 0, 0, 0],
-  [.76, .94, .42, 0, 0, 0],
-  [.86, .77, .70, .31, .23, 0],
-  [.93, .64, .79, .58, .38, .20],
-  [.98, .51, .93, .67, .78, .43],
-  [1, .26, 1, .88, .94, .77],
-  [.64, .81, .39, .13, .20, .09],
-  [1, 0, 1, 1, 1, 1],
-];
 export const colors = ["Viola & cello", "Harp figures", "Strings in dialogue", "Divided strings",
   "Woodwind answers", "Orchestral swell", "Quiet reprise", "Full orchestra"];
 
 // On later passes change the balance at phrase boundaries, with smooth transitions.
 // A featured soloist can take over for an entire phrase. Keep both cadences.
-const entrances = [1, 13, 22, 32, 40, 52, 61, 71].map(n => bars[n - 1]!.start);
+const entrances = [1, 13, 22, 32, 40, 52, 61, 71].map(measure => downbeats[measure - 1]!);
 export function blendAt(progress: number, position: number): Blend {
   const stage = stageAt(progress);
-  const a = stages[stage]!.at;
-  const b = stages[stage + 1]?.at ?? 101;
-  const fraction = (progress - a) / (b - a);
-  const mix = blends[stage]!.map((level, i) =>
-    level + fraction * ((blends[stage + 1] ?? blends[stage])![i]! - level)) as Blend;
+  const start = stages[stage]!.at;
+  const end = stages[stage + 1]?.at ?? 101;
+  const fraction = (progress - start) / (end - start);
+  const mix = blends[stage]!.map((level, index) =>
+    level + fraction * ((blends[stage + 1] ?? blends[stage])![index]! - level)) as Blend;
   const cycle = Math.floor(position / CYCLE);
   if (!cycle || stage === 7) return mix;
   const phrase = entrances.findLastIndex(time => time <= position % CYCLE);
@@ -67,7 +52,7 @@ export function blendAt(progress: number, position: number): Blend {
 // The same timing, tuning, bow curves and violin filtering as the fixed take.
 // Each gain curve is a sequence of [milliseconds from onset, amplitude].
 export const events = live.events;
-type Event = typeof events[number];
+type ScoreEvent = typeof events[number];
 
 export class Orchestra {
   private buses = new Map<string, GainNode>();
@@ -81,8 +66,8 @@ export class Orchestra {
     this.cycle = Math.floor(start / CYCLE);
     const sum = context.createBiquadFilter();
     sum.type = "highpass";
-    sum.frequency.value = 32;
-    sum.Q.value = -3;
+    sum.frequency.value = STARRY_MUSIC.bassCutoff;
+    sum.Q.value = STARRY_MUSIC.filterQ;
     sum.connect(output);
     for (const group of groups) {
       const node = context.createGain();
@@ -94,7 +79,7 @@ export class Orchestra {
     reverb.normalize = false;
     reverb.buffer = hall;
     const wet = context.createGain();
-    wet.gain.value = 22050 / context.sampleRate;
+    wet.gain.value = STARRY_MUSIC.hallRate / context.sampleRate;
     // Feed the same 67/33 stereo blend into the room as the offline render.
     const diffuse = context.createGain();
     diffuse.channelCount = 1;
@@ -108,7 +93,7 @@ export class Orchestra {
   }
 
   // Preserve the stereo image of the section recordings when seating them.
-  private seat(event: Event) {
+  private seat(event: ScoreEvent) {
     const key = event.group + event.pan;
     const current = this.seats.get(key);
     if (current) return current;
@@ -125,18 +110,18 @@ export class Orchestra {
     return split;
   }
 
-  mix(progress: number, position: number, trims: number[]) {
+  mix(progress: number, position: number, trims?: number[]) {
     const mix = blendAt(progress, position);
-    groups.forEach((group, i) => {
-      const target = mix[i]! * trims[i]!;
+    groups.forEach((group, index) => {
+      const target = mix[index]! * (trims?.[index] ?? 1);
       const bus = this.buses.get(group)!;
-      if (this.targets[i] === undefined) bus.gain.value = target;
-      else if (target !== this.targets[i]) bus.gain.setTargetAtTime(target, this.context.currentTime, .24);
-      this.targets[i] = target;
+      if (this.targets[index] === undefined) bus.gain.value = target;
+      else if (target !== this.targets[index]) bus.gain.setTargetAtTime(target, this.context.currentTime, STARRY_MUSIC.mixSeconds);
+      this.targets[index] = target;
     });
   }
 
-  schedule(through: number, track: (source: AudioBufferSourceNode) => void) {
+  schedule(through: number, track?: (source: AudioBufferSourceNode) => void) {
     while (true) {
       const event = events[this.next]!;
       const time = this.cycle * CYCLE + event.time;
@@ -144,7 +129,10 @@ export class Orchestra {
       const start = Math.max(time + this.origin, this.context.currentTime);
       const late = start - (time + this.origin);
       const end = event.gains.at(-1)![0]! / 1000;
-      if (end > late) track(this.play(event, start, late, end));
+      if (end > late) {
+        const source = this.play(event, start, late, end);
+        track?.(source);
+      }
       if (++this.next === events.length) {
         this.next = 0;
         this.cycle++;
@@ -152,7 +140,7 @@ export class Orchestra {
     }
   }
 
-  private play(event: Event, start: number, late: number, end: number) {
+  private play(event: ScoreEvent, start: number, late: number, end: number) {
     const source = this.context.createBufferSource();
     source.buffer = this.bank;
     source.playbackRate.value = event.speed;
@@ -161,7 +149,7 @@ export class Orchestra {
     if (event.cutoff) {
       const filter = this.context.createBiquadFilter();
       filter.frequency.value = event.cutoff;
-      filter.Q.value = -3;
+      filter.Q.value = STARRY_MUSIC.filterQ;
       source.connect(filter).connect(amplitude);
     } else source.connect(amplitude);
 
@@ -169,15 +157,15 @@ export class Orchestra {
     let previous = 0, level = 0;
     const gain = amplitude.gain;
     for (const point of event.gains) {
-      const t = point[0]! / 1000;
+      const time = point[0]! / 1000;
       const value = point[1]! * live.gain;
-      if (t > late) {
+      if (time > late) {
         if (previous <= late) {
-          gain.setValueAtTime(level + (value - level) * (late - previous) / (t - previous), start);
+          gain.setValueAtTime(level + (value - level) * (late - previous) / (time - previous), start);
         }
-        gain.linearRampToValueAtTime(value, start + t - late);
+        gain.linearRampToValueAtTime(value, start + time - late);
       }
-      previous = t;
+      previous = time;
       level = value;
     }
     source.start(start, event.offset + late * event.speed);

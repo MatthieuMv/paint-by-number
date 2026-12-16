@@ -1,6 +1,6 @@
 import { HOUR, orchestration, passages, stageAt, stages, variationAt, voices, type Mode } from "./arrangement";
 import { icon } from "./icons";
-import { blendAt, colors, sections } from "./orchestra";
+import { blendAt, colors, sections } from "../../../src/levels/starry-night/music/orchestra";
 import { Player } from "./player";
 import { showScene } from "./scene";
 import { bars, CYCLE } from "./score";

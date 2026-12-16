@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import { HOUR, orchestration, perform, stageAt, stages, variationAt } from "../../tools/studies/music/arrangement";
-import { blendAt, events, sections } from "../../tools/studies/music/orchestra";
+import { sceneProgress } from "../../src/levels/starry-night/music/track";
+import { blendAt, events, sections } from "../../src/levels/starry-night/music/orchestra";
 import { bars, CYCLE } from "../../tools/studies/music/score";
 
 test("the two passes of the score line up with the recorded downbeats", () => {
@@ -17,6 +18,16 @@ test("instruments enter in the scene's order and thin out before moonlight", () 
   expect(orchestration(stageAt(99), "evolving").filter(Boolean)).toHaveLength(5);
   expect(orchestration(stageAt(100), "evolving").every(Boolean)).toBe(true);
   expect(orchestration(stageAt(100), "original").filter(Boolean)).toHaveLength(1);
+});
+
+test("the playable scene reaches every musical stage in both cuts", () => {
+  for (const [total, entrances] of [
+    [18, [0, 2, 5, 7, 12, 15, 17, 18]],
+    [30, [0, 3, 8, 11, 19, 24, 28, 30]],
+  ] as const) {
+    const progression = Array.from({ length: total + 1 }, (_, count) => stageAt(sceneProgress(count, total)));
+    expect(stages.map((_, index) => progression.indexOf(index))).toEqual([...entrances]);
+  }
 });
 
 test("an hour of evolving music varies even at fixed progress and schedules valid notes", () => {

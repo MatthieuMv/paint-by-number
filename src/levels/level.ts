@@ -1,3 +1,5 @@
+import type { LoopingTrack } from "../audio/loopingTrack";
+import type { PaintingScore } from "../audio/musicManager";
 import type { Language } from "../i18n/language";
 import type { SceneBuilder, SceneTools } from "../scene/sceneModule";
 
@@ -49,6 +51,8 @@ export interface Level extends PaintingCard {
   /** Loads the files of the scene, then builds it from the modules this painting needs. */
   loadScene(tools: SceneTools): Promise<SceneBuilder>;
   music: { menu: string; painting: string; completion: string };
+  /** A continuous score may take over painting and completion, with the recording as fallback. */
+  createScore?(fallback: LoopingTrack): PaintingScore;
   ambience: string;
   /** Optional point at which the source of the sound appears. */
   ambienceAfterColors?: number;
