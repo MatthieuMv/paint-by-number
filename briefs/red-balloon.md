@@ -1,7 +1,11 @@
-# Red Balloon · A Walk in Ink
+# Red Balloon · The First Star
 
-Paul Klee. A continuous dry line can be the ground, the side of a house and a balloon string. Keep its wavering edges against translucent blocks of color. Reserve vermilion for the last mark.
+Human reviewed. [Play Red Balloon](https://test.moinvaziri.fr/tests/visual/pictures/star/index.html?painting=red-balloon) · [Compare layouts](red-balloon-v2/star/index.html) · [Shared artwork](../public/paintings/red-balloon/scene/) · [Prompts](red-balloon-v2/star/prompts.md)
 
-A street in perspective makes the houses too literal. Build a little folded town straight across the paper. Begin with a sheet clamped to a dark drawing board on the workbench, a few ochre washes and sky. The first path is horizontal. Let the roof shapes and windows interrupt it, then bring in the little walkers and the tools. Keep their feet on the ink, with room for the pots.
+A child sits on the roof at dusk. A cat comes to keep them company. The line in the child's hand climbs into the indigo sky. Only at the last color do we see what the child is holding. Leave the red balloon to Klee.
 
-On a wide screen the last stretch of thread rises in the air at the right. On the phone, move its arc and the town up above the sheet. Use the same tin roofs, rough squares and brass jaws throughout. Keep the red disc away from the one inside the picture. Play a brief pen sound when the line takes its first walk. Leave the last movement to the wooden bars.
+A single window lights up. Houses and a bell tower rise behind the easel. Smoke and swifts cross the sky. In Detailed, the child arrives at 10, the thread at 11 and the cat at 12. The line unspools in stages. It pulls taut at 23 and the star stays at its tip after 24. Cosy groups the same events across 18 colors.
+
+Keep the figures in silhouette against the warm band of sky. On a tall phone, move the rooftops above the sheet and sit the pair between the legs of the easel. Measure the shadows on the slope of the tiles. The thread must clear the paper and the star must clear the controls.
+
+Bach's two voices on wooden bars accompany the painting. The quiet room comes in with the first light. A single scratch of the pen follows the first stroke of the thread.

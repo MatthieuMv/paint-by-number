@@ -27,7 +27,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 ## Paintings
 
-Of 74 paintings, 9 are human reviewed, 1 needs rework, 52 are todo, 9 need license verification and 3 were not found.
+Of 74 paintings, 10 are human reviewed, 52 are todo, 9 need license verification and 3 were not found.
 
 ### Before the Renaissance (prehistory to 1400)
 
@@ -177,7 +177,7 @@ Of 74 paintings, 9 are human reviewed, 1 needs rework, 52 are todo, 9 need licen
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Les Peintures du temple : Les Dix Plus Grands, n° 7, L'Âge adulte | Hilma af Klint | `todo` | 1907, the best known of the 193 works of the series |
-| Ballon rouge | Paul Klee | `to rework` | [Three new settings](briefs/red-balloon-v2/README.md) under consideration |
+| Ballon rouge | Paul Klee | `human reviewed` | [The First Star](briefs/red-balloon.md) |
 | Udnie | Francis Picabia | `todo` | 1913, Centre Pompidou. An abstract work, painted before Dada |
 | Soleil, Lune | Robert Delaunay | `todo` | 1913, *Contrastes simultanés : Soleil et Lune*, MoMA |
 

@@ -4,7 +4,7 @@ register({
   setting: "The First Star",
   aspect: 23 / 24,
   ground: "#12203c",
-  artFolder: "art/",
+  artFolder: "/paintings/red-balloon/scene/",
   music: "bars-inventions",
   ambience: "studio-paper",
   surfAt: 1,

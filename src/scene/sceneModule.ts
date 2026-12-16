@@ -25,6 +25,8 @@ export interface SceneModule {
 /** Something a finished color brings into the scene. */
 export interface SceneElement {
   entrance: Entrance;
+  /** Override the default chime on the first arrival of each color. */
+  chime?: boolean;
   /** Where the reward of the color flies to: the place of the element once it has arrived. */
   destination(): Vector3;
 }

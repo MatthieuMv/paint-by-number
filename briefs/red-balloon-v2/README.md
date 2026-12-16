@@ -8,6 +8,8 @@ Each painting surrounds the same numbered sheet. Switch scenes with the arrow ke
 
 ## A · The First Star
 
+[Human reviewed and integrated](../red-balloon.md) · [Play Red Balloon](https://test.moinvaziri.fr/tests/visual/pictures/star/index.html?painting=red-balloon)
+
 The child and the cat share a roof. A star is light enough for the child to hold by a thread. Leave the patch of apricot behind their heads clear. The bare paper needs a sign of life from the start. Let the first window glow, then let its neighbor answer across the chimney pots. Keep the highest star for the last color. Lose the ink bottle and second balloon.
 
 [Replay the responsive study](https://test.moinvaziri.fr/tests/visual/pictures/red-balloon-v2/star/index.html) · [Artwork and prompts](star/prompts.md) · [Placement and timing](star/scene.js)
