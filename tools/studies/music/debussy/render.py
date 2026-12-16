@@ -14,6 +14,9 @@ from samples import RATE, filter_audio, sample
 
 HERE = Path(__file__).parent.resolve()
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+# Keep the original gain through balance revisions so the unchanged parts
+# stay at the same playback level. This includes the first mix's -7.3 dB trim.
+MIX_GAIN = .0306072
 # Relative section balances and seats as heard from the stalls.
 SEATS = {
     "violin1": (1.15, -.49), "violin2": (.91, -.26), "viola": (.76, .17),
@@ -78,6 +81,13 @@ def sound(folder, note, duration, random):
         balance = np.interp(time, np.linspace(0,length,len(rms)), rms)
         wave /= np.clip(balance[:,None], .45, 4.5)**.77
         attack = early + (.05 if joined else .11)
+        if key == "violin":
+            # Keep the inner chords intact. Ease the bow onset and take the
+            # edge off the upper octave, particularly the pitch-shifted notes.
+            register = np.clip((note.pitch - 67) / 21, 0, 1)
+            attack += .085 * register
+            level *= 2 ** (-max(0, note.pitch - 74) / 17 - register)
+            wave = filter_audio(wave, 5200 / (1 + 1.5 * register), "lowpass")
         shape = np.sin(np.minimum(time/attack, 1)*np.pi/2)**1.6
         shape *= np.sin(np.clip((length-time)/(release*1.35), 0, 1)*np.pi/2)**1.6
         if articulation in ("accent", "stopped"):
@@ -88,11 +98,6 @@ def sound(folder, note, duration, random):
             shape *= np.linspace(1,.52,len(wave))
         if note.bar >= 77:
             shape *= np.linspace(1,.5,len(wave))
-        if key == "violin":
-            # The octave doubling should lend brilliance without overpowering
-            # the lower line, especially above the top of our sample set.
-            level *= 2 ** (-max(0,note.pitch-74)/17)
-            wave = filter_audio(wave, 5200 if note.pitch < 82 else 3800, "lowpass")
         if key == "oboe":
             wave = filter_audio(wave, 5000, "lowpass")
         if key == "flute":
@@ -150,17 +155,17 @@ def performance(folder):
     result = filter_audio(result, 32, "highpass")
     result[:441] *= np.linspace(0,1,441)[:,None]
     result[-RATE:] *= np.linspace(1,0,RATE)[:,None]**1.4
-    return result / np.max(abs(result)) * .9
+    return result * MIX_GAIN
 
 
 def encode(wave):
-    # Static gain preserves Debussy's wide dynamic contrasts.
+    # Only reduce gain if a future mix exceeds the true peak ceiling.
     command = [FFMPEG, "-hide_banner", "-f", "f32le", "-ar", str(RATE), "-ac", "2", "-i", "-"]
     report = subprocess.run(command + ["-af", "ebur128=peak=true", "-f", "null", "-"],
                             input=wave.tobytes(), capture_output=True, check=True).stderr.decode()
     loudness = float(re.findall(r"I:\s+(-?[\d.]+) LUFS",report)[-1])
     peak = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS",report)[-1])
-    gain = min(-21.4 - loudness, -1.6 - peak)
+    gain = min(0, -1.6 - peak)
     print(f"Before encoding: {loudness} LUFS, {peak} dBTP. Applying {gain:.1f} dB.")
     subprocess.run(command + ["-loglevel","error","-y","-af",f"volume={gain}dB","-b:a","192k",
                               str(HERE / "debussy.mp3")], input=wave.tobytes(), check=True)

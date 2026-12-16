@@ -10,6 +10,8 @@ The study compares the existing recording, two live Web Audio performances and [
 
 Debussy’s 78 bars have two distinct endings. The orchestration stays fixed as the painting changes. Six shortcuts play passages within the current traversal. The guide offers a 15-part MIDI download. See [the transcription and rendering notes](tools/studies/music/debussy/README.md) to regenerate the files.
 
+The upper violins sounded too aggressive in the first listening review. The revised render softens their bow attacks and reduces brightness and level progressively above G4. The viola, cello and bass keep their original sound and gain. Compare “Violins in octaves” with “Oboe over divided strings” to check the balance.
+
 Only this study loads the four sample banks (2.58 MB combined) and the stereo orchestral mix (4.30 MB). On first play it decodes all four choices to allow immediate switching. Memory on a physical phone, the musical balance and fatigue over a long session still need listening tests. The game build and player saves are unchanged.
 
 ## Current art direction
