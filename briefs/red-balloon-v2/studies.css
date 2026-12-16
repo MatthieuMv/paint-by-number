@@ -1,0 +1,57 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; --gold: #efc98b; --paper: #ffefd0; --line: #ffffff27 }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 38% 30%, #26364b, #10151f 76%);
+  color: var(--paper);
+  font: 15px system-ui, sans-serif;
+}
+main { min-height: 100svh; margin: auto; width: min(96%, 1640px); padding: 18px 0 }
+header, section, nav { display: flex; align-items: center; gap: 8px }
+header { justify-content: space-between; gap: 16px; max-width: 1440px; margin: auto }
+small { color: var(--gold); letter-spacing: .18em; font-size: 10px; text-transform: uppercase }
+h1 { margin: 0; font: 32px Georgia, serif }
+button, select {
+  font: inherit;
+  color: inherit;
+  background: #1c2636;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  padding: .56em .84em;
+  border-radius: 6px;
+}
+a { color: var(--gold); text-underline-offset: .3em; font-size: 13px }
+button:hover, select:hover { border-color: var(--gold) }
+b { color: var(--gold); margin-right: .55em }
+button[aria-pressed=true] { color: #141d2e; background: var(--gold) }
+button[aria-pressed=true] b { color: #733127 }
+figure { margin: 16px auto; position: relative; width: min(100%, calc((100svh - 202px) * 1.7778)) }
+canvas { display: block; width: 100%; aspect-ratio: 1672/941; box-shadow: 0 12px 40px #06091160; cursor: pointer }
+[role=status] { position: absolute; top: 44%; width: 100%; text-align: center; background: #10151fd9; padding: 1em }
+section { justify-content: center; max-width: 1050px; margin: auto; font-size: 14px }
+input { accent-color: var(--gold); flex: 1; min-width: 5em; max-width: 600px; cursor: pointer }
+output { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums }
+#caption { text-align: center; margin: 13px 0 0; font: italic 17px/1.35 Georgia, serif; color: #d7d9de }
+main.enlarged { padding: 0; width: 100%; display: grid; place-items: center }
+.enlarged figure { width: min(100%, 177.68svh); margin: 0 }
+.enlarged :is(header,section,#caption) { display: none }
+@media (max-width: 960px) {
+  header { flex-wrap: wrap }
+  nav { width: 100%; order: 3; gap: 5px }
+  nav button { flex: 1; padding-inline: 5px }
+  figure { width: 100% }
+  section { flex-wrap: wrap }
+  input { max-width: none }
+}
+@media (max-width: 640px) {
+  main { width: 100% }
+  header, section, #caption { padding-inline: 12px }
+  nav { font-size: 13px }
+  nav b { display: block; margin: 0 0 4px }
+  input, output { order: -1 }
+  input { flex-basis: calc(100% - 85px); height: 32px }
+  section { gap: 5px; font-size: 12px }
+  section button, select { padding: 10px 6px }
+  #caption { margin-top: 20px; font-size: 16px }
+}
+#expand svg { display: block }

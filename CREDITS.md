@@ -45,6 +45,8 @@ The one of *Red Balloon* opens Paul Klee's *Pädagogisches Skizzenbuch* (Bauhaus
 
 ## Scenery
 
+The [three Red Balloon concepts](briefs/red-balloon-v2/README.md) were painted with the built-in OpenAI image generator using the original painting and a paper placement guide. The [prompts](briefs/red-balloon-v2/prompts.md) document each setting. These images are for review only.
+
 The [five responsive review studies](briefs/atelier/README.md) use 61 WebP elements exported from original images created with the built-in OpenAI image generator. Each prompt record identifies the reference artwork and any text-only requests. See [Autumn](briefs/atelier/autumn/prompts.md), [The Swing](briefs/atelier/the-swing/prompts.md), [The Large Blue Horses](briefs/atelier/large-blue-horses/prompts.md), [The Fighting Temeraire](briefs/atelier/fighting-temeraire/prompts.md) and [Red Balloon](briefs/atelier/red-balloon/prompts.md). The pen line, water glints, masks and motion are drawn in code. The panels and audio come from the game. The game and studies share fourteen elements for [Autumn](public/paintings/autumn/scene/), ten for [The Swing](public/paintings/the-swing/scene/), eleven for [The Large Blue Horses](public/paintings/large-blue-horses/scene/) and eleven for [The Fighting Temeraire](public/paintings/fighting-temeraire/scene/). The Red Balloon study stays outside the release.
 
 The original Starry Night field and sky were painted by code in `tools/pipeline/scenes/starry_night.py`. Its [wide sky](briefs/two-skies/cypress/sky-reference.webp) served as the reference for the current sky. The historical script now writes under `tools/pipeline/source/` to protect the release artwork.

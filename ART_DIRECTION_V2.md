@@ -16,7 +16,7 @@
 
 [One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) is the required method. The Cypress and the Wind, The First Visitor, The Room of Light, The Loggia of Two Horizons, The Hanging Meadow, The Last Vintage, [A Ribbon in the Leaves](briefs/the-swing.md), [The Sleeping Hill](briefs/large-blue-horses.md) and [The Last Mooring](briefs/fighting-temeraire.md) are human reviewed. [Red Balloon](PAINT_ROADMAP.md) is the last playable environment awaiting rework. Treat earlier pilots, easel selections and paired concept images as art references.
 
-Awaiting review · [Red Balloon](briefs/atelier/index.html?painting=red-balloon)
+Red Balloon · [Three new settings](briefs/red-balloon-v2/README.md) · [Earlier study](briefs/atelier/index.html?painting=red-balloon)
 
 ## How to compose a room
 

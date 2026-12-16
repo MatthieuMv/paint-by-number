@@ -4,7 +4,7 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 ## Current art direction
 
-- [Red Balloon](https://test.moinvaziri.fr/tests/visual/pictures/atelier/index.html?painting=red-balloon) awaits approval. [Study notes](briefs/atelier/README.md) include the color steps to compare.
+- [Three new settings for Red Balloon](briefs/red-balloon-v2/README.md) are ready to compare. The original [A Walk in Ink](briefs/atelier/index.html?painting=red-balloon) remains available as a reference. The user requested a new direction.
 
 - The user approved [The Cypress and the Wind](briefs/starry-night.md) for The Starry Night and asked for the same [shared artwork method](ART_DIRECTION.md#one-scene-across-screen-sizes) on all other paintings. Treat earlier approvals and studies as design references.
 - The release and preview now use thirteen individual WebP files in `public/paintings/starry-night/scene/`. [Placement](src/levels/starry-night/composition.ts) uses the approved 1280 × 720 composition and a single scale relative to the sheet. Camera depth, cropping and positions change the view. The leg lengths and chair, tree and lantern proportions stay fixed. Avoid generating another version of an object for a second layout.
