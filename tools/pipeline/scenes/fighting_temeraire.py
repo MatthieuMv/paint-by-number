@@ -16,10 +16,11 @@ from PIL import Image
 from scipy.interpolate import splev, splprep
 
 from brush import smooth_noise
-from scene_files import save_picture, scene_folder
+from scene_files import save_picture
 
 SOURCES = Path(__file__).parent.parent / "source"
-FOLDER = scene_folder("fighting-temeraire")
+FOLDER = SOURCES / "turner-fleet"
+FOLDER.mkdir(parents=True, exist_ok=True)
 
 Points = list[tuple[float, float]]
 

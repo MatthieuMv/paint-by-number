@@ -27,7 +27,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 ## Paintings
 
-Of 74 paintings, 8 are human reviewed, 2 need rework, 52 are todo, 9 need license verification and 3 were not found.
+Of 74 paintings, 9 are human reviewed, 1 needs rework, 52 are todo, 9 need license verification and 3 were not found.
 
 ### Before the Renaissance (prehistory to 1400)
 
@@ -105,7 +105,7 @@ Of 74 paintings, 8 are human reviewed, 2 need rework, 52 are todo, 9 need licens
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Le Désespéré | Gustave Courbet | `todo` | |
-| Le Dernier Voyage du Téméraire | J.M.W. Turner | `to rework` | [The Last Mooring](briefs/atelier/index.html?painting=fighting-temeraire) awaits review |
+| Le Dernier Voyage du Téméraire | J.M.W. Turner | `human reviewed` | [The Last Mooring](briefs/fighting-temeraire.md) |
 | La Liberté guidant le peuple | Eugène Delacroix | `todo` | |
 | Ophélie | John Everett Millais | `todo` | 1851–52, Pre-Raphaelite, a late branch of Romanticism |
 

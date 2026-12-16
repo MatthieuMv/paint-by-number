@@ -5,7 +5,7 @@ import type { Tile } from "./spriteLayer";
 export const ATLAS_SIZE = 2048;
 export type Artwork = { panorama: Texture; atlas: Texture };
 export type Cutouts = Record<string, Tile>;
-type Washes = Record<string, readonly string[]>;
+type Washes = Record<string, readonly (string | readonly [number, string])[]>;
 type Finish = (context: CanvasRenderingContext2D, name: string, width: number, height: number) => void;
 
 // Reserve the last row for gradients and contact shadows. Each wash has
@@ -52,7 +52,7 @@ function shadows(context: CanvasRenderingContext2D, tiles: Cutouts, panelWidth: 
  * extra painted pixels on each side so their seams survive mip filtering. */
 export async function loadIllustration(
   tools: SceneTools, panelWidth: number, panoramaName: string, cutouts: Cutouts, washes: Washes,
-  strips: readonly string[], finish: Finish,
+  strips: readonly string[], finish?: Finish,
 ): Promise<Artwork> {
   const names = Object.keys(cutouts);
   const [panorama, images] = await Promise.all([
@@ -71,7 +71,7 @@ export async function loadIllustration(
     const repeated = strips.includes(name);
     const inset = repeated ? 3 : 0;
     context.drawImage(image, inset, 0, image.width - 2 * inset, image.height, 0, 0, width, height);
-    finish(context, name, width, height);
+    finish?.(context, name, width, height);
     context.restore();
     if (repeated) {
       context.drawImage(canvas, x, y, 1, height, x - 10, y, 10, height);
@@ -82,7 +82,10 @@ export async function loadIllustration(
   for (const [name, colors] of Object.entries(washes)) {
     const [left, top, width, height] = tiles[name]!;
     const gradient = context.createLinearGradient(0, top, 0, top + height);
-    colors.forEach((color, index) => gradient.addColorStop(index / (colors.length - 1), color));
+    colors.forEach((color, index) => {
+      if (typeof color === "string") gradient.addColorStop(index / (colors.length - 1), color);
+      else gradient.addColorStop(color[0], color[1]);
+    });
     context.fillStyle = gradient;
     context.fillRect(left - 12, top - 32, width + 24, height + 64);
   }

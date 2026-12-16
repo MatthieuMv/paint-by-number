@@ -1,5 +1,6 @@
 register({
   id: "fighting-temeraire",
+  artFolder: "/paintings/fighting-temeraire/scene/",
   title: "The Fighting Temeraire",
   setting: "The Last Mooring",
   aspect: 1.3469985358711567,
@@ -43,7 +44,7 @@ register({
     "Gulls turn inland",
     "A lamp on the jetty",
     "The sail passes",
-    "A reflection on the planks",
+    "Ripples astern",
     "The tender comes away",
     "The wick brightens",
     "The last veil lifts",
@@ -105,7 +106,7 @@ register({
     glints(sun, horizon + 14, 63, at(13), "#fff0bd", 15)
     const boat = mix(x - 191, x - 466) + 37 * at(20) + mix(105, 41) * end
     const by = waterline + 80 - 21 * end
-    glints(boat - 69, by - 17, 32, at(20) * 0.77, "#f8e1c4", 43)
+    glints(boat - 69, by - 17, 32, at(19) * 0.77, "#f8e1c4", 43)
     glints(boat - 130, by - 12, 44, end, "#fbe2bb", 73)
     sprite("tender", boat, by, 144, at(14))
     const nearPost = left - left * 0.73 + 52 * tight
@@ -119,9 +120,9 @@ register({
     shade(x, bottom + 64, 427, 25, 0.86)
     sprite("trestle", x, bottom + 61, 738)
     shade(nearPost, postY - 6, 104, 17, 0.96 * at(3))
-    shade(rightPost, postY - 6, 93, 15, 0.95 * at(10))
+    shade(rightPost, postY - 9, 79, 12, 0.95 * at(10))
     sprite("post", nearPost, postY + 21 * (1 - at(3)), 183, at(3))
-    sprite("post", rightPost, postY + 15 * (1 - at(10)), -127, at(10))
+    sprite("post", rightPost, postY, -127, at(10))
     const hookY = postY - 215
     if (!focus && at(12)) {
       c.save()
@@ -133,31 +134,36 @@ register({
       c.restore()
     }
     sprite("bell", nearPost, hookY, 71, at(12), Math.sin(8 * Math.PI * end) * 0.24 * (1 - end), 0.5, 0.04)
-    const ly = deck + mix(232, 58),
-      lx = mix(x + 150, x + 455)
-    function glow(cx, y, r, alpha) {
-      if (focus || !alpha) return
-      c.save()
-      c.globalAlpha = alpha
-      const g = c.createRadialGradient(cx, y, 0, cx, y, r)
-      g.addColorStop(0, "#fff8cb")
-      g.addColorStop(0.24, "#ffb052a8")
-      g.addColorStop(1, "#ff8a2700")
-      c.fillStyle = g
-      c.fillRect(cx - r, y - r, 2 * r, 2 * r)
-      c.restore()
-    }
     const ropeX = mix(x - 111, x - 468),
       ropeY = deck + mix(174, 67)
     shade(ropeX, ropeY - 14, 172, 26, at(7) * 0.89)
     sprite("coil", ropeX, ropeY - 18 * (1 - at(7)), 260, at(7))
-    shade(lx - 80, ly + 21, 163, 22, 0.86 * at(15))
-    sprite("coil", lx - 81, ly + 16, -192, at(15))
-    shade(lx, ly - 7, 112, 22, at(17) * 0.9)
-    sprite("lamp", lx, ly - 20 * (1 - at(17)), 130, at(17))
-    glow(lx, ly - 53, 130, 0.55 * at(21))
-    glow(lx, ly - 53, 24, 0.87 * at(21))
-    glow(lx, ly + 34, 99, 0.33 * at(19))
-    glints(lx, ly + 2, 29, 0.61 * at(19), "#ffbc67", 26)
+
+    // Place the visible bases on the boards. Both cutouts have transparent
+    // space below them, and the mirrored coil has a loose end on the left.
+    const lampX = mix(x + 154, x + 461)
+    const lampFoot = deck + mix(246, 75)
+    const coilX = lampX - 112
+    const coilFoot = lampFoot - 17
+    shade(coilX + 16, coilFoot - 2, 102, 14, 0.95 * at(15))
+    shade(coilX - 59, coilFoot + 3, 42, 6, 0.76 * at(15))
+    sprite("coil", coilX, coilFoot + 12, -192, at(15))
+    shade(lampX - 5, lampFoot - 4, 88, 14, 0.9 * at(17))
+    sprite("lamp", lampX, lampFoot + 6, 130, at(17))
+
+    // Keep the flame inside the glass.
+    if (!focus && at(21)) {
+      c.save()
+      c.translate(lampX - 3, lampFoot - 48)
+      c.globalCompositeOperation = "screen"
+      c.globalAlpha = 0.72 * at(21)
+      const flame = c.createRadialGradient(0, 0, 0, 0, 0, 33)
+      flame.addColorStop(0, "#fff8cb")
+      flame.addColorStop(0.35, "#ffb052a8")
+      flame.addColorStop(1, "#ff8a2700")
+      c.fillStyle = flame
+      c.fillRect(-33, -33, 66, 66)
+      c.restore()
+    }
   },
 })

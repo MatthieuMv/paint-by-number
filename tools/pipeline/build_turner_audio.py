@@ -86,7 +86,10 @@ def save(signal: np.ndarray, name: str, level: float, bitrate: str, brightness: 
     if peak > HIGHEST_PEAK:
         print(f"{name}: {20 * np.log10(peak / HIGHEST_PEAK):.1f} dB quieter than asked, to keep its peaks")
     write_wave(TEMPORARY, signal, min(peak, HIGHEST_PEAK))
-    encode(TEMPORARY, OUTPUT / f"{name}.mp3", "anull", bitrate)
+    # The reviewed scene keeps the eight bells for the finale.
+    destination = SOURCE / "retired" if name in {"effects/bell-color-finished", "effects/bell-steam"} else OUTPUT
+    (destination / name).parent.mkdir(parents=True, exist_ok=True)
+    encode(TEMPORARY, destination / f"{name}.mp3", "anull", bitrate)
     TEMPORARY.unlink()
 
 

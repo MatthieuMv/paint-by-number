@@ -50,12 +50,12 @@ function drawing(view: View, group: Group) {
     place(name, x, y, Math.abs(width), opacity, width < 0 ? -angle : angle, 0.5, 1, width < 0,
       fade ? reveal / 0.23 : 1, fade ? 1 / 0.23 : 0);
   }
-  function strip(name: string, center: number, y: number, width: number, opacity: number, anchor = 1) {
+  function strip(name: string, center: number, y: number, width: number, opacity: number, anchor = 1, rowHeight?: number) {
     if (!opacity) return;
     const start = center - width / 2;
     const first = Math.floor((-mid - start) / width);
     for (let index = first; start + index * width < mid * 3; index++) {
-      place(name, center + index * width, y, width + 0.8, opacity, 0, 0.5, anchor, index % 2 !== 0);
+      place(name, center + index * width, y, width + 0.8, opacity, 0, 0.5, anchor, index % 2 !== 0, 1, 0, rowHeight);
     }
   }
   function rect(name: string, y: number, rows: number, opacity: number) {

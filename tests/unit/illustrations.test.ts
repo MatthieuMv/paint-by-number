@@ -2,6 +2,9 @@ import { describe, expect, test } from "bun:test";
 import { Mesh, Texture } from "three";
 import { interfaceInsets } from "../../src/config/interfaceConfig";
 import { PAINTING_WIDTH } from "../../src/config/paintingConfig";
+import { TILES as river } from "../../src/levels/fighting-temeraire/art";
+import { fightingTemeraireCard } from "../../src/levels/fighting-temeraire/card";
+import { buildRiver } from "../../src/levels/fighting-temeraire/scene";
 import { largeBlueHorsesCard } from "../../src/levels/large-blue-horses/card";
 import { buildLand, TILES as hills } from "../../src/levels/large-blue-horses/scene";
 import { theSwingCard } from "../../src/levels/the-swing/card";
@@ -13,6 +16,7 @@ import { Unfolding } from "../../src/scene/unfolding";
 for (const [card, build, tiles] of [
   [theSwingCard, buildGarden, garden],
   [largeBlueHorsesCard, buildLand, hills],
+  [fightingTemeraireCard, buildRiver, river],
 ] as const) {
   describe(card.identifier, () => {
     test("keeps every image, shadow and gradient inside its own atlas rectangle", () => {
@@ -57,8 +61,16 @@ for (const [card, build, tiles] of [
           expect(Math.abs(y - home.centerY)).toBeLessThan(home.height / 2);
           expect(Math.abs(x) < PAINTING_WIDTH / 2 && Math.abs(y) < height / 2, element.name).toBe(false);
         }
+        if (tiles === river) {
+          unfolding.restore(0, 24);
+          elements.find((element) => element.name === "bell")!.entrance.show(true);
+          module.update({ time: 0, awake: 0, reducedMotion: true, zoom: 1, pixelRatio: 1, pixelsPerUnit: 36 });
+          expect(instances("bell")).toHaveLength(0);
+          expect(instances("hook")).toHaveLength(0);
+        }
         for (const count of [18, 24]) {
-          for (const finished of [0, 1, 2, 3, 4, count - 1, count, 0]) {
+          for (let turn = 0; turn <= count + 1; turn++) {
+            const finished = turn % (count + 1);
             unfolding.restore(finished, count);
             module.update({ time: 0, awake: finished / count, reducedMotion: true, zoom: 1, pixelRatio: 1, pixelsPerUnit: 36 });
             const progress = Math.round(finished * 24 / count);
@@ -68,6 +80,15 @@ for (const [card, build, tiles] of [
               const foal = instances("foal");
               expect(foal).toHaveLength(progress ? 1 : 0);
               if (progress) expect(paint.getY(foal[0]! + 1) > 0).toBe(progress >= 2);
+            } else if (tiles === river) {
+              expect(instances("trestle")).toHaveLength(1);
+              expect(instances("post")).toHaveLength(Number(progress >= 3) + Number(progress >= 10));
+              expect(instances("bell")).toHaveLength(Number(progress >= 12));
+              expect(instances("coil")).toHaveLength(Number(progress >= 7) + Number(progress >= 15));
+              expect(instances("lamp")).toHaveLength(Number(progress >= 17 && progress < 21));
+              expect(instances("litLamp")).toHaveLength(Number(progress >= 21));
+              expect(instances("ripples")).toHaveLength(Number(progress >= 19));
+              expect(instances("wake")).toHaveLength(Number(progress === 24));
             } else {
               expect(instances("seat")).toHaveLength(1);
               expect(instances("rope")).toHaveLength(2);

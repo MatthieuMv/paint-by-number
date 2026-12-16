@@ -1,6 +1,6 @@
 # Five responsive studies
 
-[Review together](https://test.moinvaziri.fr/tests/visual/pictures/atelier/index.html?painting=fighting-temeraire) or run `bun run dev` from the repository root and open [the review page](index.html) through that server. Choose a painting above the title. **Compare** pairs the 390 × 844 phone with a resizable view starting at 1280 × 720. **Replay** starts with bare paper. Switch on **Sound** for the score, or use the arrows to step through a reveal. Use **Game zoom** and **Controls** to check cropping while painting.
+[Review together](https://test.moinvaziri.fr/tests/visual/pictures/atelier/index.html?painting=red-balloon) or run `bun run dev` from the repository root and open [the review page](index.html) through that server. Choose a painting above the title. **Compare** pairs the 390 × 844 phone with a resizable view starting at 1280 × 720. **Replay** starts with bare paper. Switch on **Sound** for the score, or use the arrows to step through a reveal. Use **Game zoom** and **Controls** to check cropping while painting.
 
 | Painting | Study | Detailed colors | What to watch |
 | --- | --- | ---: | --- |
@@ -14,4 +14,4 @@ Each study also has 18 Cosy colors. Both cuts use the game's rounding rule for g
 
 The page reveals the game's original painting in palette order. Numbered paper covers only the unfinished regions, so each color keeps its brushwork through completion. Each setting uses one set of WebPs at all widths. The page uses the existing recordings, writes no game saves and remains outside the release build. [Artwork credits](../../CREDITS.md#scenery) link to the prompts.
 
-[Autumn](https://test.moinvaziri.fr/tests/visual/pictures/vintage/index.html?painting=autumn), [The Swing](https://test.moinvaziri.fr/tests/visual/pictures/garden/index.html?painting=the-swing) and [The Large Blue Horses](https://test.moinvaziri.fr/tests/visual/pictures/hill/index.html?painting=large-blue-horses) are human reviewed and integrated. The Fighting Temeraire and Red Balloon await human review. Check saves, painting input, device performance and the final sound mix in the playable versions.
+[Autumn](https://test.moinvaziri.fr/tests/visual/pictures/vintage/index.html?painting=autumn), [The Swing](https://test.moinvaziri.fr/tests/visual/pictures/garden/index.html?painting=the-swing), [The Large Blue Horses](https://test.moinvaziri.fr/tests/visual/pictures/hill/index.html?painting=large-blue-horses) and [The Fighting Temeraire](https://test.moinvaziri.fr/tests/visual/pictures/mooring/index.html?painting=fighting-temeraire) are human reviewed and integrated. Red Balloon awaits human review. Check saves, painting input, device performance and the final sound mix in the playable versions.
