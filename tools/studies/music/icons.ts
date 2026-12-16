@@ -10,6 +10,7 @@ const shapes: Record<string, string> = {
   record: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3.3"/><path d="M5 11q.6-5 6-6m2 14q5-.6 6-6M12 12h.01"/>',
   music: '<path d="M8 17V5l13-3v12M8 9l13-3"/><ellipse cx="5" cy="18" rx="3.1" ry="2.6" transform="rotate(-20 5 18)"/><ellipse cx="18" cy="15" rx="3.1" ry="2.6" transform="rotate(-20 18 15)"/>',
   keys: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16m5-16v16m5-16v16"/><path d="M7 5v8m5-8v8m5-8v8" stroke-width="2.7"/>',
+  layers: '<path d="M2 18c6 0 6-12 12-12M2 13c4 0 5-7 8-8M6 20c4-1 6-10 10-10M19 3v5m-2.5-2.5h5M19 14v4"/><ellipse cx="16.5" cy="19" rx="2.6" ry="2" transform="rotate(-20 16.5 19)"/>',
   wave: '<path d="M2 10v4m3-7v10M8 3v18m4-14v10m4-12v14m3-11v8m3-6v4"/>',
 };
 shapes.forward = shapes.back!.replace('<path ', '<path transform="translate(24 0) scale(-1 1)" ');

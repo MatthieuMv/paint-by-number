@@ -1,4 +1,5 @@
 import { HOUR, orchestration, perform, voices, type Mode, type Note, type Voice } from "./arrangement";
+import { Orchestra, sections } from "./orchestra";
 import { CYCLE } from "./score";
 
 const pitches = {
@@ -11,8 +12,8 @@ const SLOT = 6; // Seconds per sample in each MP3 bank.
 const LOOKAHEAD = .22;
 const FADE = .18;
 type Loop = "original" | "wind" | "debussy";
-type Source = keyof typeof pitches | Loop;
-const resources: Source[] = ["piano", "viola", "cello", "harp", "wind", "original", "debussy"];
+type Source = keyof typeof pitches | Loop | "orchestra" | "hall";
+const resources: Source[] = ["piano", "viola", "cello", "harp", "wind", "original", "debussy", "orchestra", "hall"];
 
 function gain(context: AudioContext, target: AudioNode, value: number) {
   const node = context.createGain();
@@ -37,6 +38,9 @@ function room(context: AudioContext, output: AudioNode) {
 
 export class Player {
   private context = new AudioContext();
+  private orchestra?: Orchestra;
+  private progress = 0;
+  private trims = Object.keys(sections).map(() => 1);
   private master = gain(this.context, this.context.destination, .76);
   private buffers = new Map<Source, AudioBuffer>();
   private reverb = room(this.context, this.master);
@@ -61,9 +65,11 @@ export class Player {
   async load() {
     await Promise.all(resources.map(async key => {
       if (this.buffers.has(key)) return;
-      const response = await fetch(new URL(key + ".mp3", document.baseURI));
+      const response = await fetch(new URL(key === "hall" ? "hall.wav" : key + ".mp3", document.baseURI));
       if (!response.ok) throw new Error("Missing " + key);
-      this.buffers.set(key, await this.context.decodeAudioData(await response.arrayBuffer()));
+      // Keep the instrument bank at its native rate even on 48 kHz devices.
+      const decoder = key === "orchestra" ? new OfflineAudioContext(2, 1, 32000) : this.context;
+      this.buffers.set(key, await decoder.decodeAudioData(await response.arrayBuffer()));
     }));
   }
 
@@ -78,6 +84,12 @@ export class Player {
       const amplitude = muted[index] ? 0 : weights[index]! * levels[index]!;
       this.buses.get(voice)?.gain.setTargetAtTime(amplitude, this.context.currentTime, .035);
     });
+  }
+
+  paint(progress: number, trims: number[]) {
+    this.progress = progress;
+    this.trims = trims;
+    this.orchestra?.mix(progress, this.position, trims);
   }
 
   private track(source: AudioScheduledSourceNode) {
@@ -138,6 +150,11 @@ export class Player {
   private schedule() {
     if (this.mode === "original" || this.mode === "debussy") return;
     const through = this.position + LOOKAHEAD;
+    if (this.orchestra) {
+      this.orchestra.mix(this.progress, this.position, this.trims);
+      this.orchestra.schedule(through, source => this.track(source));
+      return;
+    }
     if (this.nextCycle * CYCLE <= through) {
       this.pending.push(...perform(this.nextCycle++, this.stage, this.mode === "evolving"));
     }
@@ -158,6 +175,7 @@ export class Player {
     for (const source of this.sources) {
       if (source instanceof AudioBufferSourceNode && source.loop) source.stop(now + FADE);
     }
+    this.orchestra = undefined;
     this.sources.clear();
     const previous = this.output!;
     window.setTimeout(() => previous.disconnect(), FADE * 1000 + 80);
@@ -174,10 +192,13 @@ export class Player {
     const live = mode === "virtual" || mode === "evolving";
     if (live) this.output.connect(this.reverb);
     this.output.gain.setValueAtTime(0, now);
-    this.output.gain.linearRampToValueAtTime(live ? .82 : 1, now + (mode === "debussy" && !position ? .01 : FADE));
+    this.output.gain.linearRampToValueAtTime(live ? .82 : 1, now + ((mode === "debussy" || mode === "adaptive") && !position ? .01 : FADE));
     for (const voice of voices) this.buses.set(voice, gain(this.context, this.output, 0));
     this.mix(this.levels, this.muted);
     this.origin = now - position;
+    if (mode === "adaptive") {
+      this.orchestra = new Orchestra(this.context, this.buffers.get("orchestra")!, this.buffers.get("hall")!, this.output, this.origin, position);
+    }
     if (mode === "original") this.loop("original", this.buses.get("piano")!, .9);
     if (mode === "debussy") this.loop("debussy", this.output, 1);
     if (mode === "evolving") this.loop("wind", this.buses.get("wind")!, .49);

@@ -32,26 +32,49 @@ try {
         }
       } });
     });
-    await page.goto(server.address + "tests/visual/pictures/music/index.html?performance=debussy");
+    await page.goto(server.address + "tests/visual/pictures/music/index.html?performance=adaptive");
     await page.evaluate(() => document.fonts.ready);
     const capture = async (name: string) => {
       await page.screenshot({path: "/tmp/listening-" + name + ".png", fullPage:true});
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     };
+    assert(await page.isVisible("#orchestra"));
+    assert.equal(await page.textContent("#percent"), "0%");
+    assert.equal(await page.textContent("#sections .channel:nth-child(4) output"), "0%");
+    await page.click("#passages");
     assert(await page.isVisible("#guide"));
     assert(await page.isHidden("#mix"));
+    await page.click("#backMix");
+    await page.locator("#paint").fill("65");
     await capture("wide");
+    await page.click("#passages");
     await page.click("#cues button:nth-child(4)");
-    assert.equal(await page.textContent("#current"), "Bar 22 of 78");
+    assert.match((await page.textContent("#current"))!, /Bar 22$/);
     await page.waitForSelector("#play[aria-label=Pause]", {timeout: 10000});
-    for (const mode of ["original","virtual","debussy","evolving"]) {
+    await page.click("#backMix");
+    await page.waitForTimeout(1000);
+    await page.click("#part-winds");
+    assert.equal(await page.textContent("#sections .channel:nth-child(5) output"), "Off");
+    await page.click("#part-winds");
+    await page.locator("#paint").fill("100");
+    assert.equal(await page.textContent("#sections .channel:nth-child(4) output"), "100%");
+    assert.equal(await page.textContent("#sections .channel:nth-child(2) output"), "0%");
+    await page.locator("#paint").fill("65");
+    assert(await page.isVisible("#play[aria-label=Pause]"));
+    await page.click("#play");
+    const adaptiveTime = await page.textContent("#elapsed");
+    await page.click('[data-mode="debussy"]');
+    assert.equal(await page.textContent("#elapsed"), adaptiveTime);
+    assert(await page.isVisible("#download"));
+    await page.click("#play");
+    for (const mode of ["original","virtual","debussy","adaptive","evolving"]) {
       await page.click('[data-mode="' + mode + '"]');
       await page.click("#forward");
       await page.waitForTimeout(1500);
     }
     const meters: Record<string,number> = await page.evaluate("window.meters");
     console.log("Peak RMS by mode", meters);
-    for (const mode of ["original","virtual","debussy","evolving"]) assert(meters[mode]! > .004);
+    for (const mode of ["original","virtual","debussy","adaptive","evolving"]) assert(meters[mode]! > .004);
     await page.click("#play");
     const elapsed = await page.textContent("#elapsed");
     await page.click('[data-mode="debussy"]');
@@ -88,7 +111,7 @@ try {
     await page.locator("#paint").press("End");
     assert.equal(await page.textContent("#percent"), "100%");
     assert.equal(await page.isChecked("#auto"), false);
-    await page.click('[data-mode="debussy"]');
+    await page.click('[data-mode="adaptive"]');
     await page.setViewportSize({width:390,height:844});
     await page.waitForTimeout(650);
     await capture("phone");
@@ -98,7 +121,6 @@ try {
     await page.click("#play");
     await page.waitForTimeout(400);
     assert.equal(await page.textContent("#elapsed"), "00:00");
-    await page.click('[data-mode="evolving"]');
     if (process.env.FULL_RUN) {
       await page.click("#reset");
       await page.click("#auto");

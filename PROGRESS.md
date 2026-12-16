@@ -6,13 +6,15 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 Run `bun tools/studies/music/build.ts` and open `/tests/visual/pictures/music/index.html` on the dev server. Rebuild the study after editing. Run `bun tests/visual/listening.ts` to check the UI and audio in Chromium. Set `FULL_RUN=1` for the one-minute scene test.
 
-The study compares the existing recording, two live Web Audio performances and [a rendering of Debussy’s orchestration](https://test.moinvaziri.fr/tests/visual/pictures/music/index.html?performance=debussy) of Gymnopédie No. 1. All four follow the same 179-second clock for comparison. An hour of adaptive playback varies that one score. Painting progress follows the 30 scene entrances and controls eight musical stages. Auto-paint advances from the current percentage at the chosen rate. Reset the painting for a full run. The separate session timeline lets a listener hold a stage while moving through the score.
+The study compares the existing recording, three live Web Audio performances and [a rendering of Debussy’s orchestration](https://test.moinvaziri.fr/tests/visual/pictures/music/index.html?performance=debussy) of Gymnopédie No. 1. All five follow the same 179-second clock for comparison. An hour of adaptive playback varies that one score. Painting progress follows the 30 scene entrances and controls eight musical stages. Auto-paint advances from the current percentage at the chosen rate. Reset the painting for a full run. The separate session timeline lets a listener hold a stage while moving through the score.
 
 Debussy’s 78 bars have two distinct endings. The orchestration stays fixed as the painting changes. Six shortcuts play passages within the current traversal. The guide offers a 15-part MIDI download. See [the transcription and rendering notes](tools/studies/music/debussy/README.md) to regenerate the files.
 
 The upper violins sounded too aggressive in the first listening review. The revised render softens their bow attacks and reduces brightness and level progressively above G4. The viola, cello and bass keep their original sound and gain. Compare “Violins in octaves” with “Oboe over divided strings” to check the balance.
 
-Only this study loads the four sample banks (2.58 MB combined) and the stereo orchestral mix (4.30 MB). On first play it decodes all four choices to allow immediate switching. Memory on a physical phone, the musical balance and fatigue over a long session still need listening tests. The game build and player saves are unchanged.
+[Evolving Debussy](https://test.moinvaziri.fr/tests/visual/pictures/music/index.html?performance=adaptive) starts at 0% with a new viola and cello duet over harp and plucked bass. The slider changes the balance continuously. On later passes the players exchange phrases. The original orchestration returns at 100%. The live panel shows six section levels and lets the listener mute each one. The guide jumps to the same passages as the fixed Debussy version.
+
+Only the study loads the original sample banks (2.58 MB combined), the stereo orchestral mix (4.30 MB), the new orchestral sample bank (3.05 MB), room response (0.25 MB) and event data (0.36 MB before compression). On first play it decodes all five choices to allow immediate switching. Memory on a physical phone, the musical balance and fatigue over a long session still need listening tests. The game build and player saves are unchanged.
 
 ## Current art direction
 

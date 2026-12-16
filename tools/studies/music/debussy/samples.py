@@ -90,4 +90,4 @@ def sample(folder, key, pitch, seconds, cents, skip=0):
         wave = np.pad(wave, ((0,frames[-1]+2-stop),(0,0)))
     if step > 1.04:
         wave = filter_audio(wave[:frames[-1]+2], 18500/step, "lowpass")
-    return wave[frames]*(1-fraction) + wave[frames+1]*fraction
+    return wave[frames]*(1-fraction) + wave[frames+1]*fraction, root, step

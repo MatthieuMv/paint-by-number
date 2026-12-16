@@ -4,13 +4,22 @@ The [Baudoux score](https://e-voice.org.uk/policephilharmonic/downloads/view/arc
 
 The stereo performance uses the piano recording’s downbeats so listeners can switch versions mid-phrase. The final bar leaves 1.36 seconds for the sound to decay. Dynamics, seating, releases, timing within each bar and room reflections are interpretive choices. Muted horn samples stand in for hand stopping. The renderer approximates harp harmonics with filtered plucks at their sounding pitches. The editable MIDI uses the full bar clock and carries the notes and velocities on 15 tracks. General MIDI players will supply their own instruments and acoustics.
 
+## Evolving Debussy
+
+The fifth performance uses the same 964 events and borrows 118 melody notes for viola and 36 bass notes for bowed cello. These two extra lines are listening room variations. The fixed version and the MIDI retain the printed orchestration. The viola plays the lower violin line an octave down, then follows the oboe. A flute fills the gap in the minor cadence.
+
+The live player shares a stereo bank of 63 pitched samples and a room response across the entire session. Each entry in `live.json` specifies its section, start and sample offset in seconds, playback rate, pan, low-pass cutoff in Hz (zero bypasses the filter) and a gain curve in milliseconds. This preserves the softer violin attacks. Web Audio interpolates the curves and restores sustained notes after seeking. Compression, resampling and real-time filters can cause small differences from the fixed mix.
+
+The six controls mute musical roles. Bass & chords includes the second harp and the inner strings. String duo controls the added parts. Harp & cymbal controls the first harp and percussion. Violin lead, woodwinds and horns carry the rest. The blend follows the painting continuously between eight milestones. Later passes change the balance at phrase boundaries. At completion only the original orchestral parts remain.
+
 ## Rebuild
 
-The listening room uses the checked-in MP3 and MIDI. To regenerate them, use Bun and a Python environment with NumPy, SciPy, imageio-ffmpeg and mido 1.3.3. From the repository root, run
+The listening room uses the checked-in audio, event data and MIDI. To regenerate them, use Bun and a Python environment with NumPy, SciPy, imageio-ffmpeg and mido 1.3.3. From the repository root, run
 
 ```sh
 python tools/studies/music/debussy/render.py
 python tools/studies/music/debussy/export_midi.py
+python tools/studies/music/debussy/export_live.py
 python tools/studies/music/debussy/test_score.py
 python tools/pipeline/check_audio.py 0:tools/studies/music/debussy/debussy.mp3
 bun tools/studies/music/build.ts

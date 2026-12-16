@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import { HOUR, orchestration, perform, stageAt, stages, variationAt } from "../../tools/studies/music/arrangement";
+import { blendAt, events, sections } from "../../tools/studies/music/orchestra";
 import { bars, CYCLE } from "../../tools/studies/music/score";
 
 test("the two passes of the score line up with the recorded downbeats", () => {
@@ -30,4 +31,40 @@ test("an hour of evolving music varies even at fixed progress and schedules vali
     }
   }
   expect(opening.size).toBe(6);
+});
+
+test("Evolving Debussy trades the viola melody for the complete orchestration", () => {
+  expect(blendAt(0, 0).slice(2)).toEqual([0, 0, 0, 0]);
+  expect(blendAt(65, 0).every(weight => weight > 0)).toBe(true);
+  expect(blendAt(94, 0)[3]).toBeLessThan(blendAt(80, 0)[3]);
+  const returns = new Set<string>();
+  const passes = new Set<string>();
+  for (let cycle = 0; cycle * CYCLE < HOUR; cycle++) {
+    returns.add(JSON.stringify(blendAt(65, cycle * CYCLE)));
+    const phrases = [0,12,21,31,39,51,60,70].map(i => blendAt(65, cycle * CYCLE + bars[i]!.start + .01));
+    passes.add(JSON.stringify(phrases));
+    for (const bar of bars) {
+      const t = cycle * CYCLE + bar.start;
+      expect(blendAt(100, t)).toEqual([1, 0, 1, 1, 1, 1]);
+      for (const {at} of stages) {
+        const mix = blendAt(at, t);
+        expect(mix.every(g => g >= 0 && g <= 1) && mix[0] > 0).toBe(true);
+        expect(mix[1] + mix[3]).toBeGreaterThan(.5);
+        expect(mix[1] + mix[4]).toBeGreaterThan(.5);
+      }
+    }
+  }
+  expect(returns.size).toBeGreaterThanOrEqual(5);
+  expect(passes.size).toBe(Math.ceil(HOUR / CYCLE));
+});
+
+test("the live score keeps all 964 Debussy notes and adds the string duo", () => {
+  expect(events.filter(event => event.group !== "duo")).toHaveLength(964);
+  expect(events.filter(event => event.group === "duo")).toHaveLength(154);
+  expect(new Set(events.map(event => event.group))).toEqual(new Set(Object.keys(sections)));
+  expect(events.every(({time, offset, speed, gains}, i) =>
+    time >= (events[i-1]?.time ?? 0) && offset >= 0 && speed > 0 &&
+    time + gains.at(-1)![0]! / 1000 <= CYCLE + .001 &&
+    gains.every(([ms, gain], j) => gain! >= 0 && ms! > (gains[j-1]?.[0] ?? -1))
+  )).toBe(true);
 });

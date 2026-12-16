@@ -6,6 +6,7 @@ from pathlib import Path
 from mido import MidiFile
 
 from orchestration import timestamps, transcribe
+from export_live import duo
 
 
 class DebussyTest(unittest.TestCase):
@@ -32,6 +33,15 @@ class DebussyTest(unittest.TestCase):
         self.assertEqual(self.pitches(78, "viola"), [50, 65])
         self.assertFalse(self.pitches(39, "cymbal"))
         self.assertEqual(self.pitches(78, "cymbal"), [49])
+
+    def test_added_duo(self):
+        parts = list(duo(self.notes))
+        melody = [n for n in parts if n.part == "viola"]
+        self.assertEqual(len(melody), 118)
+        self.assertEqual([n.pitch for n in melody if n.bar == 5], [66, 69])
+        self.assertEqual([n.pitch for n in melody if n.bar == 76], [53, 55])
+        self.assertTrue(all(n.pitch >= (36 if n.part == "cello" else 48) for n in parts))
+        self.assertTrue(all(a.start + a.length <= b.start for a, b in zip(melody, melody[1:])))
 
     def test_midi_matches_score_and_clock(self):
         midi = MidiFile(Path(__file__).with_name("debussy.mid"))

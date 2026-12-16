@@ -44,12 +44,12 @@ time{font-size:14px;font-weight:500}
 main>.line{margin:29px 0 16px}
 .rule{flex:1;height:1px;background:#293347}
 #current{font-size:14px;color:var(--muted)}
-.modes,.panels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.modes,.panels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .modes button,.panel,dialog{background:var(--panel)}
-.modes button{padding:19px 14px;gap:12px;text-align:left;border-radius:12px;font-size:16px;font-weight:600;letter-spacing:-.015em;position:relative}
+.modes button{padding:13px 15px;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border-radius:12px;font-size:16px;font-weight:600;letter-spacing:-.015em;position:relative}
 .modes svg{width:29px;height:29px;stroke-width:1.28;color:#b1c2db}
-small{font-size:14px;color:var(--muted);font-weight:400;line-height:1.4;display:block;letter-spacing:0;margin-top:5px}
-.modes button:after{content:'';width:15px;height:15px;border-radius:50%;border:1px solid #647188;margin-left:auto;flex-shrink:0}
+small{font-size:14px;color:var(--muted);font-weight:400;line-height:1.4;display:block;letter-spacing:0;margin-top:3px}
+.modes button:after{position:absolute;top:17px;right:15px;content:'';width:15px;height:15px;border-radius:50%;border:1px solid #647188;margin-left:auto;flex-shrink:0}
 .modes button[aria-pressed=true]:after{background:var(--gold);border-color:var(--gold);box-shadow:inset 0 0 0 3px #272736}
 .modes button[aria-pressed=true]{border-color:#e5bf76;background:linear-gradient(115deg,#342f2b,#1e222e);color:var(--gold)}
 .modes button:hover{border-color:var(--gold)}
@@ -111,10 +111,20 @@ dialog{max-width:min(490px,92vw);padding:30px;color:inherit;line-height:1.5;over
 dialog::backdrop{background:#070c19bd;backdrop-filter:blur(5px)}
 dialog b{color:var(--gold)}
 #close{float:right}
-@media(max-width:1080px){.modes{grid-template-columns:repeat(2,1fr)}}
+#orchestra .line button,#backMix{font-size:14px;color:var(--gold);min-height:32px}
+[hidden]{display:none!important}
+#sections{margin-top:9px}
+#sections .channel label{width:105px}
+#sections .channel button{color:var(--gold)}
+#sections .off button{color:var(--muted)}
+#sections .channel output{width:39px}
+.level{flex:1;background:var(--track);height:5px;border-radius:4px;overflow:hidden}
+.level i{display:block;height:100%;background:var(--gold);transition:width .52s}
 @media(max-width:980px){
   body{padding:0 20px 24px}
-  .modes button{padding:18px 13px;gap:11px;font-size:16px}
+  .modes{gap:8px}
+  .modes button{padding:10px;font-size:15px}
+  .modes small{font-size:12px}
   .modes svg{width:26px}
   small{font-size:13px}
   .panel{padding-left:19px;padding-right:19px}
@@ -123,9 +133,14 @@ dialog b{color:var(--gold)}
   .hero{padding:35px 30px 22px}
   .player{gap:13px}
 }
+@media(max-width:860px){
+  .modes{grid-template-columns:repeat(6,1fr)}
+  .modes button{grid-column:span 2}
+  .modes button:nth-last-child(-n+2){grid-column:span 3}
+}
 @media(max-width:760px){
   .modes,.panels{gap:10px}
-  .modes button{flex-direction:column;align-items:flex-start;padding:12px;gap:4px}
+  .modes button{padding:12px;gap:4px}
   .modes button:after{position:absolute;top:18px;right:13px;width:13px;height:13px}
   .panels{grid-template-columns:1fr;margin-top:15px}
   .channel label{width:80px}
@@ -159,7 +174,8 @@ dialog b{color:var(--gold)}
   main>.line{margin:19px 0 12px}
   #current{font-size:12px}
   .modes{gap:6px}
-  .modes button{padding:9px 10px 13px;font-size:15px;line-height:1.2}
+  .modes button{padding:9px;justify-content:space-between;font-size:14px;line-height:1.2}
+  #orchestra .line button,#backMix{font-size:13px}
   .modes small{display:none}
   .modes svg{width:24px}
   .modes button:after{top:17px;right:10px;width:11px;height:11px}
@@ -173,4 +189,8 @@ dialog b{color:var(--gold)}
   #cues button{font-size:14px;gap:9px}
 }
 @media(max-width:375px){.volume input{display:none}.modes button{font-size:13px;padding:8px}.auto{gap:7px}}
+@media(max-width:370px){
+  #orchestra .line,#guide .line{gap:4px}
+  #orchestra h2,#guide h2{font-size:16px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

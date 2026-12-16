@@ -1,6 +1,7 @@
 """Render the study from the digital orchestral score and CC0 sample library."""
 
 import argparse
+from dataclasses import dataclass
 from pathlib import Path
 import re
 import subprocess
@@ -27,12 +28,26 @@ SEATS = {
 }
 
 
+@dataclass
+class Take:
+    # The listening room can replay the same performance note by note.
+    key: str
+    root: int
+    speed: float
+    skip: float
+    pan: float
+    cutoff: float
+    envelope: np.ndarray
+
+
 def sound(folder, note, duration, random):
     part = note.part
     key = part.rstrip("1234")
     level, position = SEATS[part]
     cents = random.normal(0, 1.7)
     articulation = note.articulation
+    skip = cutoff = 0
+    correction = 1
     if key in ("harp", "bass", "cymbal"):
         early = 0
         if key == "bass":
@@ -45,12 +60,12 @@ def sound(folder, note, duration, random):
                 level *= 1.21
         else:
             length = 4.1
-        wave = sample(folder, key, note.pitch, length, cents)
+        wave, root, speed = sample(folder, key, note.pitch, length, cents)
         time = np.arange(len(wave)) / RATE
         fade = .48 if key.startswith("bass") else length * .35
         shape = np.clip((length-time)/fade, 0, 1)**1.4 * np.clip(time/.004, 0, 1)
         if articulation == "harmonic":
-            wave = filter_audio(wave, 1800, "lowpass")
+            cutoff = 1800
         if key == "harp" and note.pitch > 76:
             level *= .8
     else:
@@ -72,14 +87,15 @@ def sound(folder, note, duration, random):
         if note.bar >= 77:
             release = .38
         length = duration + early + release
-        wave = sample(folder, key, note.pitch, length, cents, skip)
+        wave, root, speed = sample(folder, key, note.pitch, length, cents, skip)
         time = np.arange(len(wave)) / RATE
         # Even out swell differences between recorded notes before shaping
         # the bow or breath across the phrase. Preserve the player's vibrato.
         step = int(RATE * .085)
         rms = np.array([np.sqrt(np.mean(chunk**2)) for chunk in np.array_split(wave, max(1,len(wave)//step))])
         balance = np.interp(time, np.linspace(0,length,len(rms)), rms)
-        wave /= np.clip(balance[:,None], .45, 4.5)**.77
+        correction = np.clip(balance, .45, 4.5)**.77
+        wave /= correction[:,None]
         attack = early + (.05 if joined else .11)
         if key == "violin":
             # Keep the inner chords intact. Ease the bow onset and take the
@@ -87,7 +103,7 @@ def sound(folder, note, duration, random):
             register = np.clip((note.pitch - 67) / 21, 0, 1)
             attack += .085 * register
             level *= 2 ** (-max(0, note.pitch - 74) / 17 - register)
-            wave = filter_audio(wave, 5200 / (1 + 1.5 * register), "lowpass")
+            cutoff = 5200 / (1 + 1.5 * register)
         shape = np.sin(np.minimum(time/attack, 1)*np.pi/2)**1.6
         shape *= np.sin(np.clip((length-time)/(release*1.35), 0, 1)*np.pi/2)**1.6
         if articulation in ("accent", "stopped"):
@@ -99,22 +115,24 @@ def sound(folder, note, duration, random):
         if note.bar >= 77:
             shape *= np.linspace(1,.5,len(wave))
         if key == "oboe":
-            wave = filter_audio(wave, 5000, "lowpass")
+            cutoff = 5000
         if key == "flute":
             cents_offset = -1 if part == "flute1" else 1
             position += cents_offset * .04
     level *= note.expression * random.uniform(.965,1.035)
+    if cutoff:
+        wave = filter_audio(wave, cutoff, "lowpass")
+    take = Take(key, root, speed, skip, position, cutoff, shape * level / correction)
     pan = np.sqrt([1 - position, 1 + position])
     center = wave.mean(axis=1, keepdims=True)
     stereo = center + .52 * (wave-center)
-    return (stereo * (shape * level)[:,None] * pan).astype("f"), early
+    return (stereo * (shape * level)[:,None] * pan).astype("f"), early, take
 
 
-def hall(dry, random):
+def reflections(random):
     # Direct sound, early wall reflections, then a diffuse stereo tail.
     length = int(2.8 * RATE)
     time = np.arange(length) / RATE
-    wet = np.zeros_like(dry)
     for channel in range(2):
         impulse = random.normal(size=length) * np.exp(-time*2.88) * np.clip((time-.029)/.051,0,1)
         impulse = filter_audio(impulse, 4900, "lowpass")
@@ -122,29 +140,38 @@ def hall(dry, random):
         impulse *= .46 / np.linalg.norm(impulse)
         for delay, gain in [(.021,.145),(.037,.112),(.058,-.084),(.084,.071)]:
             impulse[int((delay + random.uniform(-.003,.003))*RATE)] += gain
+        yield impulse
+
+
+def hall(dry, random):
+    wet = np.zeros_like(dry)
+    for channel, impulse in enumerate(reflections(random)):
         source = .67*dry[:,channel] + .33*dry[:,1-channel]
         wet[:,channel] = fftconvolve(source, impulse)[:len(dry)]
     return dry + wet
 
 
-def performance(folder):
+def play_score(folder, notes, random):
     downbeats = timestamps()
     assert len(downbeats) == 79
-    duration = downbeats[-1]
     # Let the final chord die away before the return to bar one.
     downbeats[-1] -= 1.36
     clock = lambda offset: float(np.interp(offset/3, np.arange(79), downbeats))
-    random = np.random.default_rng(1898)
-    dry = np.zeros((int(duration * RATE),2), dtype="f")
-    parts = {}
-    for note in transcribe():
+    for note in notes:
         start = clock(note.start)
         end = clock(note.start + note.length)
-        wave, early = sound(folder, note, end-start, random)
+        wave, early, take = sound(folder, note, end-start, random)
         offset = round((start - early + random.uniform(-.009,.009)) * RATE)
         if note.part.startswith("harp") and note.beat == 2:
             offset += round((note.pitch-62) * .0016 * RATE)
-        offset = max(0,offset)
+        yield note, max(0, offset), wave, take
+
+
+def performance(folder):
+    random = np.random.default_rng(1898)
+    dry = np.zeros((int(timestamps()[-1] * RATE),2), dtype="f")
+    parts = {}
+    for note, offset, wave, _ in play_score(folder, transcribe(), random):
         wave = wave[:len(dry)-offset]
         dry[offset:offset+len(wave)] += wave
         parts[note.part] = parts.get(note.part,0) + np.mean(wave**2) * len(wave)

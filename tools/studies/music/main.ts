@@ -1,5 +1,6 @@
 import { HOUR, orchestration, passages, stageAt, stages, variationAt, voices, type Mode } from "./arrangement";
 import { icon } from "./icons";
+import { blendAt, colors, sections } from "./orchestra";
 import { Player } from "./player";
 import { showScene } from "./scene";
 import { bars, CYCLE } from "./score";
@@ -13,8 +14,9 @@ const master = get<HTMLInputElement>("volume");
 const play = get<HTMLButtonElement>("play");
 const modes = document.querySelectorAll<HTMLButtonElement>("[data-mode]");
 const player = new Player();
-let mode: Mode = new URLSearchParams(location.search).get("performance") === "debussy" ? "debussy" : "evolving";
-let progress = Number(paint.value);
+const requested = new URLSearchParams(location.search).get("performance");
+let mode: Mode = requested === "adaptive" || requested === "debussy" ? requested : "evolving";
+let progress = mode === "adaptive" ? 0 : Number(paint.value);
 let epoch = 0;
 let savedVolume = 76;
 const levels = voices.map(() => 1);
@@ -86,6 +88,46 @@ get("restore").onclick = () => {
   mix();
 };
 
+const trims = Object.keys(sections).map(() => 1);
+const rows = Object.entries(sections).map(([id, name], i) => {
+  const row = document.createElement("div");
+  row.className = "channel";
+  row.innerHTML = `<button id="part-${id}"></button><label for="part-${id}">${name}</label>
+    <div class="level"><i></i></div><output></output>`;
+  const button = row.querySelector("button")!;
+  function state() {
+    button.ariaLabel = button.title = (trims[i] ? "Mute " : "Unmute ") + name;
+    button.innerHTML = icon(trims[i] ? "sound" : "muted");
+  }
+  state();
+  button.onclick = () => {
+    trims[i] = trims[i] ? 0 : 1;
+    state();
+    player.paint(progress, trims);
+    draw();
+  };
+  get("sections").append(row);
+  return { row, meter: row.querySelector("i")!, output: row.querySelector("output")! };
+});
+function liveMix(position: number) {
+  const weights = blendAt(progress, position);
+  rows.forEach(({row, meter, output}, i) => {
+    const value = Math.round(weights[i]! * trims[i]! * 100);
+    row.classList.toggle("off", !value);
+    meter.style.width = value + "%";
+    output.value = trims[i] ? value + "%" : "Off";
+  });
+}
+function panels(guide: boolean) {
+  get("guide").hidden = !guide;
+  get("orchestra").hidden = mode !== "adaptive" || guide;
+  get("mix").hidden = mode === "debussy" || mode === "adaptive";
+  get("backMix").hidden = mode !== "adaptive";
+  get("download").hidden = mode === "adaptive";
+}
+get("passages").onclick = () => panels(true);
+get("backMix").onclick = () => panels(false);
+
 const ticks = stages.slice(1,-1).map(stage => {
   const mark = document.createElement("i");
   mark.style.left = stage.at + "%";
@@ -100,6 +142,8 @@ function paintScene(next: number) {
   get("percent").textContent = paint.value + "%";
   for (const { mark, stage } of ticks) mark.style.background = stage.at <= progress ? "var(--gold)" : "";
   showScene(progress);
+  player.paint(progress, trims);
+  if (mode === "adaptive") draw();
   if (changed) {
     if (mode === "evolving") player.set(mode, stageAt(progress));
     mix();
@@ -124,8 +168,8 @@ get("reset").onclick = () => {
 function select(next: Mode) {
   for (const button of modes) button.setAttribute("aria-pressed", String(button.dataset.mode === next));
   mode = next;
-  get("guide").hidden = mode !== "debussy";
-  get("mix").hidden = mode === "debussy";
+  panels(mode === "debussy");
+  for (const cue of cues) cue.label.textContent = mode === "adaptive" ? cue.phrase : cue.title;
   player.set(mode, stageAt(progress));
   mix();
   draw();
@@ -136,13 +180,13 @@ function format(seconds: number) {
   return [Math.floor(seconds / 60), Math.floor(seconds % 60)].map(part => String(part).padStart(2, "0")).join(":");
 }
 const cues = ([
-  [1, "Harp and pizzicato bass"],
-  [5, "Violins in octaves"],
-  [9, "Open and stopped horns"],
-  [22, "Oboe over divided strings"],
-  [52, "Flutes join the violins"],
-  [70, "Horn leads into the minor ending"],
-] as const).map(([bar, title]) => {
+  [1, "Harp and pizzicato bass", "Opening chords"],
+  [5, "Violins in octaves", "First statement of the theme"],
+  [9, "Open and stopped horns", "Harp and horn responses"],
+  [22, "Oboe over divided strings", "Melody over divided strings"],
+  [52, "Flutes join the violins", "Return of the theme"],
+  [70, "Horn leads into the minor ending", "Turn to the minor ending"],
+] as const).map(([bar, title, phrase]) => {
   const start = bars[bar - 1]!.start;
   const button = document.createElement("button");
   button.innerHTML = `${icon("play")}<time>${format(start)}</time><span>${title}</span>`;
@@ -152,7 +196,7 @@ const cues = ([
     if (!player.playing) play.click();
   };
   get("cues").append(button);
-  return { button, start };
+  return { button, start, title, phrase, label: button.querySelector("span")! };
 });
 const canvas = document.querySelector("canvas")!;
 const context = canvas.getContext("2d")!;
@@ -184,10 +228,13 @@ function draw() {
   seek.value = String(position);
   seek.setAttribute("aria-valuetext", format(position));
   const current = get("current");
-  if (mode === "debussy") {
+  if (mode === "debussy" || mode === "adaptive") {
     const time = position % CYCLE;
     const bar = bars.findLastIndex(entry => entry.start <= time) + 1;
-    current.textContent = "Bar " + bar + " of " + bars.length;
+    if (mode === "adaptive") {
+      current.textContent = colors[stageAt(progress)] + " · Bar " + bar;
+      liveMix(position);
+    } else current.textContent = "Bar " + bar + " of " + bars.length;
     const selected = cues.findLast(cue => cue.start <= time);
     for (const cue of cues) cue.button.setAttribute("aria-current", String(cue === selected));
   } else if (mode === "evolving") {

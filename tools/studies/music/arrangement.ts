@@ -1,7 +1,7 @@
 import { ELEMENT_ORDER, type Reward } from "../../../src/levels/starry-night/elements";
 import { bars, CYCLE } from "./score";
 
-export type Mode = "original" | "virtual" | "evolving" | "debussy";
+export type Mode = "original" | "virtual" | "evolving" | "debussy" | "adaptive";
 export const voices = ["piano", "cello", "viola", "harp", "celesta", "wind"] as const;
 export type Voice = typeof voices[number];
 export type Note = { voice: Exclude<Voice, "wind">; pitch: number; time: number; duration: number; level: number };
@@ -28,7 +28,7 @@ export function variationAt(seconds: number) {
 }
 
 export function orchestration(stage: number, mode: Mode) {
-  if (mode === "debussy") return voices.map(() => 0);
+  if (mode === "debussy" || mode === "adaptive") return voices.map(() => 0);
   if (mode !== "evolving") return [1, 0, 0, 0, 0, 0];
   return [
     [.8, 0, 0, 0, 0, 1], [1, 0, 0, 0, 0, .85], [.95, .85, 0, 0, 0, .8],

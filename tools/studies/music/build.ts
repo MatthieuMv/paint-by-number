@@ -12,6 +12,7 @@ async function copy(path: string, name = path.split("/").at(-1)) {
 for (const name of ["index.html", "room.css"]) await copy("tools/studies/music/" + name);
 for (const name of ["piano", "harp", "cello", "viola"]) await copy("tools/studies/music/samples/" + name + ".mp3");
 for (const extension of ["mp3", "mid"]) await copy("tools/studies/music/debussy/debussy." + extension);
+for (const name of ["orchestra.mp3", "hall.wav"]) await copy("tools/studies/music/debussy/" + name);
 await copy("public/audio/music/gymnopedie-1.mp3", "original.mp3");
 await copy("public/audio/ambience/night.mp3", "wind.mp3");
 await copy("public/paintings/starry-night/painting.webp");
