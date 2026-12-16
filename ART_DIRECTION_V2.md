@@ -14,9 +14,9 @@
 
 [Human reviewed · The Room of Light](briefs/vermeer-v2/oak/README.md) · [Open the stages locally](briefs/vermeer-v2/oak/index.html) · [Three original concepts](briefs/vermeer-v2/README.md)
 
-[One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) is the required method. The Cypress and the Wind, The First Visitor, The Room of Light, The Loggia of Two Horizons, The Hanging Meadow, The Last Vintage, [A Ribbon in the Leaves](briefs/the-swing.md), [The Sleeping Hill](briefs/large-blue-horses.md) and [The Last Mooring](briefs/fighting-temeraire.md) are human reviewed. [Red Balloon](PAINT_ROADMAP.md) is the last playable environment awaiting rework. Treat earlier pilots, easel selections and paired concept images as art references.
+[One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) is the required method. The Cypress and the Wind, The First Visitor, The Room of Light, The Loggia of Two Horizons, The Hanging Meadow, The Last Vintage, [A Ribbon in the Leaves](briefs/the-swing.md), [The Sleeping Hill](briefs/large-blue-horses.md), [The Last Mooring](briefs/fighting-temeraire.md) and [The First Star](briefs/red-balloon.md) are human reviewed. Treat earlier pilots, easel selections and paired concept images as art references.
 
-Awaiting review · [Red Balloon](briefs/atelier/index.html?painting=red-balloon)
+[Human reviewed · The First Star](briefs/red-balloon.md) · [Three settings for Red Balloon](briefs/red-balloon-v2/README.md) · [Earlier study](briefs/atelier/index.html?painting=red-balloon)
 
 ## How to compose a room
 
@@ -61,7 +61,7 @@ These are proposals to explore. The order lets the first three studies test diff
 | The Swing | An oval of pale atmosphere opens through cool foliage. The last of the mist lifts beyond the roses. The ropes and seat anchor the view. | Keep the harpsichord light. Let the leaves settle with the garden at close zoom and under reduced motion. |
 | The Large Blue Horses | End one arc as a hill and begin the same arc as a sleeping animal. Reveal this by the second color. Hold the strongest blue for the horses. | One long breath passes through several slopes. Keep the quartet free of that pulse. |
 | The Fighting Temeraire | Consolidate the fleet into mist and silhouettes around a clear path of reflected light. Preserve the solitary ship’s departure. | Leave space under the eight bells for the quiet beginning of the orchestra. |
-| Red Balloon | Follow one continuous ink line across translucent, uneven blocks of color. Give the smallest figures room above the pots. Keep the last red disc alone. | Let a short scrape of the pen emerge between phrases on wooden bars. |
+| Red Balloon | Keep the only red disc in the painting. Follow the thread from a child’s hand to the first star above the roofs. | Let a short scrape of the pen emerge between phrases on wooden bars. |
 | The Starry Night | Keep the easel and lantern steady under the moving sky. Deepen the quiet ground and separate the first bright star from the controls. | Keep the piano and wind. Test a slower entrance for the strings. |
 | The Great Wave | Keep the tea house and its spectators. Use the first visitor’s lean and a gap in the railing to point back to the sheet. Keep the sea clear of the print. | Leave air between koto phrases. Check that the surf carries the return of the final song. |
 

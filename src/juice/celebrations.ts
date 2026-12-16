@@ -73,8 +73,8 @@ export class Celebrations {
       onComplete: () => {
         this.flights.delete(flight);
         element.entrance.play();
-        // One chime per color, even when it brings several things.
-        if (index === 0) this.sounds.awakening();
+        // A scene can reserve its chime for a specific arrival in either cut.
+        if (element.chime ?? (index === 0)) this.sounds.awakening();
         const target = this.onScreen(element);
         sparkles.burst({ ...rig.screenToCanvas(target.x, target.y), count: 16, color: this.look.sparkles.pale, speed: 150, sizePixels: 34, duration: 0.9 });
       },

@@ -1,6 +1,6 @@
 """Every sound of Red Balloon: two lines of Bach on wooden bars, in a small room, and the pen that draws.
 
-    python build_bars_audio.py [title painting finale ambience chimes pen]
+    python build_bars_audio.py [title painting finale ambience pen]
 
 No recordings are used. The notes of the two-part Inventions (about 1720 to 1723) were typed by Allen Garvin from the edition of
 the Bach-Gesellschaft, and given to the public domain on https://www.mutopiaproject.org (BWV 773, 776, 779, 782 and 785).
@@ -25,7 +25,6 @@ PAGES = "https://www.mutopiaproject.org/ftp/BachJS/BWV{work}/bach-invention-{num
 WORKS = {2: 773, 5: 776, 8: 779, 11: 782, 14: 785}
 # Two lines of equal rights are busier than one tune with its chords, so this music is a little quieter than the others.
 LOUDNESS = MUSIC_LOUDNESS - 2
-CHIME_LOUDNESS = -15
 BITRATE = "56k"
 # The speaker of a phone plays nothing under about 500 Hz: the low bars must be heard by their overtones.
 DEEP_TONE, DEEP_CUT = (110.0, 230.0), -7.0
@@ -407,29 +406,7 @@ def build_pen() -> None:
     save(np.stack([sound, sound], axis=1), "effects/red-balloon-pen", -30, "64k")
 
 
-def build_chimes() -> None:
-    def chime(strokes: list[tuple[float, int, float, int]], length: float, amount: float = 0.45) -> np.ndarray:
-        bars = Bars(length, SEED + len(strokes))
-        for stroke in strokes:
-            bars.play(*stroke)
-        return fade_edges(lifted(room(bars.render(0.12), amount, 1.5)[: int(length * RATE)]), 0.001, 0.6)
-
-    random = np.random.default_rng(SEED + 60)
-    # The four notes that open the second bar of the walk, then home.
-    save(chime([(0.02, 65, 0.5, 0), (0.17, 69, 0.55, 0), (0.335, 72, 0.6, 0), (0.50, 77, 0.66, 0), (0.515, 53, 0.45, 1)], 2.6), "effects/bars-color-finished", CHIME_LOUDNESS, "96k")
-    pen = np.pad(scratch(1.1, random) * np.sin(np.pi * np.clip(seconds(1.1) / 1.1, 0, 1)) ** 0.7, (0, int(2.6 * RATE)))
-    # One low bar, and its two echoes that a phone can play.
-    low = chime([(1.12, 53, 0.72, 1), (1.14, 41, 0.4, 1), (1.15, 65, 0.6, 0), (1.17, 72, 0.5, 0)], 3.6)
-    start = np.zeros_like(low)
-    start[: min(len(pen), len(low))] = pen[: len(low), None] / np.abs(pen).max() * np.abs(low).max() * 0.22
-    save(fade_edges(low + start, 0.01, 0.6), "effects/bars-awakening", CHIME_LOUDNESS, "96k")
-    steps = [(0.02, 65), (0.23, 69), (0.43, 65), (0.64, 72), (0.85, 65), (1.07, 77)]
-    opening = [(moment + float(random.normal(0, 0.006)), pitch, 0.6 + 0.05 * index, 0) for index, (moment, pitch) in enumerate(steps)]
-    ending = [(1.62, 41, 0.75, 1), (1.645, 53, 0.8, 1), (1.67, 60, 0.6, 0), (1.70, 65, 0.7, 0), (1.74, 69, 0.66, 0), (1.95, 77, 0.6, 0), (2.2, 81, 0.5, 0)]
-    save(chime([*opening, *ending], 6.0), "effects/bars-painting-finished", CHIME_LOUDNESS + 1, "128k")
-
-
-PARTS = {"title": build_title, "painting": build_painting, "finale": build_finale, "ambience": build_ambience, "chimes": build_chimes, "pen": build_pen}
+PARTS = {"title": build_title, "painting": build_painting, "finale": build_finale, "ambience": build_ambience, "pen": build_pen}
 
 if __name__ == "__main__":
     SOURCE.mkdir(exist_ok=True)

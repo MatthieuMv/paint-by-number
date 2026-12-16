@@ -7,6 +7,9 @@ import { fightingTemeraireCard } from "../../src/levels/fighting-temeraire/card"
 import { buildRiver } from "../../src/levels/fighting-temeraire/scene";
 import { largeBlueHorsesCard } from "../../src/levels/large-blue-horses/card";
 import { buildLand, TILES as hills } from "../../src/levels/large-blue-horses/scene";
+import { TILES as roofs } from "../../src/levels/red-balloon/art";
+import { redBalloonCard } from "../../src/levels/red-balloon/card";
+import { buildRooftops } from "../../src/levels/red-balloon/scene";
 import { theSwingCard } from "../../src/levels/the-swing/card";
 import { buildGarden, TILES as garden } from "../../src/levels/the-swing/scene";
 import { CameraRig } from "../../src/scene/cameraRig";
@@ -17,6 +20,7 @@ for (const [card, build, tiles] of [
   [theSwingCard, buildGarden, garden],
   [largeBlueHorsesCard, buildLand, hills],
   [fightingTemeraireCard, buildRiver, river],
+  [redBalloonCard, buildRooftops, roofs],
 ] as const) {
   describe(card.identifier, () => {
     test("keeps every image, shadow and gradient inside its own atlas rectangle", () => {
@@ -89,6 +93,13 @@ for (const [card, build, tiles] of [
               expect(instances("litLamp")).toHaveLength(Number(progress >= 21));
               expect(instances("ripples")).toHaveLength(Number(progress >= 19));
               expect(instances("wake")).toHaveLength(Number(progress === 24));
+            } else if (tiles === roofs) {
+              expect(instances("easel")).toHaveLength(1);
+              expect(instances("unlit")).toHaveLength(Number(progress === 0));
+              expect(instances("child")).toHaveLength(Number(progress >= 10));
+              expect(instances("thread").length > 0).toBe(progress >= 11);
+              expect(instances("cat")).toHaveLength(Number(progress >= 12));
+              expect(instances("star")).toHaveLength(Number(progress === 24));
             } else {
               expect(instances("seat")).toHaveLength(1);
               expect(instances("rope")).toHaveLength(2);

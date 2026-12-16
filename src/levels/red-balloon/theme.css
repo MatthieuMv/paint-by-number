@@ -1,10 +1,28 @@
-/* Brown-black printing ink on chalk. The red of the balloon stays out of the buttons: it is kept for the end. */
+/* The first window and the thread share a warm gold against the evening sky. */
 [data-painting="red-balloon"] {
-  --gold: #e0c88f;
-  --shade: 38 29 25;
-  --depth: 24 18 15;
-  --heading-shadow: 0 2px 26px rgb(26 18 14 / 0.75);
-  --title-veil: radial-gradient(90% 34% at 50% 12%, rgb(34 25 21 / 0.74), transparent), linear-gradient(to top, rgb(27 20 17 / 0.85), transparent 30%);
-  --button: linear-gradient(176deg, #ead9ac, #cdb57c);
-  --button-text: #2b211c;
+  --gold: #f0c784;
+  --shade: 26 40 66;
+  --depth: 12 20 40;
+  --heading-shadow: 0 2px 26px rgb(6 13 32 / 0.75);
+  --title-veil: radial-gradient(90% 34% at 50% 12%, rgb(12 22 46 / 0.74), transparent), linear-gradient(to top, rgb(8 15 34 / 0.85), transparent 30%);
+  --button: linear-gradient(176deg, #ffe2aa, #d29d58);
+  --button-text: #201c2b;
+}
+
+/* Keep the last words below the seated figures, including on narrow screens. */
+[data-painting="red-balloon"] .completion-card {
+  padding: 32px 16px calc(env(safe-area-inset-bottom) + clamp(10px, 2vh, 24px));
+  background: linear-gradient(to top, rgb(var(--depth) / 0.94) 55%, transparent);
+}
+[data-painting="red-balloon"] .completion-quote {
+  max-width: 24em;
+  font-size: clamp(18px, min(5.2vw, 3.6vh), 32px);
+}
+[data-painting="red-balloon"] .completion-credit { margin: 4px 0 10px; font-size: 13px; }
+[data-painting="red-balloon"] .completion-card button { min-height: clamp(46px, 6vh, 60px); }
+
+@media (max-height: 480px) {
+  [data-painting="red-balloon"] .completion-card { padding-top: 20px; }
+  [data-painting="red-balloon"] .completion-quote { max-width: none; }
+  [data-painting="red-balloon"] .completion-credit { margin: 2px 0 6px; font-size: 12px; }
 }
