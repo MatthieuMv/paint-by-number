@@ -35,7 +35,7 @@ The nine [Two skies concepts](briefs/two-skies/README.md) were made with the bui
 
 The six [Autumn concept paintings](briefs/autumn-v2/README.md) were created for the project using the built-in OpenAI image generator. The [prompts](briefs/autumn-v2/prompts.md) identify each image. These comparison studies remain outside the game.
 
-The [painted easel studies](briefs/easels/README.md) were made using the built-in OpenAI image generator with the existing pilot scenes and Autumn vineyard studies as references. The game panels are separate. The first easel designs, [earlier frames](briefs/frames/README.md) and animated swallow in [The Last Vintage](briefs/autumn-v2/vintage/README.md) are original drawings made in code. The motion study and playable pilot use the front-facing Old Vine compositions, the dulcimer arrangements and the garden leaf ambience. The generated images remain under review for release.
+The [painted easel studies](briefs/easels/README.md) were made using the built-in OpenAI image generator with the existing pilot scenes and Autumn vineyard studies as references. The game panels are separate. The first easel designs, [earlier frames](briefs/frames/README.md) and animated swallow in [The Last Vintage](briefs/autumn-v2/vintage/README.md) are original drawings made in code. The earlier motion study and pilot used the front-facing Old Vine compositions, the dulcimer arrangements and the garden leaf ambience. The generated images remain under review for release.
 
 The `cosy` and `detailed` folders (`regions.png`, `regions.json`, `palette.json`), `flow.png`, `thumbnail.webp` and `painting.webp` are computed from these images by `tools/pipeline/build_painting.py`.
 
@@ -45,7 +45,7 @@ The one of *Red Balloon* opens Paul Klee's *Pädagogisches Skizzenbuch* (Bauhaus
 
 ## Scenery
 
-The [five responsive review studies](briefs/atelier/README.md) use 63 WebP elements exported from original images created with the built-in OpenAI image generator. Each prompt record identifies the reference artwork and any text-only requests. See [Autumn](briefs/atelier/autumn/prompts.md), [The Swing](briefs/atelier/the-swing/prompts.md), [The Large Blue Horses](briefs/atelier/large-blue-horses/prompts.md), [The Fighting Temeraire](briefs/atelier/fighting-temeraire/prompts.md) and [Red Balloon](briefs/atelier/red-balloon/prompts.md). The pen line, water glints, masks and motion are drawn in code. The panels and audio come from the game. These studies stay outside the release.
+The [five responsive review studies](briefs/atelier/README.md) use 63 WebP elements exported from original images created with the built-in OpenAI image generator. Each prompt record identifies the reference artwork and any text-only requests. See [Autumn](briefs/atelier/autumn/prompts.md), [The Swing](briefs/atelier/the-swing/prompts.md), [The Large Blue Horses](briefs/atelier/large-blue-horses/prompts.md), [The Fighting Temeraire](briefs/atelier/fighting-temeraire/prompts.md) and [Red Balloon](briefs/atelier/red-balloon/prompts.md). The pen line, water glints, masks and motion are drawn in code. The panels and audio come from the game. The fourteen [Autumn elements](public/paintings/autumn/scene/) also ship with the game. The remaining studies stay outside the release.
 
 The original Starry Night field and sky were painted by code in `tools/pipeline/scenes/starry_night.py`. Its [wide sky](briefs/two-skies/cypress/sky-reference.webp) served as the reference for the current sky. The historical script now writes under `tools/pipeline/source/` to protect the release artwork.
 
@@ -132,7 +132,7 @@ The retired golden trees scene for *The Kiss* used original code to draw the tre
 | *Knight* | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Klimt_-_Ritter_Design.jpg) |
 | *Tree of Life, part 4* | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Klimt_-_Nine_Cartoons_for_the_Stoclet_Frieze-_Part_4,_Part_of_the_tree_of_life_(1910-11).jpg) |
 
-Around *Autumn*, the cellar, the vat, its shadows and all the motion are original, made by code in `src/levels/autumn/` and `tools/pipeline/scenes/autumn_vat.py`; only the grain of the wood is sampled from the barrel in the painting itself. Every fruit, leaf and ear of wheat is cut out of two other heads by Giuseppe Arcimboldo by `tools/pipeline/scenes/autumn.py`:
+The original cellar and harvest giant for *Autumn* are archived. The historical generators in `tools/pipeline/scenes/autumn_vat.py` and `tools/pipeline/scenes/autumn.py` sample the barrel in the painting and the two public-domain works below.
 
 | Piece | Painting | Source | License |
 | --- | --- | --- | --- |
@@ -243,7 +243,7 @@ The passages are cut and softened by `tools/pipeline/build_harpsichord_audio.py`
 
 ## Sounds
 
-Every sound effect, the night ambience (wind), the surf, the quiet room, the gold room, the tide and bells of the Temeraire, the wine cellar, the thin stream, the leaves of the garden, the mountain air, the quiet studio and the pen on paper are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py`, `build_lute_audio.py`, `build_glass_audio.py`, `build_turner_audio.py`, `build_dulcimer_audio.py`, `build_riddle_audio.py`, `build_harpsichord_audio.py`, `build_marc_audio.py` and `build_bars_audio.py`. No samples are used.
+Every sound effect, the night ambience (wind), the surf, the quiet room, the gold room, the tide and bells of the Temeraire, the thin stream, the leaves of the garden, the mountain air, the quiet studio and the pen on paper are synthesized by `tools/pipeline/build_audio.py`, `build_wave_audio.py`, `build_lute_audio.py`, `build_glass_audio.py`, `build_turner_audio.py`, `build_dulcimer_audio.py`, `build_riddle_audio.py`, `build_harpsichord_audio.py`, `build_marc_audio.py` and `build_bars_audio.py`. No samples are used.
 
 ## Fonts
 

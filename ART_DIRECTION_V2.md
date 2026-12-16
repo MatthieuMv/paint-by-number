@@ -4,7 +4,7 @@
 
 [Two skies · Nine settings](briefs/two-skies/README.md) · [The Cypress and the Wind · Responsive study](briefs/two-skies/cypress/index.html) · [The First Visitor · Motion study](briefs/two-skies/visitor/index.html)
 
-[Playable pilot · The Last Vintage](briefs/autumn-v2/vintage/README.md) · [Play the sequence](briefs/autumn-v2/vintage/index.html) · [Three settings for Autumn](briefs/autumn-v2/README.md)
+[Human reviewed · The Last Vintage](briefs/autumn.md) · [Earlier pilot](briefs/autumn-v2/vintage/README.md) · [Three settings for Autumn](briefs/autumn-v2/README.md)
 
 [Three easels for each painting](briefs/easels/README.md) · [Compare A, B and C](briefs/easels/choose.html) · [See A and the first draft](briefs/easels/index.html)
 
@@ -14,9 +14,9 @@
 
 [Human reviewed · The Room of Light](briefs/vermeer-v2/oak/README.md) · [Open the stages locally](briefs/vermeer-v2/oak/index.html) · [Three original concepts](briefs/vermeer-v2/README.md)
 
-[One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) is the required method. The Cypress and the Wind, The First Visitor, The Room of Light, The Loggia of Two Horizons and The Hanging Meadow are human reviewed. The [five other playable environments](PAINT_ROADMAP.md) need rework. Treat earlier pilots, easel selections and paired concept images as art references.
+[One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) is the required method. The Cypress and the Wind, The First Visitor, The Room of Light, The Loggia of Two Horizons, The Hanging Meadow and The Last Vintage are human reviewed. The [four other playable environments](PAINT_ROADMAP.md) need rework. Treat earlier pilots, easel selections and paired concept images as art references.
 
-[Five studies awaiting review](briefs/atelier/README.md) · [Compare phone and desktop](briefs/atelier/index.html)
+[Four studies awaiting review](briefs/atelier/README.md) · [Compare phone and desktop](briefs/atelier/index.html?painting=the-swing)
 
 ## How to compose a room
 

@@ -1,4 +1,4 @@
-"""Every sound of Autumn: a hammered dulcimer and its friends in a wine cellar.
+"""Autumn's dulcimer score and the archived cellar sounds.
 
     python build_dulcimer_audio.py [title painting finale ambience chimes]
 
@@ -223,7 +223,10 @@ def verse(consort: Consort, start: float, half: float, parts: dict[str, tuple[st
 def save(sound: np.ndarray, name: str, filters: str, bitrate: str) -> None:
     source = SOURCE / f"{name.replace('/', '-')}.wav"
     write_wave(source, sound, 0.8)
-    encode(source, OUTPUT / f"{name}.mp3", filters, bitrate)
+    # Keep the retired cellar and its chimes out of the packaged vineyard.
+    destination = OUTPUT if name.startswith("music/") else SOURCE / "autumn-cellar"
+    (destination / name).parent.mkdir(parents=True, exist_ok=True)
+    encode(source, destination / f"{name}.mp3", filters, bitrate)
 
 
 def finish_music(consort: Consort, end: float, name: str, tail: float = 3.0) -> None:

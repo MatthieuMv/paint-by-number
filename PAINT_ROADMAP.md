@@ -27,7 +27,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 ## Paintings
 
-Of 74 paintings, 5 are human reviewed, 5 need rework, 52 are todo, 9 need license verification and 3 were not found.
+Of 74 paintings, 6 are human reviewed, 4 need rework, 52 are todo, 9 need license verification and 3 were not found.
 
 ### Before the Renaissance (prehistory to 1400)
 
@@ -51,7 +51,7 @@ Of 74 paintings, 5 are human reviewed, 5 need rework, 52 are todo, 9 need licens
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Les Quatre Saisons : Automne | Giuseppe Arcimboldo | `to rework` | 1573, Louvre. [The Last Vintage](briefs/atelier/index.html?painting=autumn) with the Old Vine easel awaits review |
+| Les Quatre Saisons : Automne | Giuseppe Arcimboldo | `human reviewed` | 1573, Louvre. [The Last Vintage](briefs/autumn.md) with the Old Vine easel |
 | Les Quatre Saisons : Hiver | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
 | Les Quatre Saisons : Printemps | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
 | Les Quatre Saisons : Été | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |

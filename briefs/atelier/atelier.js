@@ -10,7 +10,7 @@ function register(config) {
   choice.add(new Option(title, id))
   choice.onchange = () => (location.search = "?painting=" + choice.value)
   if (study && id !== selected) return
-  study = { ...config, artFolder: id + "/art/", panel: previewPanel }
+  study = { ...config, artFolder: config.artFolder ?? id + "/art/", panel: previewPanel }
   elements = config.elements
   rewards = config.rewards
   choice.value = id

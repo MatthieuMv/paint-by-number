@@ -1,5 +1,6 @@
 register({
   id: "autumn",
+  artFolder: "/paintings/autumn/scene/",
   title: "Autumn",
   setting: "The Last Vintage",
   aspect: 0.8177777777777778,

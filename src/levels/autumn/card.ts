@@ -1,5 +1,7 @@
 import type { PaintingCard } from "../level";
 
+export const PANEL_WIDTH = (466 * 920) / 1125;
+
 export const autumnCard: PaintingCard = {
   identifier: "autumn",
   texts: {
@@ -22,7 +24,8 @@ export const autumnCard: PaintingCard = {
       closingCredit: "Gregorio Comanini, poème sur une autre de ces têtes, 1591",
     },
   },
-  folder: "/paintings/autumn",
+  maxSheetWidth: (width, height) => PANEL_WIDTH * Math.max(width / (PANEL_WIDTH + 350), height / 1160),
+  folder: import.meta.env.MODE === "vintage-study" ? import.meta.env.BASE_URL + "paintings/autumn" : "/paintings/autumn",
   aspect: 920 / 1125,
   background: "#17110d",
 };
