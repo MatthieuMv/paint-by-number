@@ -25,7 +25,7 @@ button:hover, select:hover { border-color: var(--gold) }
 b { color: var(--gold); margin-right: .55em }
 button[aria-pressed=true] { color: #141d2e; background: var(--gold) }
 button[aria-pressed=true] b { color: #733127 }
-figure { margin: 16px auto; position: relative; width: min(100%, calc((100svh - 202px) * 1.7778)) }
+figure { margin: 16px auto; position: relative; width: min(100%, calc((100svh - 244px) * 1.7778)) }
 canvas { display: block; width: 100%; aspect-ratio: 1672/941; box-shadow: 0 12px 40px #06091160; cursor: pointer }
 [role=status] { position: absolute; top: 44%; width: 100%; text-align: center; background: #10151fd9; padding: 1em }
 section { justify-content: center; max-width: 1050px; margin: auto; font-size: 14px }
@@ -34,7 +34,7 @@ output { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-num
 #caption { text-align: center; margin: 13px 0 0; font: italic 17px/1.35 Georgia, serif; color: #d7d9de }
 main.enlarged { padding: 0; width: 100%; display: grid; place-items: center }
 .enlarged figure { width: min(100%, 177.68svh); margin: 0 }
-.enlarged :is(header,section,#caption) { display: none }
+.enlarged :is(header,section,#caption,#pilot) { display: none }
 @media (max-width: 960px) {
   header { flex-wrap: wrap }
   nav { width: 100%; order: 3; gap: 5px }
@@ -55,3 +55,4 @@ main.enlarged { padding: 0; width: 100%; display: grid; place-items: center }
   #caption { margin-top: 20px; font-size: 16px }
 }
 #expand svg { display: block }
+#pilot { text-align: center; margin: 13px auto 0 }
