@@ -11,10 +11,7 @@ Use bun, never npm or Node.js. Check every change with `bun run build` and `bun 
 
 Several Claude sessions may work in this folder at the same time. Commit only the files you changed, by name (`git commit -- <files>`), and leave the uncommitted work of others alone.
 
-## Language requirements
-
-- Write all Linear content in **French**. Use the 4M team's [Allégorie project](https://linear.app/4mmmm/project/allegorie-c8a00e87130c).
-- Write all repository documentation and code, including identifiers and comments, in **English**.
+Write all repository documentation and code, including identifiers and comments, in **English**.
 
 ## Deploy to the Android phones
 
