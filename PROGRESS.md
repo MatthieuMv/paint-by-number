@@ -2,11 +2,11 @@
 
 The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. All ten playable environments are [human reviewed](PAINT_ROADMAP.md) under the shared artwork method. The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
 
-## Red Balloon in review
+## Red Balloon in play
 
 [Paint with A Pocketful of Sky](https://test.moinvaziri.fr/tests/visual/pictures/klee-score/index.html?painting=red-balloon) · [Listening room](https://test.moinvaziri.fr/tests/visual/pictures/klee-music/index.html) · [Score and measurements](tools/studies/klee/README.md)
 
-An original piece in 6/8 carries the wooden bars from the Bach title into the rooftop scene. Cello and flute join across 24 entrances in 18 Cosy or 24 Detailed colors. The studio ambience and the pen stroke stay in place. The former painting recording covers a failed load. The preview has separate saves and a whole-color button. Musical review and a long session on a physical phone are pending.
+An original piece in 6/8 carries the wooden bars from the Bach title into the rooftop scene. Cello and flute join across 24 entrances in 18 Cosy or 24 Detailed colors. The studio ambience and the pen stroke stay in place. The former painting recording covers a failed load. The preview has separate saves and a whole-color button. The music is approved. A long session on a physical phone remains to be checked.
 
 ## Mona Lisa in play
 

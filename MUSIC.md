@@ -4,7 +4,7 @@ Choose music for the painting’s place, period and emotional character. Start f
 
 ## Building an evolving arrangement
 
-Use [The Starry Night](briefs/starry-night.md), [The Great Wave](briefs/great-wave.md), [Girl with a Pearl Earring](briefs/girl-with-a-pearl-earring.md), [The Large Blue Horses](briefs/large-blue-horses.md), [The Fighting Temeraire](briefs/fighting-temeraire.md) and [Mona Lisa](briefs/mona-lisa.md) as the reviewed examples. Each has its own instruments and entrance points. Choose a palette that fits the next one.
+Use [The Starry Night](briefs/starry-night.md), [The Great Wave](briefs/great-wave.md), [Girl with a Pearl Earring](briefs/girl-with-a-pearl-earring.md), [The Large Blue Horses](briefs/large-blue-horses.md), [The Fighting Temeraire](briefs/fighting-temeraire.md) [Mona Lisa](briefs/mona-lisa.md) and [Red Balloon](briefs/red-balloon.md) as the reviewed examples. Each has its own instruments and entrance points. Choose a palette that fits the next one.
 
 1. **Write a small opening that can stand on its own.** Keep the melody and a supporting voice audible for the whole piece. Play the opening mix through both endings. A player might stay on one color for several minutes.
 2. **Add harmony and movement.** Group parts that complement one another across phrases. An instrument that plays for only a few bars makes a poor layer on its own. Check the combined coverage, including sustained notes and written rests.
