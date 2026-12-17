@@ -4,7 +4,7 @@ Choose music for the painting’s place, period and emotional character. Start f
 
 ## Building an evolving arrangement
 
-Use [The Starry Night](briefs/starry-night.md), [The Great Wave](briefs/great-wave.md), [Girl with a Pearl Earring](briefs/girl-with-a-pearl-earring.md) and [The Large Blue Horses](briefs/large-blue-horses.md) as the reviewed examples. Each has its own instruments and entrance points. Choose a palette that fits the next one.
+Use [The Starry Night](briefs/starry-night.md), [The Great Wave](briefs/great-wave.md), [Girl with a Pearl Earring](briefs/girl-with-a-pearl-earring.md), [The Large Blue Horses](briefs/large-blue-horses.md) and [The Fighting Temeraire](briefs/fighting-temeraire.md) as the reviewed examples. Each has its own instruments and entrance points. Choose a palette that fits the next one.
 
 1. **Write a small opening that can stand on its own.** Keep the melody and a supporting voice audible for the whole piece. Play the opening mix through both endings. A player might stay on one color for several minutes.
 2. **Add harmony and movement.** Group parts that complement one another across phrases. An instrument that plays for only a few bars makes a poor layer on its own. Check the combined coverage, including sustained notes and written rests.
@@ -37,7 +37,7 @@ These are rounded gain settings. At 100% each part retains its scored dynamics, 
 
 [Where the Hills Breathe](tools/studies/hill/README.md) opens with the piano alone. The opening phrase lasts seven seconds, echoing the mountain air. The strings start to rise after 6% and the horn after 31%. With a few colors left the horn can carry an answer across the descending piano line. All three layers play through completion. Try the same passage at [0%](https://test.moinvaziri.fr/tests/visual/pictures/hill-music/index.html?cue=4&progress=0), [50%](https://test.moinvaziri.fr/tests/visual/pictures/hill-music/index.html?cue=4&progress=50) and [100%](https://test.moinvaziri.fr/tests/visual/pictures/hill-music/index.html?cue=4&progress=100).
 
-## The Fighting Temeraire study
+## The Fighting Temeraire
 
 [A Light Astern](tools/studies/turner/README.md) begins with a harp repeating the A of the ship’s bell. In the first minute its two strokes open into a longer rising phrase. Bowed cello enters after 6% of the scene. The horn and flute start trading calls after 29% and come forward in the last quarter. At completion the player hears the current phrase under four pairs of bell strokes. The bells leave the harmony to the score. Compare *Sun path* at [0%](https://test.moinvaziri.fr/tests/visual/pictures/turner-music/index.html?cue=4&progress=0), [50%](https://test.moinvaziri.fr/tests/visual/pictures/turner-music/index.html?cue=4&progress=50) and [100%](https://test.moinvaziri.fr/tests/visual/pictures/turner-music/index.html?cue=4&progress=100).
 

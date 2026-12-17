@@ -2,13 +2,13 @@
 
 The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. All ten playable environments are [human reviewed](PAINT_ROADMAP.md) under the shared artwork method. The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
 
-## The Fighting Temeraire music study
+## The Fighting Temeraire in play
 
 [Paint with A Light Astern](https://test.moinvaziri.fr/tests/visual/pictures/turner-score/index.html?painting=fighting-temeraire) · [Compare with Mendelssohn](https://test.moinvaziri.fr/tests/visual/pictures/turner-music/index.html) · [Score and measurements](tools/studies/turner/README.md)
 
 The ship’s bell gives the harp its paired strokes. Cello enters after 6% and horn and flute trade calls after 29%. The balance follows the 24 scene elements across both cuts. The live score continues through the eight bells. Their former A-major chord could clash with a minor passage, so the bells now sound alone over the music. The title and tide remain. The Scottish Adagio covers a failed load.
 
-The preview uses isolated saves and the whole-color shortcut. Musical review and long sessions on a physical phone are pending.
+The preview uses isolated saves and the whole-color shortcut. The arrangement is approved. Long sessions on a physical phone remain to be checked.
 
 ## The Large Blue Horses in play
 
