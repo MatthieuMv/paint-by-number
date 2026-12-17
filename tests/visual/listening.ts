@@ -99,21 +99,42 @@ try {
     await page.click("#reset-duo");
     assert.deepEqual(await mixLevels(), partial);
     assert(await page.isDisabled("#compare"));
+
+    // Keep the passage and progress while switching between the two live balances.
+    const layered = '[data-mode="layered"]';
+    const adaptive = '[data-mode="adaptive"]';
+    await page.click(layered);
+    assert(await page.isVisible("#play[aria-label=Pause]"));
+    assert.equal(await page.textContent("#percent"), "65%");
+    assert.deepEqual(await mixLevels(), ["100%", "100%", "38%"]);
+    await page.locator("#paint").fill("100");
+    assert.deepEqual(await mixLevels(), ["100%", "100%", "100%"]);
+    await page.locator("#level-harmony").fill("52");
+    await page.click("#part-orchestra");
+    await page.click(adaptive);
+    assert.deepEqual(await mixLevels(), complete);
+    await page.click(layered);
+    assert.deepEqual(await mixLevels(), ["100%", "52%", "Off"]);
+    await page.click("#resetMix");
     assert(await page.isVisible("#play[aria-label=Pause]"));
     await page.click("#play");
+    const layeredTime = await page.textContent("#elapsed");
+    await page.click(adaptive);
+    assert.equal(await page.textContent("#elapsed"), layeredTime);
+    await page.locator("#paint").fill("65");
     const adaptiveTime = await page.textContent("#elapsed");
     await page.click('[data-mode="debussy"]');
     assert.equal(await page.textContent("#elapsed"), adaptiveTime);
     assert(await page.isVisible("#download"));
     await page.click("#play");
-    for (const mode of ["original","virtual","debussy","adaptive","evolving"]) {
+    for (const mode of ["original","virtual","debussy","adaptive","layered","evolving"]) {
       await page.click('[data-mode="' + mode + '"]');
       await page.click("#forward");
       await page.waitForTimeout(1500);
     }
     const meters: Record<string,number> = await page.evaluate("window.meters");
     console.log("Peak RMS by mode", meters);
-    for (const mode of ["original","virtual","debussy","adaptive","evolving"]) assert(meters[mode]! > .004);
+    for (const mode of ["original","virtual","debussy","adaptive","layered","evolving"]) assert(meters[mode]! > .004);
     await page.click("#play");
     const elapsed = await page.textContent("#elapsed");
     await page.click('[data-mode="debussy"]');
@@ -170,6 +191,26 @@ try {
         console.log(stage, await page.textContent("#elapsed"));
       }
     }
+    await page.goto(server.address + "tests/visual/pictures/music/index.html?performance=layered");
+    assert.deepEqual(await mixLevels(), ["100%", "0%", "0%"]);
+    await page.click("#passages");
+    assert(await page.isHidden("#download"));
+    await page.click("#backMix");
+    await page.click("#auto");
+    await page.locator("#seek").fill("18");
+    assert.deepEqual(await mixLevels(), ["100%", "50%", "0%"]);
+    await page.locator("#seek").fill("42");
+    assert.deepEqual(await mixLevels(), ["100%", "100%", "50%"]);
+    await capture("layers-phone");
+    await page.setViewportSize({width:1360,height:940});
+    await capture("layers-wide");
+    await page.goto(server.address + "tests/visual/pictures/music/index.html?performance=layered&bar=52&progress=94");
+    assert.equal(await page.textContent("#current"), "Bar 52 of 78");
+    assert.equal(await page.textContent("#percent"), "94%");
+    assert.deepEqual(await mixLevels(), ["100%", "100%", "97%"]);
+    await page.click(adaptive);
+    assert.deepEqual(await mixLevels(), ["64%", "81%", "39%", "13%", "20%", "9%"]);
+    assert.match((await page.textContent("#current"))!, /Bar 52$/);
     assert.deepEqual([...problems], []);
   });
 } finally { await server.stop(); }

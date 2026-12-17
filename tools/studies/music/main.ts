@@ -1,4 +1,5 @@
-import { HOUR, orchestration, passages, stageAt, stages, variationAt, voices, type Mode } from "./arrangement";
+import { HOUR, isLiveOrchestra, orchestration, passages, stageAt, stages, variationAt, voices, type Mode } from "./arrangement";
+import { layerBlend, layerParts, layers, layersAt } from "./layers";
 import { icon } from "./icons";
 import { blendAt, colors, sections } from "../../../src/levels/starry-night/music/orchestra";
 import { Player } from "./player";
@@ -14,9 +15,12 @@ const master = get<HTMLInputElement>("volume");
 const play = get<HTMLButtonElement>("play");
 const modes = document.querySelectorAll<HTMLButtonElement>("[data-mode]");
 const player = new Player();
-const requested = new URLSearchParams(location.search).get("performance");
-let mode: Mode = requested === "adaptive" || requested === "debussy" ? requested : "evolving";
-let progress = mode === "adaptive" ? 0 : Number(paint.value);
+const query = new URLSearchParams(location.search);
+const requested = query.get("performance");
+let mode: Mode = requested === "adaptive" || requested === "layered" || requested === "debussy" ? requested : "evolving";
+let progress = isLiveOrchestra(mode) ? 0 : Number(paint.value);
+const startProgress = Number(query.get("progress") ?? progress);
+if (Number.isInteger(startProgress) && startProgress >= 0 && startProgress <= 100) progress = startProgress;
 let epoch = 0;
 let savedVolume = 76;
 const levels = voices.map(() => 1);
@@ -90,17 +94,15 @@ get("restore").onclick = () => {
 
 const compare = get<HTMLButtonElement>("compare");
 const resetMix = get<HTMLButtonElement>("resetMix");
-let previewDefault = false;
-const rows = Object.entries(sections).map(([id, name]) => {
+function mixerRow([id, name]: [string, string]) {
   const row = document.createElement("div");
   row.className = "channel";
   row.innerHTML = `<button id="part-${id}"></button><label for="level-${id}">${name}</label>
     <input id="level-${id}" type="range"><output></output>
     <button class="revert" id="reset-${id}">${icon("restart")}</button>`;
-  get("sections").append(row);
-  const button = get<HTMLButtonElement>("part-" + id);
-  const slider = get<HTMLInputElement>("level-" + id);
-  const reset = get<HTMLButtonElement>("reset-" + id);
+  const button = row.querySelector("button")!;
+  const slider = row.querySelector("input")!;
+  const reset = row.querySelector<HTMLButtonElement>(".revert")!;
   reset.ariaLabel = reset.title = "Return " + name + " to painting progress";
   const state = { level: undefined as number | undefined, muted: false };
   button.onclick = () => {
@@ -119,21 +121,33 @@ const rows = Object.entries(sections).map(([id, name]) => {
     slider.focus();
   };
   return { row, name, button, slider, reset, state, output: row.querySelector("output")! };
+}
+const adaptive = { rows: Object.entries(sections).map(mixerRow), previewDefault: false };
+const layered = { rows: Object.entries(layers).map(mixerRow), previewDefault: false };
+const layerRows = layered.rows.map(({ row }, index) => {
+  const wrapper = document.createElement("div");
+  wrapper.className = "layer";
+  const parts = document.createElement("small");
+  parts.textContent = layerParts[index]!;
+  wrapper.append(row, parts);
+  return wrapper;
 });
+let mixer = mode === "layered" ? layered : adaptive;
 compare.onclick = () => {
-  previewDefault = !previewDefault;
+  mixer.previewDefault = !mixer.previewDefault;
   liveMix(true);
 };
 resetMix.onclick = () => {
-  previewDefault = false;
-  for (const { state } of rows) {
+  mixer.previewDefault = false;
+  for (const { state } of mixer.rows) {
     state.level = undefined;
     state.muted = false;
   }
   liveMix(true);
 };
 function liveMix(manual = false) {
-  const blend = blendAt(progress);
+  const { rows, previewDefault } = mixer;
+  const blend = mode === "layered" ? layersAt(progress) : blendAt(progress);
   const edited = rows.some(({ state }) => state.level !== undefined || state.muted);
   compare.disabled = resetMix.disabled = !edited;
   compare.textContent = previewDefault ? "Hear my mix" : "Hear default";
@@ -154,14 +168,14 @@ function liveMix(manual = false) {
     fill(slider);
     output.value = silent ? "Off" : slider.value + "%";
   });
-  player.setSectionLevels(blend, manual);
+  player.setSectionLevels(blend.length === 3 ? layerBlend(blend) : blend, manual);
 }
 function panels(guide: boolean) {
   get("guide").hidden = !guide;
-  get("orchestra").hidden = mode !== "adaptive" || guide;
-  get("mix").hidden = mode === "debussy" || mode === "adaptive";
-  get("backMix").hidden = mode !== "adaptive";
-  get("download").hidden = mode === "adaptive";
+  get("orchestra").hidden = !isLiveOrchestra(mode) || guide;
+  get("mix").hidden = mode === "debussy" || isLiveOrchestra(mode);
+  get("backMix").hidden = !isLiveOrchestra(mode);
+  get("download").hidden = isLiveOrchestra(mode);
 }
 get("passages").onclick = () => panels(true);
 get("backMix").onclick = () => panels(false);
@@ -180,8 +194,10 @@ function paintScene(next: number) {
   get("percent").textContent = paint.value + "%";
   for (const { mark, stage } of ticks) mark.style.background = stage.at <= progress ? "var(--gold)" : "";
   showScene(progress);
-  liveMix();
-  if (mode === "adaptive") draw();
+  if (isLiveOrchestra(mode)) {
+    liveMix();
+    draw();
+  }
   if (changed) {
     if (mode === "evolving") player.set(mode, stageAt(progress));
     mix();
@@ -206,8 +222,14 @@ get("reset").onclick = () => {
 function select(next: Mode) {
   for (const button of modes) button.setAttribute("aria-pressed", String(button.dataset.mode === next));
   mode = next;
+  if (isLiveOrchestra(mode)) {
+    mixer = mode === "layered" ? layered : adaptive;
+    get("sections").replaceChildren(...(mode === "layered" ? layerRows : adaptive.rows.map(({ row }) => row)));
+    get("mixTitle").textContent = get("backMix").textContent = mode === "layered" ? "Three layers" : "Live orchestration";
+    liveMix(true);
+  }
   panels(mode === "debussy");
-  for (const cue of cues) cue.label.textContent = mode === "adaptive" ? cue.phrase : cue.title;
+  for (const cue of cues) cue.label.textContent = isLiveOrchestra(mode) ? cue.phrase : cue.title;
   player.set(mode, stageAt(progress));
   mix();
   draw();
@@ -266,7 +288,7 @@ function draw() {
   seek.value = String(position);
   seek.setAttribute("aria-valuetext", format(position));
   const current = get("current");
-  if (mode === "debussy" || mode === "adaptive") {
+  if (mode === "debussy" || isLiveOrchestra(mode)) {
     const time = position % CYCLE;
     const bar = bars.findLastIndex(entry => entry.start <= time) + 1;
     if (mode === "adaptive") {
@@ -347,3 +369,5 @@ window.addEventListener("resize", draw);
 volume();
 paintScene(progress);
 select(mode);
+const startBar = bars[Number(query.get("bar")) - 1];
+if (startBar) seekTo(startBar.start);

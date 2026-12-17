@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import { HOUR, orchestration, perform, stageAt, stages, variationAt } from "../../tools/studies/music/arrangement";
+import { layerBlend, layersAt } from "../../tools/studies/music/layers";
 import { sceneProgress } from "../../src/levels/starry-night/music/track";
 import { blendAt, events, sections } from "../../src/levels/starry-night/music/orchestra";
 import { bars, CYCLE } from "../../tools/studies/music/score";
@@ -55,6 +56,34 @@ test("Evolving Debussy trades the viola melody for the complete orchestration", 
     expect(mix.every(gain => gain >= 0 && gain <= 1) && mix[0] > 0).toBe(true);
     expect(mix[1] + mix[3]).toBeGreaterThan(.5);
     expect(mix[1] + mix[4]).toBeGreaterThan(.5);
+  }
+});
+
+test("Layered Debussy keeps the opening foundation and only adds to it", () => {
+  const opening = blendAt(0);
+  expect(layerBlend(layersAt(0))).toEqual(opening);
+  expect(layersAt(30)).toEqual([1, .5, 0]);
+  expect(layersAt(70)).toEqual([1, 1, .5]);
+  expect(layersAt(100)).toEqual([1, 1, 1]);
+  let previous = opening;
+  for (let progress = 1; progress <= 100; progress++) {
+    const mix = layerBlend(layersAt(progress));
+    expect(mix.slice(0, 2)).toEqual(opening.slice(0, 2));
+    expect(mix.every((level, index) => level >= previous[index]! && level <= 1)).toBe(true);
+    expect(mix.some((level, index) => level > previous[index]!)).toBe(true);
+    previous = mix;
+  }
+  expect(previous.every(level => level > 0)).toBe(true);
+});
+
+test("each layer has its own instruments and the foundation spans all 78 bars", () => {
+  const mixes = [layerBlend([1, 0, 0]), layerBlend([0, 1, 0]), layerBlend([0, 0, 1])];
+  const groups = Object.keys(sections);
+  const parts = mixes.map(mix => groups.filter((_, index) => mix[index]! > 0));
+  expect(parts).toEqual([["foundation", "duo"], ["ripples", "horns"], ["violins", "winds"]]);
+  for (const {start, seconds} of bars) {
+    expect(events.some(event => parts[0]!.includes(event.group) && event.time >= start - .1 &&
+      event.time < start + seconds - .1)).toBe(true);
   }
 });
 

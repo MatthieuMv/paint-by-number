@@ -44,9 +44,9 @@ time{font-size:14px;font-weight:500}
 main>.line{margin:29px 0 16px}
 .rule{flex:1;height:1px;background:#293347}
 #current{font-size:14px;color:var(--muted)}
-.modes,.panels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.modes,.panels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .modes button,.panel,dialog{background:var(--panel)}
-.modes button{padding:13px 15px;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border-radius:12px;font-size:16px;font-weight:600;letter-spacing:-.015em;position:relative}
+.modes button{padding:13px 11px;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border-radius:12px;font-size:15px;font-weight:600;letter-spacing:-.015em;position:relative}
 .modes svg{width:29px;height:29px;stroke-width:1.28;color:#b1c2db}
 small{font-size:14px;color:var(--muted);font-weight:400;line-height:1.4;display:block;letter-spacing:0;margin-top:3px}
 .modes button:after{position:absolute;top:17px;right:15px;content:'';width:15px;height:15px;border-radius:50%;border:1px solid #647188;margin-left:auto;flex-shrink:0}
@@ -125,7 +125,12 @@ dialog b{color:var(--gold)}
 .mixActions{margin-top:8px;padding-top:8px;border-top:1px solid var(--edge);font-size:13px;color:var(--muted)}
 #orchestra .mixActions button:disabled{color:var(--muted);opacity:.65;cursor:default}
 #compare{margin-left:auto}
+#sections .layer{padding:5px 0 10px}
+#sections .layer + .layer{border-top:1px solid var(--edge)}
+#sections .layer small{margin:0 0 0 32px;font-size:13px}
 @media(max-width:1060px){
+  .modes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #sections .layer small{margin-left:29px}
   #sections .channel{gap:5px;font-size:14px}
   #sections .channel label{width:95px}
 }
@@ -141,11 +146,6 @@ dialog b{color:var(--gold)}
   .panels{grid-template-columns:1fr 1fr}
   .hero{padding:35px 30px 22px}
   .player{gap:13px}
-}
-@media(max-width:860px){
-  .modes{grid-template-columns:repeat(6,1fr)}
-  .modes button{grid-column:span 2}
-  .modes button:nth-last-child(-n+2){grid-column:span 3}
 }
 @media(max-width:760px){
   .modes,.panels{gap:10px}

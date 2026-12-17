@@ -1,4 +1,4 @@
-import { HOUR, orchestration, perform, voices, type Mode, type Note, type Voice } from "./arrangement";
+import { HOUR, isLiveOrchestra, orchestration, perform, voices, type Mode, type Note, type Voice } from "./arrangement";
 import type { Blend } from "../../../src/config/starryMusicConfig";
 import { Orchestra, blendAt } from "../../../src/levels/starry-night/music/orchestra";
 import { CYCLE } from "./score";
@@ -179,7 +179,14 @@ export class Player {
     window.setTimeout(() => previous.disconnect(), FADE * 1000 + 80);
   }
 
-  set(mode: Mode, stage: number, position = this.position, playing = this.playing) {
+  set(mode: Mode, stage: number, position?: number, playing = this.playing) {
+    // Switching the two mixes can keep the sounding notes and their reverb.
+    if (position === undefined && this.orchestra && isLiveOrchestra(mode)) {
+      this.mode = mode;
+      this.stage = stage;
+      return;
+    }
+    position ??= this.position;
     this.pause();
     this.mode = mode;
     this.stage = stage;
@@ -190,11 +197,11 @@ export class Player {
     const live = mode === "virtual" || mode === "evolving";
     if (live) this.output.connect(this.reverb);
     this.output.gain.setValueAtTime(0, now);
-    this.output.gain.linearRampToValueAtTime(live ? .82 : 1, now + ((mode === "debussy" || mode === "adaptive") && !position ? .01 : FADE));
+    this.output.gain.linearRampToValueAtTime(live ? .82 : 1, now + ((mode === "debussy" || isLiveOrchestra(mode)) && !position ? .01 : FADE));
     for (const voice of voices) this.buses.set(voice, gain(this.context, this.output, 0));
     this.mix(this.levels, this.muted);
     this.origin = now - position;
-    if (mode === "adaptive") {
+    if (isLiveOrchestra(mode)) {
       this.orchestra = new Orchestra(this.context, this.buffers.get("orchestra")!, this.buffers.get("hall")!, this.output, this.origin, position);
       this.orchestra.setLevels(this.sectionLevels);
     }

@@ -12,6 +12,12 @@ The live player shares a stereo bank of 63 pitched samples and a room response a
 
 The listening room groups the orchestration into six sections. Bass & chords includes the second harp and the inner strings. String duo controls the added parts. Harp & cymbal controls the first harp and percussion. Violin lead, woodwinds and horns carry the rest. The blend follows the painting continuously between eight milestones. Repeating or seeking keeps the same balance at a given painting percentage. By default, only the original orchestral parts remain at completion. In the listening room, each slider sets an absolute level for one section until reset or reload. Other sections still follow the painting. Hear default bypasses slider edits and mutes for comparison without changing the playback position.
 
+## Layered Debussy
+
+The sixth performance reuses the Evolving Debussy score and sample bank. [Three layers](../layers.ts) control the same six sections. Each slider shows the percentage of that layer’s intended balance. The Foundation keeps the opening levels of Bass & chords and String duo. Enrichment adds harp figures, cymbal and horns from 0% to 60% progress. Orchestra adds woodwinds and softer violins from 40% to 100%. Both fade in along smooth curves, keeping the viola under the upper voices. The original rests remain in the score.
+
+For a direct comparison, open the room with `?performance=layered&bar=52&progress=94`. Press play and switch to Evolving Debussy. The two performances keep the same running orchestra and have separate mixer settings. The game uses Evolving Debussy.
+
 ## Rebuild
 
 The listening room uses the checked-in audio, event data and MIDI. To regenerate them, use Bun and a Python environment with NumPy, SciPy, imageio-ffmpeg and mido 1.3.3. From the repository root, run
