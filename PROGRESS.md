@@ -2,11 +2,11 @@
 
 The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. All ten playable environments are [human reviewed](PAINT_ROADMAP.md) under the shared artwork method. The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
 
-## The Great Wave music study
+## The Great Wave in play
 
 [Paint with Before the Tea Cools](https://test.moinvaziri.fr/tests/visual/pictures/wave-score/index.html?painting=great-wave) · [Compare the three performances](https://test.moinvaziri.fr/tests/visual/pictures/wave-music/index.html) · [Score and measurements](tools/studies/wave/README.md)
 
-The first draft pairs a plucked koto with cello, viola and flute. Finished colors drive the balance through the 20 scene entrances across both cuts. The score continues through the bow. The existing title, surf, chimes and painting fallback remain. The listening room keeps the former Sakura finale for comparison. The preview has separate saves and a whole-color button. Musical direction and long-session comfort await review.
+The approved arrangement pairs a plucked koto with cello, viola and flute. Finished colors drive the balance through the 20 scene entrances across both cuts. The score continues through the bow. The existing title, surf, chimes and painting fallback remain. The listening room keeps the former Sakura finale for comparison. The preview has separate saves and a whole-color button. Long-session comfort on a physical phone remains to be checked.
 
 ## The Starry Night in play
 

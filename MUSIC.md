@@ -4,7 +4,7 @@ Choose music for the painting’s place, period and emotional character. Start f
 
 ## Building an evolving arrangement
 
-Use [The Starry Night](briefs/starry-night.md) as the reviewed example. The instruments and entrance points belong to that painting. Choose a palette that fits the next one.
+Use [The Starry Night](briefs/starry-night.md) and [The Great Wave](briefs/great-wave.md) as the reviewed examples. Each has its own instruments and entrance points. Choose a palette that fits the next one.
 
 1. **Write a small opening that can stand on its own.** Keep the melody and a supporting voice audible for the whole piece. Play the opening mix through both endings. A player might stay on one color for several minutes.
 2. **Add harmony and movement.** Group parts that complement one another across phrases. An instrument that plays for only a few bars makes a poor layer on its own. Check the combined coverage, including sustained notes and written rests.
@@ -25,7 +25,7 @@ Use [The Starry Night](briefs/starry-night.md) as the reviewed example. The inst
 
 These are rounded gain settings. At 100% each part retains its scored dynamics, timing, rests and tone. The game applies its own master volume and mixes in the wind and chimes. The [arrangement](src/levels/starry-night/music/arrangement.ts) and [tuning](src/config/starryMusicConfig.ts) are shared with the listening room. Mixer edits stay in the room. The title uses *Gymnopédie No. 3*. If the orchestra cannot load, painting uses the piano recording of No. 1.
 
-## The Great Wave study
+## The Great Wave
 
 [Before the Tea Cools](tools/studies/wave/README.md) is an original score for [The First Visitor](briefs/great-wave.md). The koto carries the tune and its own bass line. The first minute moves from the boards to the sails. Cello and viola start to rise after 5% of the scene and a concert flute answers after 30%. At halfway, the three levels are 71%, 55% and 29%. With a few colors left the flute comes forward as the koto regains its full attack. All layers reach 100% on the final color and the current phrase continues through the bow.
 
