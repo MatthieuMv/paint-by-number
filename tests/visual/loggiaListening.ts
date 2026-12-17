@@ -1,5 +1,5 @@
 import { checkListeningRoom } from "./checkListeningRoom";
 
 await checkListeningRoom({
-  slug: "loggia", cue: "The stream", last: "The bridge", opening: "58%", channel: "recorder",
+  slug: "loggia", cue: "Silk", last: "Almost", opening: "58%", channel: "viola",
 });

@@ -13,11 +13,11 @@ export const monaLisa: Level = {
   loadScene: loadLoggia,
   createScore: (fallback) => new LiveScore(fallback, {
     elements: ELEMENT_ORDER.length,
-    bank: "loggia/horizon.mp3",
-    load: async () => (await import("./music/horizon")).Horizons,
+    bank: "loggia/smile.mp3",
+    load: async () => (await import("./music/smile")).Portrait,
   }),
   music: {
-    menu: "/audio/music/riddle-alone.mp3",
+    menu: import.meta.env.BASE_URL + "audio/music/loggia/prelude.mp3",
     painting: "/audio/music/riddle-and-mirror.mp3",
     completion: "/audio/music/riddle-finale.mp3",
   },

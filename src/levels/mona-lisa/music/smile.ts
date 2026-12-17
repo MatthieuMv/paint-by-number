@@ -4,14 +4,14 @@ import { LOGGIA } from "../../../config/loggiaMusicConfig";
 import score from "./score.json";
 
 export const { cues, duration, events } = score;
-export const groups = ["wheel", "lute", "recorder"] as const;
-export type LoggiaLevels = [wheel: number, lute: number, recorder: number];
+export const groups = ["piano", "cello", "viola"] as const;
+export type LoggiaLevels = [piano: number, cello: number, viola: number];
 
 export function loggiaLevels(progress: number): LoggiaLevels {
-  return threeLayers(progress, LOGGIA.opening, LOGGIA.luteStart, LOGGIA.luteLift, LOGGIA.recorderStart);
+  return threeLayers(progress, LOGGIA.opening, LOGGIA.celloStart, LOGGIA.celloLift, LOGGIA.violaStart);
 }
 
-export class Horizons extends SampledEnsemble<LoggiaLevels> {
+export class Portrait extends SampledEnsemble<LoggiaLevels> {
   constructor(...inputs: EnsembleInputs) {
     super(...inputs, { ...score, groups, room: LOGGIA.room });
   }

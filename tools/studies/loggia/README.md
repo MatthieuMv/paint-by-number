@@ -1,44 +1,44 @@
-# The Other Horizon
+# Before She Smiles
 
 [Paint Mona Lisa](https://test.moinvaziri.fr/tests/visual/pictures/loggia-score/index.html?painting=mona-lisa) · [Listening room](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html) · [Credits](../../../CREDITS.md#mona-lisa)
 
-The road behind one shoulder and the river behind the other sit at different heights. The opening gives each a musical line. The upper keys of the viola organista play the twelve notes of Leonardo’s picture riddle. When that line climbs from D to G to A, the recorder descends from A to E to D. Both meet on F. The lower keys carry a moving bass, so the opening mix keeps two voices even when the player spends several minutes on the first color.
+The piano plays a low E flat and lets a beat go by. The right hand climbs B flat, C, D. When it reaches E flat the bass steps down to D. That moment of hesitation is the beginning of a slow waltz. The tune comes back in C minor before returning to the opening key.
 
 ## Listen
 
-Compare the opening at [0%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=0), [50%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=50) and [100%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=100). At full progress, mute the keyboard and lute to hear the mirror alone. Return the faders to painting progress with Reset mix.
+Compare the first phrase at [0%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=0), [50%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=50) and [100%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=100). The left hand keeps the pulse while the right sings. At full progress, mute the piano to hear the cello and viola answer one another.
 
 | Passage | Listen for |
 | --- | --- |
-| The riddle | The two lines meet and separate over the bass. |
-| High road | The keyboard takes the mirror and climbs to high C. |
-| [The stream](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=3&progress=75) | The lute plays in threes against pairs of bowed notes. |
-| Low valley | The pace eases and B flat darkens the harmony. |
-| Rosemary | Quick pairs of plucked notes answer the recorder. |
-| Two banks | The keyboard reaches high D while the recorder descends to F. |
-| [The bridge](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=7&progress=100) | The opening returns. A brief F sharp leads back to an open D. |
+| A glance | The first three rising notes and the descent into A flat minor. |
+| Folded hands | A quieter phrase in C minor over a descending bass. |
+| [Silk](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=3&progress=75) | The chords open into a continuous line of eighth notes. |
+| Half-light | The piano drops into its lower register and the pace eases. |
+| The sitter | The opening gesture returns on G, A and B. |
+| Sunlit path | The piano climbs above both bowed lines. |
+| [Almost](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=7&progress=100) | The opening returns with a different answer and a longer final breath. |
 
-The cues follow the piece. Only finished colors change the mix in play. The lute enters after 8% of the scene and the recorder after 30%. The bridge brings all layers to full level wherever the player is in the score. The earlier title and the stream after two colors remain. The painting recording covers a failed load. The listening room keeps both earlier arrangements for comparison, with a manual mixer and auto-paint. The game preview has its own saves and a whole-color button.
+The cues follow the piece. Only completed colors change the mix in play. The cello enters after 8% of the scene and the viola after 30%. All three parts continue through the final crossing. The room includes the earlier painting and finale recordings, a manual mixer and auto-paint. The [previous draft](https://test.moinvaziri.fr/tests/visual/pictures/loggia-horizon/index.html) has its own archived preview.
 
 ## Rendering and measurements
 
-The [84 bars](composition.py) last 4 minutes 10 seconds. The [renderer](render.py) checks the first and last statements against the riddle and its mirror in the [original arrangement](../../pipeline/build_riddle_audio.py). All [instruments](instruments.py) are synthesized at A = 415 Hz. The viola organista uses the same wheel and rubbing strings as the title music. The renderer measures the steady pitch of each key and adjusts its playback rate. Lute strings come from the existing plucked string model. The recorder combines a soft pipe tone with filtered breath.
+The [84 bars](composition.py) last 4 minutes 5 seconds. The [renderer](render.py) packs 907 notes into a 1.03 MB bank of 23 stereo samples. A separate 16-bar piano prelude for the title uses 454 KB. It opens with the first eight bars of *Folded hands* and closes with the last eight of *Almost*. The game retains the stream and the original painting recording as a fallback.
 
-The 900 notes share 36 stereo samples, 87.08 seconds of sound in a 1.22 MB bank. Reverb uses the existing room response. The longest written gap in any layer is 1.91 seconds, including the loop.
+The [instruments](instruments.py) use the existing Steinway B and the soft sustained cello and viola sections from VSCO. The renderer filters the high register and shapes the attack and release of each bow stroke. Both the prelude and live score use the room response from The Starry Night.
 
-At 32 kHz in Chromium, the keyboard, lute and recorder individually measured −25.6, −25.6 and −25.8 LUFS integrated at full gain. The full mix peaked at −7.32 dBFS. These measurements precede game volume and the stream.
+At 32 kHz in Chromium, the piano, cello and viola individually measured −25.2, −25.6 and −25.4 LUFS at full gain. The longest written gap in any layer is 1.74 seconds or less, including the repeat. The full mix peaked at −8.01 dBFS. These measurements precede game volume and ambience.
 
-| Painting progress | Viola organista | Lute | Recorder | Integrated loudness |
+| Painting progress | Piano | Cello | Viola | Integrated loudness |
 | --- | ---: | ---: | ---: | ---: |
-| 0% | 58% | 0% | 0% | −30.3 LUFS |
-| 25% | 61% | 24% | 0% | −29.3 LUFS |
-| 50% | 69% | 54% | 29% | −26.5 LUFS |
-| 75% | 82% | 80% | 64% | −23.5 LUFS |
-| 100% | 100% | 100% | 100% | −21.1 LUFS |
+| 0% | 58% | 0% | 0% | −30.0 LUFS |
+| 25% | 61% | 24% | 0% | −29.2 LUFS |
+| 50% | 69% | 54% | 29% | −26.2 LUFS |
+| 75% | 82% | 80% | 64% | −23.2 LUFS |
+| 100% | 100% | 100% | 100% | −20.8 LUFS |
 
 ## Rebuild
 
-Run from the repository root with the pipeline Python environment active and Bun on the path.
+Run from the repository root with the pipeline Python environment active.
 
 ```sh
 python tools/studies/loggia/render.py
@@ -48,6 +48,6 @@ bun tests/visual/loggiaMusic.ts
 bun tests/visual/loggiaAudio.ts
 ```
 
-Regenerate and commit the score and bank together. The [mix settings](../../../src/config/loggiaMusicConfig.ts) can change independently. The [browser audio check](../../../tests/visual/loggiaAudio.ts) covers the entire piece and the opening of the next cycle at 32, 44.1 and 48 kHz.
+The [sample loader](../music/debussy/samples.py) checks raw WAVs against the pinned VSCO manifest. Pass `--samples <directory>` to reuse a cache. Regenerate the prelude, score and bank together. The [mix settings](../../../src/config/loggiaMusicConfig.ts) can change independently. The [audio check](../../../tests/visual/loggiaAudio.ts) renders the entire piece and the opening of the next cycle at 32, 44.1 and 48 kHz.
 
 The room lives at `/tests/visual/pictures/loggia-music/index.html`. Build the isolated game preview with `bun run build --mode loggia-music-study --base /tests/visual/pictures/loggia-score/` and serve the build under that path alongside the main game assets.

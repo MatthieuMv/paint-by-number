@@ -1,9 +1,9 @@
 import { expect, test } from "bun:test";
 import { sceneProgress } from "../../src/audio/liveScore";
 import { ELEMENT_ORDER } from "../../src/levels/mona-lisa/elements";
-import { cues, duration, events, groups, loggiaLevels } from "../../src/levels/mona-lisa/music/horizon";
+import { cues, duration, events, groups, loggiaLevels } from "../../src/levels/mona-lisa/music/smile";
 
-test("the two cuts grow from the keyboard alone to the full trio at the bridge", () => {
+test("the two cuts grow from the piano alone to the full trio at the bridge", () => {
   for (const total of [18, 23]) {
     const progress = (count: number) => sceneProgress(count, total, ELEMENT_ORDER.length);
     expect(progress(Math.ceil(total / 2))).toBe(53);
@@ -23,23 +23,19 @@ test("the two cuts grow from the keyboard alone to the full trio at the bridge",
   expect(loggiaLevels(31)[2]).toBeGreaterThan(0);
 });
 
-test("the recorder answers both statements of the twelve-note riddle", () => {
+test("the opening piano keys return in the last passage", () => {
   expect(cues).toHaveLength(7);
-  for (const group of ["wheel", "recorder"]) {
-    const notes = events.filter(note => note.group === group && note.pan > 0);
-    const opening = notes.slice(0, 12);
-    const returnTime = cues.at(-1)!.time;
-    const reprise = notes.filter(note => note.time >= returnTime - .1).slice(0, 12);
-    expect(reprise).toHaveLength(12);
-    for (const [index, note] of reprise.entries()) {
-      // The keyboard starts at different points in each recording of a turning wheel.
-      expect(note.offset).toBeCloseTo(opening[index]!.offset, 0);
-      expect(note.speed).toBeCloseTo(opening[index]!.speed, 2);
-    }
-  }
+  const piano = events.filter(note => note.group === "piano");
+  const phrase = (start: number) => piano.filter(note => note.time >= start - .04 && note.time < start + 3.25);
+  const opening = phrase(0);
+  const reprise = phrase(cues.at(-1)!.time);
+  // Compare keys and transpositions, allowing the hands to land in either order.
+  const pitches = (notes: typeof piano) => notes.map(note => [note.offset, note.speed]).sort();
+  expect(opening.length).toBeGreaterThan(4);
+  expect(pitches(reprise)).toEqual(pitches(opening));
 });
 
-test("all three layers stay present through the seven variations and across the loop", () => {
+test("all three layers stay present through the seven passages and across the loop", () => {
   for (const group of groups) {
     const notes = events.filter(note => note.group === group);
     for (const [index, cue] of cues.entries()) {

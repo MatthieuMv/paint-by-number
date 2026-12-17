@@ -4,9 +4,9 @@ The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0
 
 ## Mona Lisa music study
 
-[Paint with The Other Horizon](https://test.moinvaziri.fr/tests/visual/pictures/loggia-score/index.html?painting=mona-lisa) · [Compare with the two earlier arrangements](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html) · [Score and measurements](tools/studies/loggia/README.md)
+[Paint with Before She Smiles](https://test.moinvaziri.fr/tests/visual/pictures/loggia-score/index.html?painting=mona-lisa) · [Listening room](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html) · [Score and measurements](tools/studies/loggia/README.md)
 
-Seven variations preserve Leonardo’s riddle and its mirror. The viola organista plays both bass and melody. The lute and recorder enter as the 23 scene elements appear over 18 Cosy or 23 Detailed colors. The first color at or past halfway reveals the twelfth element in both cuts, so the browser check expects 53% after reloading. The existing title and stream remain. The earlier painting track covers a failed load.
+After review of *The Other Horizon*, we started over with an original waltz in E flat. A separate piano prelude plays on the title screen. Piano, cello and viola follow the same 23 scene entrances over 18 Cosy or 23 Detailed colors. The stream enters after two colors. The former painting recording covers a failed load. The [first draft](https://test.moinvaziri.fr/tests/visual/pictures/loggia-horizon/index.html) remains available for comparison.
 
 The preview uses isolated saves and a whole-color button. Musical direction and long-session comfort on a physical phone await review.
 

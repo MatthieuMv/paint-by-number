@@ -43,7 +43,7 @@ These are rounded gain settings. At 100% each part retains its scored dynamics, 
 
 ## Mona Lisa study
 
-[The Other Horizon](tools/studies/loggia/README.md) opens with the twelve notes of Leonardo’s riddle above a moving bass. The viola organista takes the mirrored tune in the first minute. The lute enters after 8% of the scene and the recorder after 30%. The last few colors bring the recorder up to the level of the keyboard. Both lines continue across the final bridge without restarting. Compare the opening at [0%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=0), [50%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=50) and [100%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=100).
+[Before She Smiles](tools/studies/loggia/README.md) is a waltz for piano, cello and viola. A three-note climb resolves as the bass steps down. The answer moves to C minor within the first minute. The cello enters after 8% of the scene and the viola after 30%. In the last few colors the inner voice comes forward without covering the piano. The current phrase continues through the bridge. Compare the opening at [0%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=0), [50%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=50) and [100%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=100).
 
 ## Preparing a first draft for review
 
