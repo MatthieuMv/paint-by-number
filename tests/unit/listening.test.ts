@@ -1,8 +1,9 @@
 import { expect, test } from "bun:test";
 import { HOUR, orchestration, perform, stageAt, stages, variationAt } from "../../tools/studies/music/arrangement";
-import { layerBlend, layersAt, trioAt, trioBlend } from "../../tools/studies/music/layers";
+import { blendAt, layerBlend, layersAt, sections, withBass } from "../../tools/studies/music/layers";
 import { sceneProgress } from "../../src/levels/starry-night/music/track";
-import { blendAt, events, sections } from "../../src/levels/starry-night/music/orchestra";
+import { groups, trioAt, trioBlend } from "../../src/levels/starry-night/music/arrangement";
+import { events } from "../../src/levels/starry-night/music/orchestra";
 import { bars, CYCLE } from "../../tools/studies/music/score";
 
 test("the two passes of the score line up with the recorded downbeats", () => {
@@ -83,12 +84,17 @@ test("Layered Debussy keeps a quieter foundation and builds both upper layers th
 
 test("each layer has its own instruments and the foundation spans all 78 bars", () => {
   const mixes = [layerBlend([1, 0, 0]), layerBlend([0, 1, 0]), layerBlend([0, 0, 1])];
-  const groups = Object.keys(sections);
-  const parts = mixes.map(mix => groups.filter((_, index) => mix[index]! > 0));
+  const parts = mixes.map(mix => Object.keys(sections).filter((_, index) => mix[index]! > 0));
   expect(parts).toEqual([["foundation", "duo"], ["ripples", "horns"], ["violins", "winds"]]);
   for (const {start, seconds} of bars) {
     expect(events.some(event => parts[0]!.includes(event.group) && event.time >= start - .1 &&
       event.time < start + seconds - .1)).toBe(true);
+  }
+});
+
+test("earlier listening room mixes keep bass and chords on one fader", () => {
+  for (const mix of [blendAt(65), layerBlend(layersAt(100))]) {
+    expect(withBass(mix)).toEqual([...mix, mix[0]]);
   }
 });
 
@@ -116,7 +122,7 @@ test("Trio to orchestra opens with only the duo and plucked bass, then reaches u
 test("the live score keeps all 964 Debussy notes and adds the string duo", () => {
   expect(events.filter(event => event.group !== "duo")).toHaveLength(964);
   expect(events.filter(event => event.group === "duo")).toHaveLength(154);
-  expect(new Set(events.map(event => event.group))).toEqual(new Set([...Object.keys(sections), "bass"]));
+  expect(new Set(events.map(event => event.group))).toEqual(new Set<string>(groups));
   expect(events.every(({time, offset, speed, gains}, i) =>
     time >= (events[i-1]?.time ?? 0) && offset >= 0 && speed > 0 &&
     time + gains.at(-1)![0]! / 1000 <= CYCLE + .001 &&

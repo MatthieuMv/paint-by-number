@@ -19,7 +19,7 @@ star-filled night sky, with music of the same era).
 - **Build/dev server:** Vite
 - **Rendering:** Three.js (perspective camera, layered planes for 2.5D, custom shaders for paint fills)
 - **Animation:** GSAP
-- **Audio:** Howler.js
+- **Audio:** Howler.js and Web Audio for live scores
 - **Native wrapper:** Capacitor 8 (Android + iOS), with the Haptics plugin
 - **Content pipeline:** Python 3 (numpy, scikit-learn, opencv-python, Pillow), run offline
 - **Runtime and package manager:** bun (replaces Node.js and npm)
@@ -164,14 +164,14 @@ Subtasks:
 
 ### Milestone 5 — Music
 
-- Era-matched music: Erik Satie, "Gymnopédie No. 1" (1888), for The Starry Night.
+- Follow [Music direction](MUSIC.md). The Starry Night uses Trio to orchestra, based on Debussy’s orchestration of Satie’s *Gymnopédie No. 1* (1888).
 - Use only public-domain or CC0 recordings (e.g. Musopen), or render from public-domain scores. Record the source and license of every track in `CREDITS.md`.
-- Music manager: seamless loops, crossfades between menu, painting and completion.
+- Keep the score playing through completion when the same performance serves both moods. Crossfade between separate tracks.
 
 Subtasks:
 
 - [x] Gymnopédie recordings (public domain / CC0), encoded and leveled
-- [x] Completion arrangement rendered from the public-domain score
+- [x] Trio to orchestra follows completed colors and reaches full balance at completion in both cuts
 - [x] Music manager: seamless loops and crossfades (menu, painting, completion)
 - [x] `CREDITS.md`
 

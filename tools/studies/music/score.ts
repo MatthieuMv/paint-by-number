@@ -1,5 +1,15 @@
-import { CYCLE, downbeats } from "../../../src/config/starryMusicConfig";
+import { CYCLE } from "../../../src/config/starryMusicConfig";
 export { CYCLE };
+
+// Downbeats measured in Robin Alciatore's recording, including the two different cadences.
+const downbeats = [
+  0,2.33,4.84,7.33,9.79,11.93,14.06,16.23,18.59,20.73,23.09,25.48,27.99,
+  30.18,32.24,34.29,36.37,38.43,40.64,42.83,45.27,47.78,49.78,51.76,53.83,56.26,
+  58.48,60.38,62.47,64.58,66.87,69.13,71.32,73.43,75.57,77.56,79.72,82.36,84.98,
+  88.12,90.61,93.02,95.39,97.81,100.05,102.09,104.14,106.28,108.55,110.83,113.03,115.36,
+  117.54,119.55,121.59,123.60,125.68,127.96,130.09,132.37,134.77,136.77,138.80,140.85,143.22,
+  145.43,147.46,149.54,151.65,153.84,156.28,158.61,161.12,163.25,165.22,167.72,170.90,174.53,
+];
 
 // Gymnopédie No. 1, transcribed from Evin Robertson's public-domain Mutopia edition.
 // Each row has a bass, a second-beat chord, and the melody in quarter notes.

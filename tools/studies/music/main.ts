@@ -1,7 +1,7 @@
 import { HOUR, isLiveOrchestra, orchestration, passages, stageAt, stages, variationAt, voices, type Mode } from "./arrangement";
-import { layerBlend, layerParts, layers, layersAt, trioAt, trioBlend, trioParts } from "./layers";
+import { blendAt, colors, layerBlend, layerParts, layers, layersAt, sections, trioParts, withBass } from "./layers";
 import { icon } from "./icons";
-import { blendAt, colors, sections } from "../../../src/levels/starry-night/music/orchestra";
+import { trioAt, trioBlend } from "../../../src/levels/starry-night/music/arrangement";
 import { Player } from "./player";
 import { showScene } from "./scene";
 import { bars, CYCLE } from "./score";
@@ -17,7 +17,7 @@ const modes = document.querySelectorAll<HTMLButtonElement>("[data-mode]");
 const player = new Player();
 const query = new URLSearchParams(location.search);
 const requested = query.get("performance");
-let mode: Mode = isLiveOrchestra(requested) || requested === "debussy" ? requested : "evolving";
+let mode: Mode = Array.from(modes).some(button => button.dataset.mode === requested) ? requested as Mode : "trio";
 let progress = isLiveOrchestra(mode) ? 0 : Number(paint.value);
 const startProgress = Number(query.get("progress") ?? progress);
 if (Number.isInteger(startProgress) && startProgress >= 0 && startProgress <= 100) progress = startProgress;
@@ -176,7 +176,8 @@ function liveMix(manual = false) {
     fill(slider);
     output.value = silent ? "Off" : slider.value + "%";
   });
-  const levels = blend.length === 6 ? blend : mode === "trio" ? trioBlend(blend) : layerBlend(blend);
+  const levels = blend.length === 6 ? withBass(blend)
+    : mode === "trio" ? trioBlend(blend) : withBass(layerBlend(blend));
   player.setSectionLevels(levels, manual);
 }
 function panels(guide: boolean) {

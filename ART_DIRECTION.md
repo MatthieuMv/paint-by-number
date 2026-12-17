@@ -51,7 +51,7 @@ Preserve catalog identifiers, region IDs, save versions and existing music durin
 **Elements:** the finished scene first, the same for both cuts. Then its list of elements, in order, at least as many as the largest palette. Each one is a different thing. Begin almost empty, keep large things for single colors (a mountain, a sky, a sea), and alternate large and small, near and far. More of the same is not an element.
 **The finished painting:** how it comes alive.
 **What moves, and how:** rhythm, direction, speed. What stays still.
-**Music and ambience:** piece, instruments, source and license.
+**Music and ambience** — Follow [Music direction](MUSIC.md). Name the piece, instruments, source and license. Describe the opening, how the arrangement grows, and what remains at completion.
 **What to avoid:** the clichés, and what already belongs to another painting.
 ```
 

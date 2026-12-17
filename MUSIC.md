@@ -1,0 +1,45 @@
+# Music direction
+
+Choose music for the painting’s place, period and emotional character. Start from its brief and the sounds already in the scene. Write down what the player hears in the first minute, how the music changes with a few colors left, and what carries through the closing words. Keep existing music during an art rework unless a change is requested.
+
+## Building an evolving arrangement
+
+Use [The Starry Night](briefs/starry-night.md) as the reviewed example. The instruments and entrance points belong to that painting. Choose a palette that fits the next one.
+
+1. **Write a small opening that can stand on its own.** Keep the melody and a supporting voice audible for the whole piece. Play the opening mix through both endings. A player might stay on one color for several minutes.
+2. **Add harmony and movement.** Group parts that complement one another across phrases. An instrument that plays for only a few bars makes a poor layer on its own. Check the combined coverage, including sustained notes and written rests.
+3. **Save space for the final voices.** Let the opening instruments stay in the ensemble. Give the supporting parts room to enter, and keep some growth for the last quarter. Listen for high strings masking the melody, sharp attacks, dense unison doubling and chimes competing with the score.
+4. **Tie the balance to painting progress.** Use the same completed colors that reveal the scene in both cuts. Interpolate smoothly between levels. Leave dynamics and rests to the score. At fixed progress, repeats, seeks and time spent listening keep the same balance. Finish the painting without restarting the phrase.
+
+## The Starry Night
+
+[Play the approved arrangement](https://test.moinvaziri.fr/tests/visual/pictures/starry-music/index.html?painting=starry-night) · [Listen at bar 52](https://test.moinvaziri.fr/tests/visual/pictures/music/index.html?performance=trio&bar=52&progress=50) · [Score and sample credits](CREDITS.md#the-starry-night)
+
+**Trio to orchestra** follows Debussy’s orchestration of Satie’s *Gymnopédie No. 1*. An added viola carries the melody and a bowed cello answers the plucked bass. The added parts stay in the final mix. The harps and inner strings enter as the painting develops. The upper melody and horns join after 25%.
+
+| Layer | Instruments | Opening | Halfway | Finish |
+| --- | --- | ---: | ---: | ---: |
+| Foundation | Viola, cello and plucked bass | 55% | 66% | 100% |
+| Enrichment | Both harps, inner strings and cymbal | 0% | 60% | 100% |
+| Orchestra | Violins, woodwinds and horns | 0% | 33% | 100% |
+
+These are rounded gain settings. At 100% each part retains its scored dynamics, timing, rests and tone. The game applies its own master volume and mixes in the wind and chimes. The [arrangement](src/levels/starry-night/music/arrangement.ts) and [tuning](src/config/starryMusicConfig.ts) are shared with the listening room. Mixer edits stay in the room. The title uses *Gymnopédie No. 3*. If the orchestra cannot load, painting uses the piano recording of No. 1.
+
+## Preparing a first draft for review
+
+- **Source the score and sounds.** Prefer an existing public-domain orchestration when one fits. Check individual parts for entries, rests, transposition and octave doubling. Verify rights for the edition, performance, recording and samples separately. Record sources and licenses in [CREDITS.md](CREDITS.md). See the [transcription and rebuild notes](tools/studies/music/debussy/README.md).
+- **Keep downloads small.** Schedule the notes against one clock and reuse sampled pitches and a room response. Share banks across arrangements where possible. Load only the selected painting’s audio when sound is enabled. Keep comparison recordings, source samples and review tools out of the game build.
+- **Measure before asking someone to listen.** Check note ranges, coverage, both endings and the loop seam. Render the same passage at several progress values and each layer alone. Compare loudness at 0%, 25%, 50%, 75% and 100%. Check the full mix for clipping, audible gaps and harsh high notes. Verify that late additions are audible where they have notes.
+- **Make comparison quick.** Provide links to the same bar at different progress values. For this piece try bars 5, 22 and 52, then the turn into the minor ending at bar 70. Check the result in play with the wind and rewards. Include mute, resume, saved progress, a run of quick colors, the last color and a failed audio request.
+
+## Verification
+
+Run the following from the repository root. The listening room build writes only to the ignored preview folder. The browser checks start a local server by default.
+
+```sh
+bun run build
+bun run test
+bun tools/studies/music/build.ts
+bun tests/visual/listening.ts
+bun tests/visual/starryMusic.ts
+```

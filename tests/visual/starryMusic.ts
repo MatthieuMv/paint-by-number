@@ -1,5 +1,6 @@
 /** Exercise the actual painting and the Web Audio output in a development build. */
 import assert from "node:assert/strict";
+import { trioAt, trioBlend } from "../../src/levels/starry-night/music/arrangement";
 import { withBrowser, watchProblems } from "./gameBrowser";
 import { reachGameServer } from "./gameServer";
 import { checkTap, openTitle, settle, startPainting, type Session } from "./gameSession";
@@ -16,11 +17,17 @@ try {
       await openTitle(page, server.address, "starry-night", { muted: false, developerMode: true, cut });
       const waitForScore = () => page.waitForFunction(() =>
         (window as unknown as Session).paintedAtmospheres.game.music.score.performance !== undefined);
-      const progress = () => page.evaluate(() => (window as unknown as Session).paintedAtmospheres.game.music.score.progress);
+      const checkMix = async (progress: number) => {
+        const actual = await page.evaluate(() => {
+          const { score } = (window as unknown as Session).paintedAtmospheres.game.music;
+          return { progress: score.progress, levels: score.performance.orchestra.targets };
+        });
+        assert.deepEqual(actual, { progress, levels: trioBlend(trioAt(progress)) });
+      };
       await startPainting(page);
       await waitForScore();
       await settle(page);
-      assert.equal(await progress(), 0);
+      await checkMix(0);
       assert.equal(requests.filter(path => path.endsWith("/orchestra.mp3")).length, 1);
       const level = await page.evaluate(async () => {
         // Meter only this performance, excluding the wind, title and brush.
@@ -41,7 +48,7 @@ try {
       assert(level > .001 && level < 1);
       await checkTap(page);
       await page.click(".whole-color-button");
-      assert.equal(await progress(), cut === "cosy" ? 7 : 4);
+      await checkMix(cut === "cosy" ? 7 : 4);
       await page.keyboard.press("m");
       const held = await page.evaluate(() => {
         const { score } = (window as unknown as Session).paintedAtmospheres.game.music;
@@ -50,6 +57,7 @@ try {
       });
       await page.keyboard.press("m");
       await waitForScore();
+      await checkMix(cut === "cosy" ? 7 : 4);
       assert(await page.evaluate(position => {
         const { output, origin } = (window as unknown as Session).paintedAtmospheres.game.music.score.performance;
         return output.context.currentTime - origin >= position - .01;
@@ -58,12 +66,12 @@ try {
         const { game } = (window as unknown as Session).paintedAtmospheres;
         while (game.state.finishedColorCount < game.state.colorCount / 2) game.paintWholeColor();
       });
-      assert.equal(await progress(), 50);
+      await checkMix(50);
       await page.reload();
       await page.waitForSelector(".is-current .title-screen:not(.is-loading)");
       await startPainting(page);
       await waitForScore();
-      assert.equal(await progress(), 50);
+      await checkMix(50);
       const origin = await page.evaluate(() => {
         const { game } = (window as unknown as Session).paintedAtmospheres;
         const origin = game.music.score.performance.origin as number;
@@ -71,13 +79,31 @@ try {
         return origin;
       });
       await page.waitForFunction(() => (window as unknown as Session).paintedAtmospheres.game.music.mood === "completion");
-      assert.equal(await progress(), 100);
+      await checkMix(100);
       assert.equal(await page.evaluate(() => (window as unknown as Session).paintedAtmospheres.game.music.score.performance.origin), origin);
       assert(!requests.some(path => path.includes("gymnopedie-1")));
       assert.deepEqual([...problems], []);
       console.log(cut, "paint, mute, resume and finish", { peak: level });
       await page.close();
     }
+
+    // A muted launch must not download the bank. If the bank is unavailable
+    // when sound is enabled, the original recording should still play.
+    const muted = await browser.newPage();
+    const requests: string[] = [];
+    muted.on("request", request => requests.push(new URL(request.url()).pathname));
+    await muted.route("**/orchestra.mp3", route => route.fulfill({ status: 503, body: "Unavailable" }));
+    await openTitle(muted, server.address, "starry-night", { muted: true });
+    await startPainting(muted);
+    await settle(muted);
+    assert(!requests.some(path => path.includes("/audio/music/")));
+    await muted.keyboard.press("m");
+    await muted.waitForFunction(() =>
+      (window as unknown as Session).paintedAtmospheres.game.music.score.piano.currentPlay !== null);
+    assert(requests.some(path => path.endsWith("/orchestra.mp3")));
+    assert(requests.some(path => path.endsWith("/gymnopedie-1.mp3")));
+    await muted.close();
+    console.log("Muted launch and piano fallback passed");
   });
 } finally {
   await server.stop();

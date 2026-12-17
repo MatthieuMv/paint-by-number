@@ -4,9 +4,11 @@ The [Baudoux score](https://e-voice.org.uk/policephilharmonic/downloads/view/arc
 
 The stereo performance uses the piano recording’s downbeats so listeners can switch versions mid-phrase. The final bar leaves 1.36 seconds for the sound to decay. Dynamics, seating, releases, timing within each bar and room reflections are interpretive choices. Muted horn samples stand in for hand stopping. The renderer approximates harp harmonics with filtered plucks at their sounding pitches. The editable MIDI uses the full bar clock and carries the notes and velocities on 15 tracks. General MIDI players will supply their own instruments and acoustics.
 
+The game and listening room default to [Trio to orchestra](#trio-to-orchestra). The other six performances remain available in the listening room. See [Music direction](../../../../MUSIC.md) for the review workflow.
+
 ## Evolving Debussy
 
-The fifth performance uses the same 964 events and borrows 118 melody notes for viola and 36 bass notes for bowed cello. These two extra lines are listening room variations. The fixed version and the MIDI retain the printed orchestration. The viola plays the lower violin line an octave down, then follows the oboe. A flute fills the gap in the minor cadence.
+The fifth performance uses the same 964 events and borrows 118 melody notes for viola and 36 bass notes for bowed cello. All three live orchestral arrangements share these two extra lines. The fixed version and the MIDI retain the printed orchestration. The viola plays the lower violin line an octave down, then follows the oboe. A flute fills the gap in the minor cadence.
 
 The live player shares a stereo bank of 63 pitched samples and a room response across the entire session. The game and listening room share [the player](../../../../src/levels/starry-night/music/orchestra.ts) and [bank and room files](../../../../public/audio/music/debussy/). Each entry in [live.json](../../../../src/levels/starry-night/music/live.json) specifies its section, start and sample offset in seconds, playback rate, pan, low-pass cutoff in Hz (zero bypasses the filter) and a gain curve in milliseconds. This preserves the softer violin attacks. Web Audio interpolates the curves and restores sustained notes after seeking. Compression, resampling and real-time filters can cause small differences from the fixed mix.
 
@@ -16,11 +18,11 @@ The listening room groups the orchestration into six sections. Bass & chords inc
 
 The sixth performance reuses the Evolving Debussy score and sample bank. [Three layers](../layers.ts) control the same six sections. Each slider shows the percentage of that layer’s intended balance. Foundation holds Bass & chords and String duo at 55% of their opening levels in Evolving Debussy. Enrichment adds harp figures, cymbal and horns, reaching 60% at the midpoint and 100% at completion. Orchestra adds woodwinds and softer violins after 25% progress, rising steadily through the final quarter. The original rests remain in the score.
 
-For a direct comparison, open the room with `?performance=layered&bar=52&progress=94`. Press play and switch to Evolving Debussy. The two performances keep the same running orchestra and have separate mixer settings. The game uses Evolving Debussy.
+For a direct comparison, open the room with `?performance=layered&bar=52&progress=94`. Press play and switch to Evolving Debussy. The two performances keep the same running orchestra and have separate mixer settings.
 
 ## Trio to orchestra
 
-The seventh performance starts with just the added viola and cello plus plucked bass. The score exporter marks the 74 plucked bass events as `bass`. The player gives them the Bass & chords level unless the arrangement specifies a separate seventh gain. This keeps the original game mix and lets the listening room switch arrangements mid-note.
+The [approved arrangement](../../../../src/levels/starry-night/music/arrangement.ts) starts with just the added viola and cello plus plucked bass. The score exporter marks the 74 plucked bass events as `bass`. The game sets their level with the string duo. Evolving Debussy and Layered Debussy keep them on the Bass & chords fader. The listening room can switch between those mixes mid-note.
 
 The trio starts at 55% and grows quadratically with painting progress. Both harps, inner strings and cymbal follow the Enrichment curve. Horns, violins and woodwinds follow the Orchestra curve. At completion the mixer sends unity gain to every section, including the added duo. The samples retain their individual dynamics and violin filtering. Open `?performance=trio&bar=52&progress=100` to compare with Layered Debussy.
 

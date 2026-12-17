@@ -1,28 +1,6 @@
-import { blends, CYCLE, stageAt, stages, STARRY_MUSIC, type Blend } from "../../../config/starryMusicConfig";
+import { CYCLE, STARRY_MUSIC } from "../../../config/starryMusicConfig";
+import { groups, trioAt, trioBlend, type SectionLevels } from "./arrangement";
 import live from "./live.json";
-
-export const sections = {
-  foundation: "Bass & chords", duo: "String duo", ripples: "Harp & cymbal",
-  violins: "Violin lead", winds: "Woodwinds", horns: "Horns",
-};
-// By default the plucked bass follows Bass & chords. The listening room can
-// give it its own level without restarting the sounding notes.
-export type SectionLevels = [...Blend, bass?: number];
-const groups = [...Object.keys(sections), "bass"];
-export const colors = ["Viola & cello", "Harp figures", "Strings in dialogue", "Divided strings",
-  "Woodwind answers", "Orchestral swell", "Quiet reprise", "Full orchestra"];
-
-// The clock schedules notes. Only painting progress determines the balance.
-export function blendAt(progress: number): Blend {
-  const stage = stageAt(progress);
-  const current = blends[stage]!;
-  const next = stages[stage + 1];
-  if (!next) return [...current];
-  const start = stages[stage]!.at;
-  const fraction = (progress - start) / (next.at - start);
-  const target = blends[stage + 1]!;
-  return current.map((level, index) => level + fraction * (target[index]! - level)) as Blend;
-}
 
 // The same timing, tuning, bow curves and violin filtering as the fixed take.
 // Each gain curve is a sequence of [milliseconds from onset, amplitude].
@@ -86,12 +64,12 @@ export class Orchestra {
   }
 
   mix(progress: number) {
-    this.setLevels(blendAt(progress));
+    this.setLevels(trioBlend(trioAt(progress)));
   }
 
   setLevels(levels: SectionLevels, seconds = STARRY_MUSIC.mixSeconds) {
     groups.forEach((group, index) => {
-      const target = levels[index] ?? levels[0];
+      const target = levels[index]!;
       const bus = this.buses.get(group)!;
       if (this.targets[index] === undefined) bus.gain.value = target;
       else if (target !== this.targets[index]) bus.gain.setTargetAtTime(target, this.context.currentTime, seconds);

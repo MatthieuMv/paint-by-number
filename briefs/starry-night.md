@@ -2,7 +2,7 @@
 
 **Human reviewed.** The user approved the responsive scene and its proportions. This is the reference for the [shared artwork method](../ART_DIRECTION.md#one-scene-across-screen-sizes).
 
-[Play in the browser](https://test.moinvaziri.fr/tests/visual/pictures/cypress/index.html?painting=starry-night) · [Resize and inspect the layers](two-skies/cypress/index.html) · [Approved study](two-skies/cypress/comparison.jpg) · [Prompts](two-skies/cypress/prompts.md) · [Original alternatives](two-skies/index.html#night-blue)
+[Play in the browser](https://test.moinvaziri.fr/tests/visual/pictures/starry-music/index.html?painting=starry-night) · [Resize and inspect the layers](two-skies/cypress/index.html) · [Approved study](two-skies/cypress/comparison.jpg) · [Prompts](two-skies/cypress/prompts.md) · [Original alternatives](two-skies/index.html#night-blue)
 
 ## At the easel
 
@@ -21,7 +21,7 @@ The paper sets the scale. In the approved 1280 × 720 composition the sheet meas
 
 [Thirty entrances](../src/levels/starry-night/elements.ts) use the same order for 18 Cosy and 30 Detailed colors. The first gestures bring irises and wheat. Alternate sky and meadow, then grow the cypress in four stages. Reserve the chair and bright steeple for the last stretch. The crescent comes just before the final moonlight. A shower of meteors accompanies the living painting.
 
-Keep the Satie piano, night wind, chimes and final strings. [Credits](../CREDITS.md#the-starry-night) identify the recordings. Leave enough silence for a long painting session.
+Keep the piano on the title screen, the night wind and the chimes. During painting, [Trio to orchestra](../MUSIC.md#the-starry-night) opens with viola, cello and plucked bass. Let the score breathe between phrases. Every part reaches full level on the last color and continues through the closing words. [Credits](../CREDITS.md#the-starry-night) identify the recordings and samples.
 
 ## Implementation and review
 

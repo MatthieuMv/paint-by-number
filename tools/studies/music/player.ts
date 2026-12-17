@@ -1,5 +1,6 @@
 import { HOUR, isLiveOrchestra, orchestration, perform, voices, type Mode, type Note, type Voice } from "./arrangement";
-import { Orchestra, blendAt, type SectionLevels } from "../../../src/levels/starry-night/music/orchestra";
+import { trioAt, trioBlend, type SectionLevels } from "../../../src/levels/starry-night/music/arrangement";
+import { Orchestra } from "../../../src/levels/starry-night/music/orchestra";
 import { CYCLE } from "./score";
 
 const pitches = {
@@ -39,7 +40,7 @@ function room(context: AudioContext, output: AudioNode) {
 export class Player {
   private context = new AudioContext();
   private orchestra?: Orchestra;
-  private sectionLevels: SectionLevels = blendAt(0);
+  private sectionLevels = trioBlend(trioAt(0));
   private master = gain(this.context, this.context.destination, .76);
   private buffers = new Map<Source, AudioBuffer>();
   private reverb = room(this.context, this.master);

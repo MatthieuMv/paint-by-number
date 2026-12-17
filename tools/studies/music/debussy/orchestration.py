@@ -12,7 +12,7 @@ import subprocess
 
 
 def timestamps():
-    # Keep one source of truth for comparison across all four performances.
+    # Keep one source of truth for comparison across all performances.
     command = 'import {bars,CYCLE} from "./score.ts"; console.log(JSON.stringify([...bars.map(bar=>bar.start), CYCLE]))'
     return json.loads(subprocess.check_output(["bun", "-e", command], cwd=Path(__file__).resolve().parents[1]))
 

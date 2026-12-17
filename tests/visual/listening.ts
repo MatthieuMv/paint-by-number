@@ -221,7 +221,8 @@ try {
     await page.click(adaptive);
     assert.deepEqual(await mixLevels(), ["64%", "81%", "39%", "13%", "20%", "9%"]);
     assert.match((await page.textContent("#current"))!, /Bar 52$/);
-    await page.goto(server.address + "tests/visual/pictures/music/index.html?performance=trio&bar=52");
+    await page.goto(server.address + "tests/visual/pictures/music/index.html?bar=52");
+    assert.equal(await page.getAttribute(trio, "aria-pressed"), "true");
     assert.equal(await page.textContent("#current"), "Bar 52 of 78");
     assert.deepEqual(await mixLevels(), ["55%", "0%", "0%"]);
     await page.locator("#paint").fill("50");
