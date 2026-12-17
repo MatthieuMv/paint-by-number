@@ -227,8 +227,9 @@ The notes were read in Charles Nicholl, *Leonardo da Vinci: The Flights of the M
 
 | Track | Source | License |
 | --- | --- | --- |
-| Johann Sebastian Bach, two-part *Invention No. 8* (BWV 779), for wooden bars, title and finished painting | Notes typed by Allen Garvin from the edition of the Bach-Gesellschaft, [Mutopia](https://www.mutopiaproject.org/ftp/BachJS/BWV779/bach-invention-08/), rendered by `tools/pipeline/build_bars_audio.py` | Public-domain score, notes given to the public domain, original rendering |
-| *Inventions No. 14, 11, 5 and 2* (BWV 785, 782, 776, 773), for wooden bars, while painting | The same, [Mutopia](https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS) | The same |
+| *A Pocketful of Sky*, painting and completion | [Original score and rendering](tools/studies/klee/README.md) with the [wooden bars](tools/pipeline/build_bars_audio.py), [VSCO cello and flute samples and shared room response](#listening-room-study) | Original composition and bar synthesis, CC0 1.0 samples |
+| Johann Sebastian Bach, two-part *Invention No. 8* (BWV 779), for wooden bars, title and comparison finale | Notes typed by Allen Garvin from the edition of the Bach-Gesellschaft, [Mutopia](https://www.mutopiaproject.org/ftp/BachJS/BWV779/bach-invention-08/), rendered by `tools/pipeline/build_bars_audio.py` | Public-domain score, notes given to the public domain, original rendering |
+| *Inventions No. 14, 11, 5 and 2* (BWV 785, 782, 776, 773), for wooden bars, painting fallback and comparison recording | The same, [Mutopia](https://www.mutopiaproject.org/cgibin/make-table.cgi?Composer=BachJS) | The same |
 
 ### The Kiss
 

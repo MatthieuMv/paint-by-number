@@ -1,3 +1,5 @@
+import { LiveScore } from "../../audio/liveScore";
+import { ELEMENT_ORDER } from "./elements";
 import type { Level } from "../level";
 import { redBalloonCard } from "./card";
 import { loadRooftops } from "./scene";
@@ -9,6 +11,11 @@ export const redBalloon: Level = {
     sparkles: { kind: "light", main: "#f3e6c2", pale: "#e9d9b8" },
   },
   loadScene: loadRooftops,
+  createScore: (fallback) => new LiveScore(fallback, {
+    elements: ELEMENT_ORDER.length,
+    bank: "klee/sky.mp3",
+    load: async () => (await import("./music/sky")).Rooftops,
+  }),
   music: {
     menu: "/audio/music/bars-invention-8-walk.mp3",
     painting: "/audio/music/bars-inventions.mp3",
