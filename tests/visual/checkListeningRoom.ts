@@ -17,6 +17,10 @@ export async function checkListeningRoom(room: Room) {
       const page = await browser.newPage({ viewport: { width: 1360, height: 940 } });
       const problems = new Set<string>();
       watchProblems(page, problems);
+      const recordings = new Set<string>();
+      page.on("request", request => {
+        if (request.url().endsWith(".mp3")) recordings.add(request.url());
+      });
       await page.goto(server.address + "tests/visual/pictures/" + room.slug + "-music/index.html?progress=75&cue=3");
       await page.evaluate(() => document.fonts.ready);
       const capture = async (name: string) => {
@@ -29,6 +33,7 @@ export async function checkListeningRoom(room: Room) {
       await capture("wide");
       await page.click("#play");
       await page.waitForSelector("#play[aria-label=Pause]");
+      assert.equal(recordings.size, 2, "Only the live bank and ambience should load on the first play");
       await page.click("[data-ambience]");
       await page.click("#reset");
       const length = Number(await page.getAttribute("#seek", "max"));
@@ -47,6 +52,7 @@ export async function checkListeningRoom(room: Room) {
         const previous = await page.inputValue("#seek");
         await page.waitForFunction(value => document.querySelector<HTMLInputElement>("#seek")!.value !== value, previous);
       }
+      assert.equal(recordings.size, 4);
       await page.click("#cues button:last-child");
       assert.equal(await page.textContent("#current"), room.last);
       await page.setViewportSize({ width: 390, height: 844 });

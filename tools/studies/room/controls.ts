@@ -126,7 +126,9 @@ export function startRoom(study: Study) {
     get("orchestra").hidden = show;
   }
   function move(time: number, mode = player.mode) {
+    const resume = player.playing;
     player.seek(time, mode);
+    if (resume && !player.playing) play.click();
     last = player.clock;
     seek.max = String(player.length);
     get("length").textContent = format(Math.round(player.length));

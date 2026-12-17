@@ -33,6 +33,10 @@ These are rounded gain settings. At 100% each part retains its scored dynamics, 
 
 [A Thread of Light](tools/studies/pearl/README.md) begins with a lute playing the first strain of *Daphne*. The tune moves into quicker variations during the first minute. The cello enters after 8% of the scene and a single organ line after 29%. At halfway their levels are 70% lute, 55% cello and 30% organ. The late colors bring the organ forward. The final chime leaves the major or minor third to the current phrase. All three voices continue at full level through the closing words.
 
+## The Large Blue Horses study
+
+[Where the Hills Breathe](tools/studies/hill/README.md) opens with the piano alone. The opening phrase lasts seven seconds, echoing the mountain air. The strings start to rise after 6% and the horn after 31%. With a few colors left the horn can carry an answer across the descending piano line. All three layers play through completion. Try the same passage at [0%](https://test.moinvaziri.fr/tests/visual/pictures/hill-music/index.html?cue=4&progress=0), [50%](https://test.moinvaziri.fr/tests/visual/pictures/hill-music/index.html?cue=4&progress=50) and [100%](https://test.moinvaziri.fr/tests/visual/pictures/hill-music/index.html?cue=4&progress=100).
+
 ## Preparing a first draft for review
 
 - **Source the score and sounds.** Prefer an existing public-domain orchestration when one fits. Check individual parts for entries, rests, transposition and octave doubling. Verify rights for the edition, performance, recording and samples separately. Record sources and licenses in [CREDITS.md](CREDITS.md). See the [transcription and rebuild notes](tools/studies/music/debussy/README.md).
@@ -56,4 +60,8 @@ bun tests/visual/waveMusic.ts
 bun tools/studies/pearl/build.ts
 bun tests/visual/pearlListening.ts
 bun tests/visual/pearlMusic.ts
+bun tools/studies/hill/build.ts
+bun tests/visual/hillListening.ts
+bun tests/visual/hillMusic.ts
+bun tests/visual/hillAudio.ts
 ```
