@@ -14,7 +14,7 @@ The listening room groups the orchestration into six sections. Bass & chords inc
 
 ## Layered Debussy
 
-The sixth performance reuses the Evolving Debussy score and sample bank. [Three layers](../layers.ts) control the same six sections. Each slider shows the percentage of that layer’s intended balance. The Foundation keeps the opening levels of Bass & chords and String duo. Enrichment adds harp figures, cymbal and horns from 0% to 60% progress. Orchestra adds woodwinds and softer violins from 40% to 100%. Both fade in along smooth curves, keeping the viola under the upper voices. The original rests remain in the score.
+The sixth performance reuses the Evolving Debussy score and sample bank. [Three layers](../layers.ts) control the same six sections. Each slider shows the percentage of that layer’s intended balance. Foundation holds Bass & chords and String duo at 55% of their opening levels in Evolving Debussy. Enrichment adds harp figures, cymbal and horns, reaching 60% at the midpoint and 100% at completion. Orchestra adds woodwinds and softer violins after 25% progress, rising steadily through the final quarter. The original rests remain in the score.
 
 For a direct comparison, open the room with `?performance=layered&bar=52&progress=94`. Press play and switch to Evolving Debussy. The two performances keep the same running orchestra and have separate mixer settings. The game uses Evolving Debussy.
 

@@ -106,15 +106,15 @@ try {
     await page.click(layered);
     assert(await page.isVisible("#play[aria-label=Pause]"));
     assert.equal(await page.textContent("#percent"), "65%");
-    assert.deepEqual(await mixLevels(), ["100%", "100%", "38%"]);
+    assert.deepEqual(await mixLevels(), ["55%", "74%", "53%"]);
     await page.locator("#paint").fill("100");
-    assert.deepEqual(await mixLevels(), ["100%", "100%", "100%"]);
+    assert.deepEqual(await mixLevels(), ["55%", "100%", "100%"]);
     await page.locator("#level-harmony").fill("52");
     await page.click("#part-orchestra");
     await page.click(adaptive);
     assert.deepEqual(await mixLevels(), complete);
     await page.click(layered);
-    assert.deepEqual(await mixLevels(), ["100%", "52%", "Off"]);
+    assert.deepEqual(await mixLevels(), ["55%", "52%", "Off"]);
     await page.click("#resetMix");
     assert(await page.isVisible("#play[aria-label=Pause]"));
     await page.click("#play");
@@ -192,22 +192,22 @@ try {
       }
     }
     await page.goto(server.address + "tests/visual/pictures/music/index.html?performance=layered");
-    assert.deepEqual(await mixLevels(), ["100%", "0%", "0%"]);
+    assert.deepEqual(await mixLevels(), ["55%", "0%", "0%"]);
     await page.click("#passages");
     assert(await page.isHidden("#download"));
     await page.click("#backMix");
     await page.click("#auto");
     await page.locator("#seek").fill("18");
-    assert.deepEqual(await mixLevels(), ["100%", "50%", "0%"]);
+    assert.deepEqual(await mixLevels(), ["55%", "38%", "7%"]);
     await page.locator("#seek").fill("42");
-    assert.deepEqual(await mixLevels(), ["100%", "100%", "50%"]);
+    assert.deepEqual(await mixLevels(), ["55%", "78%", "60%"]);
     await capture("layers-phone");
     await page.setViewportSize({width:1360,height:940});
     await capture("layers-wide");
     await page.goto(server.address + "tests/visual/pictures/music/index.html?performance=layered&bar=52&progress=94");
     assert.equal(await page.textContent("#current"), "Bar 52 of 78");
     assert.equal(await page.textContent("#percent"), "94%");
-    assert.deepEqual(await mixLevels(), ["100%", "100%", "97%"]);
+    assert.deepEqual(await mixLevels(), ["55%", "96%", "92%"]);
     await page.click(adaptive);
     assert.deepEqual(await mixLevels(), ["64%", "81%", "39%", "13%", "20%", "9%"]);
     assert.match((await page.textContent("#current"))!, /Bar 52$/);

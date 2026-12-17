@@ -49,10 +49,11 @@ export const blends: Blend[] = [
 
 // Listening room only. Keep the opening strings underneath the upper melody.
 export const layeredDebussy = {
-  enrichmentFull: 60,
-  orchestraStart: 40,
+  foundation: .55,
+  enrichmentLift: .4,
+  orchestraStart: 25,
   harp: .92,
   violins: .52,
-  winds: .78,
+  winds: .95,
   horns: .76,
 };

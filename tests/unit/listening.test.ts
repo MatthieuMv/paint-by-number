@@ -59,18 +59,23 @@ test("Evolving Debussy trades the viola melody for the complete orchestration", 
   }
 });
 
-test("Layered Debussy keeps the opening foundation and only adds to it", () => {
-  const opening = blendAt(0);
-  expect(layerBlend(layersAt(0))).toEqual(opening);
-  expect(layersAt(30)).toEqual([1, .5, 0]);
-  expect(layersAt(70)).toEqual([1, 1, .5]);
-  expect(layersAt(100)).toEqual([1, 1, 1]);
+test("Layered Debussy keeps a quieter foundation and builds both upper layers through the final quarter", () => {
+  expect(layersAt(0)).toEqual([.55, 0, 0]);
+  expect(layersAt(25)[2]).toBe(0);
+  expect(layersAt(50)).toEqual([.55, .6, 1 / 3]);
+  expect(layersAt(75)[1]).toBeLessThan(.85);
+  expect(layersAt(75)[2]).toBeLessThan(.7);
+  expect(layersAt(100)).toEqual([.55, 1, 1]);
+  const opening = layerBlend(layersAt(0));
+  const [chords, duo] = blendAt(0);
+  expect(opening).toEqual([chords * .55, duo * .55, 0, 0, 0, 0]);
   let previous = opening;
   for (let progress = 1; progress <= 100; progress++) {
     const mix = layerBlend(layersAt(progress));
     expect(mix.slice(0, 2)).toEqual(opening.slice(0, 2));
     expect(mix.every((level, index) => level >= previous[index]! && level <= 1)).toBe(true);
-    expect(mix.some((level, index) => level > previous[index]!)).toBe(true);
+    expect(mix[2]).toBeGreaterThan(previous[2]);
+    if (progress > 25) expect(mix[4]).toBeGreaterThan(previous[4]);
     previous = mix;
   }
   expect(previous.every(level => level > 0)).toBe(true);

@@ -14,19 +14,18 @@ export const layerParts = [
 
 export type LayerLevels = [number, number, number];
 
-function swell(progress: number, start: number, end: number) {
-  const fraction = Math.max(0, Math.min(1, (progress - start) / (end - start)));
-  return fraction * fraction * (3 - 2 * fraction);
-}
-
 export function layersAt(progress: number): LayerLevels {
-  // Overlap the two entrances so there is no plateau halfway through the painting.
-  const { enrichmentFull, orchestraStart } = layeredDebussy;
-  return [1, swell(progress, 0, enrichmentFull), swell(progress, orchestraStart, 100)];
+  const { foundation, enrichmentLift, orchestraStart } = layeredDebussy;
+  const percent = Math.max(0, Math.min(100, progress));
+  const fraction = percent / 100;
+  // Give the harp a little more presence early, while preserving growth all
+  // the way to completion. The upper melody keeps a steady rise to the end.
+  const enrichment = fraction + enrichmentLift * fraction * (1 - fraction);
+  const orchestra = Math.max(0, (percent - orchestraStart) / (100 - orchestraStart));
+  return [foundation, enrichment, orchestra];
 }
 
-// Keep the opening balance of Evolving Debussy. The upper melody now doubles
-// the viola throughout, so give the violin octaves less weight than the winds.
+// Preserve the ratio of bass and chords to the duo at any Foundation setting.
 export function layerBlend([strings, harmony, orchestra]: LayerLevels): Blend {
   const [chords, duo] = blends[0]!;
   const { harp, violins, winds, horns } = layeredDebussy;
