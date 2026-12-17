@@ -179,8 +179,9 @@ The comparison page reuses the Robin Alciatore recording and the night wind. Vir
 
 | Track | Source | License |
 | --- | --- | --- |
-| *Sakura Sakura*, traditional Japanese song, for shakuhachi and koto, finished painting | Arranged and rendered by `tools/pipeline/build_wave_audio.py` | Public-domain melody, original rendering |
-| Koto pieces for the title and for painting | Written for the game and rendered by the same script | Original |
+| *Before the Tea Cools*, painting and completion study | [Original composition and rendering](tools/studies/wave/README.md) with synthesized koto and sampled cello, viola and concert flute. Uses the [VSCO sample manifest](tools/studies/music/debussy/samples.json) and synthetic room response from [The Starry Night](#listening-room-study). | Original score and synthesis, CC0 1.0 samples |
+| *Sakura Sakura*, traditional Japanese song, for shakuhachi and koto, previous finale | Arranged and rendered by `tools/pipeline/build_wave_audio.py` | Public-domain melody, original rendering |
+| Koto pieces for the title and painting fallback | Written for the game and rendered by the same script | Original |
 
 ### Girl with a Pearl Earring
 

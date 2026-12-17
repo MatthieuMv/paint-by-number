@@ -1,3 +1,4 @@
+import { createMixer } from "./mixer";
 import { HOUR, isLiveOrchestra, orchestration, passages, stageAt, stages, variationAt, voices, type Mode } from "./arrangement";
 import { blendAt, colors, layerBlend, layerParts, layers, layersAt, sections, trioParts, withBass } from "./layers";
 import { icon } from "./icons";
@@ -92,90 +93,16 @@ get("restore").onclick = () => {
   mix();
 };
 
-const compare = get<HTMLButtonElement>("compare");
-const resetMix = get<HTMLButtonElement>("resetMix");
-function mixerRow([id, name]: [string, string]) {
-  const row = document.createElement("div");
-  row.className = "channel";
-  row.innerHTML = `<button id="part-${id}"></button><label for="level-${id}">${name}</label>
-    <input id="level-${id}" type="range"><output></output>
-    <button class="revert" id="reset-${id}">${icon("restart")}</button>`;
-  const button = row.querySelector("button")!;
-  const slider = row.querySelector("input")!;
-  const reset = row.querySelector<HTMLButtonElement>(".revert")!;
-  reset.ariaLabel = reset.title = "Return " + name + " to painting progress";
-  const state = { level: undefined as number | undefined, muted: false };
-  button.onclick = () => {
-    state.muted = !state.muted;
-    liveMix(true);
-  };
-  slider.oninput = () => {
-    state.level = Number(slider.value) / 100;
-    state.muted = false;
-    liveMix(true);
-  };
-  reset.onclick = () => {
-    state.level = undefined;
-    state.muted = false;
-    liveMix(true);
-    slider.focus();
-  };
-  return { row, name, button, slider, reset, state, output: row.querySelector("output")! };
-}
-function createMixer(parts?: string[]) {
-  const rows = Object.entries(parts ? layers : sections).map(mixerRow);
-  const elements = rows.map(({ row }, index) => {
-    if (!parts) return row;
-    const wrapper = document.createElement("div");
-    wrapper.className = "layer";
-    const caption = document.createElement("small");
-    caption.textContent = parts[index]!;
-    wrapper.append(row, caption);
-    return wrapper;
-  });
-  return { rows, elements, previewDefault: false };
-}
+const changeMix = () => liveMix(true);
 const mixers = {
-  adaptive: createMixer(),
-  layered: createMixer(layerParts),
-  trio: createMixer(trioParts),
-};
-let mixer = isLiveOrchestra(mode) ? mixers[mode] : mixers.adaptive;
-compare.onclick = () => {
-  mixer.previewDefault = !mixer.previewDefault;
-  liveMix(true);
-};
-resetMix.onclick = () => {
-  mixer.previewDefault = false;
-  for (const { state } of mixer.rows) {
-    state.level = undefined;
-    state.muted = false;
-  }
-  liveMix(true);
+  adaptive: createMixer(sections, changeMix),
+  layered: createMixer(layers, changeMix, layerParts),
+  trio: createMixer(layers, changeMix, trioParts),
 };
 function liveMix(manual = false) {
-  const { rows, previewDefault } = mixer;
+  if (!isLiveOrchestra(mode)) return;
   const blend = mode === "trio" ? trioAt(progress) : mode === "layered" ? layersAt(progress) : blendAt(progress);
-  const edited = rows.some(({ state }) => state.level !== undefined || state.muted);
-  compare.disabled = resetMix.disabled = !edited;
-  compare.textContent = previewDefault ? "Hear my mix" : "Hear default";
-  get("mixHint").textContent = previewDefault ? "Default mix" : edited ? "Your mix" : "Sliders follow progress";
-  rows.forEach(({ row, name, button, slider, reset, state, output }, i) => {
-    const fixed = !previewDefault && state.level !== undefined;
-    const silent = !previewDefault && state.muted;
-    const level = previewDefault ? blend[i]! : state.level ?? blend[i]!;
-    blend[i] = silent ? 0 : level;
-    row.classList.toggle("off", silent);
-    button.disabled = slider.disabled = previewDefault;
-    reset.disabled = !fixed && !silent;
-    button.ariaLabel = button.title = (silent ? "Unmute " : "Mute ") + name;
-    button.innerHTML = icon(silent ? "muted" : "sound");
-    slider.value = String(Math.round(level * 100));
-    slider.title = fixed ? "Fixed level" : "Follows painting progress";
-    slider.setAttribute("aria-valuetext", slider.value + "%, " + (silent ? "muted" : slider.title));
-    fill(slider);
-    output.value = silent ? "Off" : slider.value + "%";
-  });
+  mixers[mode].apply(blend);
   const levels = blend.length === 6 ? withBass(blend)
     : mode === "trio" ? trioBlend(blend) : withBass(layerBlend(blend));
   player.setSectionLevels(levels, manual);
@@ -233,8 +160,7 @@ function select(next: Mode) {
   for (const button of modes) button.setAttribute("aria-pressed", String(button.dataset.mode === next));
   mode = next;
   if (isLiveOrchestra(mode)) {
-    mixer = mixers[mode];
-    get("sections").replaceChildren(...mixer.elements);
+    mixers[mode].mount();
     get("mixTitle").textContent = get("backMix").textContent = mode === "adaptive" ? "Live orchestration" : "Three layers";
     liveMix(true);
   }

@@ -1,7 +1,8 @@
 import { expect, test } from "bun:test";
 import { HOUR, orchestration, perform, stageAt, stages, variationAt } from "../../tools/studies/music/arrangement";
 import { blendAt, layerBlend, layersAt, sections, withBass } from "../../tools/studies/music/layers";
-import { sceneProgress } from "../../src/levels/starry-night/music/track";
+import { sceneProgress } from "../../src/audio/liveScore";
+import { ELEMENT_ORDER } from "../../src/levels/starry-night/elements";
 import { groups, trioAt, trioBlend } from "../../src/levels/starry-night/music/arrangement";
 import { events } from "../../src/levels/starry-night/music/orchestra";
 import { bars, CYCLE } from "../../tools/studies/music/score";
@@ -27,7 +28,7 @@ test("the playable scene reaches every musical stage in both cuts", () => {
     [18, [0, 2, 5, 7, 12, 15, 17, 18]],
     [30, [0, 3, 8, 11, 19, 24, 28, 30]],
   ] as const) {
-    const progression = Array.from({ length: total + 1 }, (_, count) => stageAt(sceneProgress(count, total)));
+    const progression = Array.from({ length: total + 1 }, (_, count) => stageAt(sceneProgress(count, total, ELEMENT_ORDER.length)));
     expect(stages.map((_, index) => progression.indexOf(index))).toEqual([...entrances]);
   }
 });

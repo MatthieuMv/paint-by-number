@@ -25,6 +25,10 @@ Use [The Starry Night](briefs/starry-night.md) as the reviewed example. The inst
 
 These are rounded gain settings. At 100% each part retains its scored dynamics, timing, rests and tone. The game applies its own master volume and mixes in the wind and chimes. The [arrangement](src/levels/starry-night/music/arrangement.ts) and [tuning](src/config/starryMusicConfig.ts) are shared with the listening room. Mixer edits stay in the room. The title uses *Gymnopédie No. 3*. If the orchestra cannot load, painting uses the piano recording of No. 1.
 
+## The Great Wave study
+
+[Before the Tea Cools](tools/studies/wave/README.md) is an original score for [The First Visitor](briefs/great-wave.md). The koto carries the tune and its own bass line. The first minute moves from the boards to the sails. Cello and viola start to rise after 5% of the scene and a concert flute answers after 30%. At halfway, the three levels are 71%, 55% and 29%. With a few colors left the flute comes forward as the koto regains its full attack. All layers reach 100% on the final color and the current phrase continues through the bow.
+
 ## Preparing a first draft for review
 
 - **Source the score and sounds.** Prefer an existing public-domain orchestration when one fits. Check individual parts for entries, rests, transposition and octave doubling. Verify rights for the edition, performance, recording and samples separately. Record sources and licenses in [CREDITS.md](CREDITS.md). See the [transcription and rebuild notes](tools/studies/music/debussy/README.md).
@@ -42,4 +46,7 @@ bun run test
 bun tools/studies/music/build.ts
 bun tests/visual/listening.ts
 bun tests/visual/starryMusic.ts
+bun tools/studies/wave/build.ts
+bun tests/visual/waveListening.ts
+bun tests/visual/waveMusic.ts
 ```
