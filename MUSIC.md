@@ -45,6 +45,10 @@ These are rounded gain settings. At 100% each part retains its scored dynamics, 
 
 [Before She Smiles](tools/studies/loggia/README.md) is a waltz for piano, cello and viola. A three-note climb resolves as the bass steps down. The answer moves to C minor within the first minute. The cello enters after 8% of the scene and the viola after 30%. In the last few colors the inner voice comes forward without covering the piano. The current phrase continues through the bridge. Compare the opening at [0%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=0), [50%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=50) and [100%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=100).
 
+## Red Balloon
+
+[A Pocketful of Sky](tools/studies/klee/README.md) opens with the wooden bars from the Bach title. A leap of a fifth over a rocking bass leads into the lighter steps of *Soft paws* in the first minute. The cello enters after 8% of the scene and the flute after 30%. In the last few colors the flute can finish the tune as the bars fall quiet between strokes. All three continue under Klee’s closing words. Compare *The thread* at [0%](https://test.moinvaziri.fr/tests/visual/pictures/klee-music/index.html?cue=4&progress=0), [50%](https://test.moinvaziri.fr/tests/visual/pictures/klee-music/index.html?cue=4&progress=50) and [100%](https://test.moinvaziri.fr/tests/visual/pictures/klee-music/index.html?cue=4&progress=100).
+
 ## Preparing a first draft for review
 
 - **Source the score and sounds.** Prefer an existing public-domain orchestration when one fits. Check individual parts for entries, rests, transposition and octave doubling. Verify rights for the edition, performance, recording and samples separately. Record sources and licenses in [CREDITS.md](CREDITS.md). See the [transcription and rebuild notes](tools/studies/music/debussy/README.md).
@@ -80,4 +84,8 @@ bun tools/studies/loggia/build.ts
 bun tests/visual/loggiaListening.ts
 bun tests/visual/loggiaMusic.ts
 bun tests/visual/loggiaAudio.ts
+bun tools/studies/klee/build.ts
+bun tests/visual/kleeListening.ts
+bun tests/visual/kleeMusic.ts
+bun tests/visual/kleeAudio.ts
 ```

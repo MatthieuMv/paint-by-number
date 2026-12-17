@@ -8,4 +8,4 @@ A single window lights up. Houses and a bell tower rise behind the easel. Smoke 
 
 Keep the figures in silhouette against the warm band of sky. On a tall phone, move the rooftops above the sheet and sit the pair between the legs of the easel. Measure the shadows on the slope of the tiles. The thread must clear the paper and the star must clear the controls.
 
-Bach's two voices on wooden bars accompany the painting. The quiet room comes in with the first light. A single scratch of the pen follows the first stroke of the thread.
+Bach’s two voices on wooden bars open the title. In [A Pocketful of Sky](../tools/studies/klee/README.md), the same bars keep a rocking bass under a skipping tune. Cello and flute join as the colors fill in and carry on through the last star. The quiet room comes in with the first light. A single scratch of the pen follows the first stroke of the thread.

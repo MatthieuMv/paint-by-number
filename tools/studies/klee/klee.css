@@ -1,0 +1,19 @@
+:root{--gold:#ffcf80;--panel:#1a2037;--edge:#393f59;--track:#505673;background:#101427}
+.hero{background:linear-gradient(0deg,#101124fa,transparent 42%),linear-gradient(90deg,#181c34 32%,#181c3400 60%),url(painting.webp) right 15%/69% auto no-repeat,#181c34}
+.hero h1{font-size:clamp(54px,6.6vw,84px);line-height:1}
+.hero .player{margin-top:46px}
+.modes button[aria-pressed=true]{background:linear-gradient(115deg,#4c332e,#25263e)}
+.scene{background:url(sky.webp) center/100% 100%;container-type:size}
+.scene:before{content:"";position:absolute;inset:0;background:linear-gradient(#050632,#191a6200);opacity:var(--night);transition:opacity .55s}
+.scene:after{background:linear-gradient(25deg,#11142bf7,transparent 53%)}
+.scene .tiles{width:100%}
+.scene svg{position:absolute;bottom:57%;left:calc(64% + 14cqh);width:calc(18% - 14cqh);height:28%;overflow:visible}
+.scene path{stroke:#ffe09e;stroke-width:1.2;fill:none;stroke-dasharray:1;transition:stroke-dashoffset .55s}
+.scene .star{filter:drop-shadow(0 0 6px #ffbd51)}
+@media(max-width:760px){
+  .scene{height:152px;flex:none}
+  .hero{background:linear-gradient(0deg,#101124fa,transparent 52%),linear-gradient(90deg,#161b32 31%,#161b32bf 45%,transparent 69%),url(painting.webp) 200% 34%/82% auto no-repeat,#161b32}
+  .hero h1{font-size:clamp(33px,8.2vw,52px);text-shadow:0 2px 6px #0005}
+  .hero .player{margin-top:40px}
+  .caption strong{font-size:clamp(20px,5.6vw,26px)}
+}
