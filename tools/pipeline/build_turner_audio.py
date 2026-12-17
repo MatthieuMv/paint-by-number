@@ -11,7 +11,7 @@ from pathlib import Path
 import imageio_ffmpeg
 import numpy as np
 
-from build_audio import OUTPUT, RATE, SOURCE, encode, fade_edges, filtered, frequency, mix, periodic_noise, reverb, seconds, smooth_noise, strings, write_wave
+from build_audio import OUTPUT, RATE, SOURCE, encode, fade_edges, filtered, frequency, mix, periodic_noise, reverb, seconds, smooth_noise, write_wave
 
 TEMPORARY = SOURCE / "temporary-turner.wav"
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
@@ -166,16 +166,19 @@ def steam(duration: float, low: float, high: float) -> np.ndarray:
     return smooth_noise(len(place), low, high, generator) * np.sin(np.pi * place**0.6) ** 2
 
 
-def build_chimes() -> None:
+def build_retired_chimes() -> None:
     color = mix((0, fog_bell("A4", 3.2)), (0.55, fog_bell("E5", 3.0, 0.8)), (0, steam(1.9, 300, 900) * 0.05))
     save(reverb(color, 2.2, 0.6, 1800), "effects/bell-color-finished", -17.5, "80k")
     save(reverb(steam(1.6, 260, 900) * 0.3, 1.4, 0.5, 1500), "effects/bell-steam", -23, "80k")
+
+
+def build_chimes() -> None:
     strokes = []
     for pair in range(4):
         start = pair * 1.62
         strokes += [(start, np.repeat(fog_bell("A4", 4.2, 0.9)[:, None], 2, axis=1)), (start + 0.5, np.repeat(fog_bell("A4", 4.2, 0.74)[:, None], 2, axis=1))]
-    chord = [(3.7, strings(frequency(note), 4.0, 2.4, 2.6, 2400) * level) for note, level in (("A2", 0.5), ("E3", 0.36), ("A3", 0.3), ("C#4", 0.3), ("E4", 0.22), ("A4", 0.14))]
-    save(reverb(mix(*strokes, *chord), 2.8, 0.7, 2000), "effects/bell-eight", -15.5, "96k")
+    # The final color can land on any harmony. Let the score supply the chord.
+    save(reverb(mix(*strokes), 2.8, 0.7, 2000), "effects/bell-eight", -20, "96k")
 
 
 BUILDERS = {"title": build_title, "painting": build_painting, "finale": build_finale, "ambience": build_ambience, "chimes": build_chimes}

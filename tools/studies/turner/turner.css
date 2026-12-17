@@ -1,0 +1,18 @@
+:root{--gold:#ffda99;--panel:#1b2935;--edge:#374958;--track:#50606d;background:#0e1922}
+.hero{background:linear-gradient(0deg,#101820fa,transparent 37%),linear-gradient(90deg,#172432 35%,#172432eb 38%,#17243200 52%),url(painting.webp) right 91%/65% auto no-repeat,#172432}
+.hero h1{max-width:49%;font-size:clamp(54px,5.6vw,74px);text-wrap:balance;line-height:.96}
+.hero .player{margin-top:33px}
+.scene{background:url(estuary.webp) center 60%/100% 100%}
+.scene:after{background:linear-gradient(15deg,#0d1824f2,transparent 54%)}
+.scene .port{filter:opacity(.6)}
+.scene.lit .lamp{filter:brightness(1.35) drop-shadow(0 0 12px #ffbd52)}
+.scene.departing .tender{transform:translateX(-10%)}
+@media(max-width:980px){
+  .hero{background-size:auto,auto,auto 113%}
+}
+@media(max-width:760px){
+  .hero{background:linear-gradient(0deg,#101820fa,transparent 51%),linear-gradient(90deg,#101820d6,#17243266 56%,transparent 85%),url(painting.webp) center/cover}
+  .hero h1{font-size:clamp(35px,8.2vw,52px);max-width:78%;text-shadow:0 2px 6px #0005}
+  .hero .player{margin-top:27px}
+  .caption strong{font-size:clamp(20px,5.6vw,26px)}
+}

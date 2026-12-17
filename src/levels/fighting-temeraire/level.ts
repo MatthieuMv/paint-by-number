@@ -1,3 +1,5 @@
+import { LiveScore } from "../../audio/liveScore";
+import { ELEMENT_ORDER } from "./elements";
 import type { Level } from "../level";
 import { fightingTemeraireCard } from "./card";
 import { loadRiver } from "./scene";
@@ -9,6 +11,11 @@ export const fightingTemeraire: Level = {
     sparkles: { kind: "light", main: "#ffe9bd", pale: "#f4ead8" },
   },
   loadScene: loadRiver,
+  createScore: (fallback) => new LiveScore(fallback, {
+    elements: ELEMENT_ORDER.length,
+    bank: "turner/astern.mp3",
+    load: async () => (await import("./music/astern")).Estuary,
+  }),
   music: {
     menu: "/audio/music/hebrides-clarinets.mp3",
     painting: "/audio/music/scottish-adagio.mp3",
@@ -17,6 +24,6 @@ export const fightingTemeraire: Level = {
   ambience: "/audio/ambience/tide.mp3",
   ambienceAfterColors: 1,
   chimes: {
-    paintingFinished: "/audio/effects/bell-eight.mp3",
+    paintingFinished: import.meta.env.BASE_URL + "audio/effects/bell-eight.mp3",
   },
 };
