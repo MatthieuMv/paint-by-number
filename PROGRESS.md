@@ -2,6 +2,14 @@
 
 The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. All ten playable environments are [human reviewed](PAINT_ROADMAP.md) under the shared artwork method. The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
 
+## Mona Lisa music study
+
+[Paint with The Other Horizon](https://test.moinvaziri.fr/tests/visual/pictures/loggia-score/index.html?painting=mona-lisa) · [Compare with the two earlier arrangements](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html) · [Score and measurements](tools/studies/loggia/README.md)
+
+Seven variations preserve Leonardo’s riddle and its mirror. The viola organista plays both bass and melody. The lute and recorder enter as the 23 scene elements appear over 18 Cosy or 23 Detailed colors. The first color at or past halfway reveals the twelfth element in both cuts, so the browser check expects 53% after reloading. The existing title and stream remain. The earlier painting track covers a failed load.
+
+The preview uses isolated saves and a whole-color button. Musical direction and long-session comfort on a physical phone await review.
+
 ## The Fighting Temeraire in play
 
 [Paint with A Light Astern](https://test.moinvaziri.fr/tests/visual/pictures/turner-score/index.html?painting=fighting-temeraire) · [Compare with Mendelssohn](https://test.moinvaziri.fr/tests/visual/pictures/turner-music/index.html) · [Score and measurements](tools/studies/turner/README.md)

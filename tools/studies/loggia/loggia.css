@@ -1,0 +1,16 @@
+:root{--gold:#ffda91;--panel:#1b2b2b;--edge:#374a46;--track:#50645e;background:#101b1c}
+.hero{background:linear-gradient(0deg,#0b1718fa,transparent 37%),linear-gradient(90deg,#172525 28%,#17252500 56%),url(painting.webp) right 19%/73% auto no-repeat,#172525}
+.hero h1{max-width:54%;font-size:clamp(54px,6.6vw,84px);line-height:1}
+.hero .player{margin-top:46px}
+.modes button[aria-pressed=true]{background:linear-gradient(115deg,#493c28,#23322d)}
+.scene{background:url(valley.webp) center/100% 100%}
+.scene:before{content:"";position:absolute;inset:0;background:url(mist.webp) center/100% 100%;opacity:var(--mist);transition:opacity .55s}
+.scene:after{background:linear-gradient(15deg,#101d1bf7,transparent 57%)}
+.scene .column+.column{transform:translateX(-50%) scaleX(-1)}
+.scene .rosemary,.scene .scroll{filter:drop-shadow(0 3px 3px #24140085)}
+@media(max-width:760px){
+  .hero{background:linear-gradient(0deg,#0b1718fa,transparent 51%),linear-gradient(90deg,#101c1b 34%,#101c1bbf 47%,transparent 68%),url(painting.webp) 200% 15%/82% auto no-repeat,#101c1b}
+  .hero h1{font-size:clamp(33px,8.2vw,52px);max-width:76%;text-shadow:0 2px 6px #0005}
+  .hero .player{margin-top:40px}
+  .caption strong{font-size:clamp(20px,5.6vw,26px)}
+}

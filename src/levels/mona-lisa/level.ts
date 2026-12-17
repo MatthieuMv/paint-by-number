@@ -1,3 +1,5 @@
+import { LiveScore } from "../../audio/liveScore";
+import { ELEMENT_ORDER } from "./elements";
 import type { Level } from "../level";
 import { monaLisaCard } from "./card";
 import { loadLoggia } from "./scene";
@@ -9,6 +11,11 @@ export const monaLisa: Level = {
     sparkles: { kind: "foam", main: "#f4ead8", pale: "#9cc3d2" },
   },
   loadScene: loadLoggia,
+  createScore: (fallback) => new LiveScore(fallback, {
+    elements: ELEMENT_ORDER.length,
+    bank: "loggia/horizon.mp3",
+    load: async () => (await import("./music/horizon")).Horizons,
+  }),
   music: {
     menu: "/audio/music/riddle-alone.mp3",
     painting: "/audio/music/riddle-and-mirror.mp3",

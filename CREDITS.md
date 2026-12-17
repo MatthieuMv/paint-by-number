@@ -218,7 +218,8 @@ Cut, joined and evened out by `tools/pipeline/build_turner_audio.py`. The same r
 
 | Track | Source | License |
 | --- | --- | --- |
-| The musical riddle of Leonardo da Vinci, for a viola organista, title, painting and finished painting | The notes D G A E F D E and A G E F G, which Leonardo wrote in a picture riddle (about 1490, Windsor, folio 12697), with their mirror and with voices of our own, rendered by `tools/pipeline/build_riddle_audio.py` | Public-domain melody, original arrangement and rendering |
+| *The Other Horizon*, painting and completion study | [New variations on Leonardo’s riddle](tools/studies/loggia/README.md) using the [viola organista model](tools/pipeline/viola_organista.py), [lute strings](tools/pipeline/build_lute_audio.py), [synthesized recorder](tools/studies/loggia/instruments.py) and shared synthetic room response | Public-domain melody, original variations and synthesis |
+| The musical riddle of Leonardo da Vinci, for a viola organista, title, painting fallback and comparison recordings | The notes D G A E F D E and A G E F G, which Leonardo wrote in a picture riddle (about 1490, Windsor, folio 12697), with their mirror and with voices of our own, rendered by `tools/pipeline/build_riddle_audio.py` | Public-domain melody, original arrangement and rendering |
 
 The notes were read in Charles Nicholl, *Leonardo da Vinci: The Flights of the Mind*, and the folio in the work of Plinio Innocenzi. The viola organista is an instrument that Leonardo designed and never built: a wheel rubs strings that the keys press against it. Its sound is computed string by string in `viola_organista.py`.
 

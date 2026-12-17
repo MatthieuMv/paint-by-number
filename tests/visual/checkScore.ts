@@ -6,7 +6,8 @@ import { reachGameServer } from "./gameServer";
 import { checkTap, openTitle, settle, startPainting, type Session } from "./gameSession";
 
 export async function checkScore(painting: string, bank: string, recording: string,
-                                 first: { cosy: number, detailed: number }, levels: (progress: number) => readonly number[]) {
+                                 first: { cosy: number, detailed: number }, levels: (progress: number) => readonly number[],
+                                 halfway = 50) {
   const server = await reachGameServer();
   try {
     await withBrowser(async browser => {
@@ -68,12 +69,12 @@ export async function checkScore(painting: string, bank: string, recording: stri
           const { game } = (window as unknown as Session).paintedAtmospheres;
           while (game.state.finishedColorCount < game.state.colorCount / 2) game.paintWholeColor();
         });
-        await checkMix(50);
+        await checkMix(halfway);
         await page.reload();
         await page.waitForSelector(".palette:not(.is-hidden)");
         assert.equal(new URL(page.url()).searchParams.get("view"), "canvas");
         await waitForScore();
-        await checkMix(50);
+        await checkMix(halfway);
         const origin = await page.evaluate(() => {
           const { game } = (window as unknown as Session).paintedAtmospheres;
           const origin = game.music.score.performance.origin as number;
