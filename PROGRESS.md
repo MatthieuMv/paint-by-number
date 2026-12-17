@@ -2,13 +2,19 @@
 
 The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. All ten playable environments are [human reviewed](PAINT_ROADMAP.md) under the shared artwork method. The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
 
+## The Great Wave music study
+
+[Paint with Before the Tea Cools](https://test.moinvaziri.fr/tests/visual/pictures/wave-score/index.html?painting=great-wave) · [Compare the three performances](https://test.moinvaziri.fr/tests/visual/pictures/wave-music/index.html) · [Score and measurements](tools/studies/wave/README.md)
+
+The first draft pairs a plucked koto with cello, viola and flute. Finished colors drive the balance through the 20 scene entrances across both cuts. The score continues through the bow. The existing title, surf, chimes and painting fallback remain. The listening room keeps the former Sakura finale for comparison. The preview has separate saves and a whole-color button. Musical direction and long-session comfort await review.
+
 ## The Starry Night in play
 
 [Paint with Trio to orchestra](https://test.moinvaziri.fr/tests/visual/pictures/starry-music/index.html?painting=starry-night) · [Compare performances](https://test.moinvaziri.fr/tests/visual/pictures/music/index.html?performance=trio) · [Music direction and checks](MUSIC.md)
 
 The approved arrangement opens with viola, cello and plucked bass at 55%. Both harps, the inner strings and cymbal add harmony. Violins, woodwinds and horns enter after 25%. All seven channels reach 100% on the last color. Playback continues into the finished scene. The mix follows the same 30 entrances as the artwork across 18 Cosy or 30 Detailed colors. Muting preserves the phrase. Reloading restores the mix at the beginning of the piece.
 
-The game and listening room share [one arrangement](src/levels/starry-night/music/arrangement.ts) and [one player](src/levels/starry-night/music/orchestra.ts). Only The Starry Night requests its score, 3.05 MB stereo bank and 0.25 MB room response. The piano recording covers a failed load. Title music, ambience, chimes and player saves are unchanged. The six other comparison performances and their controls stay in the study.
+The game and listening room share [one arrangement](src/levels/starry-night/music/arrangement.ts) and [one player](src/levels/starry-night/music/orchestra.ts). The Starry Night loads its own score and 3.05 MB stereo bank. Both paintings use the same 0.25 MB room response. The piano recording covers a failed load. Title music, ambience, chimes and player saves are unchanged. The six other comparison performances and their controls stay in the study.
 
 Build the isolated game preview with `bun run build --mode music-study --base /tests/visual/pictures/starry-music/`. Serve its index, assets and `audio/music/debussy/` under that base alongside the game server. The double arrow finishes a whole color. For the listening room, run `bun tools/studies/music/build.ts` and open `/tests/visual/pictures/music/index.html`. Run `FULL_RUN=1 bun tests/visual/listening.ts` for the one-minute scene test. Physical phone memory use and listening fatigue over a long session still need review.
 

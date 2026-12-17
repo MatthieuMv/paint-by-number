@@ -1,41 +1,49 @@
 import { Howler } from "howler";
-import type { PaintingScore } from "../../../audio/musicManager";
-import type { LoopingTrack } from "../../../audio/loopingTrack";
-import { AUDIO } from "../../../config/audioConfig";
-import { STARRY_MUSIC } from "../../../config/starryMusicConfig";
-import { revealedCount } from "../../../scene/unfolding";
-import { ELEMENT_ORDER } from "../elements";
-import type { Orchestra } from "./orchestra";
+import type { PaintingScore } from "./musicManager";
+import type { LoopingTrack } from "./loopingTrack";
+import type { EnsembleInputs } from "./sampledEnsemble";
+import { AUDIO, LIVE_MUSIC } from "../config/audioConfig";
+import { revealedCount } from "../scene/unfolding";
 
-const folder = import.meta.env.BASE_URL + "audio/music/debussy/";
-
-export function sceneProgress(finished: number, total: number): number {
-  const count = revealedCount(finished, total, ELEMENT_ORDER.length);
-  return Math.ceil(100 * count / ELEMENT_ORDER.length);
+interface Ensemble {
+  mix(progress: number): void;
+  schedule(through: number): void;
 }
 
-async function loadScore(context: AudioContext, signal: AbortSignal) {
+interface ScoreDefinition {
+  elements: number;
+  bank: string;
+  load: () => Promise<new (...inputs: EnsembleInputs) => Ensemble>;
+}
+
+const folder = import.meta.env.BASE_URL + "audio/music/";
+
+export function sceneProgress(finished: number, total: number, elements: number): number {
+  return Math.ceil(100 * revealedCount(finished, total, elements) / elements);
+}
+
+async function loadScore(context: AudioContext, signal: AbortSignal, definition: ScoreDefinition) {
   async function decode(name: string, decoder: BaseAudioContext) {
     const response = await fetch(folder + name, { signal });
     if (!response.ok) throw new Error(`Failed to load ${name} (${response.status})`);
     return decoder.decodeAudioData(await response.arrayBuffer());
   }
-  // Keep the 218-second sample bank at its recorded rate on 48 kHz devices.
-  const decoder = new OfflineAudioContext(2, 1, STARRY_MUSIC.bankRate);
-  const [{ Orchestra }, bank, hall] = await Promise.all([
-    import("./orchestra"), decode("orchestra.mp3", decoder), decode("hall.wav", context),
+  // Keep the sample bank at its recorded rate on 48 kHz devices.
+  const decoder = new OfflineAudioContext(2, 1, LIVE_MUSIC.bankRate);
+  const [Orchestra, bank, hall] = await Promise.all([
+    definition.load(), decode(definition.bank, decoder), decode(LIVE_MUSIC.hall, context),
   ]);
   return { Orchestra, bank, hall, context };
 }
 
 interface Performance {
-  orchestra: Orchestra;
+  orchestra: Ensemble;
   output: GainNode;
   origin: number;
 }
 
 /** One continuous performance from the first color through the finished scene. */
-export class StarryScore implements PaintingScore {
+export class LiveScore implements PaintingScore {
   private readonly lifetime = new AbortController();
   private loading = false;
   private failed = false;
@@ -46,37 +54,37 @@ export class StarryScore implements PaintingScore {
   private progress = 0;
   private colorCount = 0;
 
-  constructor(private readonly piano: LoopingTrack) {}
+  constructor(private readonly fallback: LoopingTrack, private readonly definition: ScoreDefinition) {}
 
   preload(): void {
     if (this.loading || this.score || this.failed || this.lifetime.signal.aborted) return;
     this.loading = true;
     const context = Howler.ctx;
     if (!Howler.usingWebAudio || !context) {
-      this.usePiano();
+      this.useFallback();
       return;
     }
-    void loadScore(context, this.lifetime.signal).then(score => {
+    void loadScore(context, this.lifetime.signal, this.definition).then(score => {
       if (this.lifetime.signal.aborted) return;
       this.score = score;
       if (this.fadeIn !== undefined) this.begin(this.fadeIn);
     }).catch(error => {
       if (this.lifetime.signal.aborted) return;
-      console.warn("Could not load the Starry Night orchestra. Using piano.", error);
-      this.usePiano();
+      console.warn("Could not load the live score. Using the recording.", error);
+      this.useFallback();
     });
   }
 
-  private usePiano(): void {
+  private useFallback(): void {
     this.failed = true;
-    this.piano.preload();
-    if (this.fadeIn !== undefined) this.piano.start(this.fadeIn);
+    this.fallback.preload();
+    if (this.fadeIn !== undefined) this.fallback.start(this.fadeIn);
   }
 
   start(fadeIn: number): void {
     if (this.fadeIn !== undefined || this.lifetime.signal.aborted) return;
     this.fadeIn = fadeIn;
-    if (this.failed) this.piano.start(fadeIn);
+    if (this.failed) this.fallback.start(fadeIn);
     else if (this.score) this.begin(fadeIn);
     else this.preload();
   }
@@ -101,7 +109,7 @@ export class StarryScore implements PaintingScore {
   }
 
   setFinishedColors(finished: number, total: number): void {
-    const progress = sceneProgress(finished, total);
+    const progress = sceneProgress(finished, total, this.definition.elements);
     // A restart or a different cut gets its own opening. A mute keeps the phrase.
     if (progress < this.progress || total !== this.colorCount) this.position = 0;
     this.colorCount = total;
@@ -116,16 +124,16 @@ export class StarryScore implements PaintingScore {
   }
 
   update(): void {
-    if (this.failed) return this.piano.update();
+    if (this.failed) return this.fallback.update();
     if (!this.performance) return;
     const { orchestra, output, origin } = this.performance;
     const position = output.context.currentTime - origin;
-    orchestra.schedule(position + STARRY_MUSIC.lookahead);
+    orchestra.schedule(position + LIVE_MUSIC.lookahead);
   }
 
   stop(fadeOut: number): void {
     this.fadeIn = undefined;
-    if (this.failed) return this.piano.stop(fadeOut);
+    if (this.failed) return this.fallback.stop(fadeOut);
     if (!this.performance) return;
     const { output, origin } = this.performance;
     const now = output.context.currentTime;
@@ -142,6 +150,6 @@ export class StarryScore implements PaintingScore {
     this.lifetime.abort();
     this.stop(fadeOut);
     this.score = undefined;
-    this.piano.dispose(fadeOut);
+    this.fallback.dispose(fadeOut);
   }
 }

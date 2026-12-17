@@ -28,3 +28,13 @@ export const EFFECT_VOLUMES = {
   awakening: 0.4,
   paintingFinished: 0.85,
 };
+
+export const LIVE_MUSIC = {
+  bankRate: 32000,
+  hall: "debussy/hall.wav",
+  hallRate: 22050,
+  bassCutoff: 32,
+  filterQ: -3,
+  mixSeconds: .24,
+  lookahead: .4,
+};

@@ -12,6 +12,6 @@ The sheet hangs by two cords from the overhead beam. Two pegs and a wooden weigh
 
 ## Rhythm
 
-Start with wood, paper and air. The child arrives and leans closer. Build the rail, sea and distant coast in stages. The pine and curtain frame the snow on Fuji. The server and tea take the last stretch, followed by plovers crossing the open sky and a small bow. Keep the existing koto, surf from the second color and Sakura at completion. Give the bow a moment of quiet.
+Start with wood, paper and air. The child arrives and leans closer. Build the rail, sea and distant coast in stages. The pine and curtain frame the snow on Fuji. The server and tea take the last stretch, followed by plovers crossing the open sky and a small bow. The approved art preview uses koto, surf from the second color and Sakura at completion. The [music study](../tools/studies/wave/README.md) keeps the surf and carries the new score through completion. Give the bow a moment of quiet.
 
 Keep the 12 Cosy and 20 Detailed colors, game saves and region IDs. Check the tray against the pots and the pegs against numbered regions. The user approved the responsive study. [Play the game preview](https://test.moinvaziri.fr/tests/visual/pictures/visitor/index.html?painting=great-wave) with isolated saves and the whole-color shortcut.

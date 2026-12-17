@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c121e">
+  <title>The Great Wave · Allegory Listening Room</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="room.css">
+  <link rel="stylesheet" href="wave.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 0Q22 19 41 21Q22 22 21 42Q20 22 1 21Q20 19 21 0" fill="currentColor"/><path d="M9 10 32 33M32 10 9 33" stroke="currentColor"/><circle cx="21" cy="21" r="15" stroke="currentColor" fill="none"/></svg>Allegory</div>
+    <span class="overline">Listening room</span>
+    <div class="volume"><button id="mute" aria-label="Mute" data-icon="sound"></button><input id="volume" aria-label="Master volume" type="range" value="76"></div>
+    <button id="about" aria-label="About the music" data-icon="info"></button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="overline artist">Katsushika Hokusai <b>·</b> c. 1831</div>
+      <h1>The Great Wave</h1>
+      <div class="piece">Before the Tea Cools</div>
+      <div class="player">
+        <button id="back" aria-label="Back 15 seconds" data-icon="back"></button>
+        <button id="play" aria-label="Play" data-icon="play"></button>
+        <button id="forward" aria-label="Forward 15 seconds" data-icon="forward"></button>
+        <time id="elapsed">00:00</time>
+        <div class="wave">
+          <canvas aria-hidden="true"></canvas>
+          <input id="seek" type="range" min="0" max="3600" step="0.1" value="0" aria-label="Playback position">
+        </div>
+        <time id="length">03:57</time>
+        <button id="restart" aria-label="Restart session" data-icon="restart"></button>
+      </div>
+      <output id="message" role="status"></output>
+    </section>
+    <div class="line"><h2>Performance</h2><span class="rule"></span><button id="surf" aria-pressed="false">Surf</button></div>
+    <div class="modes" role="group" aria-label="Compare performances">
+      <button data-mode="veranda" aria-pressed="true"><span data-icon="trio"></span><span>Before the Tea Cools<small>New · As you paint</small></span></button>
+      <button data-mode="shore"><span data-icon="wave"></span><span>Koto at the shore<small>Original painting music</small></span></button>
+      <button data-mode="sakura"><span data-icon="music"></span><span>Sakura Sakura<small>Original finale</small></span></button>
+    </div>
+    <div class="panels">
+      <section class="panel progress">
+        <div class="line"><h2>Painting progress</h2><output id="percent"></output></div>
+        <div class="slider"><input id="paint" type="range" value="0" aria-label="Painting progress"><div id="ticks"></div></div>
+        <div class="line auto">
+          <label><input id="auto" type="checkbox" role="switch"><span></span>Auto-paint</label>
+          <select id="duration" aria-label="Time to paint the full scene">
+            <option value="60">1 min</option><option value="score" selected>One score</option><option value="300">5 min</option><option value="900">15 min</option>
+            <option value="1800">30 min</option><option value="3600">60 min</option>
+          </select>
+          <button id="reset" data-icon="restart" aria-label="Reset painting"></button>
+        </div>
+        <div class="scene">
+          <div class="caption"><div class="overline" id="reveal"></div><strong id="stage"></strong></div>
+        </div>
+      </section>
+      <section class="panel" id="orchestra">
+        <div class="line"><h2>Three layers</h2><button id="jump">Jump to a phrase</button></div>
+        <div id="sections"></div>
+        <div class="line mixActions">
+          <span id="mixHint"></span>
+          <button id="compare"></button>
+          <button id="resetMix">Reset mix</button>
+        </div>
+      </section>
+      <section class="panel" id="guide" hidden>
+        <div class="line"><h2>Before the Tea Cools</h2><button id="backMix">Three layers</button></div>
+        <div id="cues"></div>
+      </section>
+    </div>
+    <div class="line"><h2>Now playing</h2><span class="rule"></span><span id="current"></span></div>
+    <div id="phrases"></div>
+  </main>
+  <dialog>
+    <button id="close" aria-label="Close" data-icon="close"></button>
+    <h2>Before the Tea Cools</h2>
+    <p>A child leans closer to the wave. The server stops with the tea. A short question on the koto passes between them, then comes back an octave lower as they bow.</p>
+    <p>The bowed strings join after the first scene entrance. The flute answers after the sky appears. Raising painting progress brings all three to full level. The score repeats at the same balance until another color is finished.</p>
+    <p>Use Auto-paint to hear the build in one pass. Drag any layer to hold its level, use its speaker to mute it, or use the arrow to restore it. Hear default lets you compare. Surf adds the sound of the bay.</p>
+    <p>The two older recordings have their own timing. Switching performances keeps the relative position within each piece. Select a phrase below to return to the new score.</p>
+    <small>Original composition for Allegory. Synthesized koto with sampled cello, viola and flute from VSCO 2 Community Edition, CC0.</small>
+  </dialog>
+  <script src="room.js"></script>
+</body>
+</html>
