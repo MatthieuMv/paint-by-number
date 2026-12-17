@@ -1,11 +1,8 @@
 """Pack Before the Tea Cools into short, reusable samples and a timed score."""
 import argparse
-import json
 from pathlib import Path
-import subprocess
 import sys
 
-import imageio_ffmpeg
 import numpy as np
 
 from composition import PHRASES
@@ -13,6 +10,8 @@ from composition import PHRASES
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools/pipeline"))
 sys.path.insert(0, str(ROOT / "tools/studies/music/debussy"))
+sys.path.insert(0, str(ROOT / "tools/studies/music"))
+from score_bank import write_bank
 from build_wave_audio import koto, SCALE
 from samples import MANIFEST, RATE, prepare, filter_audio
 
@@ -69,8 +68,6 @@ def compose():
 
 
 def export(folder):
-    MUSIC.mkdir(parents=True, exist_ok=True)
-    AUDIO.mkdir(parents=True, exist_ok=True)
     notes, cues, duration = compose()
     clips, events, sizes = {}, [], {}
     random = np.random.default_rng(1832)
@@ -117,30 +114,7 @@ def export(folder):
         events.append(dict(time=round(float(time), 5), group=group, speed=round(speed, 7), pan=round(float(pan), 2),
                            gains=[[round(fraction*length*1000), round(gain*value, 5)] for fraction, value in shape],
                            sample=key, skip=skip))
-    starts, samples, cursor = {}, [], 0
-    for key, size in sizes.items():
-        count = int((size + .08) * RATE)
-        wave = clips[key][:count].copy()
-        assert len(wave) >= count - RATE*.1, key
-        wave[-882:] *= np.linspace(1, 0, 882)[:,None]
-        samples.append(np.pad(wave, ((0, count - len(wave)), (0, 0))))
-        starts[key] = cursor / RATE
-        cursor += count
-    bank = np.concatenate(samples)
-    scale = float(np.max(np.abs(bank))) / .86
-    for event in events:
-        key = event.pop("sample")
-        event["offset"] = round(starts[key] + event.pop("skip"), 6)
-        end = event["offset"] + event["gains"][-1][0] / 1000 * event["speed"]
-        assert end < starts[key] + sizes[key] + .08, f"Note runs into next sample: {key}"
-    events.sort(key=lambda event: event["time"])
-    rows = ",\n".join(json.dumps(event, separators=(",", ":")) for event in events)
-    header = dict(duration=duration, gain=round(scale, 7), cues=cues)
-    (MUSIC / "score.json").write_text(json.dumps(header)[:-1] + ',"events":[\n' + rows + '\n]}\n')
-    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-loglevel", "error", "-f", "f32le", "-ar", str(RATE),
-                    "-ac", "2", "-i", "-", "-ar", "32000", "-b:a", "112k", "-y", str(AUDIO / "veranda.mp3")],
-                   input=(bank/scale).astype("f").tobytes(), check=True)
-    print(len(events), "notes,", len(samples), "samples,", round(cursor/RATE, 2), "bank seconds,", duration, "score seconds")
+    write_bank(MUSIC / "score.json", AUDIO / "veranda.mp3", RATE, duration, cues, events, clips, sizes)
 
 
 if __name__ == "__main__":

@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c121e">
-  <title>The Great Wave · Allegory Listening Room</title>
+  <title>{{painting}} · Allegory Listening Room</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="room.css">
-  <link rel="stylesheet" href="wave.css">
+  <link rel="stylesheet" href="theme.css">
 </head>
 <body>
   <header>
@@ -18,9 +18,9 @@
   </header>
   <main>
     <section class="hero">
-      <div class="overline artist">Katsushika Hokusai <b>·</b> c. 1831</div>
-      <h1>The Great Wave</h1>
-      <div class="piece">Before the Tea Cools</div>
+      <div class="overline artist">{{artist}} <b>·</b> c. {{year}}</div>
+      <h1>{{painting}}</h1>
+      <div class="piece">{{piece}}</div>
       <div class="player">
         <button id="back" aria-label="Back 15 seconds" data-icon="back"></button>
         <button id="play" aria-label="Play" data-icon="play"></button>
@@ -30,16 +30,16 @@
           <canvas aria-hidden="true"></canvas>
           <input id="seek" type="range" min="0" max="3600" step="0.1" value="0" aria-label="Playback position">
         </div>
-        <time id="length">03:57</time>
+        <time id="length">{{time}}</time>
         <button id="restart" aria-label="Restart session" data-icon="restart"></button>
       </div>
       <output id="message" role="status"></output>
     </section>
-    <div class="line"><h2>Performance</h2><span class="rule"></span><button id="surf" aria-pressed="false">Surf</button></div>
+    <div class="line"><h2>Performance</h2><span class="rule"></span><button id="{{ambienceId}}" data-ambience aria-pressed="false">{{ambience}}</button></div>
     <div class="modes" role="group" aria-label="Compare performances">
-      <button data-mode="veranda" aria-pressed="true"><span data-icon="trio"></span><span>Before the Tea Cools<small>New · As you paint</small></span></button>
-      <button data-mode="shore"><span data-icon="wave"></span><span>Koto at the shore<small>Original painting music</small></span></button>
-      <button data-mode="sakura"><span data-icon="music"></span><span>Sakura Sakura<small>Original finale</small></span></button>
+      <button data-track="live" data-mode="{{liveId}}" aria-pressed="true"><span data-icon="trio"></span><span>{{piece}}<small>New · As you paint</small></span></button>
+      <button data-track="painting" data-mode="{{paintingId}}"><span data-icon="wave"></span><span>{{paintingTrack}}<small>Original painting music</small></span></button>
+      <button data-track="finale" data-mode="{{finaleId}}"><span data-icon="music"></span><span>{{finale}}<small>Original finale</small></span></button>
     </div>
     <div class="panels">
       <section class="panel progress">
@@ -67,7 +67,7 @@
         </div>
       </section>
       <section class="panel" id="guide" hidden>
-        <div class="line"><h2>Before the Tea Cools</h2><button id="backMix">Three layers</button></div>
+        <div class="line"><h2>{{piece}}</h2><button id="backMix">Three layers</button></div>
         <div id="cues"></div>
       </section>
     </div>
@@ -76,12 +76,12 @@
   </main>
   <dialog>
     <button id="close" aria-label="Close" data-icon="close"></button>
-    <h2>Before the Tea Cools</h2>
-    <p>A child leans closer to the wave. The server stops with the tea. A short question on the koto passes between them, then comes back an octave lower as they bow.</p>
-    <p>The bowed strings join after the first scene entrance. The flute answers after the sky appears. Raising painting progress brings all three to full level. The score repeats at the same balance until another color is finished.</p>
-    <p>Use Auto-paint to hear the build in one pass. Drag any layer to hold its level, use its speaker to mute it, or use the arrow to restore it. Hear default lets you compare. Surf adds the sound of the bay.</p>
+    <h2>{{piece}}</h2>
+    <p>{{story}}</p>
+    <p>{{entrances}} The score repeats at the same balance until another color is finished.</p>
+    <p>Use Auto-paint to hear the build in one pass. Drag any layer to hold its level, use its speaker to mute it, or use the arrow to restore it. Hear default lets you compare. {{ambienceHelp}}</p>
     <p>The two older recordings have their own timing. Switching performances keeps the relative position within each piece. Select a phrase below to return to the new score.</p>
-    <small>Original composition for Allegory. Synthesized koto with sampled cello, viola and flute from VSCO 2 Community Edition, CC0.</small>
+    <small>{{credits}}</small>
   </dialog>
   <script src="room.js"></script>
 </body>

@@ -187,9 +187,10 @@ The comparison page reuses the Robin Alciatore recording and the night wind. Vir
 
 | Track | Source | License |
 | --- | --- | --- |
-| *Doen Daphne d'over schoone maeght*, for lute, title and painting | Themes printed by Jacob van Eyck in *Der Fluyten Lust-hof* (Amsterdam, 1644–1649), arranged and rendered by `tools/pipeline/build_lute_audio.py` | Public-domain melody, original arrangement and rendering |
-| *Wat zal men op den avond doen*, for lute, in the middle of the painting music | The same | The same |
-| *Engels Nachtegaeltje*, for lute, finished painting | The same | The same |
+| *A Thread of Light*, painting and completion study | [New variations on Daphne](tools/studies/pearl/README.md). Synthesized lute and chamber organ, cello section from the [VSCO sample manifest](tools/studies/music/debussy/samples.json) and synthetic room response from [The Starry Night](#listening-room-study) | Public-domain tune, original arrangement and synthesis, CC0 1.0 cello samples |
+| *Doen Daphne d'over schoone maeght*, for lute, title and painting fallback | Themes printed by Jacob van Eyck in *Der Fluyten Lust-hof* (Amsterdam, 1644–1649), arranged and rendered by `tools/pipeline/build_lute_audio.py` | Public-domain melody, original arrangement and rendering |
+| *Wat zal men op den avond doen*, for lute, in the middle of the painting fallback | The same | The same |
+| *Engels Nachtegaeltje*, for lute, previous finale | The same | The same |
 
 The notes of the three tunes were read from the editions on [flutetunes.com](https://www.flutetunes.com/tunes.php?id=4873). The arrangement and the sound are ours: nothing else of these editions is in the game.
 

@@ -29,6 +29,10 @@ These are rounded gain settings. At 100% each part retains its scored dynamics, 
 
 [Before the Tea Cools](tools/studies/wave/README.md) is an original score for [The First Visitor](briefs/great-wave.md). The koto carries the tune and its own bass line. The first minute moves from the boards to the sails. Cello and viola start to rise after 5% of the scene and a concert flute answers after 30%. At halfway, the three levels are 71%, 55% and 29%. With a few colors left the flute comes forward as the koto regains its full attack. All layers reach 100% on the final color and the current phrase continues through the bow.
 
+## Girl with a Pearl Earring study
+
+[A Thread of Light](tools/studies/pearl/README.md) begins with a lute playing the first strain of *Daphne*. The tune moves into quicker variations during the first minute. The cello enters after 8% of the scene and a single organ line after 29%. At halfway their levels are 70% lute, 55% cello and 30% organ. The late colors bring the organ forward. The final chime leaves the major or minor third to the current phrase. All three voices continue at full level through the closing words.
+
 ## Preparing a first draft for review
 
 - **Source the score and sounds.** Prefer an existing public-domain orchestration when one fits. Check individual parts for entries, rests, transposition and octave doubling. Verify rights for the edition, performance, recording and samples separately. Record sources and licenses in [CREDITS.md](CREDITS.md). See the [transcription and rebuild notes](tools/studies/music/debussy/README.md).
@@ -49,4 +53,7 @@ bun tests/visual/starryMusic.ts
 bun tools/studies/wave/build.ts
 bun tests/visual/waveListening.ts
 bun tests/visual/waveMusic.ts
+bun tools/studies/pearl/build.ts
+bun tests/visual/pearlListening.ts
+bun tests/visual/pearlMusic.ts
 ```
