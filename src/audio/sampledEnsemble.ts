@@ -116,6 +116,9 @@ export abstract class SampledEnsemble<Levels extends readonly number[]> {
     source.buffer = this.bank;
     source.playbackRate.value = event.speed;
     const amplitude = this.context.createGain();
+    // A source can start one sample before its first gain event when the
+    // audio clock rounds a fractional frame. Never expose the raw bank.
+    amplitude.gain.value = 0;
     amplitude.connect(this.seat(event));
     if (event.cutoff) {
       const filter = this.context.createBiquadFilter();

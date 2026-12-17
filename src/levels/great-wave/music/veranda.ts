@@ -1,3 +1,4 @@
+import { threeLayers } from "../../../audio/threeLayers";
 import { SampledEnsemble, type EnsembleInputs } from "../../../audio/sampledEnsemble";
 import { VERANDA } from "../../../config/waveMusicConfig";
 import score from "./score.json";
@@ -7,14 +8,7 @@ export const groups = ["koto", "strings", "flute"] as const;
 export type WaveLevels = [koto: number, strings: number, flute: number];
 
 export function waveLevels(progress: number): WaveLevels {
-  const part = Math.max(0, Math.min(1, progress / 100));
-  const enter = (start: number) => Math.max(0, (part - start) / (1 - start));
-  const strings = enter(VERANDA.stringsStart);
-  return [
-    VERANDA.opening + (1 - VERANDA.opening) * part ** 2,
-    strings + VERANDA.stringsLift * strings * (1 - strings),
-    enter(VERANDA.fluteStart),
-  ];
+  return threeLayers(progress, VERANDA.opening, VERANDA.stringsStart, VERANDA.stringsLift, VERANDA.fluteStart);
 }
 
 export class Veranda extends SampledEnsemble<WaveLevels> {

@@ -16,7 +16,8 @@ export class Player {
   private context = new AudioContext();
   private master = this.context.createGain();
   private ambience = this.context.createGain();
-  private buffers?: Record<Mode | "hall" | "ambience", AudioBuffer>;
+  private buffers?: Record<"live" | "hall" | "ambience", AudioBuffer>;
+  private recording?: { mode: "painting" | "finale"; buffer: AudioBuffer };
   private session?: { origin: number; output: GainNode; background: GainNode; orchestra?: SampledEnsemble<Levels>; loops: AudioBufferSourceNode[] };
   private levels: Levels = [0, 0, 0];
   private held = 0;
@@ -53,13 +54,19 @@ export class Player {
     await this.context.resume();
     if (!this.buffers) {
       const decoder = new OfflineAudioContext(2, 1, LIVE_MUSIC.bankRate);
-      const [live, hall, painting, finale, ambience] = await Promise.all([
-        decode(this.tracks.live.file, decoder), decode("hall.wav", this.context),
-        decode(this.tracks.painting.file, decoder), decode(this.tracks.finale.file, decoder), decode(this.ambienceFile, decoder),
+      const [live, hall, ambience] = await Promise.all([
+        decode(this.tracks.live.file, decoder), decode("hall.wav", this.context), decode(this.ambienceFile, decoder),
       ]);
-      this.buffers = { live, hall, painting, finale, ambience };
-      this.tracks.painting.length = painting.duration;
-      this.tracks.finale.length = finale.duration;
+      this.buffers = { live, hall, ambience };
+    }
+    // A long comparison recording can consume more memory than the whole
+    // orchestra. Keep just the last one and load it only on request.
+    while (this.mode !== "live" && this.recording?.mode !== this.mode) {
+      const mode = this.mode;
+      this.recording = undefined;
+      const buffer = await decode(this.tracks[mode].file, new OfflineAudioContext(2, 1, 24000));
+      this.tracks[mode].length = buffer.duration;
+      this.recording = { mode, buffer };
     }
     if (!document.hidden && !this.playing) this.start();
   }
@@ -87,7 +94,7 @@ export class Player {
       orchestra = new this.Orchestra(context, buffers.live, buffers.hall, output, origin, held);
       orchestra.setLevels(this.levels);
       orchestra.schedule(held + LIVE_MUSIC.lookahead);
-    } else loop(buffers[mode], output);
+    } else loop(this.recording!.buffer, output);
     const background = context.createGain();
     background.gain.setValueAtTime(0, now);
     background.gain.linearRampToValueAtTime(1, now + .08);
@@ -117,6 +124,6 @@ export class Player {
     this.pause();
     this.mode = mode;
     this.held = Math.min(Math.max(0, time), this.length - .01);
-    if (resume) this.start();
+    if (resume && (mode === "live" || this.recording?.mode === mode)) this.start();
   }
 }
