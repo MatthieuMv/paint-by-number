@@ -9,6 +9,10 @@ bun run build    # type check and production build
 bun run test
 ```
 
+## Music
+
+See [Music direction](MUSIC.md) for the approved Starry Night arrangement, the listening room and the checks for new scores.
+
 ## Loading and navigation checks
 
 - `bun run check:assets` reports packaged bytes by painting and asset type and checks the 400 kB budget for all wall previews.

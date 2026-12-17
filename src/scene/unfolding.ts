@@ -1,11 +1,16 @@
 import type { SceneElement } from "./sceneModule";
 
+/** Number of scene elements earned through this color, shared with the music. */
+export function revealedCount(finished: number, total: number, elements: number): number {
+  return Math.round((finished * elements) / total);
+}
+
 /**
  * Shares the elements of a scene out between the colors, in order and as evenly as possible.
  * Every cut ends with the same scene: with fewer colors, each one simply brings more.
  */
 export function shareOut<Element>(elements: readonly Element[], colorCount: number): Element[][] {
-  const boundary = (turn: number): number => Math.round((turn * elements.length) / colorCount);
+  const boundary = (turn: number): number => revealedCount(turn, colorCount, elements.length);
   return Array.from({ length: colorCount }, (_, turn) => elements.slice(boundary(turn), boundary(turn + 1)));
 }
 

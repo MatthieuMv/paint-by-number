@@ -4,9 +4,16 @@ import { LoopingTrack } from "./loopingTrack";
 
 export type Mood = keyof Level["music"];
 
+type Track = Pick<LoopingTrack, "preload" | "start" | "stop" | "dispose" | "update">;
+
+export interface PaintingScore extends Track {
+  setFinishedColors(finished: number, total: number): void;
+}
+
 /** One piece of music at a time, over the constant ambience of the scene. Files load when first needed, unless they were asked for earlier. */
 export class MusicManager {
-  private readonly tracks: Record<Mood, LoopingTrack>;
+  private readonly tracks: Record<Mood, Track>;
+  private readonly score?: PaintingScore;
   private readonly ambience: LoopingTrack;
   private mood: Mood | null = null;
   private enabled = true;
@@ -16,10 +23,12 @@ export class MusicManager {
   constructor(level: Level) {
     this.ambienceAfterColors = level.ambienceAfterColors ?? 0;
     this.ambienceReady = this.ambienceAfterColors === 0;
+    const painting = new LoopingTrack(level.music.painting, AUDIO.musicVolume, AUDIO.loopOverlap);
+    this.score = level.createScore?.(painting);
     this.tracks = {
       menu: new LoopingTrack(level.music.menu, AUDIO.musicVolume, AUDIO.loopOverlap),
-      painting: new LoopingTrack(level.music.painting, AUDIO.musicVolume, AUDIO.loopOverlap),
-      completion: new LoopingTrack(level.music.completion, AUDIO.completionVolume, AUDIO.loopOverlap),
+      painting: this.score ?? painting,
+      completion: this.score ?? new LoopingTrack(level.music.completion, AUDIO.completionVolume, AUDIO.loopOverlap),
     };
     this.ambience = new LoopingTrack(level.ambience, AUDIO.ambienceVolume, AUDIO.ambienceOverlap);
   }
@@ -41,8 +50,11 @@ export class MusicManager {
 
   play(mood: Mood): void {
     if (this.mood === mood) return;
-    if (this.mood) this.tracks[this.mood].stop(AUDIO.musicFadeOut);
+    // A continuous score reaches its finale without restarting the phrase.
+    const previous = this.mood && this.tracks[this.mood];
     this.mood = mood;
+    if (previous === this.tracks[mood]) return;
+    previous?.stop(AUDIO.musicFadeOut);
     if (this.enabled) this.start(mood);
   }
 
@@ -51,7 +63,8 @@ export class MusicManager {
     if (this.ambienceReady) this.ambience.start(AUDIO.musicFadeIn);
   }
 
-  setFinishedColors(count: number): void {
+  setFinishedColors(count: number, total: number): void {
+    this.score?.setFinishedColors(count, total);
     this.ambienceReady = count >= this.ambienceAfterColors;
     if (!this.ambienceReady) this.ambience.stop(AUDIO.musicFadeOut);
     else if (this.enabled && this.mood) this.ambience.start(AUDIO.musicFadeIn);
@@ -70,7 +83,7 @@ export class MusicManager {
 
   dispose(): void {
     this.mood = null;
-    for (const track of [...Object.values(this.tracks), this.ambience]) track.dispose(AUDIO.musicFadeOut);
+    for (const track of new Set([...Object.values(this.tracks), this.ambience])) track.dispose(AUDIO.musicFadeOut);
   }
 
   update(): void {

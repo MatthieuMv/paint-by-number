@@ -62,7 +62,7 @@ These are proposals to explore. The order lets the first three studies test diff
 | The Large Blue Horses | End one arc as a hill and begin the same arc as a sleeping animal. Reveal this by the second color. Hold the strongest blue for the horses. | One long breath passes through several slopes. Keep the quartet free of that pulse. |
 | The Fighting Temeraire | Consolidate the fleet into mist and silhouettes around a clear path of reflected light. Preserve the solitary ship’s departure. | Leave space under the eight bells for the quiet beginning of the orchestra. |
 | Red Balloon | Keep the only red disc in the painting. Follow the thread from a child’s hand to the first star above the roofs. | Let a short scrape of the pen emerge between phrases on wooden bars. |
-| The Starry Night | Keep the easel and lantern steady under the moving sky. Deepen the quiet ground and separate the first bright star from the controls. | Keep the piano and wind. Test a slower entrance for the strings. |
+| The Starry Night | Keep the easel and lantern steady under the moving sky. Deepen the quiet ground and separate the first bright star from the controls. | Keep the wind under [Trio to orchestra](MUSIC.md#the-starry-night). Open with viola, cello and plucked bass. Bring all parts to full level at the last color. |
 | The Great Wave | Keep the tea house and its spectators. Use the first visitor’s lean and a gap in the railing to point back to the sheet. Keep the sea clear of the print. | Leave air between koto phrases. Check that the surf carries the return of the final song. |
 
 ## From study to game
