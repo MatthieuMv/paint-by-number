@@ -208,8 +208,9 @@ The mp3 copies made by Wikimedia Commons were cut, evened out a little and made 
 
 | Track | Performer | Source | License |
 | --- | --- | --- | --- |
-| Felix Mendelssohn, *Symphony No. 3 "Scottish"*, Op. 56, III. Adagio, without its three marches, while painting | Musopen Symphony Orchestra | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mendelssohn_-_Symphony_No._3_in_A_minor,_Op._56_%27Scottish%27_-_III._Adagio_(Musopen_Symphony).flac) | Public domain, composition and recording |
-| Felix Mendelssohn, *The Hebrides*, Op. 26, two passages: the clarinets for the title, the opening for the finished painting | Musopen Symphony Orchestra | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mendelssohn_-_Hebrides_Overture_Fingal%27s_Cave.ogg) | Public domain, composition and recording |
+| *A Light Astern*, painting and completion study | Original music for harp, cello, French horn and flute | [Score and rendering](tools/studies/turner/README.md), [VSCO sample credits and room response](#listening-room-study) | Original composition, CC0 1.0 samples |
+| Felix Mendelssohn, *Symphony No. 3 "Scottish"*, Op. 56, III. Adagio, without its three marches, painting fallback and comparison | Musopen Symphony Orchestra | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mendelssohn_-_Symphony_No._3_in_A_minor,_Op._56_%27Scottish%27_-_III._Adagio_(Musopen_Symphony).flac) | Public domain, composition and recording |
+| Felix Mendelssohn, *The Hebrides*, Op. 26, two passages: the clarinets for the title, the opening for the finale comparison | Musopen Symphony Orchestra | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mendelssohn_-_Hebrides_Overture_Fingal%27s_Cave.ogg) | Public domain, composition and recording |
 
 Cut, joined and evened out by `tools/pipeline/build_turner_audio.py`. The same request of Musopen applies.
 
