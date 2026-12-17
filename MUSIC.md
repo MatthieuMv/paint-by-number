@@ -4,7 +4,7 @@ Choose music for the painting’s place, period and emotional character. Start f
 
 ## Building an evolving arrangement
 
-Use [The Starry Night](briefs/starry-night.md), [The Great Wave](briefs/great-wave.md) and [Girl with a Pearl Earring](briefs/girl-with-a-pearl-earring.md) as the reviewed examples. Each has its own instruments and entrance points. Choose a palette that fits the next one.
+Use [The Starry Night](briefs/starry-night.md), [The Great Wave](briefs/great-wave.md), [Girl with a Pearl Earring](briefs/girl-with-a-pearl-earring.md) and [The Large Blue Horses](briefs/large-blue-horses.md) as the reviewed examples. Each has its own instruments and entrance points. Choose a palette that fits the next one.
 
 1. **Write a small opening that can stand on its own.** Keep the melody and a supporting voice audible for the whole piece. Play the opening mix through both endings. A player might stay on one color for several minutes.
 2. **Add harmony and movement.** Group parts that complement one another across phrases. An instrument that plays for only a few bars makes a poor layer on its own. Check the combined coverage, including sustained notes and written rests.
@@ -33,7 +33,7 @@ These are rounded gain settings. At 100% each part retains its scored dynamics, 
 
 [A Thread of Light](tools/studies/pearl/README.md) begins with a lute playing the first strain of *Daphne*. The tune moves into quicker variations during the first minute. The cello enters after 8% of the scene and a single organ line after 29%. At halfway their levels are 70% lute, 55% cello and 30% organ. The late colors bring the organ forward. The final chime leaves the major or minor third to the current phrase. All three voices continue at full level through the closing words.
 
-## The Large Blue Horses study
+## The Large Blue Horses
 
 [Where the Hills Breathe](tools/studies/hill/README.md) opens with the piano alone. The opening phrase lasts seven seconds, echoing the mountain air. The strings start to rise after 6% and the horn after 31%. With a few colors left the horn can carry an answer across the descending piano line. All three layers play through completion. Try the same passage at [0%](https://test.moinvaziri.fr/tests/visual/pictures/hill-music/index.html?cue=4&progress=0), [50%](https://test.moinvaziri.fr/tests/visual/pictures/hill-music/index.html?cue=4&progress=50) and [100%](https://test.moinvaziri.fr/tests/visual/pictures/hill-music/index.html?cue=4&progress=100).
 

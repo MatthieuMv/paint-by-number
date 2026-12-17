@@ -198,7 +198,7 @@ The notes of the three tunes were read from the editions on [flutetunes.com](htt
 
 | Track | Performer | Source | License |
 | --- | --- | --- | --- |
-| *Where the Hills Breathe*, painting and completion study | Original music for piano, cello, viola and French horn | [Score and rendering](tools/studies/hill/README.md), [Steinway B and VSCO sample credits](#listening-room-study) | Original composition, CC0 1.0 samples |
+| *Where the Hills Breathe*, painting and completion | Original music for piano, cello, viola and French horn | [Score and rendering](tools/studies/hill/README.md), [Steinway B and VSCO sample credits](#listening-room-study) | Original composition, CC0 1.0 samples |
 | Alexander Borodin, *String Quartet No. 2*, III. *Notturno* (1881), painting fallback | Musopen String Quartet | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Borodin_-_String_Quartet_No._2_in_D_major_-_III._Notturno._Andante_%28Musopen_String_Quartet%29.flac) | Public domain, composition and recording |
 | Alexander Borodin, *String Quartet No. 1*, II. *Andante con moto* (1879), its opening for the title and its last page for the previous finale | Musopen String Quartet | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Borodin_-_String_Quartet_No._1_in_A_major_-_II._Andante_con_moto_%28Musopen_String_Quartet%29.flac) | Public domain, composition and recording |
 
