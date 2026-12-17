@@ -1,10 +1,11 @@
 export { stages, stageAt } from "../../../src/config/starryMusicConfig";
 import { bars, CYCLE } from "./score";
 
-export type Mode = "original" | "virtual" | "evolving" | "debussy" | "adaptive" | "layered";
+type LiveOrchestra = "adaptive" | "layered" | "trio";
+export type Mode = "original" | "virtual" | "evolving" | "debussy" | LiveOrchestra;
 
-export function isLiveOrchestra(mode: Mode) {
-  return mode === "adaptive" || mode === "layered";
+export function isLiveOrchestra(mode: string | null): mode is LiveOrchestra {
+  return mode === "adaptive" || mode === "layered" || mode === "trio";
 }
 
 export const voices = ["piano", "cello", "viola", "harp", "celesta", "wind"] as const;

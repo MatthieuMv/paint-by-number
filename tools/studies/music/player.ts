@@ -1,6 +1,5 @@
 import { HOUR, isLiveOrchestra, orchestration, perform, voices, type Mode, type Note, type Voice } from "./arrangement";
-import type { Blend } from "../../../src/config/starryMusicConfig";
-import { Orchestra, blendAt } from "../../../src/levels/starry-night/music/orchestra";
+import { Orchestra, blendAt, type SectionLevels } from "../../../src/levels/starry-night/music/orchestra";
 import { CYCLE } from "./score";
 
 const pitches = {
@@ -40,7 +39,7 @@ function room(context: AudioContext, output: AudioNode) {
 export class Player {
   private context = new AudioContext();
   private orchestra?: Orchestra;
-  private sectionLevels = blendAt(0);
+  private sectionLevels: SectionLevels = blendAt(0);
   private master = gain(this.context, this.context.destination, .76);
   private buffers = new Map<Source, AudioBuffer>();
   private reverb = room(this.context, this.master);
@@ -86,7 +85,7 @@ export class Player {
     });
   }
 
-  setSectionLevels(levels: Blend, manual: boolean) {
+  setSectionLevels(levels: SectionLevels, manual: boolean) {
     this.sectionLevels = levels;
     this.orchestra?.setLevels(levels, manual ? .06 : undefined);
   }
@@ -180,7 +179,7 @@ export class Player {
   }
 
   set(mode: Mode, stage: number, position?: number, playing = this.playing) {
-    // Switching the two mixes can keep the sounding notes and their reverb.
+    // Switching live mixes can keep the sounding notes and their reverb.
     if (position === undefined && this.orchestra && isLiveOrchestra(mode)) {
       this.mode = mode;
       this.stage = stage;

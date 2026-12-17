@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { HOUR, orchestration, perform, stageAt, stages, variationAt } from "../../tools/studies/music/arrangement";
-import { layerBlend, layersAt } from "../../tools/studies/music/layers";
+import { layerBlend, layersAt, trioAt, trioBlend } from "../../tools/studies/music/layers";
 import { sceneProgress } from "../../src/levels/starry-night/music/track";
 import { blendAt, events, sections } from "../../src/levels/starry-night/music/orchestra";
 import { bars, CYCLE } from "../../tools/studies/music/score";
@@ -92,10 +92,31 @@ test("each layer has its own instruments and the foundation spans all 78 bars", 
   }
 });
 
+test("Trio to orchestra opens with only the duo and plucked bass, then reaches unity on every bus", () => {
+  const opening = trioBlend(trioAt(0));
+  expect(opening).toEqual([0, .55, 0, 0, 0, 0, .55]);
+  expect(trioBlend([0, 1, 0])).toEqual([1, 0, 1, 0, 0, 0, 0]);
+  expect(trioBlend([0, 0, 1])).toEqual([0, 0, 0, 1, 1, 1, 0]);
+  expect(events.filter(event => event.group === "bass")).toHaveLength(74);
+  const trio = events.filter(event => event.group === "duo" || event.group === "bass");
+  for (const {start, seconds} of bars) {
+    // A bowed note can start just before its downbeat.
+    expect(trio.some(event => event.time < start + seconds / 2 &&
+      event.time + event.gains.at(-1)![0]! / 1000 > start + seconds / 4)).toBe(true);
+  }
+  let previous = opening;
+  for (let progress = 1; progress <= 100; progress++) {
+    const mix = trioBlend(trioAt(progress));
+    expect(mix.every((level, index) => level >= previous[index]! && level <= 1)).toBe(true);
+    previous = mix;
+  }
+  expect(previous).toEqual([1, 1, 1, 1, 1, 1, 1]);
+});
+
 test("the live score keeps all 964 Debussy notes and adds the string duo", () => {
   expect(events.filter(event => event.group !== "duo")).toHaveLength(964);
   expect(events.filter(event => event.group === "duo")).toHaveLength(154);
-  expect(new Set(events.map(event => event.group))).toEqual(new Set(Object.keys(sections)));
+  expect(new Set(events.map(event => event.group))).toEqual(new Set([...Object.keys(sections), "bass"]));
   expect(events.every(({time, offset, speed, gains}, i) =>
     time >= (events[i-1]?.time ?? 0) && offset >= 0 && speed > 0 &&
     time + gains.at(-1)![0]! / 1000 <= CYCLE + .001 &&

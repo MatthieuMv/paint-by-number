@@ -44,9 +44,11 @@ time{font-size:14px;font-weight:500}
 main>.line{margin:29px 0 16px}
 .rule{flex:1;height:1px;background:#293347}
 #current{font-size:14px;color:var(--muted)}
-.modes,.panels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.modes,.panels{display:grid;gap:12px}
+.modes{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 .modes button,.panel,dialog{background:var(--panel)}
-.modes button{padding:13px 11px;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border-radius:12px;font-size:15px;font-weight:600;letter-spacing:-.015em;position:relative}
+.modes button{padding:13px 9px;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border-radius:12px;font-size:14px;font-weight:600;letter-spacing:-.015em;position:relative}
+.modes small{font-size:13px}
 .modes svg{width:29px;height:29px;stroke-width:1.28;color:#b1c2db}
 small{font-size:14px;color:var(--muted);font-weight:400;line-height:1.4;display:block;letter-spacing:0;margin-top:3px}
 .modes button:after{position:absolute;top:17px;right:15px;content:'';width:15px;height:15px;border-radius:50%;border:1px solid #647188;margin-left:auto;flex-shrink:0}
@@ -128,8 +130,12 @@ dialog b{color:var(--gold)}
 #sections .layer{padding:5px 0 10px}
 #sections .layer + .layer{border-top:1px solid var(--edge)}
 #sections .layer small{margin:0 0 0 32px;font-size:13px}
+@media(max-width:1150px){
+  .modes{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .modes button{grid-column:span 3}
+  .modes button:nth-last-child(-n+3){grid-column:span 4}
+}
 @media(max-width:1060px){
-  .modes{grid-template-columns:repeat(3,minmax(0,1fr))}
   #sections .layer small{margin-left:29px}
   #sections .channel{gap:5px;font-size:14px}
   #sections .channel label{width:95px}
@@ -185,6 +191,8 @@ dialog b{color:var(--gold)}
   .modes{gap:6px}
   .modes button{padding:9px;justify-content:space-between;font-size:14px;line-height:1.2}
   #orchestra .line button,#backMix{font-size:13px}
+  .modes button:nth-child(-n+4){grid-column:span 6;flex-direction:row;align-items:center;justify-content:start;padding-right:29px;min-height:54px}
+  .modes button:nth-child(-n+4):after{top:calc(50% - 6px)}
   .modes small{display:none}
   .modes svg{width:24px}
   .modes button:after{top:17px;right:10px;width:11px;height:11px}

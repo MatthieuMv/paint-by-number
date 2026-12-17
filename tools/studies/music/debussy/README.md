@@ -18,6 +18,12 @@ The sixth performance reuses the Evolving Debussy score and sample bank. [Three 
 
 For a direct comparison, open the room with `?performance=layered&bar=52&progress=94`. Press play and switch to Evolving Debussy. The two performances keep the same running orchestra and have separate mixer settings. The game uses Evolving Debussy.
 
+## Trio to orchestra
+
+The seventh performance starts with just the added viola and cello plus plucked bass. The score exporter marks the 74 plucked bass events as `bass`. The player gives them the Bass & chords level unless the arrangement specifies a separate seventh gain. This keeps the original game mix and lets the listening room switch arrangements mid-note.
+
+The trio starts at 55% and grows quadratically with painting progress. Both harps, inner strings and cymbal follow the Enrichment curve. Horns, violins and woodwinds follow the Orchestra curve. At completion the mixer sends unity gain to every section, including the added duo. The samples retain their individual dynamics and violin filtering. Open `?performance=trio&bar=52&progress=100` to compare with Layered Debussy.
+
 ## Rebuild
 
 The listening room uses the checked-in audio, event data and MIDI. To regenerate them, use Bun and a Python environment with NumPy, SciPy, imageio-ffmpeg and mido 1.3.3. From the repository root, run

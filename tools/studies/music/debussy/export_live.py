@@ -41,6 +41,8 @@ def duo(notes):
 
 
 def section(note):
+    if note.part == "bass":
+        return "bass"
     bar = (note.bar - 1) % 39 + 1
     if note.part.startswith("violin") and note.articulation != "tenuto" and bar < 37:
         return "violins"

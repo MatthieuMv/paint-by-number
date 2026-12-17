@@ -1,5 +1,5 @@
 import { HOUR, isLiveOrchestra, orchestration, passages, stageAt, stages, variationAt, voices, type Mode } from "./arrangement";
-import { layerBlend, layerParts, layers, layersAt } from "./layers";
+import { layerBlend, layerParts, layers, layersAt, trioAt, trioBlend, trioParts } from "./layers";
 import { icon } from "./icons";
 import { blendAt, colors, sections } from "../../../src/levels/starry-night/music/orchestra";
 import { Player } from "./player";
@@ -17,7 +17,7 @@ const modes = document.querySelectorAll<HTMLButtonElement>("[data-mode]");
 const player = new Player();
 const query = new URLSearchParams(location.search);
 const requested = query.get("performance");
-let mode: Mode = requested === "adaptive" || requested === "layered" || requested === "debussy" ? requested : "evolving";
+let mode: Mode = isLiveOrchestra(requested) || requested === "debussy" ? requested : "evolving";
 let progress = isLiveOrchestra(mode) ? 0 : Number(paint.value);
 const startProgress = Number(query.get("progress") ?? progress);
 if (Number.isInteger(startProgress) && startProgress >= 0 && startProgress <= 100) progress = startProgress;
@@ -122,17 +122,25 @@ function mixerRow([id, name]: [string, string]) {
   };
   return { row, name, button, slider, reset, state, output: row.querySelector("output")! };
 }
-const adaptive = { rows: Object.entries(sections).map(mixerRow), previewDefault: false };
-const layered = { rows: Object.entries(layers).map(mixerRow), previewDefault: false };
-const layerRows = layered.rows.map(({ row }, index) => {
-  const wrapper = document.createElement("div");
-  wrapper.className = "layer";
-  const parts = document.createElement("small");
-  parts.textContent = layerParts[index]!;
-  wrapper.append(row, parts);
-  return wrapper;
-});
-let mixer = mode === "layered" ? layered : adaptive;
+function createMixer(parts?: string[]) {
+  const rows = Object.entries(parts ? layers : sections).map(mixerRow);
+  const elements = rows.map(({ row }, index) => {
+    if (!parts) return row;
+    const wrapper = document.createElement("div");
+    wrapper.className = "layer";
+    const caption = document.createElement("small");
+    caption.textContent = parts[index]!;
+    wrapper.append(row, caption);
+    return wrapper;
+  });
+  return { rows, elements, previewDefault: false };
+}
+const mixers = {
+  adaptive: createMixer(),
+  layered: createMixer(layerParts),
+  trio: createMixer(trioParts),
+};
+let mixer = isLiveOrchestra(mode) ? mixers[mode] : mixers.adaptive;
 compare.onclick = () => {
   mixer.previewDefault = !mixer.previewDefault;
   liveMix(true);
@@ -147,7 +155,7 @@ resetMix.onclick = () => {
 };
 function liveMix(manual = false) {
   const { rows, previewDefault } = mixer;
-  const blend = mode === "layered" ? layersAt(progress) : blendAt(progress);
+  const blend = mode === "trio" ? trioAt(progress) : mode === "layered" ? layersAt(progress) : blendAt(progress);
   const edited = rows.some(({ state }) => state.level !== undefined || state.muted);
   compare.disabled = resetMix.disabled = !edited;
   compare.textContent = previewDefault ? "Hear my mix" : "Hear default";
@@ -168,7 +176,8 @@ function liveMix(manual = false) {
     fill(slider);
     output.value = silent ? "Off" : slider.value + "%";
   });
-  player.setSectionLevels(blend.length === 3 ? layerBlend(blend) : blend, manual);
+  const levels = blend.length === 6 ? blend : mode === "trio" ? trioBlend(blend) : layerBlend(blend);
+  player.setSectionLevels(levels, manual);
 }
 function panels(guide: boolean) {
   get("guide").hidden = !guide;
@@ -223,9 +232,9 @@ function select(next: Mode) {
   for (const button of modes) button.setAttribute("aria-pressed", String(button.dataset.mode === next));
   mode = next;
   if (isLiveOrchestra(mode)) {
-    mixer = mode === "layered" ? layered : adaptive;
-    get("sections").replaceChildren(...(mode === "layered" ? layerRows : adaptive.rows.map(({ row }) => row)));
-    get("mixTitle").textContent = get("backMix").textContent = mode === "layered" ? "Three layers" : "Live orchestration";
+    mixer = mixers[mode];
+    get("sections").replaceChildren(...mixer.elements);
+    get("mixTitle").textContent = get("backMix").textContent = mode === "adaptive" ? "Live orchestration" : "Three layers";
     liveMix(true);
   }
   panels(mode === "debussy");

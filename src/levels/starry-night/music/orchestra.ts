@@ -5,8 +5,10 @@ export const sections = {
   foundation: "Bass & chords", duo: "String duo", ripples: "Harp & cymbal",
   violins: "Violin lead", winds: "Woodwinds", horns: "Horns",
 };
-type Section = keyof typeof sections;
-const groups = Object.keys(sections) as Section[];
+// By default the plucked bass follows Bass & chords. The listening room can
+// give it its own level without restarting the sounding notes.
+export type SectionLevels = [...Blend, bass?: number];
+const groups = [...Object.keys(sections), "bass"];
 export const colors = ["Viola & cello", "Harp figures", "Strings in dialogue", "Divided strings",
   "Woodwind answers", "Orchestral swell", "Quiet reprise", "Full orchestra"];
 
@@ -87,9 +89,9 @@ export class Orchestra {
     this.setLevels(blendAt(progress));
   }
 
-  setLevels(levels: Blend, seconds = STARRY_MUSIC.mixSeconds) {
+  setLevels(levels: SectionLevels, seconds = STARRY_MUSIC.mixSeconds) {
     groups.forEach((group, index) => {
-      const target = levels[index]!;
+      const target = levels[index] ?? levels[0];
       const bus = this.buses.get(group)!;
       if (this.targets[index] === undefined) bus.gain.value = target;
       else if (target !== this.targets[index]) bus.gain.setTargetAtTime(target, this.context.currentTime, seconds);
