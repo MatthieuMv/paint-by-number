@@ -1,23 +1,13 @@
-import { resolve } from "node:path";
+import { buildRoom } from "../room/build";
 
-const root = resolve(import.meta.dir, "../../..");
-const output = resolve(root, "tests/visual/pictures/wave-music");
-const result = await Bun.build({ entrypoints: [resolve(import.meta.dir, "main.ts")], target: "browser", minify: true });
-if (!result.success) throw new AggregateError(result.logs, "Unable to build The Great Wave listening room");
-await Bun.write(output + "/room.js", result.outputs[0]!);
-
-async function copy(path: string, name = path.split("/").at(-1)) {
-  await Bun.write(output + "/" + name, Bun.file(resolve(root, path)));
-}
-await copy("tools/studies/music/room.css");
-for (const name of ["index.html", "wave.css"]) await copy("tools/studies/wave/" + name);
-await copy("node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2", "figtree.woff2");
-await copy("node_modules/@fontsource/cormorant/files/cormorant-latin-500-normal.woff2", "cormorant.woff2");
-for (const file of ["music/wave/veranda.mp3", "music/debussy/hall.wav", "music/koto-shore.mp3", "music/sakura.mp3", "ambience/surf.mp3"]) {
-  await copy("public/audio/" + file);
-}
-await copy("public/paintings/great-wave/painting.webp");
-for (const part of ["bay", "fuji", "pine", "sail", "plovers", "cape", "rail", "child", "server", "tray", "cup", "deck"]) {
-  await copy("public/paintings/great-wave/scene/" + part + ".webp");
-}
-console.log("Ready at /tests/visual/pictures/wave-music/index.html");
+await buildRoom("wave", "great-wave",
+  ["bay", "fuji", "pine", "sail", "plovers", "cape", "rail", "child", "server", "tray", "cup", "deck"],
+  ["music/wave/veranda.mp3", "music/koto-shore.mp3", "music/sakura.mp3", "ambience/surf.mp3"], {
+    painting: "The Great Wave", artist: "Katsushika Hokusai", year: "1831",
+    liveId: "veranda", paintingId: "shore", finaleId: "sakura", ambienceId: "surf",
+    piece: "Before the Tea Cools", time: "03:57", paintingTrack: "Koto at the shore", finale: "Sakura Sakura",
+    ambience: "Surf", ambienceHelp: "Surf adds the sound of the bay.",
+    story: "A child leans closer to the wave. The server stops with the tea. A short question on the koto passes between them, then comes back an octave lower as they bow.",
+    entrances: "The bowed strings join after the first scene entrance. The flute answers after the sky appears. Raising painting progress brings all three to full level.",
+    credits: "Original composition for Allegory. Synthesized koto with sampled cello, viola and flute from VSCO 2 Community Edition, CC0.",
+  });

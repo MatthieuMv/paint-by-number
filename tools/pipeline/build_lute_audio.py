@@ -385,9 +385,11 @@ def build_chimes() -> None:
     # Open fifths and the fourth: at home in A minor as in A major.
     save(chime([(0.0, 57, 2), (0.09, 64, 2)], [(0.2, 76, 3), (0.34, 81, 3)], 3.0), "effects/lute-color-finished", "anull", "96k")
     save(chime([(0.0, 45, 3), (0.16, 52, 3), (0.32, 57, 3), (0.48, 64, 3)], [(0.7, 69, 3), (0.95, 76, 3), (1.25, 81, 2)], 5.0), "effects/lute-shutters", "anull", "96k")
-    rising = [(index * 0.085, pitch, 3) for index, pitch in enumerate((45, 52, 57, 59, 61, 64, 66, 69, 71, 73, 76))]
-    last = [(1.3 + index * 0.06, pitch, 4) for index, pitch in enumerate((45, 52, 57, 61, 64, 69))]
-    save(chime([*rising, *last], [(1.9, 81, 2), (2.15, 85, 2)], 6.0), "effects/lute-painting-finished", "anull", "128k")
+    # The last color can land anywhere in Daphne. Leave the third to the
+    # current phrase, and let the last two harmonics catch the glint.
+    rising = [(index * 0.145, pitch, 3) for index, pitch in enumerate((45, 52, 57, 64, 69, 76))]
+    last = [(1.15 + index * 0.08, pitch, 3) for index, pitch in enumerate((52, 57, 64, 69))]
+    save(chime([*rising, *last], [(1.78, 76, 2), (2.12, 81, 2)], 5.6), "effects/lute-painting-finished", "volume=-4dB", "128k")
 
 
 PARTS = {"title": build_title, "painting": build_painting, "finale": build_finale, "ambience": build_ambience, "chimes": build_chimes}

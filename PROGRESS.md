@@ -2,6 +2,12 @@
 
 The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. All ten playable environments are [human reviewed](PAINT_ROADMAP.md) under the shared artwork method. The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
 
+## Girl with a Pearl Earring in play
+
+[Paint with A Thread of Light](https://test.moinvaziri.fr/tests/visual/pictures/pearl-score/index.html?painting=girl-with-a-pearl-earring) · [Compare with the two lute recordings](https://test.moinvaziri.fr/tests/visual/pictures/pearl-music/index.html) · [Score and measurements](tools/studies/pearl/README.md)
+
+The approved variations on *Daphne* add bowed cello and chamber organ as the 24 scene elements appear across 18 Cosy or 24 Detailed colors. The title, quiet room and painting fallback remain. An open fifth replaces the major chord in the completion chime so it can play over a minor phrase. The preview has separate saves and a whole-color button. Long-session comfort on a physical phone remains to be checked.
+
 ## The Great Wave in play
 
 [Paint with Before the Tea Cools](https://test.moinvaziri.fr/tests/visual/pictures/wave-score/index.html?painting=great-wave) · [Compare the three performances](https://test.moinvaziri.fr/tests/visual/pictures/wave-music/index.html) · [Score and measurements](tools/studies/wave/README.md)
