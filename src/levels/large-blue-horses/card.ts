@@ -1,6 +1,8 @@
 import type { PaintingCard } from "../level";
 import "./theme.css";
 
+export const PANEL_WIDTH = (466 * 920) / 524;
+
 export const largeBlueHorsesCard: PaintingCard = {
   identifier: "large-blue-horses",
   texts: {
@@ -23,7 +25,8 @@ export const largeBlueHorsesCard: PaintingCard = {
       closingCredit: "Franz Marc, notes, vers 1911",
     },
   },
-  folder: "/paintings/large-blue-horses",
+  maxSheetWidth: (width, height) => PANEL_WIDTH * Math.max(width / (PANEL_WIDTH + 350), height / 1160),
+  folder: import.meta.env.MODE === "hill-study" ? import.meta.env.BASE_URL + "paintings/large-blue-horses" : "/paintings/large-blue-horses",
   aspect: 920 / 524,
   background: "#1b2350",
 };

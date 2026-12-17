@@ -30,11 +30,11 @@ export function saveNameOf(painting: string, cut: Cut): string {
 }
 
 /** Isolate quick whole-color experiments from player progress on the same host. */
-const PREVIEW_NAMES: Record<string, string> = { "music-study": "music", "cypress-study": "cypress", "vintage-study": "vintage", "meadow-study": "meadow", "loggia-study": "loggia", "room-study": "light" };
+const PREVIEW_NAMES: Record<string, string> = { "music-study": "music", "visitor-study": "visitor", "cypress-study": "cypress", "vintage-study": "vintage", "garden-study": "garden", "hill-study": "hill", "mooring-study": "mooring", "star-study": "star", "meadow-study": "meadow", "loggia-study": "loggia", "room-study": "light" };
 const preview = PREVIEW_NAMES[import.meta.env.MODE];
 /** Keep the working title for all existing saves. */
 const KEY_PREFIX = preview ? `allegory-${preview}-preview` : "painted-atmospheres";
-const DEFAULT_SETTINGS: SavedSettings = { muted: false, cut: "cosy", painting: null, language: null, colorblind: false, numberSize: "normal", reducedMotion: null, developerMode: false };
+const DEFAULT_SETTINGS: SavedSettings = { muted: false, cut: "cosy", painting: null, language: null, numberSize: "normal", reducedMotion: null, developerMode: false };
 
 /** Local progress. Storage can be missing or full (private browsing): the game then simply forgets. */
 export class SaveSystem {
@@ -80,7 +80,6 @@ export class SaveSystem {
       cut: CUTS.find((cut) => cut === saved.cut) ?? DEFAULT_SETTINGS.cut,
       painting: typeof saved.painting === "string" ? saved.painting : DEFAULT_SETTINGS.painting,
       language: isLanguage(saved.language) ? saved.language : DEFAULT_SETTINGS.language,
-      colorblind: saved.colorblind === true,
       numberSize: NUMBER_SIZES.find((size) => size === saved.numberSize) ?? DEFAULT_SETTINGS.numberSize,
       reducedMotion: typeof saved.reducedMotion === "boolean" ? saved.reducedMotion : DEFAULT_SETTINGS.reducedMotion,
       developerMode: typeof saved.developerMode === "boolean" ? saved.developerMode : Boolean(preview),

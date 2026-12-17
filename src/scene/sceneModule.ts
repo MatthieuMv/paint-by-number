@@ -8,6 +8,7 @@ export interface SceneMoment {
   time: number;
   /** From 0 (asleep) to 1 (fully awake): follows the progress of the painting. */
   awake: number;
+  reducedMotion?: boolean;
   zoom: number;
   pixelRatio: number;
   /** CSS pixels covered by one world unit at the canvas. */
@@ -24,6 +25,8 @@ export interface SceneModule {
 /** Something a finished color brings into the scene. */
 export interface SceneElement {
   entrance: Entrance;
+  /** Override the default chime on the first arrival of each color. */
+  chime?: boolean;
   /** Where the reward of the color flies to: the place of the element once it has arrived. */
   destination(): Vector3;
 }

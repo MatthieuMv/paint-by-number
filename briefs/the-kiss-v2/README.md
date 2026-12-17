@@ -1,6 +1,6 @@
 # Three settings for The Kiss
 
-The user chose **B · The Hanging Meadow**. [Play the study](meadow/index.html) · [Review the pacing](meadow/README.md)
+The user chose **B · The Hanging Meadow**. [Play the responsive study](suspension/index.html) · [Review the pacing](suspension/README.md)
 
 [Compare the compositions](index.html) · [See the full sheet](comparison.jpg) · [Current level](../../src/levels/the-kiss/level.ts) · [Collection direction](../../ART_DIRECTION_V2.md)
 

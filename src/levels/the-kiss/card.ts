@@ -1,5 +1,7 @@
 import type { PaintingCard } from "../level";
 
+export const PANEL_WIDTH = (0.86 * 542 * 920) / 923;
+
 export const theKissCard: PaintingCard = {
   identifier: "the-kiss",
   texts: {
@@ -22,7 +24,8 @@ export const theKissCard: PaintingCard = {
       closingCredit: "Gustav Klimt, à propos d’un autoportrait qui n’existe pas, sans date",
     },
   },
-  folder: "/paintings/the-kiss",
+  maxSheetWidth: (width, height) => PANEL_WIDTH * Math.max(width / 945, height / 1190),
+  folder: import.meta.env.MODE === "meadow-study" ? import.meta.env.BASE_URL + "paintings/the-kiss" : "/paintings/the-kiss",
   aspect: 920 / 923,
-  background: "#2a1d0e",
+  background: "#021513",
 };

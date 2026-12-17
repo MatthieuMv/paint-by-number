@@ -3,8 +3,6 @@ export type NumberSize = (typeof NUMBER_SIZES)[number];
 
 /** How the game adapts to the player. */
 export interface Comfort {
-  /** Patterns and contrast show what to paint, instead of color. */
-  colorblind: boolean;
   numberSize: NumberSize;
   /** The scene does not move with the phone. All animations stay. */
   reducedMotion: boolean;

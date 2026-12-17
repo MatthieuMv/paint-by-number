@@ -68,8 +68,8 @@ try {
       });
       await checkMix(50);
       await page.reload();
-      await page.waitForSelector(".is-current .title-screen:not(.is-loading)");
-      await startPainting(page);
+      await page.waitForSelector(".palette:not(.is-hidden)");
+      assert.equal(new URL(page.url()).searchParams.get("view"), "canvas");
       await waitForScore();
       await checkMix(50);
       const origin = await page.evaluate(() => {

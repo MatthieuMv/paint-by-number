@@ -1,4 +1,7 @@
 import type { PaintingCard } from "../level";
+import "./theme.css";
+
+export const PANEL_WIDTH = 466 * 23 / 24;
 
 export const redBalloonCard: PaintingCard = {
   identifier: "red-balloon",
@@ -22,7 +25,8 @@ export const redBalloonCard: PaintingCard = {
       closingCredit: "Paul Klee, Esquisses pédagogiques, 1925",
     },
   },
-  folder: "/paintings/red-balloon",
+  maxSheetWidth: (width, height) => PANEL_WIDTH * Math.max(width / (PANEL_WIDTH + 350), height / 1160),
+  folder: import.meta.env.MODE === "star-study" ? import.meta.env.BASE_URL + "paintings/red-balloon" : "/paintings/red-balloon",
   aspect: 920 / 960,
-  background: "#2b3a3c",
+  background: "#12203c",
 };

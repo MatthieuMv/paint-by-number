@@ -13,10 +13,11 @@ bun run test
 
 See [Music direction](MUSIC.md) for the approved Starry Night arrangement, the listening room and the checks for new scores.
 
-## Loading checks
+## Loading and navigation checks
 
 - `bun run check:assets` reports packaged bytes by painting and asset type and checks the 400 kB budget for all wall previews.
 - `bun run check:loading` checks gallery requests, audio, direct links and both cuts of every painting in Chromium. To test a production build, run `bun run build && bun run preview --port 4173` and use `GAME_URL=http://localhost:4173/ bun run check:loading` in another terminal.
+- `bun run check:navigation` exercises Back, Forward, panel controls, painting links and reloads in mobile Chromium.
 - In the browser Performance panel, `gallery-ready` marks the first visible gallery previews. `painting-first-frame` measures loading through the first frame. `painting-assets`, `regions-decode` and `graphics-warm-up` show where time goes. They can overlap.
 
 ## Android
@@ -51,7 +52,7 @@ A paired phone gives this machine broad control over it: pair only your own test
 
 ## Environment artwork
 
-Read [One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) and check the [painting roadmap](PAINT_ROADMAP.md). [The Cypress and the Wind](briefs/starry-night.md) is the human-reviewed implementation. The game and study use the same thirteen files under `public/paintings/starry-night/scene/`. The historical field generator only writes reference material.
+Read [One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) and check the [painting roadmap](PAINT_ROADMAP.md). [The Cypress and the Wind](briefs/starry-night.md) is the human-reviewed implementation. The game and study use the same thirteen files under `public/paintings/starry-night/scene/`. [The First Visitor](briefs/great-wave.md), [The Room of Light](briefs/girl-with-a-pearl-earring.md), [The Loggia of Two Horizons](briefs/mona-lisa.md), [The Hanging Meadow](briefs/the-kiss.md), [The Last Vintage](briefs/autumn.md), [A Ribbon in the Leaves](briefs/the-swing.md), [The Sleeping Hill](briefs/large-blue-horses.md), [The Last Mooring](briefs/fighting-temeraire.md) and [The First Star](briefs/red-balloon.md) follow the same method. The historical scenery generators for these paintings only write reference material.
 
 ## Content pipeline
 
@@ -62,7 +63,6 @@ cd tools/pipeline
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python build_painting.py paintings/starry-night.json   # regions, palettes, textures
 .venv/bin/python build_painting.py paintings/starry-night.json --gallery   # only the wall preview
-.venv/bin/python -m scenes.great_wave && .venv/bin/python -m scenes.hokusai_views && .venv/bin/python -m scenes.cargo_ship
 .venv/bin/python build_icon.py                                    # icons of the app, the web page and the stores
 .venv/bin/python build_audio.py                                  # music, ambience, effects
 .venv/bin/python build_wave_audio.py                             # the same for The Great Wave

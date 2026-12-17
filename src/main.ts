@@ -6,11 +6,8 @@ import "./levels/great-wave/theme.css";
 import { Exhibition } from "./core/exhibition";
 import { SaveSystem } from "./core/saveSystem";
 import { preferredLanguage, setLanguage } from "./i18n/language";
-import { findPainting } from "./levels/catalog";
 
 const saves = SaveSystem.forBrowser();
 setLanguage(saves.loadSettings().language ?? preferredLanguage(navigator.languages));
 
-// The address can name a painting, for links and for automated play sessions.
-const linked = findPainting(new URLSearchParams(location.search).get("painting"));
-new Exhibition(document.querySelector<HTMLElement>("#interface")!, saves, linked);
+new Exhibition(document.querySelector<HTMLElement>("#interface")!, saves);

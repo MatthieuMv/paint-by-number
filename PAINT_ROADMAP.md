@@ -27,7 +27,7 @@ When a painting has several versions, the best known is used. The notes say whic
 
 ## Paintings
 
-Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license verification and 3 were not found.
+Of 74 paintings, 10 are human reviewed, 52 are todo, 9 need license verification and 3 were not found.
 
 ### Before the Renaissance (prehistory to 1400)
 
@@ -43,7 +43,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | La Naissance de Vénus | Sandro Botticelli | `license to verify` | About 1485, Uffizi, Florence (Italian rule) |
-| La Joconde | Léonard de Vinci | `to rework` | [The Loggia of Two Horizons](briefs/mona-lisa-v2/loggia/README.md) with the screw lift |
+| La Joconde | Léonard de Vinci | `human reviewed` | [The Loggia of Two Horizons](briefs/mona-lisa.md) with the screw lift |
 | La Création d'Adam | Michel-Ange | `todo` | |
 | Le Jardin des délices | Jérôme Bosch | `todo` | Triptych, very dense: use the central panel |
 
@@ -51,7 +51,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Les Quatre Saisons : Automne | Giuseppe Arcimboldo | `to rework` | 1573, Louvre. [The Last Vintage](briefs/autumn-v2/vintage/README.md) with the front-facing Old Vine easel |
+| Les Quatre Saisons : Automne | Giuseppe Arcimboldo | `human reviewed` | 1573, Louvre. [The Last Vintage](briefs/autumn.md) with the Old Vine easel |
 | Les Quatre Saisons : Hiver | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
 | Les Quatre Saisons : Printemps | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
 | Les Quatre Saisons : Été | Giuseppe Arcimboldo | `todo` | 1573, Louvre: the only complete set |
@@ -60,7 +60,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| La Jeune Fille à la perle | Johannes Vermeer | `to rework` | [The Room of Light](briefs/vermeer-v2/light/README.md) with the oak stand. Also the game icon |
+| La Jeune Fille à la perle | Johannes Vermeer | `human reviewed` | [The Room of Light](briefs/girl-with-a-pearl-earring.md) with the oak stand. Also the game icon |
 | La Laitière | Johannes Vermeer | `todo` | |
 | Le Tricheur à l'as de carreau | Georges de La Tour | `todo` | |
 | Le Triomphe de la Divine Providence | Pierre de Cortone | `license to verify` | Ceiling of the Palazzo Barberini, a public museum in Rome (Italian rule) |
@@ -78,7 +78,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| Les Hasards heureux de l'escarpolette | Jean-Honoré Fragonard | `to rework` |  |
+| Les Hasards heureux de l'escarpolette | Jean-Honoré Fragonard | `human reviewed` | [A Ribbon in the Leaves](briefs/the-swing.md) |
 | Les Bulles de savon | Jean Siméon Chardin | `todo` | About 1733–34, The Metropolitan Museum of Art: the oldest known version |
 | Le Jardin chinois | François Boucher | `todo` | |
 | Bouquet de fleurs dans un verre d'eau | Anne Vallayer-Coster | `not found` | |
@@ -95,7 +95,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| La Grande Vague de Kanagawa | Katsushika Hokusai | `to rework` | Keep [The First Visitor](briefs/two-skies/visitor/README.md) as the chosen direction. Rebuild with shared elements. |
+| La Grande Vague de Kanagawa | Katsushika Hokusai | `human reviewed` | [The First Visitor](briefs/great-wave.md) |
 | Takiyasha la sorcière et le spectre du squelette | Utagawa Kuniyoshi | `todo` | Triptych, very wide |
 | Le Fuji par temps clair | Katsushika Hokusai | `todo` | |
 | Les Cinquante-trois Stations du Tōkaidō : Averse soudaine à Shōno | Utagawa Hiroshige | `todo` | 1833–34, Hōeidō edition |
@@ -105,7 +105,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Le Désespéré | Gustave Courbet | `todo` | |
-| Le Dernier Voyage du Téméraire | J.M.W. Turner | `to rework` |  |
+| Le Dernier Voyage du Téméraire | J.M.W. Turner | `human reviewed` | [The Last Mooring](briefs/fighting-temeraire.md) |
 | La Liberté guidant le peuple | Eugène Delacroix | `todo` | |
 | Ophélie | John Everett Millais | `todo` | 1851–52, Pre-Raphaelite, a late branch of Romanticism |
 
@@ -131,9 +131,9 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
-| La Nuit étoilée | Vincent van Gogh | `human reviewed` | [The Cypress and the Wind](briefs/starry-night.md) is the reference for the nine reworks. |
+| La Nuit étoilée | Vincent van Gogh | `human reviewed` | [The Cypress and the Wind](briefs/starry-night.md) is the reference for shared artwork. |
 | Le Cri | Edvard Munch | `todo` | 1893, National Museum, Oslo |
-| Le Baiser | Gustav Klimt | `to rework` | [The Hanging Meadow](briefs/the-kiss-v2/meadow/README.md) with the suspended support |
+| Le Baiser | Gustav Klimt | `human reviewed` | [The Hanging Meadow](briefs/the-kiss.md) with the suspended shelf |
 | La Danse de la vie | Edvard Munch | `todo` | 1899–1900, National Museum, Oslo. Same cycle as *Le Cri*, before Expressionism |
 | La Fée aux griffons | Gustave Moreau | `todo` | About 1876, Musée Gustave Moreau, Paris |
 
@@ -160,7 +160,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Cinq femmes dans la rue | Ernst Ludwig Kirchner | `todo` | |
-| Les Grands Chevaux bleus | Franz Marc | `to rework` |  |
+| Les Grands Chevaux bleus | Franz Marc | `human reviewed` | [The Sleeping Hill](briefs/large-blue-horses.md) |
 | Promenade | August Macke | `todo` | 1913, Lenbachhaus, Munich |
 
 ### Futurism (1910 to 1920)
@@ -177,7 +177,7 @@ Of 74 paintings, 1 is human reviewed, 9 need rework, 52 are todo, 9 need license
 | Painting | Painter | Status | Notes |
 | --- | --- | --- | --- |
 | Les Peintures du temple : Les Dix Plus Grands, n° 7, L'Âge adulte | Hilma af Klint | `todo` | 1907, the best known of the 193 works of the series |
-| Ballon rouge | Paul Klee | `to rework` |  |
+| Ballon rouge | Paul Klee | `human reviewed` | [The First Star](briefs/red-balloon.md) |
 | Udnie | Francis Picabia | `todo` | 1913, Centre Pompidou. An abstract work, painted before Dada |
 | Soleil, Lune | Robert Delaunay | `todo` | 1913, *Contrastes simultanés : Soleil et Lune*, MoMA |
 

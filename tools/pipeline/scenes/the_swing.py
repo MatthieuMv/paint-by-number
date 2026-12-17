@@ -11,11 +11,12 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from scene_files import save_picture, scene_folder  # noqa: E402
+from scene_files import save_picture  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = None
 SOURCES = Path(__file__).parent.parent / "source"
-OUTPUT = scene_folder("the-swing")
+OUTPUT = SOURCES / "fragonard-park"
+OUTPUT.mkdir(parents=True, exist_ok=True)
 
 # ---------------------------------------------------------------- Tools
 

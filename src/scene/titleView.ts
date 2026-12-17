@@ -54,10 +54,10 @@ export function titlePose(screenWidth: number, screenHeight: number, paintingAsp
  * Where the canvas stands on the title screen, in CSS pixels, known before the scene is loaded.
  * The picture that waits there can then dissolve into the canvas without a jump. Follows `CameraRig.resize`.
  */
-export function titlePicture(screenWidth: number, screenHeight: number, paintingAspect: number, { distanceFactor, lookOffsetY }: CameraPose): Placed {
+export function titlePicture(screenWidth: number, screenHeight: number, paintingAspect: number, { distanceFactor, lookOffsetY }: CameraPose, maxWidth = Infinity): Placed {
   const { top, bottom } = interfaceInsets(screenHeight);
   const freeHeight = screenHeight - top - bottom;
-  const width = Math.min(screenWidth * CAMERA.fitWidthShare, freeHeight * CAMERA.fitHeightShare * paintingAspect) / distanceFactor;
+  const width = Math.min(screenWidth * CAMERA.fitWidthShare, maxWidth, freeHeight * CAMERA.fitHeightShare * paintingAspect) / distanceFactor;
   const height = width / paintingAspect;
   return { left: (screenWidth - width) / 2, top: top + (freeHeight - height) / 2 + lookOffsetY * screenHeight, width, height };
 }

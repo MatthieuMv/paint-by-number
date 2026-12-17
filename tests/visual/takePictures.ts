@@ -49,7 +49,7 @@ export const PICTURE_SETS = {
 export type PictureSet = keyof typeof PICTURE_SETS;
 
 /** The heaviest settings of the settings panel, together. */
-export const FULL_COMFORT: Partial<SavedSettings> = { colorblind: true, numberSize: "large", reducedMotion: true };
+export const FULL_COMFORT: Partial<SavedSettings> = { numberSize: "large", reducedMotion: true };
 
 /** A wide screen at scale 2 is slow to draw without a graphics card. */
 const PICTURE_MILLISECONDS = 180_000;

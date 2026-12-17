@@ -16,11 +16,13 @@ import numpy as np
 from PIL import Image
 
 from build_painting import PIPELINE_FOLDER
-from scene_files import save_picture, scene_folder
+from scene_files import save_picture
 from scenes.autumn_shapes import PIECES, Piece, Point
 
 Image.MAX_IMAGE_PIXELS = None
-FOLDER = scene_folder("autumn")
+# Historical cellar studies stay separate from the shared vineyard artwork.
+FOLDER = PIPELINE_FOLDER / "source" / "autumn-cellar"
+FOLDER.mkdir(parents=True, exist_ok=True)
 SEED = 1573
 ATLAS_WIDTH = 2048
 GAP = 4

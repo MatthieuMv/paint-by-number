@@ -16,10 +16,12 @@ from scipy import ndimage
 from scipy.interpolate import CubicSpline
 
 from build_painting import PIPELINE_FOLDER
-from scene_files import save_picture, scene_folder
+from scene_files import save_picture
 
 Image.MAX_IMAGE_PIXELS = None
-FOLDER = scene_folder("girl-with-a-pearl-earring")
+# Archive the old camera obscura separately from the approved shared artwork.
+FOLDER = PIPELINE_FOLDER / "source" / "vermeer-interiors"
+FOLDER.mkdir(parents=True, exist_ok=True)
 SEED = 1665
 # Empty border around a thing, as a share of its width: it arrives out of focus, and blur needs room.
 MARGIN = 0.07

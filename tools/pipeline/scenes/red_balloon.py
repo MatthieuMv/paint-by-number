@@ -11,16 +11,16 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
-from scene_files import scene_folder
 from scenes import red_balloon_line as draw
 from scenes.red_balloon_line import LONGEST_STEP, Pen
 from scenes.red_balloon_sheet import build_gauze, build_sheet, build_washes
 
-IDENTIFIER = "red-balloon"
+# Reference only. The First Star uses the ten shared WebPs in the game.
+FOLDER = Path(__file__).parent.parent / "source" / "klee-walk"
+FOLDER.mkdir(parents=True, exist_ok=True)
 # The canvas: half its width and half its height.
 EDGE, TOP = 5.0, 5.217
 # The two parts of the sheet that can be seen around the canvas, in painting units: left, bottom, width, height.
-# Also in `sheetPlaces.ts` of the level.
 PANELS = {
     "short": ((-5.45, 5.1, 10.9, 5.45), (-5.45, -10.55, 10.9, 5.45)),
     "phone": ((-5.45, 5.1, 10.9, 5.45), (-5.45, -10.55, 10.9, 5.45)),
@@ -504,7 +504,7 @@ def preview(pen: Pen, data: dict, path: Path, scale: int = 70) -> None:
 
 
 def build_line(parts: list[str], preview_folder: Path | None) -> None:
-    folder = scene_folder(IDENTIFIER)
+    folder = FOLDER
     for layout, walk in (("phone", phone_walk), ("short", short_walk), ("wide", wide_walk)):
         pen = walk()
         assert len(pen.figure_ends) == len(ELEMENT_ORDER), f"{layout}: {len(pen.figure_ends)} figures"
@@ -527,5 +527,5 @@ if __name__ == "__main__":
     parser.add_argument("parts", nargs="*", default=PARTS, help="the line is always written, because it takes no time")
     arguments = parser.parse_args()
     if "gauze" in arguments.parts:
-        build_gauze(scene_folder(IDENTIFIER))
+        build_gauze(FOLDER)
     build_line(arguments.parts, arguments.preview)

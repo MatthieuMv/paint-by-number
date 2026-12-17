@@ -1,13 +1,12 @@
-"""Scenery of The Kiss: the void and the meadow are grown from the painting itself, the ornaments are cut out of Klimt's working drawings.
+"""Archived scenery of The Kiss: the void and the meadow are grown from the painting itself, the ornaments are cut out of Klimt's working drawings.
 
     python -m scenes.the_kiss [void | meadow | flowers | leaf | ornaments ...]
 
-The trees are not here: their golden branches are drawn by the game (src/levels/the-kiss). The sources are listed in CREDITS.md.
+The original game drew the golden branches. The sources are listed in CREDITS.md.
 """
 
 import sys
 from dataclasses import dataclass
-from pathlib import Path
 
 import cv2
 import numpy as np
@@ -16,12 +15,13 @@ from scipy import ndimage
 from scipy.spatial import cKDTree
 
 from build_painting import PIPELINE_FOLDER
-from scene_files import save_picture, scene_folder
+from scene_files import save_picture
 
 Image.MAX_IMAGE_PIXELS = None
-FOLDER = scene_folder("the-kiss")
+FOLDER = PIPELINE_FOLDER / "source" / "golden-trees"
+FOLDER.mkdir(parents=True, exist_ok=True)
 SEED = 1908
-ATLAS_CODE = Path(__file__).parents[3] / "src" / "levels" / "the-kiss" / "ornamentAtlas.ts"
+ATLAS_CODE = FOLDER / "ornamentAtlas.ts"
 
 
 def read(source: str) -> np.ndarray:

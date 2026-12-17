@@ -32,11 +32,6 @@ export class Celebrations {
     this.stage.sparkles.burst({ x: worldX, y: worldY, count: 3, color: this.look.sparkles.pale, speed: 60, sizePixels: 22, duration: 0.6 });
   }
 
-  /** Points at a region the player may have missed. */
-  attract(worldX: number, worldY: number): void {
-    this.stage.sparkles.burst({ x: worldX, y: worldY, count: 9, color: this.look.sparkles.main, speed: 70, sizePixels: 34, duration: 1.1, lift: 14 });
-  }
-
   /** The nth finished color brings its share of the scene. */
   colorFinished(color: number, finishedColorCount: number, potX: number, potY: number): void {
     this.sounds.colorFinished();
@@ -78,8 +73,8 @@ export class Celebrations {
       onComplete: () => {
         this.flights.delete(flight);
         element.entrance.play();
-        // One chime per color, even when it brings several things.
-        if (index === 0) this.sounds.awakening();
+        // A scene can reserve its chime for a specific arrival in either cut.
+        if (element.chime ?? (index === 0)) this.sounds.awakening();
         const target = this.onScreen(element);
         sparkles.burst({ ...rig.screenToCanvas(target.x, target.y), count: 16, color: this.look.sparkles.pale, speed: 150, sizePixels: 34, duration: 0.9 });
       },

@@ -2,7 +2,7 @@
 
 *Girl with a Pearl Earring* · Concept archive · [Collection direction](../../ART_DIRECTION_V2.md)
 
-**Selected · [The Room of Light](light/README.md)** · [Four stages](light/study.jpg) · [Interactive study for both cuts](light/index.html)
+**Selected · [The Room of Light](oak/README.md)** · [Resize the oak stand study](oak/index.html) · [Earlier pilot](light/README.md) · [Four stages](light/study.jpg) · [Interactive study for both cuts](light/index.html)
 
 [Open the interactive comparison](index.html) locally in a browser. Select **Room only** to see how each setting holds together. Try **2 colors** and **11 colors** before looking at **Finished**. Switch between **Phone** and **Wide**, or choose a single room to inspect it at a larger size.
 

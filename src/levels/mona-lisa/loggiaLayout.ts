@@ -1,59 +1,91 @@
+import { Vector3 } from "three";
 import { PAINTING_WIDTH } from "../../config/paintingConfig";
 import type { HomeView } from "../../scene/cameraRig";
-import type { LoggiaElement } from "./elements";
+import { PANEL_WIDTH } from "./card";
+import type { Cue } from "./elements";
 
-/** Points in the two original oil studies, measured from the upper left.
- * Aim for exposed parts of the silhouettes, especially above the phone panel. */
-const LANDMARKS: Record<LoggiaElement, [number, number, number, number]> = {
-  ridge: [1240, 232, 424, 117],
-  spring: [1262, 418, 591, 192],
-  pool: [1227, 462, 567, 231],
-  bluff: [189, 221, 137, 154],
-  fields: [466, 332, 322, 158],
-  highRoad: [280, 380, 175, 253],
-  cypresses: [428, 385, 243, 234],
-  lowerRoad: [255, 482, 222, 285],
-  bank: [1448, 456, 694, 221],
-  bend: [1242, 574, 609, 285],
-  woods: [240, 623, 156, 1491],
-  grove: [533, 714, 419, 1510],
-  slope: [139, 417, 102, 207],
-  leftBase: [81, 749, 84, 1508],
-  leftColumn: [61, 305, 46, 234],
-  stem: [196, 826, 158, 1595],
-  needles: [269, 803, 242, 1559],
-  crags: [1437, 321, 732, 153],
-  eastBank: [1584, 755, 767, 1506],
-  rightColumn: [1611, 362, 806, 222],
-  piers: [1264, 522, 603, 272],
-  flowers: [333, 818, 323, 1585],
-  bridge: [1285, 498, 619, 255],
-};
-
-export function loggiaLayout(home: HomeView, paintingHeight: number) {
-  const phone = home.aspect < 0.84;
-  const panelTop = 0.5 + (home.centerY - paintingHeight / 2) / home.height;
-  const panelBottom = panelTop + paintingHeight / home.height;
-  // Keep the crossing above the canvas and the rosemary between panel and pots.
-  // Only the quiet middle distance behind the portrait takes up the extra space.
-  const top = phone ? Math.min(panelTop, 0.168) : 0.16;
-  const bottom = Math.max(0.79, panelBottom);
-  const studyTop = phone ? 0.176 : 0.16;
-  const studyBottom = 0.8;
-  const width = phone ? 1.05 : 1;
-  function point(name: LoggiaElement) {
-    const [wideX, wideY, phoneX, phoneY] = LANDMARKS[name];
-    const across = phone ? phoneX / 852 : wideX / 1672;
-    const down = phone ? phoneY / 1846 : wideY / 941;
-    const screenY = down < studyTop ? top * down / studyTop
-      : down > studyBottom ? bottom + (1 - bottom) * (down - studyBottom) / (1 - studyBottom)
-      : top + (bottom - top) * (down - studyTop) / (studyBottom - studyTop);
-    // On square tablets the paper covers more of each slope. Aim for its exposed end.
-    const offset = (across - 0.5) * width;
-    const clearance = PAINTING_WIDTH / (2 * home.width) + 0.025;
-    const besidePanel = screenY > panelTop && screenY < panelBottom;
-    const x = besidePanel ? Math.sign(offset) * Math.max(Math.abs(offset), clearance) : offset;
-    return { x, y: screenY };
-  }
-  return { phone, width, borders: [top, bottom, studyTop, studyBottom], point };
+export const UNIT = PAINTING_WIDTH / PANEL_WIDTH;
+function smooth(t: number) {
+  t = Math.max(0, Math.min(1, t));
+  return t * t * (3 - 2 * t);
 }
+
+/** Keep the 1280 × 720 study's scale relative to the panel, including both jaws of the lift. */
+export function loggiaLayout(home: HomeView, paintingHeight: number) {
+  const w = home.width / UNIT,
+    h = home.height / UNIT,
+    mid = w / 2;
+  const top = (home.height / 2 + home.centerY - paintingHeight / 2) / UNIT;
+  const bottom = top + paintingHeight / UNIT,
+    back = bottom + 47;
+  const side = mid - PANEL_WIDTH / 2;
+  const near = 1 - smooth((side - 95) / 165);
+  const mix = (phone: number, wide: number) => wide + (phone - wide) * near;
+  // Lift the crossing into the open air before moving the banks inwards.
+  const up = 1 - smooth((side - 198) / 74);
+  const crossing = top + 321 - up * 422;
+  const river = mid + Math.min(342, Math.max(93, mid - 130));
+  const road = mid - Math.min(404, Math.max(102, mid - 128));
+  const lip = bottom + 146 + 78 * (1 - smooth((side - 174) / 115));
+  const column = mix(-34, 17),
+    base = back + 49 - 20 * near;
+  const forward = 1 - smooth((side - 174) / 100);
+  const scroll = mid + mix(87, Math.min(237, mid - 99)),
+    scrollY = bottom + 105 + forward * 95;
+  const herb = mix(mid - 104, Math.min(211, mid - 254)),
+    herbY = bottom + 92 + forward * 102;
+  const project = (x: number, y: number, depth = 0, out = new Vector3()) =>
+    out.set((x - mid) * UNIT * (1 + depth), home.centerY + (h / 2 - y) * UNIT * (1 + depth), -home.distance * depth);
+  // A stroke can continue behind the sitter. Bring the flying colour to its visible edge.
+  function target(x: number, y: number) {
+    if (y >= top && y <= bottom && x > side && x < w - side) x = x < mid ? side - 12 : w - side + 12;
+    return project(Math.max(8, Math.min(w - 8, x)), Math.max(12, Math.min(h - 12, y)));
+  }
+  const targets: Record<Cue, Vector3> = {
+    ridge: target(road + 64, crossing - 250),
+    spring: target(river - 14, crossing - 107),
+    pool: target(river, crossing - 36),
+    bluff: target(road - 72, crossing - 212),
+    fields: target(road + 121, crossing - 180),
+    highRoad: target(road - 35, crossing - 117),
+    hillside: target(road + 95, crossing - 79),
+    lowerRoad: target(road - 42, crossing - 19),
+    bank: target(river + 114, crossing - 81),
+    bend: target(river + 5, crossing + 62),
+    woods: target(road - 115, back - 91),
+    scroll: target(scroll + 18, scrollY - 26),
+    slope: target(road + 88, crossing + 117),
+    leftBase: target(column + 58, base - 52),
+    leftColumn: target(column + 51, top + 112),
+    stem: target(herb - 43, herbY - 19),
+    needles: target(herb, herbY - 27),
+    crags: target(river + 108, crossing - 48),
+    eastBank: target(w - column - 58, base - 52),
+    rightColumn: target(w - column - 51, top + 112),
+    piers: target(river - 35, crossing - 3),
+    flowers: target(herb + 61, herbY - 17),
+    bridge: target(river, crossing - 23),
+  };
+  return {
+    w,
+    h,
+    mid,
+    top,
+    bottom,
+    back,
+    up,
+    crossing,
+    river,
+    road,
+    lip,
+    column,
+    base,
+    scroll,
+    scrollY,
+    herb,
+    herbY,
+    project,
+    targets,
+  };
+}
+export type Loggia = ReturnType<typeof loggiaLayout>;

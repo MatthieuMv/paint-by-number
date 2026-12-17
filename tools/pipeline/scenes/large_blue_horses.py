@@ -14,11 +14,12 @@ import numpy as np
 from PIL import Image
 
 from build_painting import PIPELINE_FOLDER
-from scene_files import save_picture, scene_folder
+from scene_files import save_picture
 from scenes.marc_brush import PIXELS_PER_UNIT, Canvas, Fold, Form, Point, Tint, color, gradient, linen, noise, paint_form, smooth_curve, smoothstep
 
 Image.MAX_IMAGE_PIXELS = None
-FOLDER = scene_folder("large-blue-horses")
+FOLDER = PIPELINE_FOLDER / "source" / "marc-animals"
+FOLDER.mkdir(parents=True, exist_ok=True)
 # Empty border around a thing cut out of a painting, as a share of its width: smaller copies of a picture need room.
 MARGIN = 0.04
 LARGEST_SIDE = 2000

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Balloon · Three memories</title>
+<link rel="stylesheet" href="studies.css">
+<main>
+  <header>
+    <div><small>Paul Klee &nbsp; / &nbsp; 1922</small><h1>Red Balloon</h1></div>
+    <nav aria-label="Choose a composition">
+      <button value="roofs" aria-pressed="true"><b>A</b>The First Star</button>
+      <button value="fair" aria-pressed="false"><b>B</b>After the Fair</button>
+      <button value="train" aria-pressed="false"><b>C</b>The Last Train Home</button>
+    </nav>
+    <a href="../atelier/index.html?painting=red-balloon" target="_blank" rel="noopener">A Walk in Ink ↗</a>
+  </header>
+  <figure>
+    <canvas id="view" width="1672" height="941" aria-label="Red Balloon composition"></canvas>
+    <p role="status">Preparing the painting…</p>
+  </figure>
+  <section aria-label="Painting controls">
+    <select id="palette" aria-label="Color mode"><option value="18">Cosy</option><option value="24">Detailed</option></select>
+    <button id="empty">Paper</button>
+    <input id="step" type="range" min="0" max="18" value="18" aria-label="Finished colors">
+    <output for="step">18 / 18</output>
+    <button id="end">Finished</button>
+    <button id="sound" aria-pressed="false">Sound</button>
+    <button id="expand" aria-label="Enlarge composition" title="Enlarge composition"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 6V1H6 M10 1H15V6 M15 10V15H10 M6 15H1V10"/></svg></button>
+  </section>
+  <p id="pilot"><a href="star/index.html">Replay A · Phone &amp; desktop →</a></p>
+  <p id="caption" aria-live="polite"></p>
+</main>
+<script src="../atelier/atelier.js"></script>
+<script src="studies.js"></script>
+</html>

@@ -23,7 +23,7 @@ export interface Texts {
   colors: string;
   colorNumber(number: number): string;
   settings: string;
-  switches: Record<"sound" | "colorblind" | "reducedMotion" | "developerMode", string>;
+  switches: Record<"sound" | "reducedMotion" | "developerMode", string>;
   numberSize: string;
   numberSizes: Record<NumberSize, string>;
   paintWholeColor: string;
@@ -58,7 +58,7 @@ export const ENGLISH: Texts = {
   colors: "Colors",
   colorNumber: (number) => `Color ${number}`,
   settings: "Settings",
-  switches: { sound: "Sound", colorblind: "Colorblind mode", reducedMotion: "Reduced motion", developerMode: "Developer mode" },
+  switches: { sound: "Sound", reducedMotion: "Reduced motion", developerMode: "Developer mode" },
   numberSize: "Number size",
   numberSizes: { normal: "Normal", large: "Large" },
   paintWholeColor: "Paint the whole color",
@@ -90,7 +90,7 @@ export const FRENCH: Texts = {
   colors: "Couleurs",
   colorNumber: (number) => `Couleur ${number}`,
   settings: "Réglages",
-  switches: { sound: "Son", colorblind: "Mode daltonien", reducedMotion: "Moins de mouvement", developerMode: "Mode développeur" },
+  switches: { sound: "Son", reducedMotion: "Moins de mouvement", developerMode: "Mode développeur" },
   numberSize: "Taille des numéros",
   numberSizes: { normal: "Normale", large: "Grande" },
   paintWholeColor: "Peindre toute la couleur",

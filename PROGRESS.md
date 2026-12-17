@@ -1,6 +1,6 @@
 # Progress
 
-The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. One of the ten playable environments is human reviewed under the shared artwork method. The other nine are marked `to rework` in [the roadmap](PAINT_ROADMAP.md). The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
+The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. All ten playable environments are [human reviewed](PAINT_ROADMAP.md) under the shared artwork method. The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
 
 ## The Starry Night in play
 
@@ -14,18 +14,33 @@ Build the isolated game preview with `bun run build --mode music-study --base /t
 
 ## Current art direction
 
-- The user approved [The Cypress and the Wind](briefs/starry-night.md) for The Starry Night and asked for the same [shared artwork method](ART_DIRECTION.md#one-scene-across-screen-sizes) on all other paintings. Treat earlier approvals and studies as design references. The other nine remain playable while they await rework. The user already chose The First Visitor for The Great Wave.
+- The user approved [The Cypress and the Wind](briefs/starry-night.md) for The Starry Night and asked for the same [shared artwork method](ART_DIRECTION.md#one-scene-across-screen-sizes) on all other paintings. Treat earlier approvals and studies as design references.
 - The release and preview now use thirteen individual WebP files in `public/paintings/starry-night/scene/`. [Placement](src/levels/starry-night/composition.ts) uses the approved 1280 × 720 composition and a single scale relative to the sheet. Camera depth, cropping and positions change the view. The leg lengths and chair, tree and lantern proportions stay fixed. Avoid generating another version of an object for a second layout.
 - [Play the preview](https://test.moinvaziri.fr/tests/visual/pictures/cypress/index.html?painting=starry-night) or [compare the study](briefs/two-skies/cypress/index.html). Thirty entrances follow 18 Cosy or 30 Detailed colors. The `cypress-study` build isolates saves and enables the whole-color shortcut. Both cuts reached completion in the browser after resuming from two colors. Normal saves, cuts, music and region IDs are unchanged.
+
+- The user approved [The First Visitor](briefs/great-wave.md). [Play the Great Wave](https://test.moinvaziri.fr/tests/visual/pictures/visitor/index.html?painting=great-wave) using isolated saves and the whole-color shortcut. Its fifteen layers share one scale and the camera backs away on nearly square screens. Both cuts reached completion after reloading in a browser. Physical phone performance remains unmeasured.
+
+- The user approved [The Room of Light](briefs/girl-with-a-pearl-earring.md). [Play Vermeer](https://test.moinvaziri.fr/tests/visual/pictures/oak/index.html?painting=girl-with-a-pearl-earring) with isolated saves and the whole-color shortcut. The eight shared layers replace both the camera obscura and the earlier pilot. Both cuts reached completion after resuming from two colors in the browser. Phone performance remains unmeasured.
+
+- The user approved [The Loggia of Two Horizons](briefs/mona-lisa.md) with its walnut screw lift. [Play Mona Lisa](https://test.moinvaziri.fr/tests/visual/pictures/lift/index.html?painting=mona-lisa) with isolated saves and the whole-color shortcut. Both cuts use ten shared layers. Detailed step 7 reveals the hillside behind the bend. The final arches and reflection arrive together. Both cuts reached completion after resuming from two colors in the browser. Physical phone performance remains unmeasured.
+
+- The user approved [The Hanging Meadow](briefs/the-kiss.md). [Play The Kiss](https://test.moinvaziri.fr/tests/visual/pictures/suspension/index.html?painting=the-kiss) using isolated saves and the whole-color shortcut. Both cuts share eleven images and a gold-chain support. The crescent and lower loop meet at the glass chord. Both cuts reached completion after resuming from two colors in the browser. The scale test covers 81 widths. Physical phone performance remains unmeasured.
+
+- The user approved [The Last Vintage](briefs/autumn.md). [Play Autumn](https://test.moinvaziri.fr/tests/visual/pictures/vintage/index.html?painting=autumn) with isolated saves and the whole-color shortcut. The review, game and release share fourteen WebPs. The vineyard replaces the paired pilot and the harvest giant. Both cuts reached completion after resuming from two finished colors in Chromium. Physical phone performance remains unmeasured.
+
+- The user approved [A Ribbon in the Leaves](briefs/the-swing.md) for [The Swing](https://test.moinvaziri.fr/tests/visual/pictures/garden/index.html?painting=the-swing). Ten shared WebPs carry the seat, ropes and flowering garden. The second color opens the pool and the final one clears the mist.
+- The user approved [The Sleeping Hill](briefs/large-blue-horses.md) for [The Large Blue Horses](https://test.moinvaziri.fr/tests/visual/pictures/hill/index.html?painting=large-blue-horses). Eleven shared WebPs carry the landscape and trestle. The foal and its shadow arrive at the first color. The second uncovers its closed eye.
+- Both previews isolate saves and enable the whole-color shortcut. In Chromium, both paintings resumed after two colors and reached completion in Cosy and Detailed. Physical phone performance remains unmeasured.
+
+- The user approved [The Last Mooring](briefs/fighting-temeraire.md) for [The Fighting Temeraire](https://test.moinvaziri.fr/tests/visual/pictures/mooring/index.html?painting=fighting-temeraire). The game and study share eleven images. The tide enters with the first color. The small coil and lantern sit on the landing while the tender leaves a wake. Eight bells accompany the final movement. Both cuts resumed after two colors and reached completion in Chromium. Physical phone performance remains unmeasured.
+
+- The user approved [The First Star](briefs/red-balloon.md) for [Red Balloon](https://test.moinvaziri.fr/tests/visual/pictures/star/index.html?painting=red-balloon). The game and responsive study share ten WebPs. The child and cat sit on the same roof slope. The first length of thread brings a pen sound and the star stays visible after completion. Both cuts resumed after two colors and reached completion in Chromium. Physical phone performance remains unmeasured.
 
 ## Reworks
 
 Use the [roadmap](PAINT_ROADMAP.md) for selections and [art direction](ART_DIRECTION_V2.md#ten-individual-directions) for composition and sound. Write a new brief for each rework. Each painting has its own environment and music.
 
-- [The First Visitor](briefs/two-skies/visitor/README.md) awaits motion review.
-- The user approved the mobile revision of The Room of Light and the motion studies for The Hanging Meadow and The Loggia of Two Horizons. Keep the brighter pearls and the more even pacing in the Loggia.
-- The [selected easels](briefs/easels/selected.jpg) belong in the original composition. The Last Vintage pilot already includes the revised Old Vine with both feet at equal depth on the tabletop.
-- The `room-study`, `loggia-study`, `meadow-study` and `vintage-study` previews isolate saves and enable the whole-color shortcut. Release builds keep the existing scenes until their replacements are ready.
+- The [selected easels](briefs/easels/selected.jpg) belong in the original composition. Autumn uses the front-facing Old Vine with both feet at equal depth on the tabletop.
 
 ## Earlier decisions
 
@@ -41,7 +56,7 @@ Use the [roadmap](PAINT_ROADMAP.md) for selections and [art direction](ART_DIREC
 - A painted region first shows its flat palette color, then dries into the real brush strokes of the painting.
 - The scene starts almost empty, and each finished color brings something new into it (play test feedback: one star or one wave per color was repetitive). Both cuts end with the same scene. Its elements are listed in order in `src/levels/<name>/elements.ts` and shared out between the colors by `src/scene/unfolding.ts`, so a smaller palette brings more per color. A unit test checks that no color is left without one.
 - No color is selected on a new painting (play test feedback). A tap on the canvas then shows which pot it needs, and the first pot nods when nothing happens.
-- The camera never moves on to the next region by itself (removed on user request). Tapping the selected color again shows one. It does not pull back when a color is finished either (play test feedback): the scene changes without interrupting the player. A round trip (out to the star, then back to the same spot) was play tested too: nice the first times, annoying once repeated. Do not bring it back.
+- The camera never moves on to the next region by itself (removed on user request). Tapping the selected color again brings the nearest matching region into view. Neither that tap nor waiting adds a sparkle or pulse to the target. It does not pull back when a color is finished either (play test feedback): the scene changes without interrupting the player. A round trip (out to the star, then back to the same spot) was play tested too: nice the first times, annoying once repeated. Do not bring it back.
 - Press and hold, then drag, paints every matching region under the finger.
 - The historical field generator (`tools/pipeline/scenes/starry_night.py`) now writes only to `tools/pipeline/source/`. It cannot overwrite the approved game art.
 - The region map is decoded by our own small PNG reader: browsers may alter pixel values, which would change region numbers.
@@ -53,7 +68,8 @@ Use the [roadmap](PAINT_ROADMAP.md) for selections and [art direction](ART_DIREC
 - Tapping a tiny tile of another color zooms in. Keep it: it makes one-handed play possible (user decision).
 - Finishing a color selects the next number, not the most useful color: the player expects to go through the palette in order.
 - The night ambience is only wind. Crickets were removed: too high and repetitive.
-- Settings (sound, language, colorblind mode, number size, reduced motion) open from a button at the top right of every screen, also while painting (user request). There is no separate sound button. Reduced motion follows the device until the player chooses. It only stops the scene from moving with the gyroscope; every animation stays (user decision). Everything that moves by itself reads the scene clock (`sceneTime` in `src/scene/stage.ts`), which the visual tests stop: new scene modules must use it.
+- Settings (sound, language, number size, reduced motion) open from a button at the top right of every screen, also while painting (user request). There is no separate sound button. Reduced motion follows the device until the player chooses. It only stops the scene from moving with the gyroscope; every animation stays (user decision). Everything that moves by itself reads the scene clock (`sceneTime` in `src/scene/stage.ts`), which the visual tests stop: new scene modules must use it.
+- Selected regions always use dark ink stripes and outlines, with a paper halo behind their numbers. All numbers use the darker ink from the former colorblind setting. Paint color appears as the region fills.
 - Number sizes are Normal and Large only (user request). A device that had saved the old third size goes back to Normal.
 - Developer mode (settings panel) adds a button that paints the whole selected color, with the normal reward. It plays on the real save: "Start over" clears it. It also shows a counter: frames per second, slowest frame of the last half second, and the resolution left by `AdaptiveResolution`, which lowers it when frames are slow. Read both: a good frame rate at a low resolution means the phone struggled.
 - Earlier environments, measured on a Galaxy A34 before the Cypress redesign: 60 fps at ×2.00 from the title to the finale, in both paintings. The whole Starry Night takes about 10 of the 16.7 ms of a frame. The stutters were never the scene itself, but (1) pictures and shaders sent to the graphics card when an element first appeared, (2) the paint pots, whose shadows the browser painted again on every frame of their animations, and (3) the music, unpacked while the camera moved.
@@ -61,6 +77,7 @@ Use the [roadmap](PAINT_ROADMAP.md) for selections and [art direction](ART_DIREC
 - A level builds its scene from modules (`src/scene/modules/`, contract in `src/scene/sceneModule.ts`). Modules expose elements: an `Entrance` (from absent to in place) and the point the reward flies to. The stage knows nothing about stars or easels.
 - `bun tests/visual/references.ts save|compare` compares a painting with earlier pictures, pixel by pixel. Run it around every change to a shared module.
 - The game opens on a wall of art movements (user request), never directly on a painting. `src/core/exhibition.ts` knows where the player is: the wall, or a painting of a movement. `Game` only knows one painting.
+- On the web, Back closes the open panel, leaves the canvas for its title, then returns to the wall. Swipes replace the title in history. At the wall the browser can leave the site. Direct painting links get their parent menus once. Native Android keeps its own Back gesture and minimizes at the wall.
 - Only one painting is alive at a time. Changing it no longer reloads the page, which would break a swipe: each visit has a new canvas, and `Game.dispose` gives the graphics context, the music and the listeners of the old one back. Anything new that listens to the window must use its signal. The painting stays alive, but stops drawing, while the player is at the wall, so coming back to it is instant.
 - A scene starts to load when its page has come to rest, not during the swipe. Until then, the page shows the finished painting exactly where the canvas will be (`src/scene/titleView.ts`), and it dissolves into the canvas.
 - A movement opens on the painting opened last if it belongs to it, then on the first unfinished one. Its frame on the wall always shows its first painting. A painting counts as finished once, in either mood.
@@ -69,10 +86,8 @@ Use the [roadmap](PAINT_ROADMAP.md) for selections and [art direction](ART_DIREC
 - Arrows are hidden when there is nothing on their side. Paintings do not go round in a circle.
 - Each painting keeps its own saves, per cut. The mood, language and comfort settings are shared.
 - The wall needs only the light `card.ts` of each painting. The rest of a level is downloaded when it is chosen.
-- The Great Wave takes place on the balcony of a tea house, where visitors cut out of Hokusai's other prints come to look at the sheet (chosen by the user among three mockups; it replaced a paper theatre). There is one single great wave, on the sheet, and everything at sea runs to the right like on the print (play test feedback: many small waves in both directions looked odd).
 - The Great Wave has no kites and no cranes, and its only birds are plovers that fly far away over the bay: birds that came out of the painting looked strange, and still cranes next to flying birds too (user feedback). Nothing passes in front of the sheet.
 - The title measures the room between its texts. Check all titles with `bun run check:titles`.
-- Around The Great Wave, places are written for a tall phone and for a wide screen. `src/scene/sheetSurroundings.ts` brings everything closer to the sheet on shorter phones, so each color brings something visible while painting.
 - Flat things in the scene are drawn in the order of their depth (`drawInDepthOrder`): sorting by distance fails when the camera turns.
 - Region maps accept retouches by hand (`retouches` in the painting settings), for what the eye understands and the colors do not say: the wave and the sky of Hokusai are the same bare paper.
 - The koto, the shakuhachi and the surf are synthesized. They were made darker after measuring them: high sounds get tiring.

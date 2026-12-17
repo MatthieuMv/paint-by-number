@@ -2,7 +2,7 @@
 
 [Compare Van Gogh](index.html#night) · [Compare Hokusai](index.html#wave) · [Original field](../starry-night.md) · [Original tea house](../great-wave.md)
 
-The Cypress and the Wind is now [the human-reviewed Starry Night level](../starry-night.md). The Great Wave awaits the same process. Compare the completed settings here, [resize The Starry Night](cypress/index.html) and [play the selected motion study for The Great Wave](visitor/index.html).
+The Cypress and the Wind is now [the human-reviewed Starry Night level](../starry-night.md). Compare the completed settings here, [resize The Starry Night](cypress/index.html) and [resize The Great Wave](visitor/index.html).
 
 Select **Original** to see a finished game capture. Compare the three options in each set at the same size, first with a blank support and then with the numbered paper. Check the phone again with **Controls** on. The stars remember one favorite for each work in this browser.
 
@@ -69,7 +69,7 @@ The crest is the one moment of danger. Outside the sheet, gestures and objects b
 
 [Motion study](visitor/index.html) · [Timing and composition](visitor/README.md)
 
-Two pegs and a weighted strip hold the print steady from the start. The child sees it first. On the first two colors the child comes to the rail and leans forward. The open space between the nose and the sheet matters as much as the expression. On the phone, keep the same tilt in the kneeling pose.
+Two pegs and a weighted strip hold the print steady from the start. The child sees it first. On the first two colors the child comes to the rail and leans forward. The open space between the nose and the sheet matters as much as the expression. On the phone, move both visitors below the sheet and keep their poses.
 
 At a quarter, the railing leads to the first sail. By three fifths, build the pine and headlands on wide screens and the curtain and distant peak above the phone sheet. Reserve the tea tray, the server turning and the plovers for the close. A final small bow from the child can answer the server. Keep both faces above the pots. Omit the crowd, bell and hanging sign.
 

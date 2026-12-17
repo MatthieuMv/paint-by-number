@@ -91,18 +91,15 @@ const FRAGMENT_SHADER = /* glsl */ `
   uniform sampler2D uAtlas;
   uniform vec3 uInkColor;
   uniform vec3 uPaperColor;
-  uniform float uContrast;
   varying vec2 vAtlasCoordinate;
   varying float vOpacity;
   varying float vIsSelected;
 
   void main() {
     vec2 shape = texture2D(uAtlas, vAtlasCoordinate).rg;
-    vec3 ink = mix(uInkColor, uInkColor * 0.35, max(vIsSelected, uContrast));
-    float digit = shape.r * mix(0.82, 1.0, max(vIsSelected, uContrast));
-    float halo = shape.g * mix(0.0, mix(0.8, 1.0, uContrast), vIsSelected);
-    float alpha = max(digit, halo);
-    gl_FragColor = vec4(mix(uPaperColor, ink, shape.r), alpha * vOpacity);
+    // A paper halo separates the number from the ink stripes underneath it.
+    float alpha = max(shape.r, shape.g * vIsSelected);
+    gl_FragColor = vec4(mix(uPaperColor, uInkColor * 0.35, shape.r), alpha * vOpacity);
   }
 `;
 
@@ -126,7 +123,7 @@ export class NumberLabels {
     geometry.instanceCount = regions.length;
 
     const atlasColumns = Math.ceil(Math.sqrt(colorCount));
-    const { uRegionState, uTime, uWrongRegion, uWrongTime, uSelectedColor, uPaperColor, uContrast } = surface.uniforms;
+    const { uRegionState, uTime, uWrongRegion, uWrongTime, uSelectedColor, uPaperColor } = surface.uniforms;
     const material = new ShaderMaterial({
       vertexShader: VERTEX_SHADER,
       fragmentShader: FRAGMENT_SHADER,
@@ -148,7 +145,6 @@ export class NumberLabels {
         uWrongTime: uWrongTime!,
         uSelectedColor: uSelectedColor!,
         uPaperColor: uPaperColor!,
-        uContrast: uContrast!,
         uInkColor: { value: surface.uniforms.uInkColor!.value },
         uAtlas: { value: drawAtlas(colorCount, atlasColumns) },
         uPixelsPerUnit: { value: 1 },

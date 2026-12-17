@@ -24,7 +24,6 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
   uniform vec3 uPaperColor;
   uniform vec3 uInkColor;
   uniform float uSelectedColor;
-  uniform float uAttention;
   uniform float uGlintColor;
   uniform float uGlintTime;
   uniform float uWrongRegion;
@@ -35,8 +34,6 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
   uniform vec3 uRestingEdge;
   /** Scene clock. Unlike uTime, it does not run while the page is hidden. */
   uniform float uSceneTime;
-  /** 1 when patterns and contrast must replace color. */
-  uniform float uContrast;
   ${REGION_STATE_SHADER}
 
   const float FLOW_PERIOD = 5.5;
@@ -50,7 +47,6 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
     float bristle;
     float line;
     float calm;
-    float edge;
     float hatch;
   };
 
@@ -76,21 +72,14 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
     vec4 info = readRegionColor(region);
 
     float isSelected = 1.0 - step(0.5, abs(info.a - uSelectedColor));
-    float luminance = dot(info.rgb, vec3(0.3, 0.59, 0.11));
-    // Pale colors would vanish on paper, dark ones would hide their number.
-    vec3 hint = mix(mix(info.rgb, vec3(1.0), 0.1), info.rgb * 0.82, smoothstep(0.45, 0.75, luminance));
-    float strength = mix(0.36, 0.66, smoothstep(0.2, 0.7, luminance));
-    float breathing = 0.5 + 0.5 * sin(uSceneTime * 2.6);
-    strength += breathing * (0.05 + 0.2 * uAttention) + surface.hatch * 0.16 + surface.edge * 0.3;
+    // Ink stripes mark the selected regions. The paint color appears only as they fill.
     vec3 paper = uPaperColor * surface.grain;
-    vec3 unpainted = mix(paper, hint, isSelected * strength);
-    // Bold ink stripes on plain paper: readable whatever colors the player can tell apart.
-    vec3 striped = mix(paper, uInkColor * 0.35, surface.hatch * (0.5 + 0.2 * uAttention * breathing));
-    unpainted = mix(unpainted, striped, isSelected * uContrast);
+    vec3 unpainted = mix(paper, uInkColor * 0.35, isSelected * surface.hatch * 0.5);
 
     float isWrong = 1.0 - step(0.5, abs(float(region) - uWrongRegion));
     unpainted = mix(unpainted, uInkColor, isWrong * 0.22 * (1.0 - uWrongTime) * step(uWrongTime, 1.0));
-    unpainted = mix(unpainted, mix(uInkColor, mix(info.rgb * 0.45, uInkColor * 0.2, uContrast), isSelected * mix(0.6, 1.0, uContrast)), surface.line * mix(0.46 * surface.calm, mix(0.85, 1.0, uContrast), isSelected));
+    vec3 outline = mix(uInkColor, uInkColor * 0.2, isSelected);
+    unpainted = mix(unpainted, outline, surface.line * mix(0.46 * surface.calm, 1.0, isSelected));
     if (state.x < 0.0) return unpainted;
 
     float age = uTime - state.x;
@@ -151,7 +140,6 @@ export const PAINTING_FRAGMENT_SHADER = /* glsl */ `
     // Seen from afar, many small regions would turn into a net of lines: let it fade.
     float regionPixels = TYPICAL_REGION_SIZE / (mapPixelsPerScreenPixel * uPixelRatio);
     surface.calm = mix(0.45, 1.0, smoothstep(CROWDED_REGION_PIXELS, CLEAR_REGION_PIXELS, regionPixels));
-    surface.edge = 1.0 - smoothstep(0.0, 7.0 * uPixelRatio, borderPixels);
     float hatchPosition = (gl_FragCoord.x + gl_FragCoord.y) / (uPixelRatio * 7.0) - uSceneTime * 0.5;
     surface.hatch = smoothstep(0.35, 0.65, abs(fract(hatchPosition) * 2.0 - 1.0));
 

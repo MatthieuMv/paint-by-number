@@ -3,12 +3,16 @@
     python -m scenes.great_wave
 """
 
+from pathlib import Path
+
 import numpy as np
 
 from carve import PrintBlock, smooth_curve
-from scene_files import save_picture, scene_folder
+from scene_files import save_picture
 
-OUTPUT = scene_folder("great-wave")
+# Reference prints only. Keep the shared veranda layers intact.
+OUTPUT = Path(__file__).resolve().parents[1] / "source" / "great-wave-prints"
+OUTPUT.mkdir(parents=True, exist_ok=True)
 INK = (27, 46, 84)
 PALE = (172, 206, 212)
 FOAM = (246, 242, 226)

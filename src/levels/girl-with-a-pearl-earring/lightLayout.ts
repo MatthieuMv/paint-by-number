@@ -1,51 +1,92 @@
+import { Vector3 } from "three";
+import { PAINTING_WIDTH } from "../../config/paintingConfig";
 import type { HomeView } from "../../scene/cameraRig";
-import { mix } from "../../scene/placement";
-import { paletteTopOf, sideShare, topOf } from "./roomPlaces";
+import { PANEL_WIDTH } from "./card";
+import type { Cue } from "./elements";
 
-const WIDE_TABLE = { back: -5.26, front: -7.78, jugPosition: 0.38 };
+export const UNIT = PAINTING_WIDTH / PANEL_WIDTH;
+function smooth(t: number) {
+  t = Math.max(0, Math.min(1, t));
+  return t * t * (3 - 2 * t);
+}
 
-/** A close view of the same room on upright screens. Size the jug from the space
- * below the portrait, including the area revealed when the palette goes away. */
+/** Reference pixels in the approved 1280 × 720 view. Keep the shelf fixed to the bottom of the painting. */
 export function lightLayout(home: HomeView, paintingHeight: number) {
-  const side = sideShare(home);
-  const halfPanel = paintingHeight / 2;
-  const left = -home.width / 2;
-  const top = topOf(home);
-  const roomAbove = top - halfPanel;
-  const roomBelow = home.height / 2 - home.centerY - halfPanel;
-
-  // Continue the light behind the panel so the pane pattern keeps its angle.
-  const windowWidth = mix(home.width * 0.36, 5.35, side);
-  const sill = mix(halfPanel + roomAbove * 0.18, -2.35, side);
-  const hinge = left + windowWidth * 0.44;
-  const windowHeight = top - sill;
-  const castHeight = mix(Math.max(windowWidth * 2.45, roomAbove * 1.55), windowHeight * 1.38, side);
-  const castBottom = mix(top - castHeight * 0.74, sill + windowHeight * 0.082, side);
-  const frameHeight = mix(Math.max(windowWidth * 2.2, windowHeight + home.height * 0.18), windowHeight + home.height * 0.32, side);
-
-  // Let the handle and linen cross the left edge. Keep the lid below the panel.
-  const uprightJug = Math.min(4.35, Math.max(2.55, roomBelow * 0.71));
-  const jugHeight = mix(uprightJug, 5.65, side);
-  const jugWidth = jugHeight * 0.72;
-  const jugLeft = left + mix(-jugWidth * 0.07, 0.1 * home.width, side);
-  const uprightFoot = -halfPanel - 0.23 - uprightJug;
-  const foot = mix(uprightFoot, mix(WIDE_TABLE.back, WIDE_TABLE.front, WIDE_TABLE.jugPosition), side);
-  const front = mix(uprightFoot - 0.40, WIDE_TABLE.front, side);
-  const trayGap = -halfPanel - paletteTopOf(home);
-  const back = mix(-halfPanel - Math.min(1.7, trayGap * 0.38), WIDE_TABLE.back, side);
-  const linenWidth = mix(home.width * 0.38, jugLeft - left + jugWidth * 1.34, side);
-  const uprightLinen = Math.min(linenWidth, uprightJug) * 0.55;
-  const linenHeight = mix(uprightLinen, Math.min(linenWidth * 0.41, (back - front) * 1.27), side);
-  const curtainWidth = mix(home.width * 0.264, home.width * 0.185, side);
-
-  // Keep the pearls on the wood even on unusually tall phones with a very low tray.
-  const strandWidth = mix(4.05, 5.35, side);
-  const strandX = mix(0.34, -0.019 * home.width, side);
-  const strandY = mix(-halfPanel - Math.min(uprightJug - 0.26, Math.max(0.98, trayGap - 0.18)), -6.63, side);
+  const w = home.width / UNIT,
+    h = home.height / UNIT;
+  const mid = w / 2,
+    side = mid - PANEL_WIDTH / 2;
+  const top = (home.height / 2 + home.centerY - paintingHeight / 2) / UNIT;
+  const bottom = top + paintingHeight / UNIT;
+  const narrow = 1 - smooth((side - 88) / 100);
+  const mix = (near: number, far: number) => far + (near - far) * narrow;
+  const ledge = bottom + 1,
+    sill = mix(top + 108, bottom - 117);
+  const pearls = mix(w * 0.536, mid);
+  const jug = mix(Math.min(70, pearls - 185), Math.max(27, Math.min(side - 95, side * 0.47)));
+  const foot = mix(bottom + 237, bottom + 44);
+  // Clear the velvet, then move the brushes past the strand before drawing it up.
+  const hem = bottom + 186 - 114 * smooth((side - 86) / 52);
+  const brushX = w * 0.53 + (Math.min(290, side + 78) - w * 0.03) * smooth((side - 88) / 66);
+  const brushY = bottom + 98 - 20 * smooth((side - 151) / 79);
+  const necklace = bottom + 143 - 60 * smooth((side - 141) / 47);
+  const front = bottom + 266 - 155 * smooth((side - 98) / 98);
+  const windowX = mix(-74, -45),
+    velvetX = w - 110 - 98 * smooth((side - 142) / 64);
+  const linenX = mix(-204, -61),
+    linenY = mix(bottom + 257, bottom + 119);
+  const project = (x: number, y: number, depth = 0) =>
+    new Vector3((x - mid) * UNIT * (1 + depth), home.centerY + (h / 2 - y) * UNIT * (1 + depth), -home.distance * depth);
+  const target = (x: number, y: number) => project(Math.max(12, Math.min(w - 12, x)), Math.max(16, Math.min(h - 16, y)));
+  const targets: Record<Cue, Vector3> = {
+    jamb: target(windowX + 136, sill - 221),
+    glass: target(windowX + 101, sill - 195),
+    sill: target(Math.min(side / 2, windowX + 100), sill - 34),
+    shutter: target(windowX + 211, sill - 208),
+    hinge: target(windowX + 177, sill - 172),
+    panes: target(mid + 65, top / 2),
+    grain: target(mid + 55, ledge + 50),
+    bevel: target(mid, front - 4),
+    linen: target(linenX + 230, linenY - 38),
+    fold: target(linenX + 270, linenY - 57),
+    jug: target(jug + 12, foot - 97),
+    handle: target(jug - 55, foot - 122),
+    lid: target(jug + 9, foot - 181),
+    reflection: target(jug - 17, foot - 90),
+    velvet: target(velvetX + 94, hem - 43),
+    border: target(linenX + 261, linenY - 36),
+    pins: target(mid - 82, ledge + 7),
+    fineBrush: target(brushX - 56, brushY - 11),
+    brush: target(brushX - 73, brushY + 9),
+    thread: target(pearls - 49, necklace),
+    pearls: target(pearls, necklace + 4),
+    clasp: target(pearls + 107, necklace - 7),
+    drop: target(pearls + 101, necklace + 9),
+    morning: target(windowX + 100, sill - 214),
+  };
   return {
-    left, top, windowWidth, sill, hinge, castBottom, castHeight, frameHeight, back, front, foot,
-    jugHeight, jugWidth, jugLeft, linenWidth, linenHeight, strandWidth, strandX, strandY, curtainWidth,
+    w,
+    h,
+    top,
+    bottom,
+    mid,
+    front,
+    ledge,
+    sill,
+    windowX,
+    jug,
+    foot,
+    hem,
+    velvetX,
+    linenX,
+    linenY,
+    brushX,
+    brushY,
+    pearls,
+    necklace,
+    targets,
+    project,
   };
 }
 
-export type LightLayout = ReturnType<typeof lightLayout>;
+export type Room = ReturnType<typeof lightLayout>;

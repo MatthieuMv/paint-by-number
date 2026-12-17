@@ -11,13 +11,14 @@ import numpy as np
 from PIL import Image
 
 from build_painting import PIPELINE_FOLDER
-from scene_files import save_picture, scene_folder
+from scene_files import save_picture
 
 Image.MAX_IMAGE_PIXELS = None
-FOLDER = scene_folder("autumn")
+# Historical cellar studies stay separate from the shared vineyard artwork.
+FOLDER = PIPELINE_FOLDER / "source" / "autumn-cellar"
+FOLDER.mkdir(parents=True, exist_ok=True)
 SEED = 1573
 PIXELS_PER_UNIT = 146
-# Same values as in src/levels/autumn/vat.ts
 HALF_WIDTH = 7.0
 TOP, BOTTOM = -5.95, -14.95
 RIM = {"y": -7.05, "radius": 6.3, "height": 0.62}

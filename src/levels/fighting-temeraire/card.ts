@@ -2,6 +2,8 @@ import type { PaintingCard } from "../level";
 // With the card, so the colors are there as soon as the painting can be opened.
 import "./theme.css";
 
+export const PANEL_WIDTH = (466 * 920) / 683;
+
 export const fightingTemeraireCard: PaintingCard = {
   identifier: "fighting-temeraire",
   texts: {
@@ -24,7 +26,8 @@ export const fightingTemeraireCard: PaintingCard = {
       closingCredit: "Turner à propos de ce tableau, brouillon de lettre, vers\u00a01845",
     },
   },
-  folder: "/paintings/fighting-temeraire",
+  maxSheetWidth: (width, height) => PANEL_WIDTH * Math.max(width / (PANEL_WIDTH + 350), height / 1160),
+  folder: import.meta.env.MODE === "mooring-study" ? import.meta.env.BASE_URL + "paintings/fighting-temeraire" : "/paintings/fighting-temeraire",
   aspect: 920 / 683,
-  background: "#2f3550",
+  background: "#402c24",
 };

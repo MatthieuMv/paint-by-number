@@ -40,7 +40,7 @@ export class CameraRig {
   private viewport = { width: 1, height: 1, top: 0, bottom: 0 };
   private homeDistance = 1;
 
-  constructor(private readonly paintingHeight: number) {}
+  constructor(private readonly paintingHeight: number, private readonly maxSheetWidth?: (width: number, height: number) => number) {}
 
   get zoom(): number {
     return this.view.zoom;
@@ -63,7 +63,8 @@ export class CameraRig {
     this.camera.updateProjectionMatrix();
     const freeHeightShare = (height - top - bottom) / height;
     const distanceForHeight = this.paintingHeight / (CAMERA.fitHeightShare * freeHeightShare * 2 * HALF_VIEW_TANGENT);
-    const distanceForWidth = PAINTING_WIDTH / (CAMERA.fitWidthShare * 2 * HALF_VIEW_TANGENT * this.camera.aspect);
+    const share = Math.min(CAMERA.fitWidthShare, (this.maxSheetWidth?.(width, height) ?? width) / width);
+    const distanceForWidth = PAINTING_WIDTH / (share * 2 * HALF_VIEW_TANGENT * this.camera.aspect);
     this.homeDistance = Math.max(distanceForHeight, distanceForWidth);
     this.clampTarget();
   }

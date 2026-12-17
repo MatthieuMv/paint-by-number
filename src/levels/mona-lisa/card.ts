@@ -1,6 +1,8 @@
 import type { PaintingCard } from "../level";
 import "./theme.css";
 
+export const PANEL_WIDTH = (0.86 * 542 * 920) / 1387;
+
 export const monaLisaCard: PaintingCard = {
   identifier: "mona-lisa",
   texts: {
@@ -23,7 +25,8 @@ export const monaLisaCard: PaintingCard = {
       closingCredit: "Giorgio Vasari, Les Vies des artistes, 1568",
     },
   },
-  folder: "/paintings/mona-lisa",
+  maxSheetWidth: (width, height) => PANEL_WIDTH * Math.max(width / 930, height / 1040),
+  folder: import.meta.env.MODE === "loggia-study" ? import.meta.env.BASE_URL + "paintings/mona-lisa" : "/paintings/mona-lisa",
   aspect: 920 / 1387,
-  background: "#6b3526",
+  background: "#302813",
 };

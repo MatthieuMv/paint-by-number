@@ -1,5 +1,8 @@
 import type { PaintingCard } from "../level";
 
+export const PRINT_ASPECT = 2048 / 1370;
+export const PAPER_WIDTH = 0.86 * 542 * PRINT_ASPECT;
+
 export const greatWaveCard: PaintingCard = {
   identifier: "great-wave",
   texts: {
@@ -22,8 +25,10 @@ export const greatWaveCard: PaintingCard = {
       closingCredit: "Hokusai, Cent vues du mont Fuji, 1834",
     },
   },
-  folder: "/paintings/great-wave",
-  aspect: 920 / 616,
+  folder: import.meta.env.MODE === "visitor-study" ? import.meta.env.BASE_URL + "paintings/great-wave" : "/paintings/great-wave",
+  // A nearly square view needs room for the faces beside or below the print.
+  maxSheetWidth: (width, height) => PAPER_WIDTH * Math.max(width / 1110, height / 1200),
+  aspect: PRINT_ASPECT,
   keepsTitlePlace: true,
   background: "#ead9b4",
 };

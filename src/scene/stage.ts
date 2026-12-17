@@ -39,7 +39,7 @@ export class Stage {
   private readonly boards = new Map<Cut, Promise<Board>>();
   /** From 0 (asleep) to 1 (fully awake): follows the progress of the painting. */
   awake = 0;
-  private comfort: Pick<Comfort, "colorblind" | "numberSize"> = { colorblind: false, numberSize: "normal" };
+  private comfort: Comfort = { numberSize: "normal", reducedMotion: false };
   /** Time for everything that moves by itself. It does not jump after a pause. */
   private sceneTime = 0;
 
@@ -111,7 +111,7 @@ export class Stage {
       return new Board(data, new PaintingSurface(data, textures, level.look));
     };
     const sparkles = new ParticlePool(PARTICLES.sparkleCapacity, level.look.sparkles.kind);
-    const stage = new Stage(renderer, new Scene(), modules, new Unfolding(elements, finale), createBoard, firstBoard, new CameraRig(firstSurface.height), sparkles);
+    const stage = new Stage(renderer, new Scene(), modules, new Unfolding(elements, finale), createBoard, firstBoard, new CameraRig(firstSurface.height, level.maxSheetWidth), sparkles);
     stage.boards.set(cut, Promise.resolve(firstBoard));
     return stage;
   }
@@ -166,9 +166,9 @@ export class Stage {
     this.sceneTime += elapsed;
     this.rig.update(this.sceneTime, elapsed);
     const { zoom, pixelsPerUnit } = this.rig;
-    this.surface.update(time, this.sceneTime, pixelRatio, this.comfort.colorblind);
+    this.surface.update(time, this.sceneTime, pixelRatio);
     this.board.labels.update(pixelsPerUnit, NUMBER_SCALE[this.comfort.numberSize]);
-    const moment: SceneMoment = { time: this.sceneTime, awake: this.awake, zoom, pixelRatio, pixelsPerUnit };
+    const moment: SceneMoment = { time: this.sceneTime, awake: this.awake, reducedMotion: this.comfort.reducedMotion, zoom, pixelRatio, pixelsPerUnit };
     for (const module of this.modules) module.update(moment);
     this.droplets.update(time, pixelRatio, pixelsPerUnit);
     this.sparkles.update(time, pixelRatio, pixelsPerUnit);

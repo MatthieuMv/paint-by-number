@@ -4,7 +4,7 @@ import type { GameState } from "./gameState";
 
 const IDLE_REPEAT = 3.2;
 
-/** Quiet help: calls for attention when the player seems lost, and finds a region when asked. The camera never moves unasked. */
+/** Nudges the first pot until a color is chosen. Finds a region only when asked. */
 export class Guide {
   private sinceTouch = 0;
   private nextCall = GUIDE.idleDelay;
@@ -12,7 +12,7 @@ export class Guide {
   constructor(
     private readonly stage: Stage,
     private readonly currentState: () => GameState,
-    private readonly handlers: { onAttract(worldX: number, worldY: number): void; onMove(): void; onNoColor(): void },
+    private readonly handlers: { onMove(): void; onNoColor(): void },
   ) {}
 
   touched(): void {
@@ -21,20 +21,11 @@ export class Guide {
   }
 
   update(elapsed: number): void {
+    if (this.currentState().selectedColor !== null) return;
     this.sinceTouch += elapsed;
-    const { surface } = this.stage;
-    const attention = this.sinceTouch > GUIDE.idleDelay ? 1 : 0;
-    const uniform = surface.uniforms.uAttention!;
-    uniform.value += (attention - uniform.value) * Math.min(elapsed * 2.5, 1);
-
     if (this.sinceTouch > this.nextCall) {
       this.nextCall += IDLE_REPEAT;
-      const region = this.nearestRegion();
-      if (region === null) this.handlers.onNoColor();
-      else {
-        const point = this.labelPoint(region);
-        this.handlers.onAttract(point.x, point.y);
-      }
+      this.handlers.onNoColor();
     }
   }
 
@@ -49,7 +40,6 @@ export class Guide {
     const zoom = rig.zoom > GUIDE.closeUpZoom ? Math.max(Math.min(rig.zoom, comfortable * 1.6), comfortable) : comfortable;
     this.handlers.onMove();
     rig.flyTo(point.x, point.y, zoom);
-    window.setTimeout(() => this.handlers.onAttract(point.x, point.y), 650);
   }
 
   private nearestRegion(): number | null {

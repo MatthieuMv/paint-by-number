@@ -66,7 +66,7 @@ star-filled night sky, with music of the same era).
 
 ## Environment production
 
-Use [One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) for new paintings and the nine environments marked `to rework` in [the roadmap](PAINT_ROADMAP.md). The [Cypress level](briefs/starry-night.md) sets the reference. Keep one asset per element, one scale relative to the playable canvas and the same progression in every layout.
+Use [One scene across screen sizes](ART_DIRECTION.md#one-scene-across-screen-sizes) for new paintings and the environments marked `to rework` in [the roadmap](PAINT_ROADMAP.md). The [Cypress level](briefs/starry-night.md) sets the reference. Keep one asset per element, one scale relative to the playable canvas and the same progression in every layout.
 
 ## Content pipeline (tools/pipeline)
 
@@ -191,7 +191,7 @@ A settings panel, one tap away on every screen. Finding a region needs no hint b
 Subtasks:
 
 - [x] Settings panel, in French and English, saved on the device, with an effect that shows at once
-- [x] Colorblind mode: the regions to paint stand out by pattern and contrast, never by color alone
+- [x] Selected regions stand out through dark stripes and high contrast for everyone
 - [x] Adjustable number size: Normal and Large
 - [x] Reduced motion: the scene no longer moves with the phone, and all animations stay. Follows the device until the player chooses
 - [x] Check all settings in Cosy and Detailed, on phone and wide screens

@@ -1,29 +1,17 @@
-# The Great Wave off Kanagawa, Katsushika Hokusai, about 1831
+# The Great Wave off Kanagawa · The First Visitor
 
-[Play The First Visitor](two-skies/visitor/index.html) · [Compare three new settings](two-skies/index.html#wave) · [Second pass notes](two-skies/README.md#the-great-wave)
+Katsushika Hokusai, about 1831. [Chosen setting](two-skies/index.html#wave-a) · [Responsive study](two-skies/visitor/index.html)
 
-## Validated game
+The first spectator is a barefoot child who bends forward to make sense of the wave. The second has brought tea and forgets to serve it. Both look toward the sheet. The crest on the paper is the strongest movement in the room.
 
-**In one sentence:** your sheet hangs on the balcony of a tea house by the sea, and people walk out of Hokusai's other prints to come and look at it.
+## Across the veranda
 
-**Mood and time of day:** clear early morning, fresh and open. A quiet place that slowly fills with company.
+Use the [wide concept](two-skies/art/wave-veranda-wide.webp) as the drawing reference. In 1280 × 720, the playable sheet is about 697 × 466. The horizon crosses behind its middle. Morning light comes off the bay. Keep the warm paper visible through the indigo sky and blue-green sea. Use fine ink outlines, quiet wood grain, a persimmon coat and a single white disc on the lifted curtain.
 
-**Light:** flat daylight with no visible source, as in a print. People have one flat shadow on the floor. The sky carries the time of day with a hand-wiped gradient (bokashi): peach at the horizon, blue above.
+The sheet hangs by two cords from the overhead beam. Two pegs and a wooden weight hold it still from the start. The railing separates the spectators from the water. Their shadows touch the same floorboards. On tall screens open more space above the paper for the pine, Fuji and sails. Move the visitors below the sheet, keeping their feet and the tray together on the floor. Use one scale relative to the sheet throughout.
 
-**Drawing language:** the prints themselves. People, boats and land are cut out of them, with their ink, their patterns and their paper. The balcony around them is drawn in the same way: flat color, cut dark outlines. No brush strokes, no glow, no blur. The paper grain shows through everything.
+## Rhythm
 
-**Palette:** Prussian blue, pale blue-green, warm wood, paper. The accent is red: the cargo ship, the child's coat, the waitress's tray. Lime green stays on the land and on a few pieces of clothing.
+Start with wood, paper and air. The child arrives and leans closer. Build the rail, sea and distant coast in stages. The pine and curtain frame the snow on Fuji. The server and tea take the last stretch, followed by plovers crossing the open sky and a small bow. Keep the existing koto, surf from the second color and Sakura at completion. Give the bow a moment of quiet.
 
-**Depth layers:** sky of paper, Mount Fuji, the bay, the shore of Tago, boats, waves against the balcony, the rail, the people, then the sheet and the roof of the tea house. On a phone, the view is above the sheet and the people stand below. On a wide screen, the people stand on both sides.
-
-**What holds the painting:** nothing from a painter's studio. The sheet hangs by two cords and two clothes-pegs from the beam of the tea house, like a fresh print on show.
-
-**Signature idea:** visitors. At first there is only bare wood and bare paper. Each finished color brings a person to look at the painting, a piece of the view, or something of the tea house, in turn. Nobody looks at the player: they all look at the sheet and the sea. Nothing lights up.
-
-**The finished painting:** the visitors jump for joy, one after the other.
-
-**What moves, and how:** like paper puppets. People walk in step by step, with a small hop, then stand still. The curtain, the sign and the bell move a little in the wind, the boats on the water. Small flocks of plovers cross the bay, far behind the sheet. Everything at sea, and every bird, goes to the right, like on the print. The sheet hangs still, because the player aims at it. Fuji never moves either: it is the still point.
-
-**Music and ambience:** koto alone while painting, with long silences, in one five-note scale. Koto and shakuhachi at the end, on the traditional song "Sakura". All computed, dark and round, never sharp. Slow surf with long silences, no gulls.
-
-**What to avoid:** anything from The Starry Night: easel, lantern, strokes, stars, sparkles of light, night. Nothing that passes in front of the sheet or comes out of it. No second great wave: there is only one, and it is on the sheet. No cherry blossoms on screen, no rising sun flag, no "Asian" ornament that has nothing to do with the prints.
+Keep the 12 Cosy and 20 Detailed colors, game saves and region IDs. Check the tray against the pots and the pegs against numbered regions. The user approved the responsive study. [Play the game preview](https://test.moinvaziri.fr/tests/visual/pictures/visitor/index.html?painting=great-wave) with isolated saves and the whole-color shortcut.
