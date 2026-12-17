@@ -4,7 +4,7 @@ Choose music for the painting’s place, period and emotional character. Start f
 
 ## Building an evolving arrangement
 
-Use [The Starry Night](briefs/starry-night.md), [The Great Wave](briefs/great-wave.md), [Girl with a Pearl Earring](briefs/girl-with-a-pearl-earring.md), [The Large Blue Horses](briefs/large-blue-horses.md) and [The Fighting Temeraire](briefs/fighting-temeraire.md) as the reviewed examples. Each has its own instruments and entrance points. Choose a palette that fits the next one.
+Use [The Starry Night](briefs/starry-night.md), [The Great Wave](briefs/great-wave.md), [Girl with a Pearl Earring](briefs/girl-with-a-pearl-earring.md), [The Large Blue Horses](briefs/large-blue-horses.md), [The Fighting Temeraire](briefs/fighting-temeraire.md) and [Mona Lisa](briefs/mona-lisa.md) as the reviewed examples. Each has its own instruments and entrance points. Choose a palette that fits the next one.
 
 1. **Write a small opening that can stand on its own.** Keep the melody and a supporting voice audible for the whole piece. Play the opening mix through both endings. A player might stay on one color for several minutes.
 2. **Add harmony and movement.** Group parts that complement one another across phrases. An instrument that plays for only a few bars makes a poor layer on its own. Check the combined coverage, including sustained notes and written rests.
@@ -41,6 +41,10 @@ These are rounded gain settings. At 100% each part retains its scored dynamics, 
 
 [A Light Astern](tools/studies/turner/README.md) begins with a harp repeating the A of the ship’s bell. In the first minute its two strokes open into a longer rising phrase. Bowed cello enters after 6% of the scene. The horn and flute start trading calls after 29% and come forward in the last quarter. At completion the player hears the current phrase under four pairs of bell strokes. The bells leave the harmony to the score. Compare *Sun path* at [0%](https://test.moinvaziri.fr/tests/visual/pictures/turner-music/index.html?cue=4&progress=0), [50%](https://test.moinvaziri.fr/tests/visual/pictures/turner-music/index.html?cue=4&progress=50) and [100%](https://test.moinvaziri.fr/tests/visual/pictures/turner-music/index.html?cue=4&progress=100).
 
+## Mona Lisa
+
+[Before She Smiles](tools/studies/loggia/README.md) is a waltz for piano, cello and viola. A three-note climb resolves as the bass steps down. The answer moves to C minor within the first minute. The cello enters after 8% of the scene and the viola after 30%. In the last few colors the inner voice comes forward without covering the piano. The current phrase continues through the bridge. Compare the opening at [0%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=0), [50%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=50) and [100%](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html?cue=1&progress=100).
+
 ## Preparing a first draft for review
 
 - **Source the score and sounds.** Prefer an existing public-domain orchestration when one fits. Check individual parts for entries, rests, transposition and octave doubling. Verify rights for the edition, performance, recording and samples separately. Record sources and licenses in [CREDITS.md](CREDITS.md). See the [transcription and rebuild notes](tools/studies/music/debussy/README.md).
@@ -72,4 +76,8 @@ bun tools/studies/turner/build.ts
 bun tests/visual/turnerListening.ts
 bun tests/visual/turnerMusic.ts
 bun tests/visual/turnerAudio.ts
+bun tools/studies/loggia/build.ts
+bun tests/visual/loggiaListening.ts
+bun tests/visual/loggiaMusic.ts
+bun tests/visual/loggiaAudio.ts
 ```

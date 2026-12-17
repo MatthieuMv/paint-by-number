@@ -2,6 +2,14 @@
 
 The task list lives in `PLAN.md` (checkboxes under each milestone). Milestones 0 to 6 are built. Now: milestone 7. All ten playable environments are [human reviewed](PAINT_ROADMAP.md) under the shared artwork method. The Android toolkit is ready (`bun run deploy:android`); the frame rate was measured on a Galaxy A34.
 
+## Mona Lisa in play
+
+[Paint with Before She Smiles](https://test.moinvaziri.fr/tests/visual/pictures/loggia-score/index.html?painting=mona-lisa) · [Listening room](https://test.moinvaziri.fr/tests/visual/pictures/loggia-music/index.html) · [Score and measurements](tools/studies/loggia/README.md)
+
+After review of *The Other Horizon*, we started over with an original waltz in E flat. A separate piano prelude plays on the title screen. Piano, cello and viola follow the same 23 scene entrances over 18 Cosy or 23 Detailed colors. The stream enters after two colors. The former painting recording covers a failed load. The [first draft](https://test.moinvaziri.fr/tests/visual/pictures/loggia-horizon/index.html) remains available for comparison.
+
+The preview uses isolated saves and a whole-color button. The waltz is approved. Long sessions on a physical phone remain to be checked.
+
 ## The Fighting Temeraire in play
 
 [Paint with A Light Astern](https://test.moinvaziri.fr/tests/visual/pictures/turner-score/index.html?painting=fighting-temeraire) · [Compare with Mendelssohn](https://test.moinvaziri.fr/tests/visual/pictures/turner-music/index.html) · [Score and measurements](tools/studies/turner/README.md)
